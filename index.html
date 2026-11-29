@@ -1421,7 +1421,7 @@
 </div>
 
 <script>
-const BUILD = '202611281940';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611291515';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7846,8 +7846,9 @@ function vidApi(){
     window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = no; document.head.append(s); setTimeout(no, 15000); });
   return VID.api;
 }
-function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 8); }
-function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); document.documentElement.style.setProperty('--vidB', (hb.offsetHeight - 36) + 'px');
+/* 11/29 보스 '영상 중 위 버튼 글자 잘림': 버튼(소리·바꾸기·지도)이 오른쪽 줄(rcol)에 떠 있는 채로 재서 영상이 버튼 줄을 덮었음 → 버튼을 먼저 제자리로 돌린 뒤, 버튼들 아래 끝까지 재서 영상을 그 밑에 둠 */
+function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 8); }
+function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (hb.offsetHeight - 36) + 'px');
   try { altChip(); } catch(e){}
   if (P) document.documentElement.style.setProperty('--vidT', vidBand() + 'px'); vidFit(); }
 /* 11/21 보스 "세로 영상 양옆 검은 여백 → 꽉 채우기": 영상 칸을 덮도록 키우고(가로세로 비율 유지) 넘치는 위·아래만 잘라 보임 */
@@ -7863,6 +7864,8 @@ function vidFit(){
   Object.assign(f.style, { width: fw + 'px', height: fh + 'px', left: (bw - fw) / 2 + 'px', top: -(fh * (1 - cut) - bh) * vy + 'px' });
 }
 window.addEventListener('resize', () => { if (VID.on) vidLay(); try { vidBtnPos(); } catch(e){} });
+/* 11/29 보스 '영상 중 위 글자 잘림': 달리는 중 제목에 '오르막 8%' 같은 글이 붙어 위 칸이 한 줄 늘어도 영상 자리는 그대로였음 → 위 칸 크기가 바뀌면 영상 자리를 다시 잼 */
+try { const RO = new ResizeObserver(() => { if (VID.on && !landUI()) requestAnimationFrame(() => { const t = vidBand() + 'px'; if (document.documentElement.style.getPropertyValue('--vidT') !== t){ document.documentElement.style.setProperty('--vidT', t); vidFit(); } }); }); ['hudTop', 'altChip', 'map'].forEach(id => { const e = $(id); if (e) RO.observe(e); }); } catch(e){}
 async function vidOn(){
   const v = COURSE.video; if (!v) return;
   if (VID.mine){ VID.mine = null; vidDrop(); document.body.classList.remove('vidMine'); }
