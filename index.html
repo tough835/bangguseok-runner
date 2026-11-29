@@ -753,7 +753,10 @@
   .ctrl button{height:72px;font-size:20px;border-radius:18px;touch-action:manipulation}
   .ctrl #bPause{flex:1}
   #recPeriod{display:none}                                           /* B2 기간 고르기 → 달력 하나로 */
-  .recCap{font-size:13px;color:var(--mut);margin:14px 2px 0}
+  .recCap{font-size:13px;color:var(--mut);margin:14px 2px 0;display:flex;align-items:center;gap:6px}
+  .recCap .calBtn{background:rgba(var(--ink),.07);border:0;border-radius:10px;font-size:18px;line-height:1;width:40px;height:34px;padding:0}
+  .recCap .calBtn.on{background:var(--vt)}
+  #recCal{margin-top:8px}
   /* 11/26 보스 '걸음수·칼로리는 따로 눈에 띄게' — 내 기록 맨 위 오늘 카드 + 주(요일 막대)·월(달력 이모지) */
   .mrToday{margin-top:14px;background:var(--ch2);border-radius:18px;padding:14px 16px 12px;border:2px solid var(--vt)}
   .mrH{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:700}
@@ -1175,8 +1178,8 @@
   <div class="mrToday" id="mrToday"></div>   <!-- 11/26 보스: 오늘 걸음·칼로리를 맨 위에 크게 -->
   <div class="mrSeg" id="mrSeg"><button data-sv="day" data-t="mr_day">일</button><button data-sv="week" data-t="mr_week">주</button><button data-sv="month" data-t="mr_month">월</button></div>
   <div class="mrWeek" id="mrWeek"></div>
-  <div class="card" id="recCal"></div>
   <div class="recCap" id="recCap"></div>
+  <div class="card hidden" id="recCal"></div>   <!-- 11/29 보스: '11월 합계' 옆 📅 누르면 그 달 달력 -->
   <div class="sum4" id="recSum"></div>   <!-- 11/17 습관 달력: 운동한 날 · 날짜를 누르면 그날 기록만 -->
   <div class="card hidden" id="meterBox" style="margin-top:10px;font-size:13px;line-height:1.6"></div>   <!-- 11/17 측정 평균 (측정 보기를 켠 폰만) -->
   <div id="stampBox">
@@ -1421,7 +1424,7 @@
 </div>
 
 <script>
-const BUILD = '202611291515';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611291530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2220,13 +2223,13 @@ Object.assign(TEXT.vi, {"w_langLater":"Ngôn ngữ mới sẽ áp dụng khi k�
 Object.assign(TEXT.fr, {"w_langLater":"La nouvelle langue s'appliquera à la fin de la séance"});
 Object.assign(TEXT.es, {"w_langLater":"El nuevo idioma se aplicará al terminar el entreno"});
 /* 11/26 내 기록 개편: 오늘 걸음 카드·주/월 */
-Object.assign(TEXT.ko, {"mr_today": "👣 오늘", "mr_fix": "삼성 헬스와 다르면 ›", "mr_kcal": "🔥 태운 칼로리", "mr_km": "📏 걸은 거리", "mr_week": "주", "mr_month": "월", "mr_avg": "하루 평균", "mr_kcSum": "🔥 합계", "mr_runs": "🏃 앱 운동", "mr_todayTag": "오늘", "mr_lg10k": "🔥 1만 보 이상", "mr_lg5k": "👟 5천 보 이상", "mr_lgRun": "앱 운동한 날", "mr_dayRecs": "그날 기록 보기"});
-Object.assign(TEXT.en, {"mr_today": "👣 Today", "mr_fix": "Differs from Samsung Health? ›", "mr_kcal": "🔥 Calories burned", "mr_km": "📏 Distance walked", "mr_week": "Week", "mr_month": "Month", "mr_avg": "Daily average", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 App workouts", "mr_todayTag": "Today", "mr_lg10k": "🔥 10,000+ steps", "mr_lg5k": "👟 5,000+ steps", "mr_lgRun": "Workout day", "mr_dayRecs": "See that day"});
-Object.assign(TEXT.zh, {"mr_today": "👣 今天", "mr_fix": "与三星健康不同？ ›", "mr_kcal": "🔥 消耗热量", "mr_km": "📏 步行距离", "mr_week": "周", "mr_month": "月", "mr_avg": "日均", "mr_kcSum": "🔥 合计", "mr_runs": "🏃 应用运动", "mr_todayTag": "今天", "mr_lg10k": "🔥 1万步以上", "mr_lg5k": "👟 5千步以上", "mr_lgRun": "运动日", "mr_dayRecs": "查看当天记录"});
-Object.assign(TEXT.ja, {"mr_today": "👣 今日", "mr_fix": "Samsung Healthと違うなら ›", "mr_kcal": "🔥 消費カロリー", "mr_km": "📏 歩いた距離", "mr_week": "週", "mr_month": "月", "mr_avg": "1日平均", "mr_kcSum": "🔥 合計", "mr_runs": "🏃 アプリ運動", "mr_todayTag": "今日", "mr_lg10k": "🔥 1万歩以上", "mr_lg5k": "👟 5千歩以上", "mr_lgRun": "運動した日", "mr_dayRecs": "その日の記録"});
-Object.assign(TEXT.vi, {"mr_today": "👣 Hôm nay", "mr_fix": "Khác Samsung Health? ›", "mr_kcal": "🔥 Calo đã đốt", "mr_km": "📏 Quãng đường đi bộ", "mr_week": "Tuần", "mr_month": "Tháng", "mr_avg": "TB mỗi ngày", "mr_kcSum": "🔥 Tổng", "mr_runs": "🏃 Buổi tập", "mr_todayTag": "Nay", "mr_lg10k": "🔥 Từ 10.000 bước", "mr_lg5k": "👟 Từ 5.000 bước", "mr_lgRun": "Ngày tập", "mr_dayRecs": "Xem ngày đó"});
-Object.assign(TEXT.fr, {"mr_today": "👣 Aujourd'hui", "mr_fix": "Différent de Samsung Health ? ›", "mr_kcal": "🔥 Calories brûlées", "mr_km": "📏 Distance marchée", "mr_week": "Semaine", "mr_month": "Mois", "mr_avg": "Moyenne/jour", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 Séances", "mr_todayTag": "Auj.", "mr_lg10k": "🔥 10 000 pas et +", "mr_lg5k": "👟 5 000 pas et +", "mr_lgRun": "Jour de séance", "mr_dayRecs": "Voir ce jour"});
-Object.assign(TEXT.es, {"mr_today": "👣 Hoy", "mr_fix": "¿Distinto de Samsung Health? ›", "mr_kcal": "🔥 Calorías quemadas", "mr_km": "📏 Distancia caminada", "mr_week": "Semana", "mr_month": "Mes", "mr_avg": "Media diaria", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 Entrenos", "mr_todayTag": "Hoy", "mr_lg10k": "🔥 10.000+ pasos", "mr_lg5k": "👟 5.000+ pasos", "mr_lgRun": "Día de entreno", "mr_dayRecs": "Ver ese día"});
+Object.assign(TEXT.ko, {"mr_today": "👣 오늘", "mr_fix": "삼성 헬스와 다르면 ›", "mr_kcal": "🔥 태운 칼로리", "mr_km": "📏 걸은 거리", "mr_week": "주", "mr_month": "월", "mr_avg": "하루 평균", "mr_kcSum": "🔥 합계", "mr_runs": "🏃 앱 운동", "mr_todayTag": "오늘", "mr_lg10k": "🔥 1만 보 이상", "mr_lg5k": "👟 5천 보 이상", "mr_lgRun": "앱 운동한 날", "mr_dayRecs": "그날 기록 보기", "mr_cal": "달력"});
+Object.assign(TEXT.en, {"mr_today": "👣 Today", "mr_fix": "Differs from Samsung Health? ›", "mr_kcal": "🔥 Calories burned", "mr_km": "📏 Distance walked", "mr_week": "Week", "mr_month": "Month", "mr_avg": "Daily average", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 App workouts", "mr_todayTag": "Today", "mr_lg10k": "🔥 10,000+ steps", "mr_lg5k": "👟 5,000+ steps", "mr_lgRun": "Workout day", "mr_dayRecs": "See that day", "mr_cal": "Calendar"});
+Object.assign(TEXT.zh, {"mr_today": "👣 今天", "mr_fix": "与三星健康不同？ ›", "mr_kcal": "🔥 消耗热量", "mr_km": "📏 步行距离", "mr_week": "周", "mr_month": "月", "mr_avg": "日均", "mr_kcSum": "🔥 合计", "mr_runs": "🏃 应用运动", "mr_todayTag": "今天", "mr_lg10k": "🔥 1万步以上", "mr_lg5k": "👟 5千步以上", "mr_lgRun": "运动日", "mr_dayRecs": "查看当天记录", "mr_cal": "日历"});
+Object.assign(TEXT.ja, {"mr_today": "👣 今日", "mr_fix": "Samsung Healthと違うなら ›", "mr_kcal": "🔥 消費カロリー", "mr_km": "📏 歩いた距離", "mr_week": "週", "mr_month": "月", "mr_avg": "1日平均", "mr_kcSum": "🔥 合計", "mr_runs": "🏃 アプリ運動", "mr_todayTag": "今日", "mr_lg10k": "🔥 1万歩以上", "mr_lg5k": "👟 5千歩以上", "mr_lgRun": "運動した日", "mr_dayRecs": "その日の記録", "mr_cal": "カレンダー"});
+Object.assign(TEXT.vi, {"mr_today": "👣 Hôm nay", "mr_fix": "Khác Samsung Health? ›", "mr_kcal": "🔥 Calo đã đốt", "mr_km": "📏 Quãng đường đi bộ", "mr_week": "Tuần", "mr_month": "Tháng", "mr_avg": "TB mỗi ngày", "mr_kcSum": "🔥 Tổng", "mr_runs": "🏃 Buổi tập", "mr_todayTag": "Nay", "mr_lg10k": "🔥 Từ 10.000 bước", "mr_lg5k": "👟 Từ 5.000 bước", "mr_lgRun": "Ngày tập", "mr_dayRecs": "Xem ngày đó", "mr_cal": "Lịch"});
+Object.assign(TEXT.fr, {"mr_today": "👣 Aujourd'hui", "mr_fix": "Différent de Samsung Health ? ›", "mr_kcal": "🔥 Calories brûlées", "mr_km": "📏 Distance marchée", "mr_week": "Semaine", "mr_month": "Mois", "mr_avg": "Moyenne/jour", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 Séances", "mr_todayTag": "Auj.", "mr_lg10k": "🔥 10 000 pas et +", "mr_lg5k": "👟 5 000 pas et +", "mr_lgRun": "Jour de séance", "mr_dayRecs": "Voir ce jour", "mr_cal": "Calendrier"});
+Object.assign(TEXT.es, {"mr_today": "👣 Hoy", "mr_fix": "¿Distinto de Samsung Health? ›", "mr_kcal": "🔥 Calorías quemadas", "mr_km": "📏 Distancia caminada", "mr_week": "Semana", "mr_month": "Mes", "mr_avg": "Media diaria", "mr_kcSum": "🔥 Total", "mr_runs": "🏃 Entrenos", "mr_todayTag": "Hoy", "mr_lg10k": "🔥 10.000+ pasos", "mr_lg5k": "👟 5.000+ pasos", "mr_lgRun": "Día de entreno", "mr_dayRecs": "Ver ese día", "mr_cal": "Calendario"});
 /* 11/25 짧은 버튼 말 */
 const SHORT_I18N = {"en": {"fUpAct": "Stairs·Hike", "aBike": "Bike", "myRec": "📒 Records", "gpsStart": "▶ Start GPS", "bodyBtn": "⚖️ Body info (calories)", "j_telOn": "📊 Anonymous stats · On", "j_telOff": "📊 Anonymous stats · Off", "h_mtnHowTitle": "⛰ Mountain numbers", "j_moreLow": "More ▾ (+{n})"}, "zh": {"gpsStart": "▶ GPS记录", "bodyBtn": "⚖️ 身体信息（热量）", "j_telOn": "📊 匿名统计 · 开", "j_telOff": "📊 匿名统计 · 关", "j_moreLow": "更多 ▾（+{n}）"}, "ja": {"aFoot": "歩く·走る", "aWalkOut": "歩く·走る", "gpsStart": "▶ GPS記録", "bodyBtn": "⚖️ 体の情報（カロリー）", "j_telOn": "📊 匿名統計 · オン", "j_telOff": "📊 匿名統計 · オフ", "h_mtnHowTitle": "⛰ 山の数字の見方", "j_moreLow": "もっと ▾（+{n}）"}, "vi": {"aFoot": "Đi·Chạy", "aWalkOut": "Đi·Chạy", "fUpAct": "Leo núi", "zOutTitle": "‹ 🌳 Ngoài", "zInTitle": "‹ 🏠 Nhà", "myRec": "📒 Nhật ký", "h_segNear": "Gần tôi", "h_segTopic": "Chủ đề", "h_segRegion": "Khu vực", "gpsStart": "▶ Ghi GPS", "bodyBtn": "⚖️ Cơ thể (calo)", "j_telOn": "📊 Thống kê ẩn danh · Bật", "j_telOff": "📊 Thống kê ẩn danh · Tắt", "h_mtnHowTitle": "⛰ Số liệu núi", "j_moreLow": "Thêm ▾ (+{n})"}, "fr": {"aFoot": "Marche", "aWalkOut": "Marche", "fUpAct": "Montée", "zInTitle": "‹ 🏠 Maison", "myRec": "📒 Journal", "h_segNear": "Proche", "h_segTopic": "Thèmes", "h_segRegion": "Régions", "gpsStart": "▶ Lancer le GPS", "bodyBtn": "⚖️ Profil (calories)", "j_telOn": "📊 Stats anonymes · Oui", "j_telOff": "📊 Stats anonymes · Non", "h_mtnHowTitle": "⛰ Chiffres montagne", "j_moreLow": "Plus ▾ (+{n})"}, "es": {"aFoot": "Caminar", "aWalkOut": "Caminar", "fUpAct": "Subir", "aBike": "Bici", "myRec": "📒 Registro", "h_segNear": "Cerca", "h_segTopic": "Temas", "h_segRegion": "Regiones", "gpsStart": "▶ Iniciar GPS", "bodyBtn": "⚖️ Perfil (calorías)", "j_telOn": "📊 Estadísticas · Sí", "j_telOff": "📊 Estadísticas · No", "h_mtnHowTitle": "⛰ Cifras de montaña", "j_moreLow": "Más ▾ (+{n})"}};   // 360폭에서 두 줄·잘림 나던 버튼만 짧은 말로 (11/25 검사)
 /* 11/25 다국어: 경상도 응원 대사 → 언어별 표준 말투 한 벌 (문 응원 door · 산 응원 mtc) */
@@ -6089,8 +6092,11 @@ function refreshRec(){
   const inMon = r => { const d = new Date(r.date); return d.getFullYear() === REC.mon[0] && d.getMonth() === REC.mon[1]; };
   const list = dayF ? DB.records.filter(r => r.src !== 'legacy' && calKey(new Date(r.date)) === dayF && fOK(r))   // 달력에서 고른 날
     : DB.records.filter(r => r.src !== 'legacy' && inMon(r) && fOK(r));
-  $('recCap').textContent = ACTIVE.lang !== 'ko' ? fillT('w_total', { p: dayF ? calFmt(new Date(dayF.replace(/-(\d)(?!\d)/g, '-0$1') + 'T12:00'), { month: 'short', day: 'numeric' }) : calFmt(new Date(REC.mon[0], REC.mon[1], 15), REC.mon[0] !== nowD.getFullYear() ? { year: 'numeric', month: 'long' } : { month: 'long' }) })
+  const capTx = ACTIVE.lang !== 'ko' ? fillT('w_total', { p: dayF ? calFmt(new Date(dayF.replace(/-(\d)(?!\d)/g, '-0$1') + 'T12:00'), { month: 'short', day: 'numeric' }) : calFmt(new Date(REC.mon[0], REC.mon[1], 15), REC.mon[0] !== nowD.getFullYear() ? { year: 'numeric', month: 'long' } : { month: 'long' }) })
     : dayF ? dayF.split('-').slice(1).join('월 ') + '일 합계' : (REC.mon[0] !== nowD.getFullYear() ? REC.mon[0] + '년 ' : '') + (REC.mon[1] + 1) + '월 합계';
+  /* 11/29 보스: 'N월 합계' 옆 📅 → 누르면 그 달 날짜별 달력이 바로 아래 (다시 누르면 접힘). 일 탭(그날만)에선 감춤 */
+  $('recCap').innerHTML = '<span>' + esc(capTx) + '</span>' + (dayF ? '' : '<button class="calBtn' + (REC.cal ? ' on' : '') + '" id="calBtn" aria-label="' + T.mr_cal + '" title="' + T.mr_cal + '">📅</button>');
+  if ($('calBtn')) $('calBtn').onclick = () => { REC.cal = !REC.cal; refreshRec(); };
   calFill(fOK);
   const dist = list.reduce((a, r) => a + (r.distM || 0), 0), up = list.reduce((a, r) => a + (r.upM || 0), 0), sec = list.reduce((a, r) => a + (r.sec || 0), 0);
   const cnt = list.filter(r => r.src !== 'legacy').length;
@@ -6232,7 +6238,7 @@ function mrFill(){
   try { mrTodayFill(); } catch(e){}
   const sv = REC.sv || 'week';
   document.querySelectorAll('[data-sv]').forEach(b => b.classList.toggle('on', b.dataset.sv === sv));
-  $('mrWeek').classList.remove('hidden'); $('recCal').classList.add('hidden');   // 11/28 보스 '달력 말고 막대': 일·주·월 모두 막대 그래프 한 칸에
+  $('mrWeek').classList.remove('hidden'); $('recCal').classList.toggle('hidden', !REC.cal || sv === 'day');   // 11/29: 달력은 📅 눌렀을 때만   // 11/28 보스 '달력 말고 막대': 일·주·월 모두 막대 그래프 한 칸에
   try { (sv === 'day' ? mrDayFill : sv === 'month' ? mrMonFill : mrWeekFill)(); } catch(e){ console.log(e); }
 }
 document.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { REC.sv = b.dataset.sv; REC.day = ''; if (REC.sv === 'day') REC.dk = dayKey(); if (REC.sv !== 'day'){ const n = new Date(); REC.mon = [n.getFullYear(), n.getMonth()]; } refreshRec(); });
