@@ -1,0 +1,32 @@
+name: walk-fetch
+# 11/30 두루누비(한국관광공사) 걷기길 목록·GPX 받기 → 되돌림 점검 → 그림 지도(오픈스트리트맵) 대조 → data/walk* 저장 (앱 화면 변경 없음)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'tools/walk_fetch.py', 'tools/walk_audit.py', '.github/workflows/walk-fetch.yml' ]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -u tools/walk_fetch.py
+        env:
+          TOUR_KEY: ${{ secrets.TOURAPI_KEY }}   # 공공데이터포털 디코딩 키 (값은 출력하지 않음)
+      - run: python -u tools/walk_audit.py
+      - run: pip install osmium
+      - run: timeout 4800 python -u tools/route_osm_local.py
+        env:
+          OSM_LIST: data/walk_osm_list.json
+          OSM_OUT: data/walk_osm.json
+      - if: always()
+        run: |
+          git config user.name "walk-bot"; git config user.email "walk-bot@users.noreply.github.com"
+          git add data/walk data/walk_list.json data/walk_fetch_log.json data/walk_audit.json data/walk_osm_list.json data/walk_osm.json 2>/dev/null || true
+          git commit -m "두루누비 걷기길 자료·점검 결과 (앱 화면 변경 없음)" || echo "no change"
+          git pull --rebase origin main && git push origin HEAD:main

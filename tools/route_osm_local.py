@@ -44,7 +44,8 @@ cell = lambda la, lo: (int(la / GX), int(lo / GY))
 TRAIL = {'path', 'track', 'bridleway', 'steps'}
 CAR = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link'}
 
-todo = json.load(open('data/osm_probe_list.json', encoding='utf-8'))
+LIST = os.environ.get('OSM_LIST', 'data/osm_probe_list.json'); OUT = os.environ.get('OSM_OUT', 'data/route_osm_probe.json')   # 11/30 걷기길 등 다른 목록도
+todo = json.load(open(LIST, encoding='utf-8'))
 C = []
 need = set()
 for c in todo:
@@ -84,7 +85,7 @@ class H(osmium.SimpleHandler):
 
 t = time.time(); H().apply_file(PBF, locations=True, idx='flex_mem'); print('길 조각 정리', round(time.time() - t), '초', flush=True)
 
-try: out = json.load(open('data/route_osm_probe.json', encoding='utf-8'))
+try: out = json.load(open(OUT, encoding='utf-8'))
 except Exception: out = {}
 for c, s in C:
     st = {'off': 0, 'trail': 0, 'steps': 0, 'car': 0, 'cycle': 0, 'foot': 0}; names = {}; offpts = []
@@ -109,5 +110,5 @@ for c, s in C:
         'cycle': round(100 * st['cycle'] / n, 1), 'foot': round(100 * st['foot'] / n, 1),
         'names': sorted(names.items(), key=lambda x: -x[1])[:6], 'rel': [], 'offpts': offpts[:12], 'how': 'pbf'}
     print(c['id'], {k: v for k, v in out[c['id']].items() if k in ('km', 'off', 'trail', 'car')})
-json.dump(out, open('data/route_osm_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('끝', len(C))
