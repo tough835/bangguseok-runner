@@ -16,6 +16,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install pyshp pyproj
       - run: timeout 1500 python -u tools/trail_std_fetch.py
+        env:
+          TOUR_KEY: ${{ secrets.TOURAPI_KEY }}
         continue-on-error: true
       - if: always()
         run: |

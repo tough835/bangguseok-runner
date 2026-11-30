@@ -7,7 +7,8 @@ import io, json, os, re, sys, zipfile, urllib.request, urllib.parse, html as H
 OUT = 'data/trail_std'
 BOX = (35.30, 127.40, 35.85, 128.00)   # 함양 + 주변 (남, 서, 북, 동)
 UA = {'User-Agent': 'Mozilla/5.0 (bangguseok-runner trail-std)'}
-log = {'tried': [], 'pages': {}, 'zips': [], 'shp': []}
+os.makedirs(OUT, exist_ok=True)
+log = {'tried': [], 'pages': {}, 'zips': [], 'shp': [], 'api': {}}
 
 def get(u, timeout=120):
     req = urllib.request.Request(u, headers=UA)
@@ -21,6 +22,23 @@ PAGES = [
     'https://forest.go.kr/kfsweb/opda/dataMng/pblicDataPrusContView.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02',
     'https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01',
 ]
+# 산림공간정보 등산로 API(15158970)·백두대간 등산로(15158969) — 화면에서 기능 이름·항목을 찾고, 키(TOUR_KEY)가 있으면 한 번 불러 봄
+KEY = urllib.parse.quote(os.environ.get('TOUR_KEY', '').strip(), safe='')
+for did in ('15158970', '15158969'):
+    try:
+        raw, ct, fin = get('https://www.data.go.kr/data/%s/openapi.do' % did, 60); t = raw.decode('utf-8', 'ignore')
+        ops = sorted(set(re.findall(r'apis\.data\.go\.kr/1400000/[A-Za-z]+/[A-Za-z0-9_]+', t)))
+        sw = re.findall(r'(?s)swaggerJson\s*=\s*`(.*?)`', t) or re.findall(r"(?s)swaggerJson\s*=\s*'(.*?)';", t)
+        log['api'][did] = {'title': (re.findall(r'<title>([^<]*)', t) or [''])[0].strip(), 'ops': ops, 'swagger': (sw[0][:20000] if sw else ''),
+                           'snips': [t[max(0, m.start() - 200):m.end() + 400] for m in re.finditer(r'(?i)요청변수|출력결과|항목명|operation|상세기능', t)][:15]}
+        if KEY:
+            for op in ops[:6]:
+                try:
+                    r2, c2, _ = get('https://' + op + '?serviceKey=' + KEY + '&pageNo=1&numOfRows=3&mntnNm=%EB%8C%80%EB%B4%89%EC%82%B0', 30)
+                    log['api'][did].setdefault('call', {})[op] = r2[:3000].decode('utf-8', 'ignore')
+                except Exception as ex: log['api'][did].setdefault('call', {})[op] = 'ERR ' + str(ex)[:150]
+    except Exception as ex:
+        log['api'][did] = {'err': str(ex)[:200]}
 
 def links(base, txt):
     out = []
