@@ -411,6 +411,11 @@
   #bNearFam{margin:14px 0 4px}#bNearFam h3{margin:0 2px 6px;font-size:15px;font-weight:900}
   .nfc{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.18);background:rgba(var(--ink),.05);color:var(--tx);text-align:left}
   .nfc span{flex:1;min-width:0}.nfc b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nfc small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}.nfc i{font-style:normal;font-size:18px;opacity:.6}
+  .anaCard{padding:12px}.anaBig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.anaBig b{display:block;font-size:24px;font-weight:900;line-height:1.15}.anaBig small{font-size:13px;margin-left:2px;opacity:.75}.anaBig span{font-size:12px;color:var(--mut);font-weight:700}
+  .anaMore{display:block;width:100%;margin-top:10px;min-height:38px;border-radius:10px;border:1px solid rgba(var(--ink),.18);background:transparent;color:var(--tx);font-size:14px;font-weight:800}
+  .anaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center}.anaGrid div{padding:7px 4px;border-radius:10px;background:rgba(var(--ink),.06)}.anaGrid b{display:block;font-size:15px;font-weight:900}.anaGrid small{font-size:11px;opacity:.75;margin-left:1px}.anaGrid span{font-size:11px;color:var(--mut);font-weight:700}
+  .anaG{margin-top:10px}.anaG em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:2px}
+  .rdet .anaHost{margin-top:4px}
   .gpxHow{margin-top:8px;font-size:12.5px;line-height:1.6}.gpxHow summary{font-weight:800;cursor:pointer}.gpxHow div{margin-top:4px;padding:8px 10px;border-radius:10px;background:rgba(var(--ink),.05);word-break:keep-all}
   .nfp{display:block;width:100%;margin-top:4px;padding:6px 12px;border:0;border-radius:10px;background:rgba(232,87,74,.12);color:var(--tx);font-size:13px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #recFin{margin:10px 0 0}#recFin>button{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--vt);background:rgba(215,245,72,.12);color:var(--tx);font-size:15px;font-weight:900;text-align:left;padding:0 14px}
@@ -1462,7 +1467,7 @@
 </div>
 
 <script>
-const BUILD = '202611301900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301910';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2348,6 +2353,13 @@ Object.assign(TEXT.ja, {"g_howTitle": "📤 他のアプリからGPXを書き出
 Object.assign(TEXT.vi, {"g_howTitle": "📤 Cách xuất GPX từ ứng dụng khác", "g_howBody": "Ramblr: web trên PC → My Archive → chọn bản ghi → Download GPX<br>Komoot: Hồ sơ → tuyến đã lưu / hoạt động đã xong → chọn → tải GPX<br>Garmin Connect: mở hoạt động trên web → bánh răng → Xuất GPX<br>OruxMaps: danh sách track → nhấn giữ track → Xuất → GPX<br>Rồi thêm tệp bằng '📂 Thêm cung đường từ tệp GPX' ở trên.", "g_export": "⬇ Xuất GPX", "g_exportNote": "Đưa vào Ramblr, Komoot hay đồng hồ Garmin để được dẫn đường tại chỗ theo tuyến này.", "g_src": "Dữ liệu đường:", "g_srcOfficial": "tệp tuyến chính thức", "g_srcOsm": "tuyến nối từ dữ liệu cộng tác viên OpenStreetMap (ODbL)", "g_warn": "Thực tế có thể khác, hãy xem thêm biển chỉ dẫn", "g_saved": "⬇ Đã lưu tệp GPX"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.fr, {"g_howTitle": "📤 Exporter un GPX depuis d'autres applis", "g_howBody": "Ramblr : site web sur PC → Mes archives → choisir → Télécharger GPX<br>Komoot : Profil → itinéraires enregistrés / sorties faites → choisir → télécharger GPX<br>Garmin Connect : ouvrir l'activité sur le web → roue dentée → Exporter en GPX<br>OruxMaps : liste des traces → appui long → Exporter → GPX<br>Ajoutez ensuite le fichier avec « 📂 Ajouter mon parcours depuis un GPX ».", "g_export": "⬇ Exporter en GPX", "g_exportNote": "Chargez-le dans Ramblr, Komoot ou une montre Garmin pour être guidé sur place sur ce parcours.", "g_src": "Données du tracé :", "g_srcOfficial": "fichier de tracé officiel", "g_srcOsm": "tracé calculé avec les données des contributeurs OpenStreetMap (ODbL)", "g_warn": "Le terrain peut différer, vérifiez aussi la signalisation", "g_saved": "⬇ Fichier GPX enregistré"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.es, {"g_howTitle": "📤 Cómo exportar GPX desde otras apps", "g_howBody": "Ramblr: web en PC → Mi archivo → elegir registro → Descargar GPX<br>Komoot: Perfil → rutas guardadas / actividades hechas → elegir → descargar GPX<br>Garmin Connect: abrir la actividad en la web → engranaje → Exportar a GPX<br>OruxMaps: lista de tracks → mantener pulsado → Exportar → GPX<br>Luego añade el archivo con «📂 Añadir mi ruta desde un GPX».", "g_export": "⬇ Exportar GPX", "g_exportNote": "Cárgalo en Ramblr, Komoot o un reloj Garmin para que te guíe en el lugar por esta ruta.", "g_src": "Datos del recorrido:", "g_srcOfficial": "archivo de ruta oficial", "g_srcOsm": "recorrido trazado con datos de colaboradores de OpenStreetMap (ODbL)", "g_warn": "El terreno puede variar, revisa también la señalización", "g_saved": "⬇ Archivo GPX guardado"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.ko, {"an_slope": "가장 가파른 곳 (오르·내리)", "an_dist": "거리", "an_time": "시간", "an_up": "오른 높이", "an_more": "📊 자세히", "an_avg": "평균 속도", "an_avgMv": "움직일 때 평균", "an_pace": "페이스", "an_vmax": "최고 속도", "an_mv": "움직인 시간", "an_hi": "가장 높은 곳", "an_lo": "가장 낮은 곳", "an_down": "내려간 높이", "an_smax": "가장 가파른 오르막", "an_smin": "가장 가파른 내리막", "an_gEle": "높이", "an_gSpd": "속도", "an_noEle": "높이 자료를 받는 중이에요 (인터넷이 필요해요)"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.en, {"an_slope": "Steepest (up / down)", "an_dist": "Distance", "an_time": "Time", "an_up": "Ascent", "an_more": "📊 Details", "an_avg": "Avg speed", "an_avgMv": "Avg moving", "an_pace": "Pace", "an_vmax": "Max speed", "an_mv": "Moving time", "an_hi": "Highest", "an_lo": "Lowest", "an_down": "Descent", "an_smax": "Steepest up", "an_smin": "Steepest down", "an_gEle": "Elevation", "an_gSpd": "Speed", "an_noEle": "Getting elevation data (needs internet)"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.zh, {"an_slope": "最陡处（上/下）", "an_dist": "距离", "an_time": "时间", "an_up": "爬升", "an_more": "📊 详细", "an_avg": "平均速度", "an_avgMv": "移动时平均", "an_pace": "配速", "an_vmax": "最高速度", "an_mv": "移动时间", "an_hi": "最高处", "an_lo": "最低处", "an_down": "下降", "an_smax": "最陡上坡", "an_smin": "最陡下坡", "an_gEle": "海拔", "an_gSpd": "速度", "an_noEle": "正在获取海拔资料（需要网络）"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.ja, {"an_slope": "最も急な所（上り・下り）", "an_dist": "距離", "an_time": "時間", "an_up": "登った高さ", "an_more": "📊 詳しく", "an_avg": "平均速度", "an_avgMv": "動いた時の平均", "an_pace": "ペース", "an_vmax": "最高速度", "an_mv": "動いた時間", "an_hi": "最高地点", "an_lo": "最低地点", "an_down": "下った高さ", "an_smax": "最も急な上り", "an_smin": "最も急な下り", "an_gEle": "高さ", "an_gSpd": "速度", "an_noEle": "高さの資料を取得中です（ネットが必要）"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.vi, {"an_slope": "Dốc nhất (lên / xuống)", "an_dist": "Quãng đường", "an_time": "Thời gian", "an_up": "Leo lên", "an_more": "📊 Chi tiết", "an_avg": "Tốc độ TB", "an_avgMv": "TB khi di chuyển", "an_pace": "Pace", "an_vmax": "Tốc độ tối đa", "an_mv": "Thời gian di chuyển", "an_hi": "Điểm cao nhất", "an_lo": "Điểm thấp nhất", "an_down": "Đi xuống", "an_smax": "Dốc lên gắt nhất", "an_smin": "Dốc xuống gắt nhất", "an_gEle": "Độ cao", "an_gSpd": "Tốc độ", "an_noEle": "Đang lấy dữ liệu độ cao (cần internet)"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.fr, {"an_slope": "Plus raide (montée / descente)", "an_dist": "Distance", "an_time": "Durée", "an_up": "Dénivelé +", "an_more": "📊 Détails", "an_avg": "Vitesse moy.", "an_avgMv": "Moy. en mouvement", "an_pace": "Allure", "an_vmax": "Vitesse max", "an_mv": "Temps en mouvement", "an_hi": "Point haut", "an_lo": "Point bas", "an_down": "Dénivelé −", "an_smax": "Montée la plus raide", "an_smin": "Descente la plus raide", "an_gEle": "Altitude", "an_gSpd": "Vitesse", "an_noEle": "Récupération de l'altitude (internet requis)"});   // 11/30 바깥 운동 분석
+Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist": "Distancia", "an_time": "Tiempo", "an_up": "Desnivel +", "an_more": "📊 Detalles", "an_avg": "Velocidad media", "an_avgMv": "Media en movimiento", "an_pace": "Ritmo", "an_vmax": "Velocidad máx.", "an_mv": "Tiempo en movimiento", "an_hi": "Punto más alto", "an_lo": "Punto más bajo", "an_down": "Desnivel −", "an_smax": "Subida más empinada", "an_smin": "Bajada más empinada", "an_gEle": "Altitud", "an_gSpd": "Velocidad", "an_noEle": "Obteniendo datos de altitud (requiere internet)"});   // 11/30 바깥 운동 분석
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4818,10 +4830,11 @@ function paceTxt(){
   const sec = Math.round(S.elapsed / (S.sessionM / 1000)); return ' · 평균 ' + Math.floor(sec / 60) + "'" + String(sec % 60).padStart(2, '0') + '"/km';
 }
 function fillEnd(){
-  ['endTrk', 'endFin'].forEach(c => { const o = document.querySelector('#endScreen .' + c); if (o) o.remove(); });
+  ['endTrk', 'endFin', 'anaCard'].forEach(c => { const o = document.querySelector('#endScreen .' + c); if (o) o.remove(); });
   if (S.hikeGps) return fillHike();
   setTimeout(endAlt, 0);
-  if (S.gps && !isClimb()) setTimeout(() => { endFinCard().catch(() => {}); }, 0);   // 11/30 현장 완주 인증 (그냥 시작 · 현장 코스 둘 다)
+  if (S.gps && !isClimb()) setTimeout(() => { endFinCard().catch(() => {}); }, 0);
+  if (S.gps && !isClimb()) setTimeout(() => { try { endAnaCard(); } catch(e){} }, 0);   // 11/30 바깥 운동 분석   // 11/30 현장 완주 인증 (그냥 시작 · 현장 코스 둘 다)
   $('fixLabel').classList.remove('hidden'); $('fixIn').parentElement.classList.remove('hidden');
   $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps); $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
   $('myBox').querySelector('.muted').textContent = T.myBoxSub; $('myYes').textContent = T.h_mySave || '⭐ 내 코스로 저장';
@@ -4830,7 +4843,7 @@ function fillEnd(){
   $('applyBox').classList.toggle('hidden', !S.free || !!S.gps);   // 11/30 보스: 바깥 기록은 테마에 반영 안 함 (기록 → 원하면 내 코스) $('passedWrap').classList.toggle('hidden', !!S.free || !S.passed.length);   // 11/18 A16: 지나온 곳이 없으면 칸째 숨김
   if (S.free){
     const up = isClimb(), amt = up ? Math.round(S.sessionM) + ' m (' + Math.floor(S.sessionM / FLOOR_M) + T.floorUnit + ')' : (S.sessionM / 1000).toFixed(2) + ' km';
-    $('endSummary').innerHTML = T.freeSum.replace('{g}', freeGoalText(S.freeGoal, up)) + '<br>' + a.icon + ' ' + T[a.key] + ' <b>' + amt + '</b> · ' + fmtTime(S.elapsed) + (up ? '' : paceTxt()) +
+    $('endSummary').innerHTML = T.freeSum.replace('{g}', freeGoalText(S.freeGoal, up)) + (S.gps && !up ? '' : '<br>' + a.icon + ' ' + T[a.key] + ' <b>' + amt + '</b> · ' + fmtTime(S.elapsed) + (up ? '' : paceTxt())) +   // 11/30: 바깥은 거리·시간을 아래 큰 숫자 칸에
       (S.freeHit ? '<br>🎉 ' + T.freeDone.replace('🎉 ', '').replace('{g}', freeGoalText(S.freeGoal, up)) : '');
     $('fixLabel').textContent = up ? T.fixFloors : S.gps ? T.fixGps : T.fixKm; $('fixIn').placeholder = up ? T.floorUnit : 'km';
     if (S.gps && !up) endTrkCard();
@@ -6268,8 +6281,10 @@ function refreshRec(){
       const isMine = r.credit && /^my-/.test(r.credit.target || '') && MINE.some(x => x.id === r.credit.target);
       html += '<div class="rrow"><div class="rtx" data-rx="' + r.id + '">' + a.icon + ' <b>' + recAmt(r) + '</b> ' + recWhere(r) +
         (r.real ? ' · ' + T.realDone : '') + (r.site ? ' <span class="gold">' + T.siteTag + '</span>' : '') + (r.siteFin ? ' <span class="gold">🏅 ' + esc(roadName(r.siteFin)) + '</span>' : '') + '<br><span class="muted">' + (r.src === 'legacy' ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')) +   // 11/21 보스: 운동 종류는 윗줄 아이콘으로 충분 → 아랫줄에서 뺌
-        (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : '') + (kcalOf(r) ? ' · 🔥' + Math.round(kcalOf(r)).toLocaleString() : '') + ((r.passed || []).length || isMine ? ' · <span class="rhint">📍' + ((r.passed || []).length || '') + (sel ? '▴' : '▾') + '</span>' : '') + (r.fixed ? ' · ' + T.fixedTag : '') + '</span></div>' +
-        '<div class="rb">' + (r.src === 'gps' && TRK[r.id] && !r.credit && (ACTS[r.act] || {}).kind === 'dist' ? '<button data-mn="' + r.id + '" class="ap">' + T.o_recMine + '</button>' : '') + (r.free && !r.credit && r.src !== 'gps' ? '<button data-ap="' + r.id + '" class="ap">' + (REC.apId === r.id ? T.apSure.replace('{c}', themeName((ACTS[r.act] || ACTS.tread).kind === 'up')) : T.apBtn) + '</button>' : '') + '<button data-ed="' + r.id + '">' + T.edit + '</button><button data-del="' + r.id + '" class="' + (REC.delId === r.id ? 'arm' : '') + '">' + (REC.delId === r.id ? T.delSure : T.del) + '</button></div></div>';
+        (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : '') + (kcalOf(r) ? ' · 🔥' + Math.round(kcalOf(r)).toLocaleString() : '') + (r.src === 'gps' && TRK[r.id] ? ' · <span class="rhint">📊' + (sel ? '▴' : '▾') + '</span>' : '') + ((r.passed || []).length || isMine ? ' · <span class="rhint">📍' + ((r.passed || []).length || '') + (sel ? '▴' : '▾') + '</span>' : '') + (r.fixed ? ' · ' + T.fixedTag : '') + '</span></div>' +
+        '<div class="rb">' + (r.src === 'gps' && TRK[r.id] && TRK[r.id].d >= MINE_MIN_M && !r.credit && (ACTS[r.act] || {}).kind === 'dist' ? '<button data-mn="' + r.id + '" class="ap">' + T.o_recMine + '</button>' : '') + (r.free && !r.credit && r.src !== 'gps' ? '<button data-ap="' + r.id + '" class="ap">' + (REC.apId === r.id ? T.apSure.replace('{c}', themeName((ACTS[r.act] || ACTS.tread).kind === 'up')) : T.apBtn) + '</button>' : '') + '<button data-ed="' + r.id + '">' + T.edit + '</button><button data-del="' + r.id + '" class="' + (REC.delId === r.id ? 'arm' : '') + '">' + (REC.delId === r.id ? T.delSure : T.del) + '</button></div></div>';
+      const hasAna = r.src === 'gps' && TRK[r.id] && TRK[r.id].p.length > 5;   // 11/30 바깥 운동 분석 (끝 화면과 같은 칸)
+      if (sel && hasAna) html += '<div class="rdet"><div class="anaHost" data-ana="' + r.id + '"></div></div>';
       if (sel && (hubs.length || isMine)) html += '<div class="rdet">' + (hubs.length ? '<div class="rhubs">' + hubs.map((h, i) => '<button data-rh="' + i + '" class="' + (REC.hub === i ? 'on' : '') + '">📍 ' + esc(h.name) + '</button>').join('') + '</div>' : '') +
         (isMine ? '<button class="toggle rpub" data-pub="' + r.credit.target + '">🌍 이 길 모두에게 공개 신청' + (MINE.find(x => x.id === r.credit.target).pub === 'wait' ? ' (신청함)' : '') + '</button>' : '') + '</div>';
     });
@@ -6279,6 +6294,7 @@ function refreshRec(){
   $('recList').querySelectorAll('[data-rx]').forEach(el => el.onclick = () => { const id = +el.dataset.rx; REC.open = REC.open === id ? null : id; REC.hub = null; REC.delId = REC.apId = null; refreshRec(); });
   $('recList').querySelectorAll('[data-dk]').forEach(el => el.onclick = () => { const k = el.dataset.dk, on = el.classList.contains('on'); REC.days[k] = !on; refreshRec(); });
   $('recList').querySelectorAll('[data-rh]').forEach(el => el.onclick = () => { const r = DB.records.find(x => x.id === REC.open); if (r) hubSheet(recHubs(r), +el.dataset.rh); });
+  $('recList').querySelectorAll('[data-ana]').forEach(el => { const id = +el.dataset.ana, r = DB.records.find(x => x.id === id); anaRender(el, id, r); });
   $('recList').querySelectorAll('[data-mn]').forEach(el => el.onclick = () => {   // 11/30: 그날 바깥 운동 → ⭐ 내 코스 (끝 화면에서 '나중에' 했어도)
     const id = +el.dataset.mn, k = TRK[id], r = DB.records.find(x => x.id === id); if (!k || !r) return;
     const dt = new Date(id), res = mineFromTrack(k.p, k.ts, k.t0, k.act || r.act, '내 길 ' + (k.d / 1000).toFixed(1) + 'km (' + (dt.getMonth() + 1) + '/' + dt.getDate() + ')', id, dt);
@@ -7389,7 +7405,7 @@ function wkTick(force){
 }
 function wkStop(){ if (!WK.P) return; try { WK.P.clear(); WK.P.media({ on: false }); WK.L && WK.L.remove(); } catch(e){} WK.P = null; WK.L = null; }
 function endAlt(){   // 바깥 운동 끝 화면 한 줄: 오른 높이 · 가장 높은 곳 (기압계 > 지형 자료)
-  if (!S.gps || S.hikeGps) return;
+  if (!S.gps || S.hikeGps || !isClimb()) return;   // 11/30: 바깥 걷기·자전거는 분석 칸(오른 높이 포함)이 맡음
   const put = () => { if (!ALT.end || $('endAltLine')) return; $('endSummary').insertAdjacentHTML('beforeend', '<div id="endAltLine">' + T.hikeUp.replace('{g}', ALT.end.g).replace('{top}', ALT.end.top) + '</div>'); };
   if (ALT.end) return put();
   const r = DB.records.find(x => x.id === S.sessionId), save = (g, top) => { ALT.end = { g, top }; if (r){ r.gainM = g; r.topM = top; saveDB(); } put(); };
@@ -7429,7 +7445,7 @@ function demEle(pts){   // [[위도, 경도]] → 높이(m) 배열. 3D와 같은
 }
 function upGain(e){ let g = 0, ref = e[0]; for (const v of e){ if (v - ref >= 3){ g += v - ref; ref = v; } else if (v < ref) ref = v; } return Math.round(g); }   // 3m 넘게 오를 때만 셈(흔들림 무시)
 function fillHike(){
-  S.act = 'hike'; S.hikeP = null;
+  S.act = 'hike'; S.hikeP = null; setTimeout(() => { try { endAnaCard(); } catch(e){} }, 0);
   const t = GPS.track || [], r = DB.records.find(x => x.id === S.sessionId), sec = Math.round(S.elapsed);
   ['applyBox', 'passedWrap', 'trackBox', 'myBox', 'fixLabel'].forEach(id => $(id).classList.add('hidden')); $('fixIn').parentElement.classList.add('hidden'); $('fixOpen').classList.add('hidden'); $('fixWrap').classList.add('hidden');
   let thLine = '';
@@ -7472,6 +7488,7 @@ function saveMyMtn(){
    → 내 기록의 그날 운동에서도 '⭐ 내 코스로' 저장 · 끝 화면 '내 길 그림'과 '지난번 같은 길과 비교'. 서버로 안 보냄 */
 const TRK_KEY = 'bgsj_trk', TRK_MAX = 12;
 function trkAll(){ try { return JSON.parse(localStorage.getItem(TRK_KEY)) || {}; } catch(e){ return {}; } }
+function trkSet(id, patch){ const all = trkAll(); if (!all[id]) return; Object.assign(all[id], patch); try { localStorage.setItem(TRK_KEY, JSON.stringify(all)); } catch(e){} }
 function trkKeep(id, t, tt, t0, act){
   if (!id || !t || t.length < 2) return;
   const all = trkAll(), ix = thinIdx(t.length, 800); tt = tt || [];
@@ -7596,6 +7613,72 @@ async function endFinCard(){
     $('finYes').onclick = () => { DB.finSend = true; saveDB(); finSendOne(b.c.id, day); el.querySelector('.finAsk').textContent = T.o_finYesDone; };
     $('finNo').onclick = () => { DB.finSend = false; saveDB(); el.querySelector('.finAsk').textContent = T.o_finNoDone; }; }
   try { celebrate(T.o_finShort); } catch(e){}
+}
+/* ---- 11/30 보스 승인 '바깥 운동 분석' (다른 앱 분석 화면 참고, 우리 원칙대로 접어서)
+   · 늘 보임: 거리 · 시간 · 오른 높이 (큰 숫자 3개)
+   · '📊 자세히': 높이 그래프 · 속도 그래프 · 평균 속도(전체·움직인 시간) · 페이스 · 최고 속도 · 움직인 시간 · 최고·최저 높이 · 내려간 높이 · 가장 가파른 오르막·내리막(%)
+   · 자료 = 폰 안에 남긴 길(bgsj_trk: 12m마다 한 점 + 점마다 지난 초) + 높이(기압계가 있으면 오른 높이는 기압계, 모양은 지형 자료) · 내 기록에서도 같은 칸 */
+let ANA_OPEN = false;
+function anaCalc(k){
+  const p = k.p, n = p.length, ts = k.ts && k.ts.length === n ? k.ts : null, dd = [0];
+  for (let i = 1; i < n; i++) dd.push(dd[i - 1] + dM(p[i - 1], p[i]));
+  const D = dd[n - 1] || k.d || 0, sec = k.sec || (ts ? ts[n - 1] : 0), o = { D, sec };
+  if (ts){
+    let mv = 0; for (let i = 1; i < n; i++){ const dt = ts[i] - ts[i - 1]; if (dt > 0 && dt <= 60) mv += dt; }   // 12m를 1분 넘게 못 가면 멈춘 것으로
+    o.mv = mv; const sp = [], W = 4;
+    for (let i = W; i < n; i++){ const dt = ts[i] - ts[i - W], dx = dd[i] - dd[i - W]; if (dt > 0 && dt <= 60 * W) sp.push([dd[i], dx / dt * 3.6]); }
+    o.sp = sp; o.vmax = sp.length ? Math.max(...sp.map(q => q[1]).filter(v => v < 80)) : 0;
+  }
+  if (k.e && k.e.length === n){
+    const e = k.e.map((v, i) => (k.e[Math.max(0, i - 1)] + v + k.e[Math.min(n - 1, i + 1)]) / 3);
+    o.e = e; o.dd = dd; o.lo = Math.round(Math.min(...e)); o.hi = Math.round(Math.max(...e));
+    o.up = k.gain != null ? k.gain : upGain(e.map(Math.round)); o.down = upGain(e.map(v => -Math.round(v)));
+    let smax = 0, smin = 0; for (let i = 0, j = 0; i < n; i++){ while (j < n - 1 && dd[j] - dd[i] < 50) j++; const L0 = dd[j] - dd[i]; if (L0 >= 40){ const g = (e[j] - e[i]) / L0 * 100; if (g > smax) smax = g; if (g < smin) smin = g; } }
+    o.smax = Math.min(60, smax); o.smin = Math.max(-60, smin);
+  }
+  return o;
+}
+function anaGraph(pts, W, H, col, fmt){   // pts=[[x,y]] → 작은 면 그래프
+  if (!pts || pts.length < 3) return '';
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs) || 1, y0 = Math.min(...ys), y1 = Math.max(...ys), pad = 4, f = v => v.toFixed(1);
+  const X = x => pad + (x - x0) / ((x1 - x0) || 1) * (W - 2 * pad), Y = y => H - 14 - (y - y0) / ((y1 - y0) || 1) * (H - 30);
+  const k = Math.max(1, Math.floor(pts.length / 160)), q = pts.filter((_, i) => i % k === 0), line = q.map(r => f(X(r[0])) + ' ' + f(Y(r[1]))).join(' L');
+  return '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="display:block;height:' + H + 'px"><path d="M' + f(X(q[0][0])) + ' ' + (H - 14) + ' L' + line + ' L' + f(X(q[q.length - 1][0])) + ' ' + (H - 14) + 'Z" fill="' + col + '" opacity=".25"/><path d="M' + line + '" stroke="' + col + '" stroke-width="2" fill="none"/>' +
+    '<text x="' + pad + '" y="11" font-size="10" font-weight="800" fill="var(--mut)">' + fmt(y1) + '</text><text x="' + pad + '" y="' + (H - 2) + '" font-size="10" font-weight="800" fill="var(--mut)">' + fmt(y0) + '</text><text x="' + (W - pad) + '" y="' + (H - 2) + '" text-anchor="end" font-size="10" font-weight="800" fill="var(--mut)">' + (x1 / 1000).toFixed(1) + 'km</text></svg>';
+}
+function anaHtml(o, act){
+  const pace = s => { s = Math.round(s); return Math.floor(s / 60) + "'" + String(s % 60).padStart(2, '0') + '"'; }, bike = act === 'bike', cell = (v, l) => '<div><b>' + v + '</b><span>' + l + '</span></div>';
+  let h = '<div class="anaBig">' + cell((o.D / 1000).toFixed(2) + '<small>km</small>', T.an_dist) + cell(fmtTime(o.sec), T.an_time) + cell(o.up != null ? Math.round(o.up).toLocaleString() + '<small>m</small>' : '…', T.an_up) + '</div>';
+  h += '<button class="anaMore">' + T.an_more + ' ' + (ANA_OPEN ? '▴' : '▾') + '</button>';
+  if (!ANA_OPEN) return h;
+  const c = [];
+  if (o.sec > 0 && o.D > 0) c.push(cell((o.D / 1000 / (o.sec / 3600)).toFixed(1) + '<small>km/h</small>', T.an_avg));
+  if (o.mv > 0) c.push(cell((o.D / 1000 / (o.mv / 3600)).toFixed(1) + '<small>km/h</small>', T.an_avgMv));
+  if (!bike && o.D > 100) c.push(cell(pace((o.mv || o.sec) / (o.D / 1000)) + '<small>/km</small>', T.an_pace));
+  if (o.vmax > 0) c.push(cell(o.vmax.toFixed(1) + '<small>km/h</small>', T.an_vmax));
+  if (o.mv > 0) c.push(cell(fmtTime(o.mv), T.an_mv));
+  if (o.hi != null){ c.push(cell(o.hi.toLocaleString() + '<small>m</small>', T.an_hi)); c.push(cell(o.lo.toLocaleString() + '<small>m</small>', T.an_lo)); c.push(cell(Math.round(o.down).toLocaleString() + '<small>m</small>', T.an_down)); }
+  if (o.smax != null) c.push(cell('+' + o.smax.toFixed(0) + '<small>%</small> / ' + o.smin.toFixed(0) + '<small>%</small>', T.an_slope));   // 오르막 / 내리막 한 칸 (3×3 줄 맞춤)
+  h += '<div class="anaGrid">' + c.join('') + '</div>';
+  if (o.e) h += '<div class="anaG"><em>' + T.an_gEle + '</em>' + anaGraph(o.e.map((v, i) => [o.dd[i], v]), 320, 90, '#5d9a1f', v => Math.round(v) + 'm') + '</div>';
+  if (o.sp && o.sp.length > 3) h += '<div class="anaG"><em>' + T.an_gSpd + '</em>' + anaGraph(o.sp, 320, 80, '#4a7fd8', v => v.toFixed(0) + 'km/h') + '</div>';
+  if (!o.e) h += '<div class="muted" style="font-size:12px;margin-top:6px">' + T.an_noEle + '</div>';
+  return h;
+}
+function anaRender(el, id, r){   // 길이 있으면 높이를 받아 붙이고(한 번만, 폰에 저장) 칸을 그림
+  const k = trkAll()[id]; if (!k){ el.innerHTML = ''; return; }
+  const draw = () => { const kk = trkAll()[id] || k; el.innerHTML = anaHtml(anaCalc(kk), kk.act || (r && r.act)); const b = el.querySelector('.anaMore'); if (b) b.onclick = () => { ANA_OPEN = !ANA_OPEN; draw(); }; };
+  draw();
+  if (!k.e && !k.eTry){ trkSet(id, { eTry: 1 }); demEle(k.p).then(e => { if (e && e.length === k.p.length){ const sm = e.map((v, i) => (e[Math.max(0, i - 1)] + v + e[Math.min(e.length - 1, i + 1)]) / 3);
+    trkSet(id, { e: e.map(v => Math.round(v)) }); if (r && r.gainM == null){ r.gainM = upGain(sm.map(Math.round)); r.topM = Math.round(Math.max(...sm)); saveDB(); } if (el.isConnected) draw(); } }).catch(() => {}); }
+}
+function endAnaCard(){
+  const old = document.querySelector('#endScreen .anaCard'); if (old) old.remove();
+  const t = GPS.track || []; if (t.length < 6 || trackLen(t) < 300) return;
+  trkKeep(S.sessionId, t, GPS.tt, GPS.t0, S.act);
+  if (ALT.src === 'baro' && ALT.rel != null) trkSet(S.sessionId, { gain: Math.round(ALT.gain) });   // 기압계가 있으면 오른 높이는 그 숫자(더 정밀)
+  const el = document.createElement('div'); el.className = 'anaCard card'; $('endSummary').before(el);
+  anaRender(el, S.sessionId, DB.records.find(x => x.id === S.sessionId));
 }
 function endTrkCard(){   // 끝 화면 맨 위: 오늘 다닌 길 그림 + 지난번 같은 길과 비교 (300m 이상)
   const old = document.querySelector('#endScreen .endTrk'); if (old) old.remove();
