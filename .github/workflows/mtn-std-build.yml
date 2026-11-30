@@ -20,7 +20,7 @@ jobs:
       - run: |
           P=$(python -c "import json;print(json.load(open('data/trail_std/build_request.json'))['prefix'])")
           echo "P=$P" >> $GITHUB_ENV
-      - run: KEEP_PREFIX=$P timeout 3000 python -u tools/trail_std_fetch.py
+      - run: KEEP_PREFIX=$([ "$P" = metro ] && echo 11,26,27,28,29,30,31,36,50 || echo $P) timeout 3000 python -u tools/trail_std_fetch.py
       - run: timeout 2400 python -u tools/mtn_std_build.py $P
       - run: OSM_LIST=data/trail_std/osm_list_$P.json OSM_OUT=data/trail_std/osm_$P.json timeout 3000 python -u tools/route_osm_local.py
         continue-on-error: true

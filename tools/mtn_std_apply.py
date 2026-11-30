@@ -49,7 +49,11 @@ for P in sys.argv[1:]:
         nl += lab
         nm = RENAME.get(r['code'], r['name'].replace('_', ' '))
         out.append([r['code'], nm, sgg(r['code'], r['area']), r['km'], r['summit'], r['base'], clean_base(r['baseName'], r.get('names'), r['name']), round(r['peak'][0], 5), round(r['peak'][1], 5), lab])
-    cur[P] = out; rep[P] = (len(out) - nl, nl)
+    if P == 'metro':   # 11/30 광역시·제주 묶음 → 앱에는 시·도별로 나눠 넣음
+        for r in out: cur.setdefault(r[0][:2], [])
+        for k in {r[0][:2] for r in out}: cur[k] = [r for r in out if r[0][:2] == k]
+    else: cur[P] = out
+    rep[P] = (len(out) - nl, nl)
 line = 'const MTN_STD = ' + json.dumps(cur, ensure_ascii=False, separators=(',', ':')) + ';   // MTN_STD_END'
 if m: s = s.replace(m.group(0), line)
 else: raise SystemExit('MTN_STD 줄 없음')
