@@ -1466,7 +1466,7 @@
 </div>
 
 <script>
-const BUILD = '202611302320';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5919,12 +5919,25 @@ function lpVerts(c, r, ang){   // 출발점이 원 위에 오는 사각형 고�
   for (let k = 1; k <= 3; k++){ const t = ang + Math.PI + k * Math.PI / 2; out.push([cx[0] + r * Math.cos(t) / mPerLat, cx[1] + r * Math.sin(t) / mPerLon(c[0])]); }
   return out;
 }
-function lpPull(v, r){   // 꼭짓점을 가까운 녹지·물가 쪽으로 (반지름의 45% 안)
-  const pool = [].concat(LP.cond.has('green') ? LP.feats.green : [], LP.cond.has('water') ? LP.feats.water : []); if (!pool.length) return v;
-  return v.map(p => { let best = null, bd = r * 0.45; pool.forEach(q => { const d = dM(p, q); if (d < bd){ bd = d; best = q; } }); return best || p; });
+const lpPool = () => [].concat(LP.cond.has('green') ? LP.feats.green : [], LP.cond.has('water') ? LP.feats.water : []);
+function lpPull(v, r){   // 꼭짓점을 가까운 녹지·물가 쪽으로 (11/30: 반지름의 45% → 80% 안, 너무 약해서 거의 안 당겨지던 것)
+  const pool = lpPool(); if (!pool.length) return v;
+  return v.map(p => { let best = null, bd = r * 0.8; pool.forEach(q => { const d = dM(p, q); if (d < bd){ bd = d; best = q; } }); return best || p; });
+}
+function lpAngles(){   /* 11/30 보스 '조건 누르면 반영되나?': 전엔 방향을 아무렇게나 골라 녹지·물가가 반대쪽이면 거의 안 지나감
+     → 녹지·물가 조건이 있으면 고리 안에 녹지·물가 점이 가장 많이 들어가는 방향 3개(서로 60° 이상 떨어짐)로 길을 만듦 */
+  const a0 = Math.random() * Math.PI * 2, even = [0, 1, 2].map(k => a0 + k * Math.PI * 2 / 3), pool = lpPool();
+  if (!pool.length) return even;
+  const r = LP.km * 1000 / 8, sc = [];
+  for (let k = 0; k < 24; k++){ const ang = k * Math.PI / 12, cx = [LP.here[0] + r * Math.cos(ang) / mPerLat, LP.here[1] + r * Math.sin(ang) / mPerLon(LP.here[0])];
+    sc.push({ ang, n: pool.filter(q => dM(cx, q) < r * 1.3).length }); }
+  sc.sort((a, b) => b.n - a.n); if (!sc[0].n) return even;
+  const out = []; sc.forEach(o => { if (out.length < 3 && o.n && out.every(a => { const d = Math.abs(((a - o.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); return d >= Math.PI / 3; })) out.push(o.ang); });
+  even.forEach(a => { if (out.length < 3) out.push(a); });
+  return out;
 }
 function lpRoute(pts){
-  const co = LP.cond.has('quiet') ? { walkway_factor: 0.5, sidewalk_factor: 0.7, alley_factor: 2, driveway_factor: 2, use_living_streets: 0.8, service_penalty: 20 } : {};
+  const co = LP.cond.has('quiet') ? { walkway_factor: 0.3, sidewalk_factor: 0.6, alley_factor: 2, driveway_factor: 3, use_living_streets: 0.9, service_penalty: 30 } : {};   // 11/30: 보행 전용길(산책로·공원길) 더 선호
   const q = { locations: pts.map((x, i) => ({ lat: x[0], lon: x[1], type: i === 0 || i === pts.length - 1 ? 'break' : 'through' })), costing: 'pedestrian', costing_options: { pedestrian: co }, directions_type: 'none' };
   return fetch('https://valhalla1.openstreetmap.de/route?json=' + encodeURIComponent(JSON.stringify(q))).then(r => { if (!r.ok) throw new Error('Valhalla ' + r.status); return r.json(); }).then(j => {
     const tp = j && j.trip; if (!tp) throw new Error('no trip'); let c = []; tp.legs.forEach(l => c = c.concat(poly6(l.shape)));
@@ -5950,10 +5963,10 @@ async function lpFind(){
   try {
     $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere();
     $('lpMsg').textContent = T.lpMap; LP.feats = await lpFeats(LP.here, LP.km * 1000 * 0.6).catch(() => ({ green: [], water: [] }));
-    const a0 = Math.random() * Math.PI * 2;
+    const angs = lpAngles();
     for (let k = 0; k < 3; k++){
       $('lpMsg').textContent = T.lpRoute.replace('{n}', k + 1);
-      try { const c = await lpOne(a0 + k * Math.PI * 2 / 3); LP.cands.push(c); lpCard(c, LP.cands.length - 1); } catch(e){}
+      try { const c = await lpOne(angs[k]); LP.cands.push(c); lpCard(c, LP.cands.length - 1); } catch(e){}
       if (k < 2) await new Promise(r => setTimeout(r, 400));   // 길 찾기 서버 부담 줄이기
     }
     $('lpMsg').textContent = LP.cands.length ? T.lpPick : T.lpNone;
