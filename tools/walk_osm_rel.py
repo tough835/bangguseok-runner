@@ -86,6 +86,36 @@ def chain(ways):
     return parts
 
 
+def chain2(ways, snap=25, join=250):
+    """11/30 끊긴 묶음 고치기: 구성 길 순서를 무시하고 끝점끼리 이음 (①25m 안 끝점은 바로 붙임 ②남은 덩어리는 250m 안 가까운 끝점끼리 이음, 이은 틈 길이 합을 셈)"""
+    rest = [list(g) for g in ways if g and len(g) >= 2]
+    if not rest: return [], 0
+    rest.sort(key=lambda g: -L_(g))
+    chains = []
+    while rest:
+        cur = rest.pop(0); grown = True
+        while grown:
+            grown = False; best = None
+            for i, g in enumerate(rest):
+                for k, d in enumerate((dist(cur[-1], g[0]), dist(cur[-1], g[-1]), dist(cur[0], g[-1]), dist(cur[0], g[0]))):
+                    if d <= snap and (best is None or d < best[0]): best = (d, i, k)
+            if best:
+                d, i, k = best; g = rest.pop(i)
+                cur = cur + g[1:] if k == 0 else cur + g[::-1][1:] if k == 1 else g + cur[1:] if k == 2 else g[::-1] + cur[1:]
+                grown = True
+        chains.append(cur)
+    chains.sort(key=lambda g: -L_(g)); cur = chains.pop(0); gap = 0
+    while chains:
+        best = None
+        for i, g in enumerate(chains):
+            for k, d in enumerate((dist(cur[-1], g[0]), dist(cur[-1], g[-1]), dist(cur[0], g[-1]), dist(cur[0], g[0]))):
+                if d <= join and (best is None or d < best[0]): best = (d, i, k)
+        if not best: break
+        d, i, k = best; g = chains.pop(i); gap += d
+        cur = cur + g if k == 0 else cur + g[::-1] if k == 1 else g + cur if k == 2 else g[::-1] + cur
+    return [cur] + chains, gap
+
+
 L_ = lambda p: sum(dist(p[i - 1], p[i]) for i in range(1, len(p)))
 os.makedirs('data/walk', exist_ok=True)
 try: W_ = json.load(open('data/walk_list.json', encoding='utf-8'))
@@ -97,8 +127,12 @@ for rid, c in r.rel.items():
     if any(k in c['name'] for k in KT_WORDS): log['skip']['코리아둘레길'] = log['skip'].get('코리아둘레길', 0) + 1; continue
     parts = chain([w.g.get(i) for i in c['ways']])
     if not parts: log['skip']['좌표 없음'] = log['skip'].get('좌표 없음', 0) + 1; continue
-    ls = [L_(p) for p in parts]; tot = sum(ls); i = ls.index(max(ls))
-    if ls[i] < 0.9 * tot: log['skip']['끊김'] = log['skip'].get('끊김', 0) + 1; continue
+    ls = [L_(p) for p in parts]; tot = sum(ls); i = ls.index(max(ls)); gapm = 0; fixed = False
+    if ls[i] < 0.9 * tot:   # 순서대로 이으면 끊김 → 끝점끼리 다시 이어 봄 (곁가지·대체길 조각은 버림)
+        parts, gapm = chain2([w.g.get(j) for j in c['ways']])
+        ls = [L_(p) for p in parts]; i = 0; fixed = True
+        if ls[0] < 0.85 * tot: log['skip']['끊김'] = log['skip'].get('끊김', 0) + 1; continue
+        log['fixed'] = log.get('fixed', 0) + 1
     if not (1000 <= ls[i] <= 45000): log['skip']['길이'] = log['skip'].get('길이', 0) + 1; continue
     p = parts[i]
     s = [[round(q[0], 5), round(q[1], 5)] for q in simplify([list(q) for q in p], 8)]
@@ -106,7 +140,7 @@ for rid, c in r.rel.items():
     json.dump({'p': s, 'src': '오픈스트리트맵 길 관계 #%d (ODbL)' % rid}, open('data/walk/%s.json' % idx, 'w'), separators=(',', ':'))
     sido, sgg = where(p[0]) if admin else ('', '')
     W_.append({'idx': idx, 'route': c['tags'].get('network', ''), 'name': c['name'], 'sigun': (sido + ' ' + sgg).strip(), 'kt': '', 'osm': c['tags'],
-               'len': round(ls[i]), 'n': len(s), 'start': s[0], 'end': s[-1], 'gap': round(dist(p[0], p[-1]))})
+               'len': round(ls[i]), 'n': len(s), 'start': s[0], 'end': s[-1], 'gap': round(dist(p[0], p[-1])), 'fixed': fixed, 'gapm': round(gapm), 'cover': round(100 * ls[i] / tot)})
     add += 1
 log['add'] = add
 print('덧붙임', add, log['skip'], flush=True)

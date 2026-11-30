@@ -1232,6 +1232,13 @@
 "file": "data/walk/osm-2452055.json"
 },
 {
+"id": "osm-2452056",
+"name": "3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2452056.json"
+},
+{
 "id": "osm-2457967",
 "name": "유안청폭포",
 "kind": "도보",
@@ -1351,6 +1358,13 @@
 "file": "data/walk/osm-3323412.json"
 },
 {
+"id": "osm-3793143",
+"name": "올레길7",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3793143.json"
+},
+{
 "id": "osm-3809942",
 "name": "올레길4 (Ollegil 4)",
 "kind": "도보",
@@ -1365,11 +1379,53 @@
 "file": "data/walk/osm-4208010.json"
 },
 {
+"id": "osm-4225982",
+"name": "송도 일몰 감상 도보 코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-4225982.json"
+},
+{
+"id": "osm-4869085",
+"name": "올레길2",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-4869085.json"
+},
+{
+"id": "osm-5232945",
+"name": "올레길1",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-5232945.json"
+},
+{
+"id": "osm-5637062",
+"name": "올레길6(B)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-5637062.json"
+},
+{
+"id": "osm-6083165",
+"name": "인천둘레길 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6083165.json"
+},
+{
 "id": "osm-6083186",
 "name": "인천둘레길 1코스",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-6083186.json"
+},
+{
+"id": "osm-6089470",
+"name": "올레길3A",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6089470.json"
 },
 {
 "id": "osm-6089589",
@@ -1407,6 +1463,13 @@
 "file": "data/walk/osm-6760627.json"
 },
 {
+"id": "osm-7212986",
+"name": "부천둘레길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-7212986.json"
+},
+{
 "id": "osm-7248523",
 "name": "Ollegil 11",
 "kind": "도보",
@@ -1428,11 +1491,53 @@
 "file": "data/walk/osm-9149294.json"
 },
 {
+"id": "osm-9149725",
+"name": "올레길 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-9149725.json"
+},
+{
+"id": "osm-9173551",
+"name": "올레길 19코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-9173551.json"
+},
+{
+"id": "osm-10267987",
+"name": "평화누리길 10코스(고랑포길)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-10267987.json"
+},
+{
 "id": "osm-10267988",
 "name": "평화누리길 11코스(임진적벽길)",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-10267988.json"
+},
+{
+"id": "osm-10275197",
+"name": "평화누리길 9코스(율곡길)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-10275197.json"
+},
+{
+"id": "osm-10287215",
+"name": "평화누리길 12코스 (통일이음길)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-10287215.json"
+},
+{
+"id": "osm-10287543",
+"name": "평화누리길 5코스 (킨텍스길)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-10287543.json"
 },
 {
 "id": "osm-11288178",
@@ -1442,11 +1547,25 @@
 "file": "data/walk/osm-11288178.json"
 },
 {
+"id": "osm-11304602",
+"name": "[북한산둘레길] 17구간 다락원길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11304602.json"
+},
+{
 "id": "osm-11304603",
 "name": "[북한산둘레길] 18구간 도봉옛길",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-11304603.json"
+},
+{
+"id": "osm-11304604",
+"name": "[북한산둘레길] 19구간 방학동길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11304604.json"
 },
 {
 "id": "osm-11312768",
@@ -1510,6 +1629,13 @@
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-11485444.json"
+},
+{
+"id": "osm-11485470",
+"name": "여수 금오도 비렁길 4코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11485470.json"
 },
 {
 "id": "osm-11485471",
@@ -1596,6 +1722,13 @@
 "file": "data/walk/osm-15635353.json"
 },
 {
+"id": "osm-15635389",
+"name": "지리산둘레길 (금계-동강)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635389.json"
+},
+{
 "id": "osm-15635510",
 "name": "지리산둘레길 (동강-수철)",
 "kind": "도보",
@@ -1617,6 +1750,13 @@
 "file": "data/walk/osm-15635696.json"
 },
 {
+"id": "osm-15635697",
+"name": "지리산둘레길 (덕산-위태)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635697.json"
+},
+{
 "id": "osm-15635698",
 "name": "지리산둘레길 (운리-덕산)",
 "kind": "도보",
@@ -1624,11 +1764,32 @@
 "file": "data/walk/osm-15635698.json"
 },
 {
+"id": "osm-15662694",
+"name": "지리산둘레길 (대축-원부춘)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15662694.json"
+},
+{
 "id": "osm-15662861",
 "name": "지리산둘레길 (방광–산동)",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-15662861.json"
+},
+{
+"id": "osm-15663108",
+"name": "지리산둘레길 (하동호–삼화실)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15663108.json"
+},
+{
+"id": "osm-15663109",
+"name": "지리산둘레길 (산동-주천)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15663109.json"
 },
 {
 "id": "osm-15664838",
@@ -1643,6 +1804,13 @@
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-15688853.json"
+},
+{
+"id": "osm-15688948",
+"name": "지리산둘레길 (운봉-인월)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15688948.json"
 },
 {
 "id": "osm-15688970",
@@ -1664,6 +1832,34 @@
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-15691452.json"
+},
+{
+"id": "osm-15861050",
+"name": "평화누리길1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15861050.json"
+},
+{
+"id": "osm-16162516",
+"name": "변산마실길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16162516.json"
+},
+{
+"id": "osm-16204944",
+"name": "일광산 테마임도",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16204944.json"
+},
+{
+"id": "osm-16262226",
+"name": "평화누리길11코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16262226.json"
 },
 {
 "id": "osm-16555366",
@@ -1699,6 +1895,13 @@
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-16569670.json"
+},
+{
+"id": "osm-16569671",
+"name": "동학사2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569671.json"
 },
 {
 "id": "osm-16569672",
@@ -1841,6 +2044,20 @@
 "file": "data/walk/osm-17506639.json"
 },
 {
+"id": "osm-17538298",
+"name": "[서울둘레길] 13코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17538298.json"
+},
+{
+"id": "osm-17538301",
+"name": "[서울둘레길] 10코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17538301.json"
+},
+{
 "id": "osm-18078845",
 "name": "국립대전현충원 보훈둘레길",
 "kind": "도보",
@@ -1876,11 +2093,32 @@
 "file": "data/walk/osm-18184377.json"
 },
 {
+"id": "osm-18476749",
+"name": "호미반도해안둘레길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18476749.json"
+},
+{
+"id": "osm-18798579",
+"name": "태조왕건 길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18798579.json"
+},
+{
 "id": "osm-19072992",
 "name": "서행길",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-19072992.json"
+},
+{
+"id": "osm-20689153",
+"name": "장산누리길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-20689153.json"
 },
 {
 "id": "osm-21622745",
@@ -1897,11 +2135,25 @@
 "file": "data/walk/osm-21955834.json"
 },
 {
+"id": "osm-21955973",
+"name": "서울둘레길 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-21955973.json"
+},
+{
 "id": "osm-22020366",
 "name": "서울둘레길 3코스 불암산코스",
 "kind": "도보",
 "lab": false,
 "file": "data/walk/osm-22020366.json"
+},
+{
+"id": "osm-22069922",
+"name": "서울둘레길 망우.용마산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22069922.json"
 },
 {
 "id": "osm-22069936",
