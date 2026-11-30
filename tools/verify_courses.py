@@ -20,10 +20,10 @@ A = {a['id']: a for a in json.load(open('data/route_audit.json', encoding='utf-8
 # 11/30 산림청 등산로 새 산(std-*): 점검·대조 결과는 시·도 묶음 파일에서 (build_<시도>.json 의 audit/grade · osm_<시도>.json)
 #   + 위성·그림 지도 사진을 눈으로 본 결과(data/trail_std/mapok.json {id: '맞음'|이유}) — 사진 확인 전엔 실험실
 import glob as _g
-for f in _g.glob('data/trail_std/build_[0-9]*.json'):
+for f in _g.glob('data/trail_std/build_[0-9]*.json') + _g.glob('data/trail_std/build_metro.json'):
     for r in json.load(open(f, encoding='utf-8')):
         if r.get('file'): A.setdefault('std-' + r['code'], {'id': 'std-' + r['code'], 'grade': r.get('grade')})
-for f in _g.glob('data/trail_std/osm_[0-9]*.json'):
+for f in _g.glob('data/trail_std/osm_[0-9]*.json') + _g.glob('data/trail_std/osm_metro.json'):
     for k, v in json.load(open(f, encoding='utf-8')).items(): P.setdefault(k, v)
 try: MAPOK = json.load(open('data/trail_std/mapok.json', encoding='utf-8'))
 except FileNotFoundError: MAPOK = {}

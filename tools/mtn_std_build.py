@@ -15,6 +15,7 @@ import trail_std_route as T
 from mtn_height import load_tile, sample
 
 P = sys.argv[1] if len(sys.argv) > 1 else '48'
+PS = ['11','26','27','28','29','30','31','36','50'] if P == 'metro' else [P]   # 11/30 광역시·제주는 한 묶음(metro)
 SGG = {'48121': '창원', '48123': '창원', '48125': '창원', '48127': '창원', '48129': '창원', '48120': '창원', '48170': '진주', '48220': '통영', '48240': '사천', '48250': '김해',
        '48270': '밀양', '48310': '거제', '48330': '양산', '48720': '의령', '48730': '함안', '48740': '창녕', '48820': '고성', '48840': '남해', '48850': '하동',
        '48860': '산청', '48870': '함양', '48880': '거창', '48890': '합천'}
@@ -41,7 +42,7 @@ def ele(pts):
 idx = json.load(open('data/trail_std/index.json', encoding='utf-8'))['m']
 rows = []
 for m in idx:
-    if not str(m.get('code', '')).startswith(P) or not os.path.exists('data/trail_std/mtn/%s.json' % m['code']): continue
+    if not any(str(m.get('code', '')).startswith(x) for x in PS) or not os.path.exists('data/trail_std/mtn/%s.json' % m['code']): continue
     d = json.load(open('data/trail_std/mtn/%s.json' % m['code'], encoding='utf-8'))
     r = {'code': m['code'], 'name': d['name'], 'area': SGG.get(m['code'][:5], '')}
     pk = [s for s in d['spots'] if s['a'].get('MANAGE_SP2') == '정상']
