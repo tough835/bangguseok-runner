@@ -91,17 +91,19 @@ else:
     LOG['api'] = 'no key'
 print('API', LOG['api'], '걷기 코스', len(courses), LOG['err'][:1], flush=True)
 
-if LOG['api'] != 'ok':   # 2순위: 코스 번호 차례로 (코리아둘레길 번호대 4170~4420·5110~5420은 뺌)
+LOG['api_walk'] = len(courses)
+if LOG['api'] != 'ok' or len(courses) < 20:   # 2순위 (API 서비스가 코리아둘레길 284코스만 주는 경우도): 코스 번호 차례로 (코리아둘레길 번호대 4170~4420·5110~5420은 뺌)
     known = {c['idx'] for c in json.load(open('data/koreatrail_urls.json'))}
-    ids = ['T_CRS_MNG%010d' % n for n in list(range(1, 4170)) + list(range(4420, 5110))]
+    ids = ['T_CRS_MNG%010d' % n for n in list(range(1, 4170)) + list(range(4420, 5110)) + list(range(5420, 7000))]
     ids = [i for i in ids if i not in known]
-    courses = [{'idx': i, 'route': '', 'name': '', 'gpx': 'https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/' + i + '.gpx'} for i in ids]
+    have = {c['idx'] for c in courses}
+    courses += [{'idx': i, 'route': '', 'name': '', 'gpx': 'https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/' + i + '.gpx'} for i in ids if i not in have]
 
 out, bad = [], []
 with ThreadPoolExecutor(8) as ex:
     for c, pts, err in ex.map(fetch_gpx, courses):
         if err:
-            if LOG['api'] == 'ok': bad.append((c['name'], err))
+            if c.get('name'): bad.append((c['name'], err))
             continue
         if any(w in c.get('name', '') for w in KT_WORDS): continue
         L = sum(dist(pts[i - 1], pts[i]) for i in range(1, len(pts)))
