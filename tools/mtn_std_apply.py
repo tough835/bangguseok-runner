@@ -27,11 +27,14 @@ def _clean(bn, names):
         n = n.replace('구간', '').replace('길', '').strip()
         if n and not JUNK.match(n): return n
     return ''
+SGG2 = {'46110':'목포','46130':'여수','46150':'순천','46170':'나주','46230':'광양','46710':'담양','46720':'곡성','46730':'구례','46770':'고흥','46780':'보성','46790':'화순','46800':'장흥','46810':'강진','46820':'해남','46830':'영암','46840':'무안','46860':'함평','46870':'영광','46880':'장성','46890':'완도','46900':'진도','46910':'신안',
+        '45110':'전주','45111':'전주','45113':'전주','45130':'군산','45140':'익산','45180':'정읍','45190':'남원','45210':'김제','45710':'완주','45720':'진안','45730':'무주','45740':'장수','45750':'임실','45770':'순창','45790':'고창','45800':'부안'}
 def sgg(code, area):
     if area: return area
+    if code[:5] in SGG2: return SGG2[code[:5]]
     if code[:3] == '481' and code[:5] != '48170': return '창원'
     return ''
-SKIPNAME = re.compile(r'(종주|둘레길)')
+SKIPNAME = re.compile(r'(종주|둘레길|정맥)')
 for P in sys.argv[1:]:
     rows = json.load(open('data/trail_std/build_%s.json' % P, encoding='utf-8'))
     osm = json.load(open('data/trail_std/osm_%s.json' % P, encoding='utf-8')) if os.path.exists('data/trail_std/osm_%s.json' % P) else {}
