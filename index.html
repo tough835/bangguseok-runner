@@ -444,6 +444,7 @@
   .lchips{display:flex;flex-wrap:wrap;gap:6px}
   .lchips button{border:0;border-radius:12px;padding:9px 12px;background:rgba(var(--ink),.12);color:var(--tx);font-size:15px;font-weight:700}
   .lchips button.on{background:#d7f548;color:#1b1c1f}
+  .lchips button.lpMore{background:transparent;border:1px dashed rgba(var(--ink),.3)}
   .lpc{margin-top:10px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08)}
   .lpc canvas{display:block;width:100%;height:170px}
   .lpc .row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px}
@@ -977,7 +978,8 @@
     <div class="lchips" id="lpDist"><button data-km="1">1km</button><button data-km="2">2km</button><button data-km="3" class="on">3km</button><button data-km="5">5km</button><button data-km="7">7km</button><button data-km="10">10km</button><button data-km="0" data-t="h_custom">✏️ 직접</button></div>
     <div id="lpKmRow" class="hidden" style="display:none;align-items:center;gap:8px;margin-top:8px"><input id="lpKm" type="number" inputmode="decimal" step="0.1" min="0.5" max="42" placeholder="예: 4.2" data-tp="h_egKm" style="flex:1;height:44px;border-radius:12px;border:0;padding:0 12px;font-size:18px;background:var(--ch2);color:var(--tx)"><span>km</span></div>
     <div class="lbl" data-t="h_loopCond">조건 (여러 개 가능)</div>
-    <div class="lchips" id="lpCond"><button data-c="green" data-t="h_condGreen">🌳 녹지·그늘</button><button data-c="water" data-t="h_condWater">🌊 물가</button><button data-c="quiet" data-t="h_condWalk">🚶 보행로·큰길 피하기</button></div>
+    <div class="lchips" id="lpCond"><button data-c="green" data-t="h_condGreen">🌳 녹지·그늘</button><button data-c="water" data-t="h_condWater">🌊 물가</button><button data-c="flat" data-t="h_condFlat">⛰ 평지</button><button data-c="hill" data-t="h_condHill">⛰ 언덕 훈련</button><button id="lpMore" class="lpMore" data-t="h_condMore">더 보기 ▾</button></div>
+    <div class="lchips hidden" id="lpCond2" style="margin-top:6px"><button data-c="quiet" data-t="h_condWalk">🚶 보행로·큰길 피하기</button><button data-c="sig" data-t="h_condSig">🚦 신호등 적게</button><button data-c="amen" data-t="h_condAmen">🚻 화장실·물</button></div>   <!-- 11/30 보스 OK: 조건 3개 추가 · 자주 쓰는 것 위, 나머지 더 보기 -->
     <div id="lpMsg" class="muted" style="margin-top:12px;min-height:20px"></div>
     <div id="lpList"></div>
     <div class="mbtn"><button id="lpClose" data-t="close">닫기</button><button id="lpGo" data-t="lpFind" class="go">코스 찾기</button></div>
@@ -1466,7 +1468,7 @@
 </div>
 
 <script>
-const BUILD = '202611302330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302340';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2375,6 +2377,14 @@ Object.assign(TEXT.ja, {"g_add": "📂 GPXファイルでマイコース追加",
 Object.assign(TEXT.vi, {"g_add": "📂 Thêm cung đường từ tệp GPX", "g_help": "Sau buổi tập ngoài trời bạn có thể lưu tuyến đường thành cung đường của tôi · Tệp GPX xuất từ ứng dụng khác (Strava, Garmin…) cũng được (chỉ đọc trên điện thoại)", "g_title": "📂 Cung đường GPX", "g_sum": "{k} km · leo {g} m", "g_sumNoEle": "{k} km · không có dữ liệu độ cao", "g_walk": "🚶 Đi bộ·Chạy", "g_bike": "🚲 Xe đạp", "g_mtn": "⛰ Leo núi", "g_auto": "Loại được chọn tự động · chạm để đổi", "g_ok": "✅ Đạt kiểm tra tuyến · có thể đăng ký công khai", "g_mid": "🟡 Kiểm tra tuyến: có chút đi lại ({r}%) · công khai cần duyệt", "g_solo": "⚠ Đi lại nhiều (đi lại·trùng {r}%, rối {x} chỗ) · lưu làm cung đường riêng", "g_soloPub": "Đi lại nhiều nên đây là cung đường riêng (đi lại·trùng {r}%, rối {x} chỗ)", "g_save": "⭐ Lưu", "g_bad": "Không đọc được tệp GPX · hãy kiểm tra tệp .gpx có tuyến", "g_short": "Quá ngắn (từ 1 km)", "g_noUp": "Để lưu là leo núi, cần leo từ 100 m", "g_reading": "Đang đọc độ cao…", "g_saved": "⭐ Đã lưu “{n}”", "g_defName": "Đường của tôi {k} km ({md})", "h_pubAgree": "Tôi đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản sử dụng</a>, và đây là tuyến tôi đã tự đi"});
 Object.assign(TEXT.fr, {"g_add": "📂 Ajouter mon parcours depuis un GPX", "g_help": "Après une séance dehors, vous pouvez enregistrer le tracé comme parcours · Les GPX exportés d'autres applis (Strava, Garmin…) marchent aussi (lus uniquement sur le téléphone)", "g_title": "📂 Parcours GPX", "g_sum": "{k} km · montée {g} m", "g_sumNoEle": "{k} km · pas d'altitude", "g_walk": "🚶 Marche·Jogging", "g_bike": "🚲 Vélo", "g_mtn": "⛰ Montagne", "g_auto": "Type choisi automatiquement · touchez pour changer", "g_ok": "✅ Tracé vérifié · vous pouvez aussi le proposer", "g_mid": "🟡 Vérification : quelques allers-retours ({r} %) · publication après revue", "g_solo": "⚠ Beaucoup d'allers-retours (allers-retours·doublons {r} %, nœuds {x}) · enregistré en privé", "g_soloPub": "Beaucoup d'allers-retours, ce parcours reste privé (allers-retours·doublons {r} %, nœuds {x})", "g_save": "⭐ Enregistrer", "g_bad": "Impossible de lire le GPX · vérifiez que c'est un .gpx avec une trace", "g_short": "Trop court (1 km minimum)", "g_noUp": "Pour une montagne, il faut au moins 100 m de montée", "g_reading": "Lecture de l'altitude…", "g_saved": "⭐ « {n} » enregistré", "g_defName": "Mon tracé {k} km ({md})", "h_pubAgree": "J'accepte les <a href=\"terms.html\" target=\"_blank\">Conditions d'utilisation</a>, et c'est un parcours que j'ai réellement fait"});
 Object.assign(TEXT.es, {"g_add": "📂 Añadir mi ruta desde un GPX", "g_help": "Tras un entreno al aire libre puedes guardar el recorrido como tu ruta · También sirven GPX exportados de otras apps (Strava, Garmin…) (se leen solo en el móvil)", "g_title": "📂 Ruta GPX", "g_sum": "{k} km · subida {g} m", "g_sumNoEle": "{k} km · sin datos de altura", "g_walk": "🚶 Caminar·Trotar", "g_bike": "🚲 Bici", "g_mtn": "⛰ Montaña", "g_auto": "Tipo elegido automáticamente · toca para cambiar", "g_ok": "✅ Ruta revisada · también puedes proponerla", "g_mid": "🟡 Revisión: algún ida y vuelta ({r} %) · publicar requiere revisión", "g_solo": "⚠ Muchos ida y vuelta (ida y vuelta·repetido {r} %, enredos {x}) · se guarda como ruta privada", "g_soloPub": "Muchos ida y vuelta, así que es una ruta privada (ida y vuelta·repetido {r} %, enredos {x})", "g_save": "⭐ Guardar", "g_bad": "No se pudo leer el GPX · comprueba que es un .gpx con un track", "g_short": "Demasiado corta (1 km o más)", "g_noUp": "Para guardarla como montaña debe subir 100 m o más", "g_reading": "Leyendo altura…", "g_saved": "⭐ «{n}» guardada", "g_defName": "Mi ruta {k} km ({md})", "h_pubAgree": "Acepto los <a href=\"terms.html\" target=\"_blank\">Términos de uso</a>, y es un recorrido que hice yo"});
+/* 11/30 순환 코스 조건 추가 */
+Object.assign(TEXT.ko, {"h_condFlat": "⛰ 평지", "h_condHill": "⛰ 언덕 훈련", "h_condSig": "🚦 신호등 적게", "h_condAmen": "🚻 화장실·물", "h_condMore": "더 보기 ▾", "h_condLess": "접기 ▴", "lp_up": "⛰ 오르막 {n}m", "lp_sig": "🚦 신호등 {n}", "lp_amen": "🚻 화장실·물 {n}"});
+Object.assign(TEXT.en, {"h_condFlat": "⛰ Flat", "h_condHill": "⛰ Hill training", "h_condSig": "🚦 Fewer lights", "h_condAmen": "🚻 Toilets·water", "h_condMore": "More ▾", "h_condLess": "Less ▴", "lp_up": "⛰ Climb {n}m", "lp_sig": "🚦 Lights {n}", "lp_amen": "🚻 Toilets·water {n}"});
+Object.assign(TEXT.zh, {"h_condFlat": "⛰ 平路", "h_condHill": "⛰ 爬坡训练", "h_condSig": "🚦 少红绿灯", "h_condAmen": "🚻 厕所·饮水", "h_condMore": "更多 ▾", "h_condLess": "收起 ▴", "lp_up": "⛰ 爬升 {n}m", "lp_sig": "🚦 红绿灯 {n}", "lp_amen": "🚻 厕所·饮水 {n}"});
+Object.assign(TEXT.ja, {"h_condFlat": "⛰ 平坦", "h_condHill": "⛰ 坂トレーニング", "h_condSig": "🚦 信号少なめ", "h_condAmen": "🚻 トイレ·水", "h_condMore": "もっと ▾", "h_condLess": "閉じる ▴", "lp_up": "⛰ 登り {n}m", "lp_sig": "🚦 信号 {n}", "lp_amen": "🚻 トイレ·水 {n}"});
+Object.assign(TEXT.vi, {"h_condFlat": "⛰ Đường bằng", "h_condHill": "⛰ Tập leo dốc", "h_condSig": "🚦 Ít đèn đỏ", "h_condAmen": "🚻 WC·nước uống", "h_condMore": "Thêm ▾", "h_condLess": "Thu gọn ▴", "lp_up": "⛰ Leo {n}m", "lp_sig": "🚦 Đèn {n}", "lp_amen": "🚻 WC·nước {n}"});
+Object.assign(TEXT.fr, {"h_condFlat": "⛰ Plat", "h_condHill": "⛰ Entraînement en côte", "h_condSig": "🚦 Moins de feux", "h_condAmen": "🚻 Toilettes·eau", "h_condMore": "Plus ▾", "h_condLess": "Moins ▴", "lp_up": "⛰ Montée {n} m", "lp_sig": "🚦 Feux {n}", "lp_amen": "🚻 Toilettes·eau {n}"});
+Object.assign(TEXT.es, {"h_condFlat": "⛰ Llano", "h_condHill": "⛰ Entreno en cuestas", "h_condSig": "🚦 Menos semáforos", "h_condAmen": "🚻 Baños·agua", "h_condMore": "Más ▾", "h_condLess": "Menos ▴", "lp_up": "⛰ Subida {n} m", "lp_sig": "🚦 Semáforos {n}", "lp_amen": "🚻 Baños·agua {n}"});
 Object.assign(TEXT.ko, {"o_promoOn": "🎁 {c} 행사 중", "o_trkCap": "🟢 출발 · 🔴 끝 · 오늘 다닌 길 {d}km", "o_cmpFast": "지난번({md}) 같은 길보다 {t} 빨라요 🎉", "o_cmpSlow": "지난번({md}) 같은 길보다 {t} 더 걸렸어요", "o_cmpSame": "지난번({md}) 같은 길과 거의 같은 기록이에요", "o_recMine": "⭐ 내 코스로", "o_recMineDone": "⭐ 「{n}」 내 코스에 저장했어요", "o_nearTitle": "📍 내 주변 코스", "o_nearFrom": "여기서 {d}", "o_nearOff": "📍 위치를 켜면 내 주변 코스를 보여 드려요", "o_finDone": "🏅 현장 완주 · {c}", "o_finCount": "내 현장 도장 {n}개", "o_finShort": "현장 완주"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.en, {"o_promoOn": "🎁 Event in {c}", "o_trkCap": "🟢 Start · 🔴 End · Today's route {d}km", "o_cmpFast": "{t} faster than last time ({md}) on this route 🎉", "o_cmpSlow": "{t} slower than last time ({md}) on this route", "o_cmpSame": "About the same as last time ({md}) on this route", "o_recMine": "⭐ Save as my course", "o_recMineDone": "⭐ Saved \"{n}\" to my courses", "o_nearTitle": "📍 Courses near me", "o_nearFrom": "{d} from here", "o_nearOff": "📍 Turn on location to see courses near you", "o_finDone": "🏅 Finished on site · {c}", "o_finCount": "My on-site stamps: {n}", "o_finShort": "Finished on site"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.zh, {"o_promoOn": "🎁 {c} 活动进行中", "o_trkCap": "🟢 起点 · 🔴 终点 · 今天的路线 {d}km", "o_cmpFast": "比上次({md})同一路线快 {t} 🎉", "o_cmpSlow": "比上次({md})同一路线慢 {t}", "o_cmpSame": "与上次({md})同一路线成绩差不多", "o_recMine": "⭐ 存为我的路线", "o_recMineDone": "⭐ 已将「{n}」存为我的路线", "o_nearTitle": "📍 我附近的路线", "o_nearFrom": "距这里 {d}", "o_nearOff": "📍 打开定位即可查看附近路线", "o_finDone": "🏅 现场完走 · {c}", "o_finCount": "我的现场印章 {n} 个", "o_finShort": "现场完走"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
@@ -5899,18 +5909,22 @@ function lpHere(){   // 웹: 브라우저 위치 / 앱: 안 되면 백그라운�
   });
 }
 function lpFeats(c, r){   // 녹지 중심점 / 물가 점들
-  const want = [...LP.cond].filter(k => k !== 'quiet'); if (!want.length) return Promise.resolve({ green: [], water: [] });
+  const want = [...LP.cond].filter(k => ['green', 'water', 'sig', 'amen'].includes(k)); if (!want.length) return Promise.resolve({ green: [], water: [], sig: [], amen: [] });
   const a = '(around:' + Math.round(r) + ',' + c[0] + ',' + c[1] + ')';
   const q = '[out:json][timeout:20];(' + (LP.cond.has('green') ? 'way["leisure"="park"]' + a + ';way["landuse"="forest"]' + a + ';way["natural"="wood"]' + a + ';relation["leisure"="park"]' + a + ';' : '') +
-    ')->.g;.g out center 150;' + (LP.cond.has('water') ? '(way["waterway"~"^(river|stream|canal)$"]' + a + ';way["natural"="water"]' + a + ';way["natural"="coastline"]' + a + ';);out geom 60;' : '');
+    ')->.g;.g out center 150;' + (LP.cond.has('water') ? '(way["waterway"~"^(river|stream|canal)$"]' + a + ';way["natural"="water"]' + a + ';way["natural"="coastline"]' + a + ';);out geom 60;' : '') +
+    (LP.cond.has('sig') ? 'node["highway"="traffic_signals"]' + a + ';out 800;' : '') +
+    (LP.cond.has('amen') ? '(node["amenity"="toilets"]' + a + ';node["amenity"="drinking_water"]' + a + ';way["amenity"="toilets"]' + a + ';);out center 200;' : '');
   return fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(q)).then(r => { if (!r.ok) throw new Error('Overpass ' + r.status); return r.json(); }).then(j => {
-    const green = [], water = [];
+    const green = [], water = [], sig = [], amen = [];
     (j.elements || []).forEach(e => {
       const t = e.tags || {};
+      if (t.highway === 'traffic_signals' && e.lat != null) sig.push([e.lat, e.lon]);
+      if (t.amenity === 'toilets' || t.amenity === 'drinking_water'){ const c = e.lat != null ? [e.lat, e.lon] : e.center ? [e.center.lat, e.center.lon] : null; if (c) amen.push(c); }
       if (e.center && (t.leisure === 'park' || t.landuse === 'forest' || t.natural === 'wood')) green.push([e.center.lat, e.center.lon]);
       if (e.geometry && (t.waterway || t.natural === 'water' || t.natural === 'coastline')) e.geometry.forEach((g, i) => { if (i % 3 === 0) water.push([g.lat, g.lon]); });
     });
-    return { green, water };
+    return { green, water, sig, amen };
   });
 }
 const dM = (a, b) => Math.hypot((a[0] - b[0]) * mPerLat, (a[1] - b[1]) * mPerLon(a[0]));
@@ -5919,20 +5933,29 @@ function lpVerts(c, r, ang){   // 출발점이 원 위에 오는 사각형 고�
   for (let k = 1; k <= 3; k++){ const t = ang + Math.PI + k * Math.PI / 2; out.push([cx[0] + r * Math.cos(t) / mPerLat, cx[1] + r * Math.sin(t) / mPerLon(c[0])]); }
   return out;
 }
-const lpPool = () => [].concat(LP.cond.has('green') ? LP.feats.green : [], LP.cond.has('water') ? LP.feats.water : []);
+const lpPool = () => [].concat(LP.cond.has('green') ? LP.feats.green || [] : [], LP.cond.has('water') ? LP.feats.water || [] : []);
 function lpPull(v, r){   // 꼭짓점을 가까운 녹지·물가 쪽으로 (11/30: 반지름의 45% → 80% 안, 너무 약해서 거의 안 당겨지던 것)
-  const pool = lpPool(); if (!pool.length) return v;
-  return v.map(p => { let best = null, bd = r * 0.8; pool.forEach(q => { const d = dM(p, q); if (d < bd){ bd = d; best = q; } }); return best || p; });
+  const pool = lpPool();
+  if (pool.length) v = v.map(p => { let best = null, bd = r * 0.8; pool.forEach(q => { const d = dM(p, q); if (d < bd){ bd = d; best = q; } }); return best || p; });
+  const am = LP.cond.has('amen') ? LP.feats.amen || [] : [];   // 11/30 화장실·물: 가장 가까운 꼭짓점 하나만 그쪽으로 (전부 당기면 길이 찌그러짐)
+  if (am.length){ let bi = -1, bq = null, bd = r * 0.8; v.forEach((p, i) => am.forEach(q => { const d = dM(p, q); if (d < bd){ bd = d; bi = i; bq = q; } })); if (bi >= 0){ v = v.slice(); v[bi] = bq; } }
+  return v;
 }
-function lpAngles(){   /* 11/30 보스 '조건 누르면 반영되나?': 전엔 방향을 아무렇게나 골라 녹지·물가가 반대쪽이면 거의 안 지나감
+async function lpAngles(){   /* 11/30 보스 '조건 누르면 반영되나?': 전엔 방향을 아무렇게나 골라 녹지·물가가 반대쪽이면 거의 안 지나감
      → 녹지·물가 조건이 있으면 고리 안에 녹지·물가 점이 가장 많이 들어가는 방향 3개(서로 60° 이상 떨어짐)로 길을 만듦 */
-  const a0 = Math.random() * Math.PI * 2, even = [0, 1, 2].map(k => a0 + k * Math.PI * 2 / 3), pool = lpPool();
-  if (!pool.length) return even;
+  const a0 = Math.random() * Math.PI * 2, even = [0, 1, 2].map(k => a0 + k * Math.PI * 2 / 3), pool = lpPool(), elv = LP.cond.has('flat') ? -1 : LP.cond.has('hill') ? 1 : 0;
+  if (!pool.length && !elv) return even;
   const r = LP.km * 1000 / 8, sc = [];
   for (let k = 0; k < 24; k++){ const ang = k * Math.PI / 12, cx = [LP.here[0] + r * Math.cos(ang) / mPerLat, LP.here[1] + r * Math.sin(ang) / mPerLon(LP.here[0])];
-    sc.push({ ang, n: pool.filter(q => dM(cx, q) < r * 1.3).length }); }
-  sc.sort((a, b) => b.n - a.n); if (!sc[0].n) return even;
-  const out = []; sc.forEach(o => { if (out.length < 3 && o.n && out.every(a => { const d = Math.abs(((a - o.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); return d >= Math.PI / 3; })) out.push(o.ang); });
+    sc.push({ ang, cx, n: pool.filter(q => dM(cx, q) < r * 1.3).length, rel: 0 }); }
+  if (elv){   /* 11/30 평지·언덕: 방향마다 고리 위 8점 높이를 지형 자료로 미리 재서, 오르내림이 적은(평지)·많은(언덕) 방향 고름 */
+    try { const pts = []; sc.forEach(o => { for (let j = 0; j < 8; j++){ const t = j * Math.PI / 4; pts.push([o.cx[0] + r * Math.cos(t) / mPerLat, o.cx[1] + r * Math.sin(t) / mPerLon(LP.here[0])]); } });
+      const e = await demEle(pts); sc.forEach((o, i) => { const s8 = e.slice(i * 8, i * 8 + 8); o.rel = s8.reduce((a, v, j) => a + Math.abs(v - s8[(j + 1) % 8]), 0); }); } catch(x){}
+  }
+  const mN = Math.max(1, ...sc.map(o => o.n)), mR = Math.max(1, ...sc.map(o => o.rel));
+  sc.forEach(o => o.s = o.n / mN + (elv > 0 ? o.rel / mR : elv < 0 ? 1 - o.rel / mR : 0));
+  sc.sort((a, b) => b.s - a.s); if (!sc[0].s) return even;
+  const out = []; sc.forEach(o => { if (out.length < 3 && o.s > 0 && out.every(a => { const d = Math.abs(((a - o.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); return d >= Math.PI / 3; })) out.push(o.ang); });
   even.forEach(a => { if (out.length < 3) out.push(a); });
   return out;
 }
@@ -5963,20 +5986,31 @@ async function lpFind(){
   try {
     $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere();
     $('lpMsg').textContent = T.lpMap; LP.feats = await lpFeats(LP.here, LP.km * 1000 * 0.6).catch(() => ({ green: [], water: [] }));
-    const angs = lpAngles();
+    const angs = await lpAngles();
     for (let k = 0; k < 3; k++){
       $('lpMsg').textContent = T.lpRoute.replace('{n}', k + 1);
       try { const c = await lpOne(angs[k]); LP.cands.push(c); lpCard(c, LP.cands.length - 1); } catch(e){}
       if (k < 2) await new Promise(r => setTimeout(r, 400));   // 길 찾기 서버 부담 줄이기
     }
+    await lpRank();
     $('lpMsg').textContent = LP.cands.length ? T.lpPick : T.lpNone;
   } catch(e){ $('lpMsg').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; }
   $('lpGo').disabled = false; $('lpGo').textContent = T.lpAgain;
+}
+async function lpRank(){   /* 11/30 신호등·화장실·물 개수, 평지·언덕이면 실제 오른 높이 → 조건에 맞는 순서로 다시 줄 세움 */
+  const C = LP.cands; if (!C.length) return;
+  const cnt = (pool, m, path) => pool.filter(q => path.some(p => dM(p, q) < m)).length;
+  C.forEach(c => { if (LP.cond.has('sig')) c.sig = cnt(LP.feats.sig || [], 20, c.path); if (LP.cond.has('amen')) c.amen = cnt(LP.feats.amen || [], 50, c.path); });
+  const elv = LP.cond.has('flat') ? -1 : LP.cond.has('hill') ? 1 : 0;
+  if (elv) for (const c of C){ try { const th = c.path.filter((p, i) => i % Math.max(1, Math.floor(c.path.length / 150)) === 0); c.up = upGain(await demEle(th)); } catch(e){} }
+  const key = c => (elv && c.up != null ? -elv * c.up : 0) * 10 + (c.sig != null ? c.sig * 30 : 0) - (c.amen != null ? Math.min(c.amen, 3) * 40 : 0);
+  if (elv || LP.cond.has('sig') || LP.cond.has('amen')){ C.sort((a, b) => key(a) - key(b)); $('lpList').innerHTML = ''; C.forEach((c, i) => lpCard(c, i)); }
 }
 function lpCard(c, i){
   const d = document.createElement('div'); d.className = 'lpc';
   const off = Math.round((c.len / (LP.km * 1000) - 1) * 100), tags = [(c.len / 1000).toFixed(1) + 'km' + (Math.abs(off) >= 8 ? ' (목표 ' + LP.km + 'km ' + (off > 0 ? '+' : '') + off + '%)' : ' ✓')];
   if (c.green != null) tags.push('🌳 ' + Math.round(c.green * 100) + '%'); if (c.water != null) tags.push('🌊 ' + Math.round(c.water * 100) + '%');
+  if (c.up != null) tags.push(T.lp_up.replace('{n}', c.up)); if (c.sig != null) tags.push(T.lp_sig.replace('{n}', c.sig)); if (c.amen != null) tags.push(T.lp_amen.replace('{n}', c.amen));
   d.innerHTML = '<canvas width="1280" height="680"></canvas><div class="row"><b>' + T.lpCand.replace('{n}', i + 1) + ' · ' + tags.join(' · ') + '</b><button data-i="' + i + '">' + T.lpUse + '</button></div>';
   $('lpList').appendChild(d); lpDraw(d.querySelector('canvas'), c.path);
   d.querySelector('button').onclick = () => lpSave(i);
@@ -5998,7 +6032,7 @@ function lpStyBtn(){ $('lpSty').textContent = mapSty() === 'map' ? '🗺 지도 
 $('lpSty').onclick = () => { DB.mapSty = mapSty() === 'map' ? 'sat' : 'map'; DB.sat = true; saveDB(); lpStyBtn(); document.querySelectorAll('#lpList canvas').forEach((cv, i) => LP.cands[i] && lpDraw(cv, LP.cands[i].path)); };
 function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, 끝난 뒤 원하면 테마에 반영 → 일반 목표 = 이 코스, 운동 화면에 길 표시 */
   const c = LP.cands[i]; if (!c) return;
-  const d = new Date(), conds = [...LP.cond].map(k => ({ green: '녹지', water: '물가', quiet: '보행로' })[k]).join('·');
+  const d = new Date(), conds = [...LP.cond].map(k => ({ green: '녹지', water: '물가', quiet: '보행로', flat: '평지', hill: '언덕', sig: '신호등 적게', amen: '화장실·물' })[k]).join('·');
   const name = (c.len / 1000).toFixed(1) + 'km' + (conds ? ' ' + conds : '') + ' (' + (d.getMonth() + 1) + '/' + d.getDate() + ')';
   const id = 'my-' + Date.now().toString(36), L0 = Math.round(c.len);
   const list = MINE.slice(); list.unshift({ id, name: '내 코스 ' + name, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: '추천일 ' + d.toLocaleDateString('ko-KR') });
@@ -6021,7 +6055,10 @@ $('lpDist').querySelectorAll('button').forEach(b => b.onclick = () => { $('lpDis
   const own = b.dataset.km === '0'; $('lpKmRow').classList.toggle('hidden', !own); $('lpKmRow').style.display = own ? 'flex' : 'none';
   if (own){ $('lpKm').value = LP.km || 3; $('lpKm').focus(); } else LP.km = +b.dataset.km; });
 $('lpKm').oninput = () => { const v = parseFloat($('lpKm').value); if (v >= 0.5 && v <= 42){ LP.km = Math.round(v * 10) / 10; $('lpMsg').textContent = ''; } else $('lpMsg').textContent = '거리는 0.5~42km 사이로 넣어 주세요 (지금 ' + LP.km + 'km로 찾아요)'; };   // 11/17 보스: 원하는 거리 직접 입력 (0.5~42km)
-$('lpCond').querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.c; LP.cond.has(k) ? LP.cond.delete(k) : LP.cond.add(k); b.classList.toggle('on', LP.cond.has(k)); });
+document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(b => b.onclick = () => { const k = b.dataset.c; LP.cond.has(k) ? LP.cond.delete(k) : LP.cond.add(k);
+  if (LP.cond.has(k) && (k === 'flat' || k === 'hill')) LP.cond.delete(k === 'flat' ? 'hill' : 'flat');   // 평지·언덕은 둘 중 하나
+  document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(x => x.classList.toggle('on', LP.cond.has(x.dataset.c))); });
+$('lpMore').onclick = () => { const h = $('lpCond2').classList.toggle('hidden'); $('lpMore').textContent = h ? T.h_condMore : T.h_condLess; };
 
 /* ---- 위키 사진 받기 ---- */
 let WIKI = {}; try { WIKI = JSON.parse(localStorage.getItem('bgsj_wiki')) || {}; } catch(e){}
