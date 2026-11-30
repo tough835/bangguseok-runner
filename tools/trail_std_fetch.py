@@ -29,6 +29,17 @@ if not os.path.exists(ZIP):
     body = urllib.parse.urlencode({'useAgree01': 'Y', 'dataType': '/mount/mountain.zip', 'url': back, 'pblicDataId': 'PBD0000041', 'tabs': '3',
                                    'searchSrvc': '', 'searchWrd': '', 'searchCnd': '', 'dnldPrps': '1', 'dnldDetlPrps': ''}).encode()
     r = req(BASE + act, body, ref=pop, timeout=900)
+    if 'html' in (r.headers.get('Content-Type') or ''):   # 기록 남긴 뒤 창이 다시 열리며 실제 파일 주소로 보냄
+        h2 = r.read().decode('utf-8', 'ignore'); fin = r.geturl()
+        log['after'] = [h2[max(0, m.start() - 400):m.end() + 400] for m in re.finditer(r'mountain\.zip|location|download|fileDown|submit', h2)][:12]
+        cands = re.findall(r'''["']([^"']*(?:fileDown|download|Down)[^"']*)["']''', h2) + re.findall(r'''(?:location\.href|location\.replace\(|window\.open\()\s*=?\s*["']([^"']+)["']''', h2)
+        cands = [urllib.parse.urljoin(fin, c) for c in dict.fromkeys(cands)] + [BASE + '/mount/mountain.zip', 'http://www.forest.go.kr/mount/mountain.zip']
+        log['cands'] = cands
+        for c in cands:
+            try:
+                r = req(c, ref=fin, timeout=900)
+                if 'html' not in (r.headers.get('Content-Type') or ''): break
+            except Exception as ex: log.setdefault('cand_err', []).append(c + ' ' + str(ex)[:80])
     log['dl'] = {'url': r.geturl(), 'ct': r.headers.get('Content-Type'), 'disp': r.headers.get('Content-Disposition')}
     with open(ZIP, 'wb') as f:
         while True:
