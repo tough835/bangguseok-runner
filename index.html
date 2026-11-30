@@ -1466,7 +1466,7 @@
 </div>
 
 <script>
-const BUILD = '202611302300';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302320';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4279,24 +4279,27 @@ const RG_KEYS = {};
 function rgKeysOf(it){   // 코스 하나가 들어가는 묶음들
   const k0 = it.type + ':' + it.id; if (RG_KEYS[k0]) return RG_KEYS[k0];
   const r = regionOf(it.cid), out = []; if (!r) return RG_KEYS[k0] = out;
-  const big = RG_BIG.find(b => b[1] && b[1] === r.prov) || (r.country === 'm100' ? RG_BIG[2] : null);
-  if (big){ out.push('g:' + big[0]); if (big[0] !== 'long' && big[0] !== 'world'){ const pv = rgProvAt(it.pts[0]); if (pv) out.push('p:' + pv); } }
+  const big = r.prov === 'long-kr' ? RG_BIG[it.cid === 'longwalk' ? 1 : 0] : RG_BIG.find(b => b[1] && b[1] === r.prov) || (r.country === 'm100' ? RG_BIG[2] : null);   // 11/30 보스 '장거리 여정 2개?': 국내 장거리 한 줄 코스(국토종주 633km·제주 환상 한 바퀴 / 걷기 장거리)는 자전거길·코리아둘레길 카드 안으로
+  if (big){ out.push('g:' + big[0]); if (big[0] !== 'world' && r.prov !== 'long-kr'){ const pv = rgProvAt(it.pts[0]); if (pv) out.push('p:' + pv); } }
   else out.push('p:' + r.prov);
   return RG_KEYS[k0] = out;
 }
 function rgItems(){ const all = browseItems(); return isFree() ? all : all.filter(grpOK); }
 function rgDefKey(){   // 저장된 묶음이 없으면 지금 고른 지역에서
-  const r = DB.region || {}, big = RG_BIG.find(b => b[1] && b[1] === r.prov);
+  const r = DB.region || {}, big = r.prov === 'long-kr' ? RG_BIG[r.city === 'longwalk' ? 1 : 0] : RG_BIG.find(b => b[1] && b[1] === r.prov);
   return big ? 'g:' + big[0] : r.country === 'm100' ? 'g:m100' : 'p:' + (r.prov || 'gyeongnam');
 }
 function rgProvNode(pid){ for (const c of WORLD.regions) for (const p of c.children) if (p.id === pid) return { c, p }; return null; }
 const rgShort = s => s.replace(/^[^가-힣A-Za-z]+/, '').replace(/(특별자치도|특별자치시|광역시|특별시)$/, '').replace(/-?(gwangyeoksi|teukbyeolsi|teukbyeoljachido|teukbyeoljachisi)$/i, '');
+/* 11/30 전수 점검: 시·도 이름이 '충청북도·강원·전남광주통합'처럼 들쭉날쭉 → 두 글자 줄임으로 통일, 순서는 행정 표준 순서(인천이 맨 끝이던 것) */
+const RG_KO = { 'seoul-si': '서울', 'busan-si': '부산', 'daegu-si': '대구', 'incheon-si': '인천', 'daejeon-si': '대전', 'sejong-si': '세종', 'gyeonggi-do': '경기', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남·광주', gyeongbuk: '경북', gyeongnam: '경남', 'jeju-do': '제주' };
+const RG_ORD = Object.keys(RG_KO);
 function rgName(key){
   const [t, id] = [key.slice(0, 1), key.slice(2)];
   if (t === 'g'){ const b = RG_BIG.find(x => x[0] === id); if (b && b[2]) return T[b[2]];
     const n = b && rgProvNode(b[1]); return n ? (id === 'long' ? tr(n.c.name) : tr(n.p.children[0] ? n.p.children[0].name : n.p.name)) : id; }
   const n = rgProvNode(id); if (!n) return '';
-  return n.c.id === 'mine' ? '⭐ ' + T.j_mine : n.c.id === 'kr' ? rgShort(tr(n.p.name)) : tr(n.c.name) + (n.c.children.length > 1 ? ' · ' + tr(n.p.name) : '');
+  return n.c.id === 'mine' ? '⭐ ' + T.j_mine : n.c.id === 'kr' ? (ACTIVE.lang === 'ko' && RG_KO[id] ? RG_KO[id] : rgShort(tr(n.p.name))) : tr(n.c.name) + (n.c.children.length > 1 ? ' · ' + tr(n.p.name) : '');
 }
 function rgConq(list){ return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
 function renderRegionCards(){
@@ -4309,7 +4312,7 @@ function renderRegionCards(){
   const sec = (lbl, keys) => { const h = keys.map(card).join(''); return h ? '<div class="rcgrp">' + lbl + '</div>' + h : ''; };
   const provs = c => (WORLD.regions.find(x => x.id === c) || { children: [] }).children.map(p => 'p:' + p.id);
   const abroad = WORLD.regions.filter(c => !['mine', 'kr', 'long', 'm100'].includes(c.id)).reduce((a, c) => a.concat(provs(c.id)), []);
-  const html = sec(T.j_mine, provs('mine')) + sec(T.rg_big, RG_BIG.map(b => 'g:' + b[0])) + sec(T.rg_prov, provs('kr')) + (LAB_ON() ? sec(T.j_abroad, abroad) : '');
+  const html = sec(T.j_mine, provs('mine')) + sec(T.rg_big, RG_BIG.map(b => 'g:' + b[0])) + sec(T.rg_prov, provs('kr').sort((x, y) => (RG_ORD.indexOf(x.slice(2)) + 1 || 99) - (RG_ORD.indexOf(y.slice(2)) + 1 || 99))) + (LAB_ON() ? sec(T.j_abroad, abroad) : '');
   $('rCards').innerHTML = html || '<div class="muted" style="padding:12px;grid-column:1/-1">' + T.noCourse + '</div>';
   $('rCards').querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { DB.rgKey = b.dataset.rk; rView = 'city'; listOpen = true; saveDB(); refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 }
@@ -4768,7 +4771,7 @@ function distChips(){
   box.innerHTML = L.map(([k, nm]) => '<button data-d="' + k + '" class="' + (k === (DB[key] || 'all') ? 'on' : '') + '">' + nm + '</button>').join('');
   box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { DB[key] = b.dataset.d; saveDB(); distChips(); listOpen = true; bOpen = true; refreshCourses(); refreshBrowse(); });
 }
-function grpOK(it){ const g = actGrp(S.act); return g === 'up' ? it.type !== 'road' && upOK(it.m) : it.type === 'road' && (g !== 'bike' || (bikeList(it.c) && bikeDistOK(it.c))) && (g !== 'foot' || (distOK(it.c) && it.cid.indexOf('bk-') !== 0)); }   // 11/30: 걷기엔 국토종주 자전거길 구간 빼고(주제별·내 주변·지역별 같게)
+function grpOK(it){ const g = actGrp(S.act); return g === 'up' ? it.type !== 'road' && upOK(it.m) : it.type === 'road' && (g !== 'bike' || (bikeList(it.c) && bikeDistOK(it.c))) && (g !== 'foot' || (distOK(it.c) && it.cid.indexOf('bk-') !== 0 && !bikeOnly(it.c))); }   // 11/30: 걷기엔 자전거 전용 길(국토종주 구간·633km 등) 빼고(주제별·내 주변·지역별 같게) · '자전거·조깅' 길은 남김
 function pickOK(){ const g = actGrp(S.act); return g === 'up' ? DB.pick.type === 'climb' : DB.pick.type === 'road' && (g !== 'bike' || bikeList(ALL_ROADS[DB.pick.id])); }
 function actNote(){   // 11/17 보스 "자전거 코스인데 산길을 알려 줌 — 걷기가 맞는 길": 길 종류와 운동이 안 맞으면 알려 주고 맞는 코스 추천
   $('actNote').classList.add('hidden');   // 11/18 A9: 출발 버튼의 "↑ 코스를 먼저 골라 주세요"와 같은 말이라 뺌
