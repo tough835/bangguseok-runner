@@ -1458,7 +1458,7 @@
 </div>
 
 <script>
-const BUILD = '202611301500';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301520';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4560,7 +4560,8 @@ function nearFams(n){   // 11/30: 가까운 진짜 코스 n개 (실험실·장�
     const d = Math.min(...pts.map(p => kmBetween(HERE, p)));
     if (d <= NEAR_FAM_KM) out.push({ c, d });
   }
-  return out.sort((a, b) => a.d - b.d).slice(0, n);
+  const bk = actGrp(S.act) === 'bike';   // 자전거면 자전거로 달릴 수 있는 길 먼저
+  return out.sort((a, b) => (bk ? (bikeList(b.c) ? 1 : 0) - (bikeList(a.c) ? 1 : 0) : 0) || a.d - b.d).slice(0, n);
 }
 function nearFam(){
   if (!HERE) return null;
@@ -4583,13 +4584,17 @@ function nearFamLine(){
   if (!L3.length){ const msg = on && !HERE && HERE_ERR ? T.o_nearOff : ''; el.classList.toggle('hidden', !msg); el.innerHTML = msg ? '<div class="muted" style="font-size:13px;line-height:1.5">' + msg + '</div>' : ''; return; }
   el.classList.remove('hidden');
   const km = m => m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km';
-  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + L3.map((b, i) => '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + km(b.c.lengthM || 0) + ' · ' + fillT('o_nearFrom', { d: km(b.d * 1000) }) + '</small></span><i>›</i></button>' + (promoNow(b.c.cityId).length ? '<button class="nfp" data-np="' + esc(b.c.cityId) + '">' + fillT('o_promoOn', { c: esc(WORLD.cities[b.c.cityId] ? tr(WORLD.cities[b.c.cityId].name) : '') }) + ' · ' + esc(promoNow(b.c.cityId)[0].title) + ' ›</button>' : '') + (() => { const e = evNear(b.c); return e ? '<button class="nfe" data-ne="' + i + '">' + fillT('o_evLine', { n: esc(e.n), p: e.s.slice(5).replace('-', '.') + '~' + e.e.slice(5).replace('-', '.') }) + ' ›</button>' : ''; })()).join('');   // 11/30 보스: 지자체 행사가 있는 코스만 한 줄 (실제 행사 없으면 실험실 예시만) · 📅 근처 행사(공공 자료)
+  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + L3.map((b, i) => '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (actGrp(S.act) === 'bike' && !bikeList(b.c) ? '🚶 ' : actGrp(S.act) === 'bike' ? '🚴 ' : '') + km(b.c.lengthM || 0) + ' · ' + fillT('o_nearFrom', { d: km(b.d * 1000) }) + '</small></span><i>›</i></button>' + (promoNow(b.c.cityId).length ? '<button class="nfp" data-np="' + esc(b.c.cityId) + '">' + fillT('o_promoOn', { c: esc(WORLD.cities[b.c.cityId] ? tr(WORLD.cities[b.c.cityId].name) : '') }) + ' · ' + esc(promoNow(b.c.cityId)[0].title) + ' ›</button>' : '') + (() => { const e = evNear(b.c); return e ? '<button class="nfe" data-ne="' + i + '">' + fillT('o_evLine', { n: esc(e.n), p: e.s.slice(5).replace('-', '.') + '~' + e.e.slice(5).replace('-', '.') }) + ' ›</button>' : ''; })()).join('');   // 11/30 보스: 지자체 행사가 있는 코스만 한 줄 (실제 행사 없으면 실험실 예시만) · 📅 근처 행사(공공 자료)
   el.querySelectorAll('[data-ne]').forEach(btn => btn.onclick = () => { const e = evNear(L3[+btn.dataset.ne].c); if (e) evOpen(e); });
   el.querySelectorAll('[data-np]').forEach(btn => btn.onclick = () => promoOpen(btn.dataset.np));
   el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => { const b = L3[+btn.dataset.nf];   // 고르면 그 코스 길 안내 (현장 코스)
+    if (actGrp(S.act) === 'bike' && !bikeList(b.c)){ S.act = DB.act = DB.roadAct = 'walk'; }   // 11/30 보스 폰: 자전거로 걷기 코스를 고르면 코스 목록이 열리던 것 → 걷기로 바꿔 바로 그 길
+    DB.grp = actGrp(S.act); DB.tab = 'road'; listOpen = false;
     DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id); });
 }
 function setAct(a){
+  if (DB.zone === 'out' && DB.outSite){ const g = actGrp(a === 'tread' ? 'walk' : a === 'stair' ? 'hike' : a), rd = DB.pick.type === 'road' ? ALL_ROADS[DB.pick.id] : null;   // 11/30: 현장 코스와 안 맞는 운동을 고르면 '그냥 기록만'으로 (코스 목록이 열리지 않게)
+    if ((g === 'up') !== (DB.pick.type === 'climb') || (g === 'bike' && !bikeList(rd))){ DB.outSite = false; saveDB(); } }
   const out = DB.zone === 'out', free = isFree(), upPick = !free && DB.pick.type === 'climb';
   $('bLoop').classList.toggle('hidden', !out || !free || isClimb()); freeRouteNote(); setTimeout(nearFamLine, 0);
   if (free){   // 일반: 방구석 = 러닝머신·자전거·천국의 계단 / 바깥 = 걷기·조깅·자전거
