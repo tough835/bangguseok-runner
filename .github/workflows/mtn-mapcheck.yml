@@ -4,7 +4,7 @@ name: mtn-mapcheck
 on:
   workflow_dispatch:
   push:
-    branches-ignore: [ main ]
+    branches: [ 'claude/project-thread-13jyrv' ]   # 산림청 산 작업 가지에서만 (다른 가지가 main 합칠 때 안 돌게)
     paths: [ 'data/trail_std/mapcheck_request.json' ]
 permissions:
   contents: write
