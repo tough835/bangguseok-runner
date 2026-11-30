@@ -1,0 +1,28 @@
+name: ngii-fetch
+# 보스가 드라이브에 올린 국토지리정보원 수치지도(큰 zip) → 산 둘레 등고선만 잘라 data/dem_src. 파일 id는 입력으로만(저장소에 안 남김)
+on:
+  workflow_dispatch:
+    inputs:
+      file_id: { description: '구글 드라이브 파일 id', required: true }
+      name: { description: '결과 폴더 이름', required: false, default: 'daebong_ngii' }
+      bbox: { description: '위도1,경도1,위도2,경도2', required: false, default: '35.578,127.648,35.618,127.712' }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: echo "::add-mask::${{ inputs.file_id }}"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyshp pyproj
+      - run: timeout 1500 python -u tools/ngii_fetch.py
+        env: { FILE_ID: '${{ inputs.file_id }}', NAME: '${{ inputs.name }}', BBOX: '${{ inputs.bbox }}' }
+      - if: always()
+        run: |
+          git config user.name "ngii-bot"; git config user.email "ngii-bot@users.noreply.github.com"
+          git add data/dem_src
+          git commit -m "수치지도 산 둘레 등고선 잘라 두기 (앱 화면 변화 없음)" || echo "no change"
+          B="${GITHUB_REF_NAME}"; git pull --rebase origin "$B" && git push origin HEAD:"$B"
