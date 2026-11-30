@@ -411,6 +411,7 @@
   #bNearFam{margin:14px 0 4px}#bNearFam h3{margin:0 2px 6px;font-size:15px;font-weight:900}
   .nfc{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.18);background:rgba(var(--ink),.05);color:var(--tx);text-align:left}
   .nfc span{flex:1;min-width:0}.nfc b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nfc small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}.nfc i{font-style:normal;font-size:18px;opacity:.6}
+  .gpxHow{margin-top:8px;font-size:12.5px;line-height:1.6}.gpxHow summary{font-weight:800;cursor:pointer}.gpxHow div{margin-top:4px;padding:8px 10px;border-radius:10px;background:rgba(var(--ink),.05);word-break:keep-all}
   .nfp{display:block;width:100%;margin-top:4px;padding:6px 12px;border:0;border-radius:10px;background:rgba(232,87,74,.12);color:var(--tx);font-size:13px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #recFin{margin:10px 0 0}#recFin>button{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--vt);background:rgba(215,245,72,.12);color:var(--tx);font-size:15px;font-weight:900;text-align:left;padding:0 14px}
   #recFin .rfl{margin-top:6px;padding:8px 12px;border-radius:12px;background:rgba(var(--ink),.05);font-size:13.5px;line-height:1.7}
@@ -984,6 +985,8 @@
     <div id="rtMap"></div>
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
+    <button id="rtGpx" class="toggle hidden" data-t="g_export" style="margin-top:10px;width:100%">⬇ GPX로 내보내기</button>   <!-- 11/30 우리 코스 → 다른 앱·시계로 현장 길 안내 -->
+    <div class="muted hidden" id="rtGpxNote" data-t="g_exportNote" style="font-size:12px;line-height:1.5;margin-top:4px;word-break:keep-all"></div>
     <div class="mbtn"><button id="rtClose" data-t="close">닫기</button></div>
   </div>
 </div>
@@ -1098,6 +1101,7 @@
       <button class="toggle" id="bGpx" data-t="g_add" style="width:100%;margin:0">📂 GPX 파일로 내 코스 추가</button>
       <div class="muted" data-t="g_help" style="font-size:12.5px;margin-top:6px;line-height:1.5;word-break:keep-all"></div>
       <input type="file" id="gpxIn" style="display:none">
+      <details class="gpxHow"><summary data-t="g_howTitle">📤 다른 앱에서 GPX 꺼내는 법</summary><div data-t="g_howBody"></div></details>   <!-- 11/30 산행앱 조사: 확인된 방법만 -->
     </div>
     <div class="zchips hidden" id="bZones"></div>
     <input id="bFind" class="find hidden" type="search" placeholder="🔍 산 이름으로 찾기" data-tp="h_findMtn" autocomplete="off">
@@ -1458,7 +1462,7 @@
 </div>
 
 <script>
-const BUILD = '202611301530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301600';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2307,6 +2311,13 @@ Object.assign(TEXT.ja, {"o_finSendName": "🏅 現地完歩1件だけ送る", "o
 Object.assign(TEXT.vi, {"o_finSendName": "🏅 Chỉ gửi lượt hoàn thành tại chỗ", "o_finSendSub": "Khi bật, chỉ gửi bạn hoàn thành cung đường nào vào ngày nào. Không gửi vị trí, giờ hay thông tin thiết bị. Dùng cho thống kê lượt đến địa phương.", "o_finAsk": "Chỉ gửi '1 lượt hoàn thành cung đường này' cho thống kê lượt đến địa phương? Không gửi vị trí, giờ hay thông tin thiết bị.", "o_finYes": "Gửi", "o_finNo": "Không gửi", "o_finYesDone": "✅ Chỉ gửi lượt hoàn thành (có thể tắt trong Cài đặt)", "o_finNoDone": "Không gửi (có thể bật trong Cài đặt)", "o_evLine": "📅 Sự kiện gần đây · {n} ({p})", "o_evTitle": "📅 Sự kiện gần đây", "o_evBy": "Đơn vị tổ chức", "o_evCheck": "Vui lòng kiểm tra lịch và nội dung với đơn vị tổ chức.", "o_evLink": "Trang của đơn vị tổ chức ›", "o_evSrc": "Nguồn:"});   // 11/30 완주 보내기·근처 행사
 Object.assign(TEXT.fr, {"o_finSendName": "🏅 Partager seulement les parcours terminés sur place", "o_finSendSub": "Activé, seuls le parcours terminé et le jour sont envoyés. Ni position, ni heure, ni appareil. Sert aux statistiques de visite locales.", "o_finAsk": "Partager seulement « 1 parcours terminé » pour les statistiques de visite locales ? Ni position, ni heure, ni appareil.", "o_finYes": "Partager", "o_finNo": "Ne pas partager", "o_finYesDone": "✅ Partage des parcours terminés seulement (désactivable dans Réglages)", "o_finNoDone": "Pas de partage (activable dans Réglages)", "o_evLine": "📅 Événement proche · {n} ({p})", "o_evTitle": "📅 Événement proche", "o_evBy": "Organisateur", "o_evCheck": "Vérifiez les dates et le contenu auprès de l'organisateur.", "o_evLink": "Site de l'organisateur ›", "o_evSrc": "Données :"});   // 11/30 완주 보내기·근처 행사
 Object.assign(TEXT.es, {"o_finSendName": "🏅 Compartir solo rutas completadas en el lugar", "o_finSendSub": "Si está activado, solo se envía qué ruta completaste y qué día. Sin ubicación, hora ni datos del dispositivo. Se usa para estadísticas de visitas locales.", "o_finAsk": "¿Compartir solo «1 ruta completada» para estadísticas de visitas locales? Sin ubicación, hora ni datos del dispositivo.", "o_finYes": "Compartir", "o_finNo": "No compartir", "o_finYesDone": "✅ Se comparten solo rutas completadas (se puede desactivar en Ajustes)", "o_finNoDone": "No se comparte (se puede activar en Ajustes)", "o_evLine": "📅 Evento cercano · {n} ({p})", "o_evTitle": "📅 Evento cercano", "o_evBy": "Organiza", "o_evCheck": "Confirma fechas y detalles con el organizador.", "o_evLink": "Web del organizador ›", "o_evSrc": "Datos:"});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.ko, {"g_howTitle": "📤 다른 앱에서 GPX 꺼내는 법", "g_howBody": "램블러: PC 웹 → 내 기록 → 기록 선택 → GPX 받기<br>코모트: 프로필 → 저장한 길·완료한 활동 → 길 선택 → GPX 받기<br>가민 커넥트: 웹에서 활동 열기 → 톱니 → GPX로 내보내기<br>오룩스맵: 트랙 목록 → 트랙 길게 누르기 → 내보내기 → GPX<br>받은 파일을 위 '📂 GPX 파일로 내 코스 추가'로 넣으세요.", "g_export": "⬇ GPX로 내보내기", "g_exportNote": "램블러·코모트·가민 시계 같은 다른 앱에 넣으면, 현장에서 이 길로 길 안내를 받을 수 있어요.", "g_src": "길 자료:", "g_srcOfficial": "공식 노선 파일", "g_srcOsm": "OpenStreetMap 기여자 자료로 이은 길 (ODbL)", "g_warn": "현장 길 상황과 다를 수 있으니 안내판을 함께 확인하세요", "g_saved": "⬇ GPX 파일을 저장했어요"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.en, {"g_howTitle": "📤 How to export GPX from other apps", "g_howBody": "Ramblr: PC web → My Archive → pick a record → Download GPX<br>Komoot: Profile → saved routes / completed tours → pick one → download GPX<br>Garmin Connect: open the activity on the web → gear → Export to GPX<br>OruxMaps: track list → long-press a track → Export → GPX<br>Then add the file with '📂 Add my course from a GPX file' above.", "g_export": "⬇ Export as GPX", "g_exportNote": "Load it into apps like Ramblr, Komoot or a Garmin watch to get on-site navigation along this route.", "g_src": "Route data:", "g_srcOfficial": "official route file", "g_srcOsm": "routed with OpenStreetMap contributors data (ODbL)", "g_warn": "Conditions on site may differ, please also check local signs", "g_saved": "⬇ GPX file saved"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.zh, {"g_howTitle": "📤 如何从其他应用导出GPX", "g_howBody": "Ramblr：电脑网页 → 我的记录 → 选择记录 → 下载GPX<br>Komoot：个人资料 → 已保存路线/已完成活动 → 选择 → 下载GPX<br>Garmin Connect：网页打开活动 → 齿轮 → 导出为GPX<br>OruxMaps：轨迹列表 → 长按轨迹 → 导出 → GPX<br>再用上方“📂 用GPX文件添加我的路线”导入。", "g_export": "⬇ 导出为GPX", "g_exportNote": "导入Ramblr、Komoot或佳明手表等应用，可在现场按此路线导航。", "g_src": "路线资料：", "g_srcOfficial": "官方路线文件", "g_srcOsm": "基于OpenStreetMap贡献者资料的路线 (ODbL)", "g_warn": "现场情况可能不同，请同时留意指示牌", "g_saved": "⬇ 已保存GPX文件"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.ja, {"g_howTitle": "📤 他のアプリからGPXを書き出す方法", "g_howBody": "Ramblr：PCのWeb → マイアーカイブ → 記録を選ぶ → GPXダウンロード<br>Komoot：プロフィール → 保存したルート・完了したアクティビティ → 選ぶ → GPXダウンロード<br>Garmin Connect：Webでアクティビティを開く → 歯車 → GPXにエクスポート<br>OruxMaps：トラック一覧 → トラックを長押し → エクスポート → GPX<br>受け取ったファイルを上の「📂 GPXファイルでマイコース追加」で入れてください。", "g_export": "⬇ GPXで書き出す", "g_exportNote": "Ramblr・Komoot・ガーミンの時計などに入れると、現地でこの道のナビができます。", "g_src": "道の資料：", "g_srcOfficial": "公式ルートファイル", "g_srcOsm": "OpenStreetMap協力者のデータでつないだ道 (ODbL)", "g_warn": "現地の状況と異なる場合があるので案内板もご確認ください", "g_saved": "⬇ GPXファイルを保存しました"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.vi, {"g_howTitle": "📤 Cách xuất GPX từ ứng dụng khác", "g_howBody": "Ramblr: web trên PC → My Archive → chọn bản ghi → Download GPX<br>Komoot: Hồ sơ → tuyến đã lưu / hoạt động đã xong → chọn → tải GPX<br>Garmin Connect: mở hoạt động trên web → bánh răng → Xuất GPX<br>OruxMaps: danh sách track → nhấn giữ track → Xuất → GPX<br>Rồi thêm tệp bằng '📂 Thêm cung đường từ tệp GPX' ở trên.", "g_export": "⬇ Xuất GPX", "g_exportNote": "Đưa vào Ramblr, Komoot hay đồng hồ Garmin để được dẫn đường tại chỗ theo tuyến này.", "g_src": "Dữ liệu đường:", "g_srcOfficial": "tệp tuyến chính thức", "g_srcOsm": "tuyến nối từ dữ liệu cộng tác viên OpenStreetMap (ODbL)", "g_warn": "Thực tế có thể khác, hãy xem thêm biển chỉ dẫn", "g_saved": "⬇ Đã lưu tệp GPX"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.fr, {"g_howTitle": "📤 Exporter un GPX depuis d'autres applis", "g_howBody": "Ramblr : site web sur PC → Mes archives → choisir → Télécharger GPX<br>Komoot : Profil → itinéraires enregistrés / sorties faites → choisir → télécharger GPX<br>Garmin Connect : ouvrir l'activité sur le web → roue dentée → Exporter en GPX<br>OruxMaps : liste des traces → appui long → Exporter → GPX<br>Ajoutez ensuite le fichier avec « 📂 Ajouter mon parcours depuis un GPX ».", "g_export": "⬇ Exporter en GPX", "g_exportNote": "Chargez-le dans Ramblr, Komoot ou une montre Garmin pour être guidé sur place sur ce parcours.", "g_src": "Données du tracé :", "g_srcOfficial": "fichier de tracé officiel", "g_srcOsm": "tracé calculé avec les données des contributeurs OpenStreetMap (ODbL)", "g_warn": "Le terrain peut différer, vérifiez aussi la signalisation", "g_saved": "⬇ Fichier GPX enregistré"});   // 11/30 GPX 꺼내기 안내·내보내기
+Object.assign(TEXT.es, {"g_howTitle": "📤 Cómo exportar GPX desde otras apps", "g_howBody": "Ramblr: web en PC → Mi archivo → elegir registro → Descargar GPX<br>Komoot: Perfil → rutas guardadas / actividades hechas → elegir → descargar GPX<br>Garmin Connect: abrir la actividad en la web → engranaje → Exportar a GPX<br>OruxMaps: lista de tracks → mantener pulsado → Exportar → GPX<br>Luego añade el archivo con «📂 Añadir mi ruta desde un GPX».", "g_export": "⬇ Exportar GPX", "g_exportNote": "Cárgalo en Ramblr, Komoot o un reloj Garmin para que te guíe en el lugar por esta ruta.", "g_src": "Datos del recorrido:", "g_srcOfficial": "archivo de ruta oficial", "g_srcOsm": "recorrido trazado con datos de colaboradores de OpenStreetMap (ODbL)", "g_warn": "El terreno puede variar, revisa también la señalización", "g_saved": "⬇ Archivo GPX guardado"});   // 11/30 GPX 꺼내기 안내·내보내기
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4318,6 +4329,7 @@ function openRoute(){
   $('rtLeg').innerHTML = '<span>' + fmtT('rt_hubs', { n: HUBS.length }) + '</span>' + (minor ? '<span>' + fmtT('rt_minor', { n: minor }) + '</span>' : '') + '<span>' + (COURSE.loop ? T.rt_loop : T.rt_oneway) + '</span>';
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
+  gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -4362,7 +4374,23 @@ function openMtnRoute(id){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = mtnMap(m, G, W, 240, 26, true);
   $('rtMap').style.height = '240px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>'; $('rtElev').innerHTML = mtnSvg(m, G, W, 110, 12, true);
+  gpxBtn(!mtnLab(m) && !m.geoP && m.cityId !== 'mine' ? { id: m.id, name: tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : ''), pts: G.p, src: G.src || '' } : null);
 }
+/* ---- 11/30 보스 승인 'GPX로 내보내기': 우리 공식 코스 길 → .gpx (램블러·코모트·가민 시계 등에서 현장 길 안내)
+   · 실험실 코스·내 코스는 안 보임 · 파일 안에 코스 이름·자료 출처·'현장과 다를 수 있음' */
+let GPX_OUT = null;
+function gpxBtn(o){ GPX_OUT = o && o.pts && o.pts.length > 1 ? o : null; $('rtGpx').classList.toggle('hidden', !GPX_OUT); $('rtGpxNote').classList.toggle('hidden', !GPX_OUT); }
+const xmlEsc = t => String(t).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
+$('rtGpx').onclick = async () => {
+  const o = GPX_OUT; if (!o) return;
+  const desc = '방구석러너(Bangguseok Runner) 코스 · ' + (o.src ? T.g_src + ' ' + o.src + ' · ' : '') + T.g_warn;
+  const pts = o.pts.map(q => '<trkpt lat="' + (+q[0]).toFixed(6) + '" lon="' + (+q[1]).toFixed(6) + '">' + (q[2] != null && isFinite(q[2]) ? '<ele>' + Math.round(q[2]) + '</ele>' : '') + '</trkpt>').join('\n');
+  const gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Bangguseok Runner" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>' + xmlEsc(o.name) + '</name><desc>' + xmlEsc(desc) + '</desc></metadata>\n<trk><name>' + xmlEsc(o.name) + '</name><desc>' + xmlEsc(desc) + '</desc><trkseg>\n' + pts + '\n</trkseg></trk>\n</gpx>\n';
+  const fname = 'bangguseok_' + String(o.id || 'course').replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 40) + '.gpx', blob = new Blob([gpx], { type: 'application/gpx+xml' });   // 영문 파일 이름 (일부 폰·브라우저는 한글 파일 이름을 버림 · 코스 이름은 파일 안에)
+  try { const f = new File([blob], fname, { type: 'application/gpx+xml' }); if (navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: o.name }); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toastMsg(T.g_saved); } catch(e){ toastMsg(T.lpErr); }
+  try { tel('gpx_out', { course: o.name }); } catch(e){}
+};
 $('rtClose').onclick = () => $('routeBox').classList.add('hidden');
 $('routeBox').onclick = e => { if (e.target.id === 'routeBox') $('routeBox').classList.add('hidden'); };
 /* 11/25 보스 승인 ①: 고른 코스 카드 안 행사 한 줄 (그 지역에 진행 중인 행사가 있을 때만) · 누르면 📣 행사 창 */
