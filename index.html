@@ -1468,7 +1468,7 @@
 </div>
 
 <script>
-const BUILD = '202612010010';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612010020';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6151,7 +6151,11 @@ function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, �
     if (actGrp(S.act) === 'bike' && !bikeList(c.off)){ S.act = DB.act = DB.roadAct = 'walk'; }
     DB.grp = actGrp(S.act); DB.tab = 'road'; listOpen = false; DB.free = DB.free || { km: 5, floors: 50 };
     DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const rg = regionOf(c.off.cityId); if (rg) DB.region = rg; saveDB();
-    $('loopBox').classList.add('hidden'); pickRoad(c.off.cityId, c.off.id); return;
+    $('loopBox').classList.add('hidden'); pickRoad(c.off.cityId, c.off.id);
+    setTimeout(() => { try {   // 11/30 메인: 바퀴 수도 자동으로 (칸은 한 바퀴·2바퀴까지라 2바퀴 넘으면 2바퀴)
+      const o = roadGoalOpts(), two = COURSE.loop && c.laps >= 2 ? o[o.length - 1] : null;
+      DB.roadKm = two && two.v ? two.v : 0; saveDB(); tGoalUI(); } catch(e){} }, 0);
+    return;
   }
   const d = new Date(), conds = [...LP.cond].map(k => ({ green: '녹지', water: '물가', quiet: '보행로', flat: '평지', hill: '언덕', sig: '신호등 적게', amen: '화장실·물' })[k]).join('·');
   const name = (c.len / 1000).toFixed(1) + 'km' + (conds ? ' ' + conds : '') + ' (' + (d.getMonth() + 1) + '/' + d.getDate() + ')';
