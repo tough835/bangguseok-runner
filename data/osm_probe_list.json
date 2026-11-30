@@ -2931,5 +2931,404 @@
 "kind": "등산",
 "lab": false,
 "file": "data/mtn/m100-093.json"
+},
+{
+"id": "bk-sj-01",
+"name": "새재 자전거길 (충주탄금대 → 수안보온천)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sj-01.json"
+},
+{
+"id": "bk-sj-02",
+"name": "새재 자전거길 (수안보온천 → 행촌교차로)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sj-02.json"
+},
+{
+"id": "bk-sj-03",
+"name": "새재 자전거길 (행촌교차로 → 문경불정역)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sj-03.json"
+},
+{
+"id": "bk-sj-04",
+"name": "새재 자전거길 (문경불정역 → 상주상풍교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sj-04.json"
+},
+{
+"id": "bk-nd-01",
+"name": "낙동강 자전거길 (안동댐 → 상주상풍교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-01.json"
+},
+{
+"id": "bk-nd-02",
+"name": "낙동강 자전거길 (상주상풍교 → 낙단보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-02.json"
+},
+{
+"id": "bk-nd-03",
+"name": "낙동강 자전거길 (낙단보 → 구미보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-03.json"
+},
+{
+"id": "bk-nd-04",
+"name": "낙동강 자전거길 (구미보 → 칠곡보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-04.json"
+},
+{
+"id": "bk-nd-05",
+"name": "낙동강 자전거길 (칠곡보 → 강정고령보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-05.json"
+},
+{
+"id": "bk-nd-06",
+"name": "낙동강 자전거길 (강정고령보 → 달성보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-06.json"
+},
+{
+"id": "bk-nd-07",
+"name": "낙동강 자전거길 (달성보 → 합천창녕보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-07.json"
+},
+{
+"id": "bk-nd-08",
+"name": "낙동강 자전거길 (합천창녕보 → 창녕함안보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-08.json"
+},
+{
+"id": "bk-nd-09",
+"name": "낙동강 자전거길 (창녕함안보 → 양산물문화관)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-09.json"
+},
+{
+"id": "bk-nd-10",
+"name": "낙동강 자전거길 (양산물문화관 → 낙동강하구둑)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nd-10.json"
+},
+{
+"id": "bk-gg-01",
+"name": "금강 자전거길 (대청댐 → 합강공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gg-01.json"
+},
+{
+"id": "bk-gg-02",
+"name": "금강 자전거길 (합강공원 → 공주보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gg-02.json"
+},
+{
+"id": "bk-gg-03",
+"name": "금강 자전거길 (공주보 → 백제보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gg-03.json"
+},
+{
+"id": "bk-gg-04",
+"name": "금강 자전거길 (백제보 → 익산성당포구)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gg-04.json"
+},
+{
+"id": "bk-gg-05",
+"name": "금강 자전거길 (익산성당포구 → 금강하구둑)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gg-05.json"
+},
+{
+"id": "bk-ys-01",
+"name": "영산강 자전거길 (담양댐 → 담양대나무숲)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ys-01.json"
+},
+{
+"id": "bk-ys-02",
+"name": "영산강 자전거길 (담양대나무숲 → 승촌보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ys-02.json"
+},
+{
+"id": "bk-ys-03",
+"name": "영산강 자전거길 (승촌보 → 죽산보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ys-03.json"
+},
+{
+"id": "bk-ys-04",
+"name": "영산강 자전거길 (죽산보 → 느러지전망관람대)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ys-04.json"
+},
+{
+"id": "bk-ys-05",
+"name": "영산강 자전거길 (느러지전망관람대 → 영산하구둑)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ys-05.json"
+},
+{
+"id": "bk-sm-01",
+"name": "섬진강 자전거길 (섬진강댐 → 장군목)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-01.json"
+},
+{
+"id": "bk-sm-02",
+"name": "섬진강 자전거길 (장군목 → 향가유원지)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-02.json"
+},
+{
+"id": "bk-sm-03",
+"name": "섬진강 자전거길 (향가유원지 → 횡탄정)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-03.json"
+},
+{
+"id": "bk-sm-04",
+"name": "섬진강 자전거길 (횡탄정 → 사성암)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-04.json"
+},
+{
+"id": "bk-sm-05",
+"name": "섬진강 자전거길 (사성암 → 남도대교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-05.json"
+},
+{
+"id": "bk-sm-06",
+"name": "섬진강 자전거길 (남도대교 → 매화마을)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-06.json"
+},
+{
+"id": "bk-sm-07",
+"name": "섬진강 자전거길 (매화마을 → 배알도수변공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sm-07.json"
+},
+{
+"id": "bk-eb-01",
+"name": "동해안(경북) 자전거길 (영덕 남정면 → 해맞이공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-01.json"
+},
+{
+"id": "bk-eb-02",
+"name": "동해안(경북) 자전거길 (해맞이공원 → 고래불해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-02.json"
+},
+{
+"id": "bk-eb-03",
+"name": "동해안(경북) 자전거길 (고래불해변 → 월송정)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-03.json"
+},
+{
+"id": "bk-eb-04",
+"name": "동해안(경북) 자전거길 (월송정 → 망양휴계소)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-04.json"
+},
+{
+"id": "bk-eb-05",
+"name": "동해안(경북) 자전거길 (망양휴계소 → 울진은어다리)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-05.json"
+},
+{
+"id": "bk-eb-06",
+"name": "동해안(경북) 자전거길 (울진은어다리 → 울진 북면)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-eb-06.json"
+},
+{
+"id": "bk-jj-01",
+"name": "제주 환상 자전거길 (용두암 → 다락쉼터)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-01.json"
+},
+{
+"id": "bk-jj-02",
+"name": "제주 환상 자전거길 (다락쉼터 → 해거름마을공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-02.json"
+},
+{
+"id": "bk-jj-03",
+"name": "제주 환상 자전거길 (해거름마을공원 → 송악산)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-03.json"
+},
+{
+"id": "bk-jj-04",
+"name": "제주 환상 자전거길 (송악산 → 법환바당)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-04.json"
+},
+{
+"id": "bk-jj-05",
+"name": "제주 환상 자전거길 (법환바당 → 쇠소깍)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-05.json"
+},
+{
+"id": "bk-jj-06",
+"name": "제주 환상 자전거길 (쇠소깍 → 표선해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-06.json"
+},
+{
+"id": "bk-jj-07",
+"name": "제주 환상 자전거길 (표선해변 → 성산일출봉)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-07.json"
+},
+{
+"id": "bk-jj-08",
+"name": "제주 환상 자전거길 (성산일출봉 → 김녕성세기해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-08.json"
+},
+{
+"id": "bk-jj-09",
+"name": "제주 환상 자전거길 (김녕성세기해변 → 용두암)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jj-09.json"
+},
+{
+"id": "bk-okcheon",
+"name": "옥천 향수 100리 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-okcheon.json"
+},
+{
+"id": "bk-jeongeup",
+"name": "정읍 정읍천 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jeongeup.json"
+},
+{
+"id": "bk-jeungdo",
+"name": "신안 증도 자전거섬",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jeungdo.json"
+},
+{
+"id": "bk-jeju-sunrise",
+"name": "제주 해맞이 해안로 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-jeju-sunrise.json"
+},
+{
+"id": "bk-geumodo",
+"name": "여수 금오도 해안도로 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-geumodo.json"
+},
+{
+"id": "bk-saengil",
+"name": "완도 생일도 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-saengil.json"
+},
+{
+"id": "bk-heuksan",
+"name": "신안 흑산도 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-heuksan.json"
+},
+{
+"id": "bk-sinsudo",
+"name": "사천 신수도 바다 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-sinsudo.json"
+},
+{
+"id": "bk-namhae",
+"name": "남해 자전거길 (남해대교 → 남해읍 선소)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-namhae.json"
+},
+{
+"id": "bk-gujwa",
+"name": "제주 구좌읍 해맞이 해안로 자전거길",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-gujwa.json"
+},
+{
+"id": "jeju-ring-234k",
+"name": "제주 환상 자전거길 (한 바퀴)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/jeju-ring-gov.json"
 }
 ]

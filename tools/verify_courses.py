@@ -21,7 +21,7 @@ A = {a['id']: a for a in json.load(open('data/route_audit.json', encoding='utf-8
 
 def basis(src):
     if '보스 GPS' in src: return 'gps', '보스 현장 GPS'
-    for k in ('두루누비', '지리산둘레길 공식', '산림청 100대명산'):
+    for k in ('두루누비', '지리산둘레길 공식', '산림청 100대명산', '행정안전부 국토종주 자전거길'):
         if k in src: return 'official', src
     return None, src
 

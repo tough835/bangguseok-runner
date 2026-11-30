@@ -76,6 +76,20 @@
 },
 {
 "kind": "길",
+"id": "jeju-ring-234k",
+"name": "제주 환상 자전거길 (한 바퀴)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
 "id": "haeparang-750k",
 "name": "해파랑길 (부산 오륙도 → 강원 고성 통일전망대)",
 "basis": "두루누비(한국관광공사) 코리아둘레길 GPX",
@@ -4916,6 +4930,742 @@
 "ok": false,
 "why": [
 "길 밖 39.4%"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sj-01",
+"name": "새재 자전거길 (충주탄금대 → 수안보온천)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sj-02",
+"name": "새재 자전거길 (수안보온천 → 행촌교차로)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sj-03",
+"name": "새재 자전거길 (행촌교차로 → 문경불정역)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sj-04",
+"name": "새재 자전거길 (문경불정역 → 상주상풍교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-01",
+"name": "낙동강 자전거길 (안동댐 → 상주상풍교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-02",
+"name": "낙동강 자전거길 (상주상풍교 → 낙단보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-03",
+"name": "낙동강 자전거길 (낙단보 → 구미보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-04",
+"name": "낙동강 자전거길 (구미보 → 칠곡보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-05",
+"name": "낙동강 자전거길 (칠곡보 → 강정고령보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-06",
+"name": "낙동강 자전거길 (강정고령보 → 달성보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-07",
+"name": "낙동강 자전거길 (달성보 → 합천창녕보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-08",
+"name": "낙동강 자전거길 (합천창녕보 → 창녕함안보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-09",
+"name": "낙동강 자전거길 (창녕함안보 → 양산물문화관)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nd-10",
+"name": "낙동강 자전거길 (양산물문화관 → 낙동강하구둑)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gg-01",
+"name": "금강 자전거길 (대청댐 → 합강공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gg-02",
+"name": "금강 자전거길 (합강공원 → 공주보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gg-03",
+"name": "금강 자전거길 (공주보 → 백제보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gg-04",
+"name": "금강 자전거길 (백제보 → 익산성당포구)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gg-05",
+"name": "금강 자전거길 (익산성당포구 → 금강하구둑)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ys-01",
+"name": "영산강 자전거길 (담양댐 → 담양대나무숲)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ys-02",
+"name": "영산강 자전거길 (담양대나무숲 → 승촌보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ys-03",
+"name": "영산강 자전거길 (승촌보 → 죽산보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ys-04",
+"name": "영산강 자전거길 (죽산보 → 느러지전망관람대)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ys-05",
+"name": "영산강 자전거길 (느러지전망관람대 → 영산하구둑)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-01",
+"name": "섬진강 자전거길 (섬진강댐 → 장군목)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "불량",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 불량",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-02",
+"name": "섬진강 자전거길 (장군목 → 향가유원지)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-03",
+"name": "섬진강 자전거길 (향가유원지 → 횡탄정)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-04",
+"name": "섬진강 자전거길 (횡탄정 → 사성암)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-05",
+"name": "섬진강 자전거길 (사성암 → 남도대교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-06",
+"name": "섬진강 자전거길 (남도대교 → 매화마을)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sm-07",
+"name": "섬진강 자전거길 (매화마을 → 배알도수변공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-01",
+"name": "동해안(경북) 자전거길 (영덕 남정면 → 해맞이공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-02",
+"name": "동해안(경북) 자전거길 (해맞이공원 → 고래불해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-03",
+"name": "동해안(경북) 자전거길 (고래불해변 → 월송정)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-04",
+"name": "동해안(경북) 자전거길 (월송정 → 망양휴계소)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-05",
+"name": "동해안(경북) 자전거길 (망양휴계소 → 울진은어다리)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-eb-06",
+"name": "동해안(경북) 자전거길 (울진은어다리 → 울진 북면)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-01",
+"name": "제주 환상 자전거길 (용두암 → 다락쉼터)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-02",
+"name": "제주 환상 자전거길 (다락쉼터 → 해거름마을공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-03",
+"name": "제주 환상 자전거길 (해거름마을공원 → 송악산)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-04",
+"name": "제주 환상 자전거길 (송악산 → 법환바당)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-05",
+"name": "제주 환상 자전거길 (법환바당 → 쇠소깍)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-06",
+"name": "제주 환상 자전거길 (쇠소깍 → 표선해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-07",
+"name": "제주 환상 자전거길 (표선해변 → 성산일출봉)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-08",
+"name": "제주 환상 자전거길 (성산일출봉 → 김녕성세기해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jj-09",
+"name": "제주 환상 자전거길 (김녕성세기해변 → 용두암)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-okcheon",
+"name": "옥천 향수 100리 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jeongeup",
+"name": "정읍 정읍천 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jeungdo",
+"name": "신안 증도 자전거섬",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-jeju-sunrise",
+"name": "제주 해맞이 해안로 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-geumodo",
+"name": "여수 금오도 해안도로 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-saengil",
+"name": "완도 생일도 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-heuksan",
+"name": "신안 흑산도 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-sinsudo",
+"name": "사천 신수도 바다 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-namhae",
+"name": "남해 자전거길 (남해대교 → 남해읍 선소)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-gujwa",
+"name": "제주 구좌읍 해맞이 해안로 자전거길",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
 ],
 "routeLab": false
 },
