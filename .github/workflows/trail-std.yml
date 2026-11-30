@@ -1,0 +1,25 @@
+name: trail-std
+# 산림청 전국등산로표준데이터 → 함양 근처 구간만 (data/trail_std). 작업 서버는 공공데이터포털이 막혀 여기서 받음
+on:
+  workflow_dispatch:
+  push:
+    paths: [ 'tools/trail_std_fetch.py', '.github/workflows/trail-std.yml' ]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyshp pyproj
+      - run: timeout 1500 python -u tools/trail_std_fetch.py
+        continue-on-error: true
+      - if: always()
+        run: |
+          git config user.name "trail-bot"; git config user.email "trail-bot@users.noreply.github.com"
+          git add data/trail_std
+          git commit -m "등산로 표준데이터 함양 구간 받기" || echo "no change"
+          B="${GITHUB_REF_NAME}"; git pull --rebase origin "$B" && git push origin HEAD:"$B"
