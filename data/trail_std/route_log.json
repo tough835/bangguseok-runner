@@ -8,10 +8,18 @@
   "fail": "출발·정상·거쳐 갈 곳이 산림청 길에서 674m 떨어짐"
  },
  {
+  "id": "daebong",
+  "gaps_m": [
+   26,
+   189
+  ],
+  "fail": "출발·정상·거쳐 갈 곳이 산림청 길에서 189m 떨어짐"
+ },
+ {
   "id": "sambong",
   "gaps_m": [
-   18,
-   9
+   0,
+   0
   ],
   "km": 3.38,
   "official_km": 3.38,
@@ -31,19 +39,26 @@
   "file": "data/mtn/sambong-std.json"
  },
  {
-  "id": "daebong",
-  "gaps_m": [
-   26,
-   189
-  ],
-  "fail": "출발·정상·거쳐 갈 곳이 산림청 길에서 189m 떨어짐"
- },
- {
   "id": "baegun",
   "gaps_m": [
-   26,
-   4
+   0,
+   0
   ],
-  "fail": "산림청 길이 끊겨 이어지지 않음"
+  "km": 4.89,
+  "official_km": 4.89,
+  "segs": 5,
+  "names": [
+   "운곡리구간"
+  ],
+  "mtns": [
+   "백운산"
+  ],
+  "diff": [
+   "쉬움"
+  ],
+  "up_min": 86,
+  "old_km": 4.96,
+  "ele": "예전 노선 높이 빌림(Actions에서 다시 채움)",
+  "file": "data/mtn/baegun-std.json"
  }
 ]

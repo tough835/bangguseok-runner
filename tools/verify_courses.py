@@ -3,7 +3,7 @@
 
 오픈 조건 (전부 만족해야 오픈):
   ① 노선 근거 = 공식 GPX(길 코스는 공식 노선이 없으면 ③ 지도 대조 통과로 대신 · 보스 11/27 "지도확인으로 충분")
-     원래: 공식 GPX(두루누비 코리아둘레길 · 지리산둘레길 · 산림청 100대명산) 또는 보스 현장 GPS
+     원래: 공식 GPX(두루누비 코리아둘레길 · 지리산둘레길 · 산림청 100대명산 · 11/30 산림청 등산로 표준데이터 구간 이음) 또는 보스 현장 GPS
      (지도 길찾기로 점을 이어 만든 노선은 '공식 아님' → 실험실)
   ② 되돌림·엉킴 점검(tools/route_audit.py) '통과'
   ③ 그림 지도(오픈스트리트맵) 대조(tools/route_osm_local.py → data/route_osm_probe.json):
@@ -21,7 +21,7 @@ A = {a['id']: a for a in json.load(open('data/route_audit.json', encoding='utf-8
 
 def basis(src):
     if '보스 GPS' in src: return 'gps', '보스 현장 GPS'
-    for k in ('두루누비', '지리산둘레길 공식', '산림청 100대명산', '행정안전부 국토종주 자전거길'):
+    for k in ('두루누비', '지리산둘레길 공식', '산림청 100대명산', '행정안전부 국토종주 자전거길', '산림청 등산로'):
         if k in src: return 'official', src
     return None, src
 
