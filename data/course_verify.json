@@ -12,7 +12,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -27,7 +28,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -42,7 +44,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -57,7 +60,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -72,7 +76,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -90,7 +95,8 @@
 "되돌림·엉킴 경계",
 "찻길 62.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -108,7 +114,8 @@
 "되돌림·엉킴 불량",
 "길 밖 5.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -126,7 +133,8 @@
 "되돌림·엉킴 불량",
 "길 밖 9.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -144,7 +152,8 @@
 "되돌림·엉킴 불량",
 "길 밖 9.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -161,7 +170,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -176,7 +186,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -191,7 +202,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -208,7 +220,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -223,7 +236,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -238,7 +252,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -253,7 +268,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -268,7 +284,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -283,7 +300,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -298,7 +316,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -313,7 +332,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -330,7 +350,8 @@
 "why": [
 "찻길 73.8%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -347,7 +368,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -362,7 +384,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -377,7 +400,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -392,7 +416,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -409,7 +434,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -424,7 +450,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -441,7 +468,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -456,7 +484,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -471,7 +500,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -486,7 +516,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -503,7 +534,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -518,7 +550,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -533,7 +566,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -548,7 +582,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -563,7 +598,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -581,7 +617,8 @@
 "되돌림·엉킴 불량",
 "찻길 44.3%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -598,7 +635,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -616,7 +654,8 @@
 "되돌림·엉킴 경계",
 "찻길 55.9%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -633,7 +672,8 @@
 "why": [
 "자전거 코스에 산길 7.6%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -648,7 +688,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -663,7 +704,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -678,7 +720,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -693,7 +736,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -708,7 +752,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -725,7 +770,8 @@
 "why": [
 "찻길 51.2%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -740,7 +786,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -757,7 +804,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -772,7 +820,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -787,7 +836,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -802,7 +852,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -819,7 +870,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -834,7 +886,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -851,7 +904,8 @@
 "why": [
 "찻길 50.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -866,7 +920,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -881,7 +936,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -896,7 +952,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -911,7 +968,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -929,7 +987,8 @@
 "되돌림·엉킴 경계",
 "찻길 68.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -944,7 +1003,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -959,7 +1019,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -974,7 +1035,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -989,7 +1051,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1004,7 +1067,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1019,7 +1083,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1034,7 +1099,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1049,7 +1115,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1066,7 +1133,8 @@
 "why": [
 "찻길 44.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1083,7 +1151,8 @@
 "why": [
 "찻길 66.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1098,7 +1167,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1115,7 +1185,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1132,7 +1203,8 @@
 "why": [
 "찻길 95.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1149,7 +1221,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1166,7 +1239,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1183,7 +1257,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1200,7 +1275,8 @@
 "why": [
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1218,7 +1294,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1235,7 +1312,8 @@
 "why": [
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1253,7 +1331,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1271,7 +1350,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1289,7 +1369,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1307,7 +1388,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1325,7 +1407,8 @@
 "되돌림·엉킴 불량",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1342,7 +1425,8 @@
 "why": [
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1360,7 +1444,8 @@
 "되돌림·엉킴 불량",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1378,7 +1463,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1395,7 +1481,8 @@
 "why": [
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1413,7 +1500,8 @@
 "되돌림·엉킴 불량",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1431,7 +1519,8 @@
 "되돌림·엉킴 경계",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1449,7 +1538,8 @@
 "되돌림·엉킴 불량",
 "길 밖 100.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1464,7 +1554,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1479,7 +1570,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1497,7 +1589,8 @@
 "되돌림·엉킴 경계",
 "찻길 52.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1514,7 +1607,8 @@
 "why": [
 "길 밖 21.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1532,7 +1626,8 @@
 "되돌림·엉킴 경계",
 "길 밖 5.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1547,7 +1642,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1562,7 +1658,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1579,7 +1676,8 @@
 "why": [
 "길 밖 9.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1596,7 +1694,8 @@
 "why": [
 "길 밖 9.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1613,7 +1712,8 @@
 "why": [
 "길 밖 7.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1628,7 +1728,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1645,7 +1746,8 @@
 "why": [
 "길 밖 12.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1662,7 +1764,8 @@
 "why": [
 "길 밖 6.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1677,7 +1780,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1694,7 +1798,8 @@
 "why": [
 "길 밖 9.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1709,7 +1814,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1724,7 +1830,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1741,7 +1848,8 @@
 "why": [
 "길 밖 11.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1758,7 +1866,8 @@
 "why": [
 "길 밖 6.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1773,7 +1882,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1790,7 +1900,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1805,7 +1916,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1820,7 +1932,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1835,7 +1948,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1853,7 +1967,8 @@
 "되돌림·엉킴 경계",
 "길 밖 5.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1868,7 +1983,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1883,7 +1999,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1898,7 +2015,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1913,7 +2031,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1928,7 +2047,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1943,7 +2063,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1960,7 +2081,8 @@
 "why": [
 "길 밖 9.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1977,7 +2099,8 @@
 "why": [
 "길 밖 32.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -1990,11 +2113,10 @@
 "trail": 3.5,
 "car": 44.4
 },
-"ok": false,
-"why": [
-"찻길 44.4%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2007,11 +2129,10 @@
 "trail": 25.1,
 "car": 49.9
 },
-"ok": false,
-"why": [
-"찻길 49.9%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2026,7 +2147,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2041,7 +2163,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2058,7 +2181,8 @@
 "why": [
 "길 밖 10.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2075,7 +2199,8 @@
 "why": [
 "길 밖 13.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2093,7 +2218,8 @@
 "길 밖 7.8%",
 "찻길 50.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2108,7 +2234,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2125,7 +2252,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2138,11 +2266,10 @@
 "trail": 0.0,
 "car": 40.3
 },
-"ok": false,
-"why": [
-"찻길 40.3%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2159,7 +2286,8 @@
 "why": [
 "길 밖 6.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2177,7 +2305,8 @@
 "길 밖 6.4%",
 "찻길 42.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2190,11 +2319,10 @@
 "trail": 0.0,
 "car": 40.7
 },
-"ok": false,
-"why": [
-"찻길 40.7%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2211,7 +2339,8 @@
 "why": [
 "길 밖 8.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2226,7 +2355,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2243,7 +2373,8 @@
 "why": [
 "길 밖 8.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2261,7 +2392,8 @@
 "길 밖 24.4%",
 "찻길 59.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2274,11 +2406,10 @@
 "trail": 10.6,
 "car": 46.7
 },
-"ok": false,
-"why": [
-"찻길 46.7%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2293,7 +2424,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2306,11 +2438,10 @@
 "trail": 18.3,
 "car": 46.1
 },
-"ok": false,
-"why": [
-"찻길 46.1%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2325,7 +2456,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2340,7 +2472,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2358,7 +2491,8 @@
 "길 밖 8.7%",
 "찻길 69.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2371,11 +2505,10 @@
 "trail": 0.0,
 "car": 44.3
 },
-"ok": false,
-"why": [
-"찻길 44.3%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2390,7 +2523,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2403,11 +2537,10 @@
 "trail": 25.4,
 "car": 46.9
 },
-"ok": false,
-"why": [
-"찻길 46.9%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2424,7 +2557,8 @@
 "why": [
 "길 밖 11.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2441,7 +2575,8 @@
 "why": [
 "길 밖 9.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2454,11 +2589,10 @@
 "trail": 0.8,
 "car": 91.7
 },
-"ok": false,
-"why": [
-"찻길 91.7%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2475,7 +2609,8 @@
 "why": [
 "길 밖 23.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2492,7 +2627,8 @@
 "why": [
 "길 밖 30.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2507,7 +2643,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2522,7 +2659,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2539,7 +2677,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2554,7 +2693,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2567,11 +2707,10 @@
 "trail": 21.0,
 "car": 58.4
 },
-"ok": false,
-"why": [
-"찻길 58.4%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2588,7 +2727,8 @@
 "why": [
 "길 밖 36.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2605,7 +2745,8 @@
 "why": [
 "길 밖 20.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2623,7 +2764,8 @@
 "되돌림·엉킴 경계",
 "길 밖 11.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2638,7 +2780,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2653,7 +2796,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2668,7 +2812,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2683,7 +2828,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2698,7 +2844,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2715,7 +2862,8 @@
 "why": [
 "길 밖 5.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2728,11 +2876,10 @@
 "trail": 0.6,
 "car": 57.4
 },
-"ok": false,
-"why": [
-"찻길 57.4%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -2749,7 +2896,8 @@
 "why": [
 "길 밖 13.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2766,7 +2914,8 @@
 "why": [
 "길 밖 10.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2783,7 +2932,8 @@
 "why": [
 "길 밖 12.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2798,7 +2948,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2813,7 +2964,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2828,7 +2980,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2843,7 +2996,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2858,7 +3012,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2873,7 +3028,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2890,7 +3046,8 @@
 "why": [
 "길 밖 13.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2905,7 +3062,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2922,7 +3080,8 @@
 "why": [
 "길 밖 36.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2939,7 +3098,8 @@
 "why": [
 "길 밖 47.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2956,7 +3116,8 @@
 "why": [
 "길 밖 45.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2971,7 +3132,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -2989,7 +3151,8 @@
 "되돌림·엉킴 경계",
 "길 밖 10.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3004,7 +3167,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3017,11 +3181,10 @@
 "trail": 0.3,
 "car": 45.0
 },
-"ok": false,
-"why": [
-"찻길 45.0%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3038,7 +3201,8 @@
 "why": [
 "길 밖 7.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3053,7 +3217,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3068,7 +3233,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3081,11 +3247,10 @@
 "trail": 0.0,
 "car": 63.5
 },
-"ok": false,
-"why": [
-"찻길 63.5%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3102,7 +3267,8 @@
 "why": [
 "길 밖 6.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3117,7 +3283,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3130,11 +3297,10 @@
 "trail": 0.0,
 "car": 79.8
 },
-"ok": false,
-"why": [
-"찻길 79.8%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3151,7 +3317,8 @@
 "why": [
 "길 밖 14.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3166,7 +3333,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3183,7 +3351,8 @@
 "why": [
 "길 밖 6.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3198,7 +3367,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3213,7 +3383,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3230,7 +3401,8 @@
 "why": [
 "길 밖 6.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3248,7 +3420,8 @@
 "되돌림·엉킴 경계",
 "길 밖 35.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3261,11 +3434,10 @@
 "trail": 0.0,
 "car": 49.8
 },
-"ok": false,
-"why": [
-"찻길 49.8%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3283,7 +3455,8 @@
 "되돌림·엉킴 경계",
 "길 밖 15.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3300,7 +3473,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3318,7 +3492,8 @@
 "길 밖 16.6%",
 "찻길 40.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3335,7 +3510,8 @@
 "why": [
 "길 밖 14.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3353,7 +3529,8 @@
 "길 밖 7.3%",
 "찻길 47.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3370,7 +3547,8 @@
 "why": [
 "길 밖 10.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3387,7 +3565,8 @@
 "why": [
 "길 밖 6.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3404,7 +3583,8 @@
 "why": [
 "길 밖 12.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3417,11 +3597,10 @@
 "trail": 0.0,
 "car": 56.9
 },
-"ok": false,
-"why": [
-"찻길 56.9%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3439,7 +3618,8 @@
 "길 밖 14.9%",
 "찻길 55.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3457,7 +3637,8 @@
 "길 밖 6.0%",
 "찻길 40.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3475,7 +3656,8 @@
 "길 밖 8.2%",
 "찻길 62.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3490,7 +3672,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3505,7 +3688,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3520,7 +3704,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3535,7 +3720,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3548,11 +3734,10 @@
 "trail": 0.0,
 "car": 73.5
 },
-"ok": false,
-"why": [
-"찻길 73.5%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3565,11 +3750,10 @@
 "trail": 0.1,
 "car": 40.4
 },
-"ok": false,
-"why": [
-"찻길 40.4%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3584,7 +3768,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3599,7 +3784,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3614,7 +3800,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3629,7 +3816,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3644,7 +3832,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3659,7 +3848,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3674,7 +3864,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3692,7 +3883,8 @@
 "되돌림·엉킴 경계",
 "찻길 43.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3709,7 +3901,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3724,7 +3917,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3737,11 +3931,10 @@
 "trail": 0.2,
 "car": 46.9
 },
-"ok": false,
-"why": [
-"찻길 46.9%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3756,7 +3949,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3769,11 +3963,10 @@
 "trail": 0.0,
 "car": 47.1
 },
-"ok": false,
-"why": [
-"찻길 47.1%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3788,7 +3981,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3805,7 +3999,8 @@
 "why": [
 "길 밖 5.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3818,11 +4013,10 @@
 "trail": 0.0,
 "car": 48.5
 },
-"ok": false,
-"why": [
-"찻길 48.5%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -3837,7 +4031,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3852,7 +4047,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3867,7 +4063,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3882,7 +4079,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3899,7 +4097,8 @@
 "why": [
 "길 밖 11.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3916,7 +4115,8 @@
 "why": [
 "길 밖 17.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3931,7 +4131,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3946,7 +4147,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3963,7 +4165,8 @@
 "why": [
 "길 밖 8.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3980,7 +4183,8 @@
 "why": [
 "길 밖 15.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -3995,7 +4199,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4012,7 +4217,8 @@
 "why": [
 "길 밖 34.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4029,7 +4235,8 @@
 "why": [
 "길 밖 8.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4046,7 +4253,8 @@
 "why": [
 "길 밖 7.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4063,7 +4271,8 @@
 "why": [
 "길 밖 11.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4080,7 +4289,8 @@
 "why": [
 "길 밖 30.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4097,7 +4307,8 @@
 "why": [
 "길 밖 19.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4112,7 +4323,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4129,7 +4341,8 @@
 "why": [
 "길 밖 10.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4146,7 +4359,8 @@
 "why": [
 "길 밖 12.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4163,7 +4377,8 @@
 "why": [
 "길 밖 12.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4181,7 +4396,8 @@
 "길 밖 8.0%",
 "찻길 65.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4198,7 +4414,8 @@
 "why": [
 "길 밖 5.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4213,7 +4430,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4230,7 +4448,8 @@
 "why": [
 "길 밖 5.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4247,7 +4466,8 @@
 "why": [
 "길 밖 29.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4264,7 +4484,8 @@
 "why": [
 "길 밖 40.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4281,7 +4502,8 @@
 "why": [
 "길 밖 5.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4300,7 +4522,8 @@
 "길 밖 7.9%",
 "찻길 57.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4315,7 +4538,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4332,7 +4556,8 @@
 "why": [
 "길 밖 30.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4347,7 +4572,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4362,7 +4588,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4377,7 +4604,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4392,7 +4620,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4409,7 +4638,8 @@
 "why": [
 "길 밖 10.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4426,7 +4656,8 @@
 "why": [
 "길 밖 23.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4441,7 +4672,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4458,7 +4690,8 @@
 "why": [
 "길 밖 39.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4471,11 +4704,10 @@
 "trail": 4.9,
 "car": 64.9
 },
-"ok": false,
-"why": [
-"찻길 64.9%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -4488,11 +4720,10 @@
 "trail": 11.0,
 "car": 42.5
 },
-"ok": false,
-"why": [
-"찻길 42.5%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -4509,7 +4740,8 @@
 "why": [
 "길 밖 27.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4526,7 +4758,8 @@
 "why": [
 "길 밖 26.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4541,7 +4774,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4558,7 +4792,8 @@
 "why": [
 "길 밖 19.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4575,7 +4810,8 @@
 "why": [
 "길 밖 29.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4592,7 +4828,8 @@
 "why": [
 "길 밖 53.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4609,7 +4846,8 @@
 "why": [
 "길 밖 10.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4624,7 +4862,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4639,7 +4878,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4654,7 +4894,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4671,7 +4912,8 @@
 "why": [
 "길 밖 33.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4684,11 +4926,10 @@
 "trail": 0.0,
 "car": 90.2
 },
-"ok": false,
-"why": [
-"찻길 90.2%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -4703,7 +4944,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4718,7 +4960,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4735,7 +4978,8 @@
 "why": [
 "길 밖 5.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4753,7 +4997,8 @@
 "길 밖 8.0%",
 "찻길 50.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4771,7 +5016,8 @@
 "길 밖 9.6%",
 "찻길 64.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4788,7 +5034,8 @@
 "why": [
 "길 밖 6.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4805,7 +5052,8 @@
 "why": [
 "길 밖 6.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4822,7 +5070,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4835,11 +5084,10 @@
 "trail": 0.0,
 "car": 77.0
 },
-"ok": false,
-"why": [
-"찻길 77.0%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -4854,7 +5102,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4871,7 +5120,8 @@
 "why": [
 "길 밖 16.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4884,11 +5134,10 @@
 "trail": 1.1,
 "car": 46.2
 },
-"ok": false,
-"why": [
-"찻길 46.2%"
-],
-"routeLab": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -4903,7 +5152,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4918,7 +5168,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4933,7 +5184,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4950,7 +5202,8 @@
 "why": [
 "길 밖 39.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4965,7 +5218,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4980,7 +5234,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -4995,7 +5250,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5010,7 +5266,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5025,7 +5282,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5040,7 +5298,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5055,7 +5314,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5070,7 +5330,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5085,7 +5346,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5100,7 +5362,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5117,7 +5380,8 @@
 "why": [
 "자전거 코스에 산길 4.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5132,7 +5396,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5147,7 +5412,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5162,7 +5428,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5179,7 +5446,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5196,7 +5464,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5211,7 +5480,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5226,7 +5496,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5243,7 +5514,8 @@
 "why": [
 "자전거 코스에 산길 10.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5261,7 +5533,8 @@
 "되돌림·엉킴 경계",
 "자전거 코스에 산길 3.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5276,7 +5549,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5291,7 +5565,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5306,7 +5581,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5321,7 +5597,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5339,7 +5616,8 @@
 "되돌림·엉킴 불량",
 "길 밖 8.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5356,7 +5634,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5371,7 +5650,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5386,7 +5666,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5401,7 +5682,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5416,7 +5698,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5431,7 +5714,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5446,7 +5730,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5461,7 +5746,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5476,7 +5762,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5491,7 +5778,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5508,7 +5796,8 @@
 "why": [
 "찻길 73.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5525,7 +5814,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5542,7 +5832,8 @@
 "why": [
 "길 밖 5.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5557,7 +5848,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5572,7 +5864,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5587,7 +5880,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5602,7 +5896,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5617,7 +5912,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5634,7 +5930,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5649,7 +5946,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5664,7 +5962,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5679,7 +5978,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5696,7 +5996,8 @@
 "why": [
 "자전거 코스에 산길 3.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5711,7 +6012,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5726,7 +6028,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5741,7 +6044,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5756,7 +6060,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5771,7 +6076,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5786,7 +6092,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5803,7 +6110,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5818,7 +6126,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5833,7 +6142,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5848,7 +6158,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5863,7 +6174,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5878,7 +6190,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5893,7 +6206,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5910,7 +6224,8 @@
 "why": [
 "찻길 57.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5925,7 +6240,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5940,7 +6256,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5957,7 +6274,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5972,7 +6290,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -5989,7 +6308,8 @@
 "why": [
 "찻길 78.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6006,7 +6326,8 @@
 "why": [
 "찻길 72.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6023,7 +6344,8 @@
 "why": [
 "찻길 46.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6038,7 +6360,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6053,7 +6376,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6071,7 +6395,8 @@
 "자전거 코스에 산길 6.5%",
 "찻길 63.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6086,7 +6411,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6103,7 +6429,8 @@
 "why": [
 "자전거 코스에 산길 6.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6120,7 +6447,8 @@
 "why": [
 "찻길 70.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6137,7 +6465,8 @@
 "why": [
 "찻길 84.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6154,7 +6483,8 @@
 "why": [
 "찻길 50.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6172,7 +6502,8 @@
 "되돌림·엉킴 경계",
 "찻길 97.6%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6189,7 +6520,8 @@
 "why": [
 "자전거 코스에 산길 6.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6204,7 +6536,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6222,7 +6555,8 @@
 "길 밖 19.9%",
 "찻길 58.2%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6237,7 +6571,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6252,7 +6587,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6267,7 +6603,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6282,7 +6619,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6297,7 +6635,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6312,7 +6651,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6327,7 +6667,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6342,7 +6683,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6357,7 +6699,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6372,7 +6715,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6387,7 +6731,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6402,7 +6747,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6417,7 +6763,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6432,7 +6779,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6447,7 +6795,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6462,7 +6811,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6477,7 +6827,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6492,7 +6843,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6507,7 +6859,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6522,7 +6875,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6537,7 +6891,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6552,7 +6907,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6567,7 +6923,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6582,7 +6939,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6597,7 +6955,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6612,7 +6971,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6627,7 +6987,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6644,7 +7005,8 @@
 "why": [
 "되돌림·엉킴 불량"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6661,7 +7023,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6676,7 +7039,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6691,7 +7055,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6706,7 +7071,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6723,7 +7089,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6738,7 +7105,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6753,7 +7121,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6768,7 +7137,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6783,7 +7153,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6798,7 +7169,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6813,7 +7185,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6828,7 +7201,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6843,7 +7217,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6858,7 +7233,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6873,7 +7249,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6888,7 +7265,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6903,7 +7281,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6918,7 +7297,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6933,7 +7313,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6948,7 +7329,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6963,7 +7345,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6978,7 +7361,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -6993,7 +7377,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7008,7 +7393,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7023,7 +7409,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7038,7 +7425,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7053,7 +7441,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7070,7 +7459,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7087,7 +7477,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7102,7 +7493,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7117,7 +7509,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7132,7 +7525,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7147,7 +7541,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7162,7 +7557,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7177,7 +7573,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7192,7 +7589,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7207,7 +7605,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7222,7 +7621,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7237,7 +7637,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7252,7 +7653,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7265,11 +7667,10 @@
 "trail": 5.5,
 "car": 76.0
 },
-"ok": false,
-"why": [
-"찻길 76.0%"
-],
-"routeLab": true
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -7284,7 +7685,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7299,7 +7701,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7314,7 +7717,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7329,7 +7733,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7347,7 +7752,8 @@
 "되돌림·엉킴 불량",
 "길 밖 11.5%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7362,7 +7768,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7379,7 +7786,8 @@
 "why": [
 "길 밖 23.8%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7394,7 +7802,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7409,7 +7818,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7426,7 +7836,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7441,7 +7852,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7456,7 +7868,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7473,7 +7886,8 @@
 "why": [
 "길 밖 18.8%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7490,7 +7904,8 @@
 "why": [
 "길 밖 9.6%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7507,7 +7922,8 @@
 "why": [
 "길 밖 5.8%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7525,7 +7941,8 @@
 "길 밖 9.7%",
 "찻길 68.2%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7540,7 +7957,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7557,7 +7975,8 @@
 "why": [
 "길 밖 30.2%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7574,7 +7993,8 @@
 "why": [
 "길 밖 16.4%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7593,7 +8013,8 @@
 "길 밖 22.5%",
 "찻길 71.3%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7611,7 +8032,8 @@
 "길 밖 7.9%",
 "찻길 60.2%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7626,7 +8048,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7641,7 +8064,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7656,7 +8080,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7669,11 +8094,10 @@
 "trail": 33.4,
 "car": 63.1
 },
-"ok": false,
-"why": [
-"찻길 63.1%"
-],
-"routeLab": true
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
@@ -7688,7 +8112,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7706,7 +8131,8 @@
 "되돌림·엉킴 경계",
 "길 밖 5.4%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7724,7 +8150,8 @@
 "길 밖 8.7%",
 "찻길 43.9%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7741,7 +8168,8 @@
 "why": [
 "길 밖 12.0%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "길",
@@ -7759,7 +8187,8 @@
 "길 밖 8.3%",
 "찻길 65.5%"
 ],
-"routeLab": true
+"routeLab": true,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7774,7 +8203,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7789,7 +8219,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7804,7 +8235,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7819,7 +8251,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7834,7 +8267,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7851,7 +8285,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7868,7 +8303,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7883,7 +8319,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7900,7 +8337,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7915,7 +8353,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7930,7 +8369,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7945,7 +8385,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7960,7 +8401,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7975,7 +8417,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -7992,7 +8435,8 @@
 "why": [
 "길 밖 7.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8009,7 +8453,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8026,7 +8471,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8043,7 +8489,8 @@
 "why": [
 "공식 노선 아님(지도 자동 생성 등산로)"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8058,7 +8505,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8073,7 +8521,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8088,7 +8537,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8103,7 +8553,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8118,7 +8569,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8133,7 +8585,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8148,7 +8601,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8163,7 +8617,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8178,7 +8633,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8193,7 +8649,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8208,7 +8665,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8223,7 +8681,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8240,7 +8699,8 @@
 "why": [
 "길 밖 17.5%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8257,7 +8717,8 @@
 "why": [
 "길 밖 18.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8272,7 +8733,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8287,7 +8749,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8302,7 +8765,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8317,7 +8781,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8332,7 +8797,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8347,7 +8813,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8362,7 +8829,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8377,7 +8845,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8392,7 +8861,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8407,7 +8877,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8425,7 +8896,8 @@
 "되돌림·엉킴 경계",
 "길 밖 6.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8440,7 +8912,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8455,7 +8928,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8470,7 +8944,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8485,7 +8960,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8500,7 +8976,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8515,7 +8992,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8530,7 +9008,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8545,7 +9024,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8560,7 +9040,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8575,7 +9056,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8590,7 +9072,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8605,7 +9088,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8620,7 +9104,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8638,7 +9123,8 @@
 "되돌림·엉킴 경계",
 "길 밖 22.8%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8653,7 +9139,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8668,7 +9155,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8683,7 +9171,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8698,7 +9187,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8713,7 +9203,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8728,7 +9219,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8743,7 +9235,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8760,7 +9253,8 @@
 "why": [
 "길 밖 5.3%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8775,7 +9269,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8790,7 +9285,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8805,7 +9301,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8820,7 +9317,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8835,7 +9333,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8850,7 +9349,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8865,7 +9365,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8880,7 +9381,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8895,7 +9397,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8910,7 +9413,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8925,7 +9429,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8943,7 +9448,8 @@
 "되돌림·엉킴 경계",
 "길 밖 60.9%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8958,7 +9464,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8975,7 +9482,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -8990,7 +9498,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9005,7 +9514,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9022,7 +9532,8 @@
 "why": [
 "길 밖 7.1%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9037,7 +9548,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9052,7 +9564,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9070,7 +9583,8 @@
 "되돌림·엉킴 경계",
 "길 밖 6.7%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9085,7 +9599,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9100,7 +9615,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9115,7 +9631,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9130,7 +9647,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9145,7 +9663,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9160,7 +9679,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9177,7 +9697,8 @@
 "why": [
 "길 밖 8.0%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9192,7 +9713,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9207,7 +9729,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9222,7 +9745,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9237,7 +9761,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9254,7 +9779,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9271,7 +9797,8 @@
 "why": [
 "되돌림·엉킴 경계"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9286,7 +9813,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9301,7 +9829,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9318,7 +9847,8 @@
 "why": [
 "길 밖 18.4%"
 ],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9333,7 +9863,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9348,7 +9879,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9363,7 +9895,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9378,7 +9911,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9393,7 +9927,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9408,7 +9943,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9423,7 +9959,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9438,7 +9975,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9453,7 +9991,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9468,7 +10007,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9483,7 +10023,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9498,7 +10039,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9513,7 +10055,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9528,7 +10071,8 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 },
 {
 "kind": "산",
@@ -9543,6 +10087,7 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": false,
+"carHeavy": false
 }
 ]

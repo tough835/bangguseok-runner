@@ -47,9 +47,12 @@ for kind, lst, fk in (('길', d['roads'], 'official'), ('산', d['mtns'], 'geo')
                 # 11/30 보스 승인: 제주 환상 자전거길 구간(bk-jj-*)은 찻길 가장자리 공식 자전거길 → 찻길 기준 제외 (다른 기준은 그대로)
                 gov_lane = gov_lane or c['id'].startswith('bk-jj-')
                 if kind == '길' and p['car'] > 40 and c['id'] != 'tapjeong-road' and not gov_lane: why.append(f"찻길 {p['car']}%")
+        # 11/30 보스 승인 '열어': 두루누비 공식 노선(코리아둘레길 등)이 찻길 40% 기준 하나만 걸리면 '🚗 찻길 많음' 표시 달고 오픈
+        car_heavy = bool(why) and b == 'official' and '두루누비' in src and all(w.startswith('찻길') for w in why)
+        if car_heavy: why = []
         rows.append(dict(kind=kind, id=c['id'], name=c['name'], basis=bs, audit=a.get('grade'),
                          probe=None if not p or 'err' in p else {k: p[k] for k in ('off', 'trail', 'car')},
-                         ok=not why, why=why, routeLab=bool(c['lab'])))
+                         ok=not why, why=why, routeLab=bool(c['lab']), carHeavy=car_heavy if kind == '길' and b != 'gps' else False))
 
 json.dump(rows, open('data/course_verify.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 # 판정 대상 = 기존 ROUTE_LAB 등으로 이미 실험실인 코스는 제외(그대로 실험실)
@@ -74,8 +77,9 @@ if '--apply' in sys.argv:
     s = open('index.html', encoding='utf-8').read()
     roads = sorted(r['id'] for r in VER if not r['ok'] and r['kind'] == '길')
     mtns = sorted(r['id'] for r in VER if not r['ok'] and r['kind'] == '산')
-    new = 'const VERIFY_LAB = new Set(' + json.dumps(roads, ensure_ascii=False) + '); const VERIFY_LAB_MTN = new Set(' + json.dumps(mtns, ensure_ascii=False) + ');'
-    s2, n = re.subn(r'const VERIFY_LAB = new Set\(.*?\); const VERIFY_LAB_MTN = new Set\(.*?\);', lambda m: new, s, count=1)
+    car = sorted(r['id'] for r in VER if r['ok'] and r.get('carHeavy'))
+    new = 'const VERIFY_LAB = new Set(' + json.dumps(roads, ensure_ascii=False) + '); const VERIFY_LAB_MTN = new Set(' + json.dumps(mtns, ensure_ascii=False) + '); const CAR_HEAVY = new Set(' + json.dumps(car, ensure_ascii=False) + ');'
+    s2, n = re.subn(r'const VERIFY_LAB = new Set\(.*?\); const VERIFY_LAB_MTN = new Set\(.*?\);(?: const CAR_HEAVY = new Set\(.*?\);)?', lambda m: new, s, count=1)
     assert n == 1, 'VERIFY_LAB 줄을 못 찾음'
     open('index.html', 'w', encoding='utf-8').write(s2)
     print('index.html VERIFY_LAB 갱신', len(roads), len(mtns))

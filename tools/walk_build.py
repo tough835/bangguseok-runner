@@ -29,12 +29,12 @@ def hav(a, b):
     return 6371000 * math.hypot(x, y)
 
 
-def ok(idx):
+def ok(idx, official=False):
     a, o = A.get(idx, {}), O.get(idx, {})
     why = []
     if a.get('grade') != '통과': why.append('되돌림·엉킴 %s(되돌림%s 겹침%s 교차%s U턴%s)' % (a.get('grade'), a.get('rev'), a.get('same'), a.get('cross'), a.get('uturn')))
     if o.get('off', 99) > 5: why.append('그림 지도 길 밖 %s%%' % o.get('off'))
-    if o.get('car', 99) > 40: why.append('찻길 %s%%' % o.get('car'))
+    if o.get('car', 99) > 40 and not (official and not why): why.append('찻길 %s%%' % o.get('car'))   # 11/30 보스 '열어': 두루누비 공식 노선은 찻길만 걸리면 오픈('찻길 많음' 표시는 verify_courses CAR_HEAVY)
     return why
 
 
@@ -64,7 +64,7 @@ for c in W:
     sgg = tok[-1] if len(tok) > 1 else (tok[0] if tok and tok[0] not in SIDO else '')
     p = json.load(open('data/walk/%s.json' % c['idx']))['p']
     why = ok(c['idx'])
-    short = re.sub(r'^\[[^\]]+\]\s*', '', nm)
+    short = re.sub(r'^\[([^\]]+)\]\s*', r'\1 ', nm).replace(' / ', ' ')   # '[서울둘레길] 20코스' → '서울둘레길 20코스'
     rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm), 1 if why else 0, c['idx']])
     table.append(('실험실' if why else '오픈', nm, (SHORT[sd] + ' ' + sgg + ' · %.1fkm' % (c['len'] / 1000)) + (' · ' + ' / '.join(why) if why else '')))
 
@@ -75,8 +75,8 @@ for c in W:
     if not m: continue
     no = int(m.group(1)) + (int(m.group(2)) / 10 if m.group(2) else 0)
     p = json.load(open('data/walk/%s.json' % c['idx']))['p']
-    why = ok(c['idx'])
-    place = (c.get('sigun') or '').split()[-1] if c.get('sigun') else ''
+    why = ok(c['idx'], True)
+    place = (c.get('sigun') or '').split()[-1] if c.get('sigun') and not c['sigun'].startswith('서울') else ''   # 두루누비 지역 칸이 서울로 잘못 든 우회로 2개
     nm = re.sub(r'\s+', ' ', c['name']).strip()
     dmz.append([no, nm, place, c['len'], five(p), 1 if why else 0, c['idx']])
     table.append(('실험실' if why else '오픈', nm, place + ' · %.1fkm' % (c['len'] / 1000) + (' · ' + ' / '.join(why) if why else '')))
@@ -87,7 +87,7 @@ for c in W:
     if c.get('kt') == '남파랑길' and re.search(r'87\s*코스', c['name']):
         p = json.load(open('data/walk/%s.json' % c['idx']))['p']
         shutil.copy('data/walk/%s.json' % c['idx'], 'data/kt/seg/np-87.json')
-        why = ok(c['idx'])
+        why = ok(c['idx'], True)
         if not why: ktadd.append(['kt-np', 87, c['len'], (c.get('sigun') or '완도').split()[-1], five(p), [], 0])
         table.append(('실험실' if why else '오픈', c['name'], '앱에 없던 코리아둘레길 구간' + (' · ' + ' / '.join(why) if why else '')))
 

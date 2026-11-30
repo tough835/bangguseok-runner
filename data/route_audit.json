@@ -8434,7 +8434,7 @@
 "name": "DMZ 평화의 길 1코스",
 "kind": "걷기",
 "loop": false,
-"lab": true,
+"lab": false,
 "src": "두루누비(한국관광공사) GPX",
 "L": 15592,
 "grade": "통과"
@@ -8884,7 +8884,7 @@
 "name": "DMZ 평화의 길 31-1코스(우회로)",
 "kind": "걷기",
 "loop": false,
-"lab": true,
+"lab": false,
 "src": "두루누비(한국관광공사) GPX",
 "L": 10806,
 "grade": "통과"
