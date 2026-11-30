@@ -428,6 +428,7 @@
   .goalRow span{flex:none;white-space:nowrap;font-size:18px;font-weight:800;opacity:.8}
   .myname{width:100%;margin-top:10px;height:46px;border-radius:12px;border:0;padding:0 12px;font-size:16px;background:rgba(var(--ink),.12);color:var(--tx)}
   #myBox{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,210,122,.12)}
+  #myBox.top{margin:0 0 12px;border:2px solid var(--vt)!important}#myBox.top #myYes{flex:1;min-height:52px;font-size:17px}#myAgain{border:0;border-radius:14px;background:var(--vt);color:var(--onv);font-weight:900}#myBox.top #myPub{min-height:36px;font-size:13px;border:0;background:transparent;opacity:.8}
   #applyBox,#trackBox{margin-top:14px;padding:14px;border-radius:16px;background:rgba(127,207,138,.14);border:1.5px solid rgba(127,207,138,.5)}
   #applyBox select{width:100%;height:46px;border-radius:10px;font-size:16px;margin:10px 0}
   .rb button.ap{background:#2f7a45}
@@ -1451,6 +1452,7 @@
     <div class="muted" style="margin-top:4px;line-height:1.5"></div>
     <input id="myName" class="myname" maxlength="30">
     <div class="mbtn"><button id="myNo" data-t="apNo"></button><button id="myYes" class="go">⭐ 내 코스로 저장</button></div>
+    <button id="myAgain" data-t="my_again" class="go hidden" style="margin-top:10px;width:100%;min-height:52px;font-size:17px">↻ 이 길 다시 뛰기</button>   <!-- 11/30 보스: 같은 길 다시 뛰기 쉽게 (바깥에서 지도 따라) -->
     <button id="myGo" data-t="h_myGo" class="go hidden" style="margin-top:10px;width:100%">⭐ 이 코스로 가기</button>
     <button id="myPub" data-t="h_pubTitle" class="toggle hidden" style="margin-top:8px;width:100%">🌍 모두에게 공개 신청</button>
   </div>
@@ -1468,7 +1470,7 @@
 </div>
 
 <script>
-const BUILD = '202612010030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612010040';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2377,6 +2379,14 @@ Object.assign(TEXT.ja, {"g_add": "📂 GPXファイルでマイコース追加",
 Object.assign(TEXT.vi, {"g_add": "📂 Thêm cung đường từ tệp GPX", "g_help": "Sau buổi tập ngoài trời bạn có thể lưu tuyến đường thành cung đường của tôi · Tệp GPX xuất từ ứng dụng khác (Strava, Garmin…) cũng được (chỉ đọc trên điện thoại)", "g_title": "📂 Cung đường GPX", "g_sum": "{k} km · leo {g} m", "g_sumNoEle": "{k} km · không có dữ liệu độ cao", "g_walk": "🚶 Đi bộ·Chạy", "g_bike": "🚲 Xe đạp", "g_mtn": "⛰ Leo núi", "g_auto": "Loại được chọn tự động · chạm để đổi", "g_ok": "✅ Đạt kiểm tra tuyến · có thể đăng ký công khai", "g_mid": "🟡 Kiểm tra tuyến: có chút đi lại ({r}%) · công khai cần duyệt", "g_solo": "⚠ Đi lại nhiều (đi lại·trùng {r}%, rối {x} chỗ) · lưu làm cung đường riêng", "g_soloPub": "Đi lại nhiều nên đây là cung đường riêng (đi lại·trùng {r}%, rối {x} chỗ)", "g_save": "⭐ Lưu", "g_bad": "Không đọc được tệp GPX · hãy kiểm tra tệp .gpx có tuyến", "g_short": "Quá ngắn (từ 1 km)", "g_noUp": "Để lưu là leo núi, cần leo từ 100 m", "g_reading": "Đang đọc độ cao…", "g_saved": "⭐ Đã lưu “{n}”", "g_defName": "Đường của tôi {k} km ({md})", "h_pubAgree": "Tôi đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản sử dụng</a>, và đây là tuyến tôi đã tự đi"});
 Object.assign(TEXT.fr, {"g_add": "📂 Ajouter mon parcours depuis un GPX", "g_help": "Après une séance dehors, vous pouvez enregistrer le tracé comme parcours · Les GPX exportés d'autres applis (Strava, Garmin…) marchent aussi (lus uniquement sur le téléphone)", "g_title": "📂 Parcours GPX", "g_sum": "{k} km · montée {g} m", "g_sumNoEle": "{k} km · pas d'altitude", "g_walk": "🚶 Marche·Jogging", "g_bike": "🚲 Vélo", "g_mtn": "⛰ Montagne", "g_auto": "Type choisi automatiquement · touchez pour changer", "g_ok": "✅ Tracé vérifié · vous pouvez aussi le proposer", "g_mid": "🟡 Vérification : quelques allers-retours ({r} %) · publication après revue", "g_solo": "⚠ Beaucoup d'allers-retours (allers-retours·doublons {r} %, nœuds {x}) · enregistré en privé", "g_soloPub": "Beaucoup d'allers-retours, ce parcours reste privé (allers-retours·doublons {r} %, nœuds {x})", "g_save": "⭐ Enregistrer", "g_bad": "Impossible de lire le GPX · vérifiez que c'est un .gpx avec une trace", "g_short": "Trop court (1 km minimum)", "g_noUp": "Pour une montagne, il faut au moins 100 m de montée", "g_reading": "Lecture de l'altitude…", "g_saved": "⭐ « {n} » enregistré", "g_defName": "Mon tracé {k} km ({md})", "h_pubAgree": "J'accepte les <a href=\"terms.html\" target=\"_blank\">Conditions d'utilisation</a>, et c'est un parcours que j'ai réellement fait"});
 Object.assign(TEXT.es, {"g_add": "📂 Añadir mi ruta desde un GPX", "g_help": "Tras un entreno al aire libre puedes guardar el recorrido como tu ruta · También sirven GPX exportados de otras apps (Strava, Garmin…) (se leen solo en el móvil)", "g_title": "📂 Ruta GPX", "g_sum": "{k} km · subida {g} m", "g_sumNoEle": "{k} km · sin datos de altura", "g_walk": "🚶 Caminar·Trotar", "g_bike": "🚲 Bici", "g_mtn": "⛰ Montaña", "g_auto": "Tipo elegido automáticamente · toca para cambiar", "g_ok": "✅ Ruta revisada · también puedes proponerla", "g_mid": "🟡 Revisión: algún ida y vuelta ({r} %) · publicar requiere revisión", "g_solo": "⚠ Muchos ida y vuelta (ida y vuelta·repetido {r} %, enredos {x}) · se guarda como ruta privada", "g_soloPub": "Muchos ida y vuelta, así que es una ruta privada (ida y vuelta·repetido {r} %, enredos {x})", "g_save": "⭐ Guardar", "g_bad": "No se pudo leer el GPX · comprueba que es un .gpx con un track", "g_short": "Demasiado corta (1 km o más)", "g_noUp": "Para guardarla como montaña debe subir 100 m o más", "g_reading": "Leyendo altura…", "g_saved": "⭐ «{n}» guardada", "g_defName": "Mi ruta {k} km ({md})", "h_pubAgree": "Acepto los <a href=\"terms.html\" target=\"_blank\">Términos de uso</a>, y es un recorrido que hice yo"});
+/* 11/30 끝 화면 내 코스 저장 */
+Object.assign(TEXT.ko, {"my_again": "↻ 이 길 다시 뛰기", "my_onRoute": "⭐ 내 코스 「{n}」로 뛰었어요 · 내 코스에 저장돼 있어요", "my_sub": "다음에 바깥에서 이 길을 지도 따라 다시 뛸 수 있어요. 이름은 바꿔도 돼요."});
+Object.assign(TEXT.en, {"my_again": "↻ Run this route again", "my_onRoute": "⭐ You ran your course “{n}” · it's saved in My courses", "my_sub": "Next time, run this route again outdoors with the map. You can rename it."});
+Object.assign(TEXT.zh, {"my_again": "↻ 再跑这条路", "my_onRoute": "⭐ 你跑了我的路线「{n}」· 已保存在我的路线", "my_sub": "下次可在户外按地图再跑这条路。名字可以修改。"});
+Object.assign(TEXT.ja, {"my_again": "↻ この道をもう一度", "my_onRoute": "⭐ マイコース「{n}」を走りました · マイコースに保存済み", "my_sub": "次回、屋外で地図に沿ってこの道をもう一度走れます。名前は変更できます。"});
+Object.assign(TEXT.vi, {"my_again": "↻ Chạy lại tuyến này", "my_onRoute": "⭐ Bạn đã chạy tuyến “{n}” · đã lưu trong Tuyến của tôi", "my_sub": "Lần sau có thể chạy lại tuyến này ngoài trời theo bản đồ. Có thể đổi tên."});
+Object.assign(TEXT.fr, {"my_again": "↻ Refaire ce parcours", "my_onRoute": "⭐ Vous avez couru « {n} » · déjà dans Mes parcours", "my_sub": "La prochaine fois, refaites ce parcours dehors avec la carte. Vous pouvez le renommer."});
+Object.assign(TEXT.es, {"my_again": "↻ Repetir esta ruta", "my_onRoute": "⭐ Corriste tu ruta «{n}» · guardada en Mis rutas", "my_sub": "La próxima vez, repite esta ruta al aire libre con el mapa. Puedes cambiarle el nombre."});
 /* 11/30 공원 안 순환 */
 Object.assign(TEXT.ko, {"lp_laps": "한 바퀴 {k}km × {n}", "lp_inPark": "공원 안 {n}%"});
 Object.assign(TEXT.en, {"lp_laps": "{k} km lap × {n}", "lp_inPark": "In park {n}%"});
@@ -5008,7 +5018,7 @@ $('bStart').onclick = () => { S.goT = Date.now(); S.didFin = false; S.endRes = n
   $('bYt').classList.toggle('hidden', !!S.gps);   // 11/22: ▶ 유튜브 버튼은 시작하자마자 (지도 다시 그릴 때까지 안 보이던 것)
   $('bVid').classList.toggle('hidden', !!S.gps);   // 11/23 🎬 영상 버튼은 시작하자마자
   S.sessionId = Date.now(); S.lastT = Date.now(); S.lastSave = Date.now();
-  S.free = isFree() || !!S.thike; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
+  S.free = isFree() || !!S.thike; S.runRoute = S.free && DB.zone === 'out' && !S.thike && DB.free && DB.free.route && MINE.some(m => m.id === DB.free.route) ? DB.free.route : null; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
   S.goalAt = null; if (!isClimb() && !S.free) startGoal();
@@ -5037,7 +5047,7 @@ function fillEnd(){
   $('fixLabel').classList.remove('hidden'); $('fixIn').parentElement.classList.remove('hidden');
   $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps); $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
   $('myBox').querySelector('.muted').textContent = T.myBoxSub; $('myYes').textContent = T.h_mySave || '⭐ 내 코스로 저장';
-  ['myName'].forEach(id => $(id).classList.remove('hidden')); $('myBox').querySelector('.mbtn').classList.remove('hidden'); $('myBox').querySelector('.muted').classList.remove('hidden');
+  ['myName', 'myNo'].forEach(id => $(id).classList.remove('hidden')); $('myBox').querySelector('.mbtn').classList.remove('hidden'); $('myBox').querySelector('.muted').classList.remove('hidden');
   const a = ACTS[S.act]; fillTrack(); setTimeout(checkConquest, 600); setTimeout(() => { const el = $('endSummary'); if (el && el.innerHTML.indexOf('🔥') < 0) el.innerHTML += endKcal(); }, 0);
   $('applyBox').classList.toggle('hidden', !S.free || !!S.gps);   // 11/30 보스: 바깥 기록은 테마에 반영 안 함 (기록 → 원하면 내 코스) $('passedWrap').classList.toggle('hidden', !!S.free || !S.passed.length);   // 11/18 A16: 지나온 곳이 없으면 칸째 숨김
   if (S.free){
@@ -6033,7 +6043,7 @@ function lpPark(c){
       let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180; pts.forEach(p => { la0 = Math.min(la0, p[0]); la1 = Math.max(la1, p[0]); lo0 = Math.min(lo0, p[1]); lo1 = Math.max(lo1, p[1]); });
       const area = (la1 - la0) * mPerLat * (lo1 - lo0) * mPerLon(la0); if (area < 20000) return;   // 너무 작은 풀밭은 빼기
       const dIn = lpInPoly(c, segs) ? 0 : Math.min(...segs.map(([p1, p2]) => lpSegD(c, p1, p2)));
-      if (dIn <= 80) parks.push({ segs, pts, area, dIn, ctr: [(la0 + la1) / 2, (lo0 + lo1) / 2] });
+      if (dIn <= 80) parks.push({ name: (e.tags || {}).name || '', segs, pts, area, dIn, ctr: [(la0 + la1) / 2, (lo0 + lo1) / 2] });
     });
     parks.sort((x, y) => x.dIn - y.dIn || x.area - y.area);
     return parks[0] || null;
@@ -6145,6 +6155,13 @@ function lpDraw(cv, path){   // 위성 사진 위에 코스 선
 }
 function lpStyBtn(){ $('lpSty').textContent = mapSty() === 'map' ? '🗺 지도 → 🛰' : '🛰 위성 → 🗺'; }
 $('lpSty').onclick = () => { DB.mapSty = mapSty() === 'map' ? 'sat' : 'map'; DB.sat = true; saveDB(); lpStyBtn(); document.querySelectorAll('#lpList canvas').forEach((cv, i) => LP.cands[i] && lpDraw(cv, LP.cands[i].path)); };
+function placeName(pt){   // 11/30 자동 이름용 장소: 공원 이름 → 1.5km 안 공식 코스 짧은 이름 → 없음
+  if (LP.park && LP.park.name && pt && (lpInPoly(pt, LP.park.segs) || dM(pt, LP.park.ctr) < 1500)) return LP.park.name;
+  let best = null;
+  for (const c of Object.values(ALL_ROADS)){ if (c.cityId === 'mine' || c.long || !c.path || roadLab(c)) continue; const ps = c.path.filter(q => q && q.length > 1); if (!ps.length) continue;
+    const d = Math.min(...ps.map(q => dM(pt, q))); if (d < 1500 && (!best || d < best.d)) best = { d, n: tr(c.short || c.name) }; }
+  return best ? best.n.replace(/\s*(한 바퀴|둘레길|산책로)$/, '') : '';
+}
 function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, 끝난 뒤 원하면 테마에 반영 → 일반 목표 = 이 코스, 운동 화면에 길 표시 */
   const c = LP.cands[i]; if (!c) return;
   if (c.off){   // 11/30 공식 코스 → 바깥 '내 주변 코스' 고를 때와 같게 (현장 코스 · 바퀴 수는 시작 화면 거리 칸)
@@ -6158,9 +6175,9 @@ function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, �
     return;
   }
   const d = new Date(), conds = [...LP.cond].map(k => ({ green: '녹지', water: '물가', quiet: '보행로', flat: '평지', hill: '언덕', sig: '신호등 적게', amen: '화장실·물' })[k]).join('·');
-  const name = (c.len / 1000).toFixed(1) + 'km' + (conds ? ' ' + conds : '') + ' (' + (d.getMonth() + 1) + '/' + d.getDate() + ')';
+  const pl = placeName(LP.here), name = (pl ? pl + ' ' : '') + '순환 ' + (c.len / 1000).toFixed(1) + 'km' + (conds ? ' · ' + conds : '');   // 11/30 보스: '상림 순환 3.9km'처럼
   const id = 'my-' + Date.now().toString(36), L0 = Math.round(c.len);
-  const list = MINE.slice(); list.unshift({ id, name: '내 코스 ' + name, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: '추천일 ' + d.toLocaleDateString('ko-KR') });
+  const list = MINE.slice(); list.unshift({ id, name, loop: true, act: S.act, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: '추천일 ' + d.toLocaleDateString('ko-KR') });
   MINE = list.slice(0, 30);
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
   DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = true; DB.free.route = id; DB.free.km = Math.round(L0 * (c.laps || 1) / 100) / 10; saveDB();   // 11/30 여러 바퀴면 목표 = 한 바퀴 × 바퀴 수
@@ -7935,7 +7952,7 @@ async function endFinCard(){
   const el = document.createElement('div'); el.className = 'endFin';
   el.innerHTML = fillT('o_finDone', { c: esc(tr(b.c.short || b.c.name)) }) + '<br><small style="font-weight:700;opacity:.8">' + fillT('o_finCount', { n: Object.keys(DB.finStamps || {}).length }) + '</small>' +
     (DB.finSend == null ? '<div class="finAsk">' + T.o_finAsk + '<div class="mbtn"><button id="finNo">' + T.o_finNo + '</button><button id="finYes" class="go">' + T.o_finYes + '</button></div></div>' : '');
-  $('endSummary').after(el);
+  const mb = $('myBox'); if (mb.classList.contains('top') && !mb.classList.contains('hidden')) mb.after(el); else $('endSummary').before(el);   // 11/30 순서: 내 코스 → 완주 도장 → 분석 → 요약 → 길 그림
   const day = localYmd();
   if (DB.finSend === true) finSendOne(b.c.id, day);
   if (DB.finSend == null){   // 처음 완주 때 한 번만 묻기 (기본 꺼짐 · 설정에서 바꿀 수 있음)
@@ -8026,14 +8043,36 @@ function endTrkCard(){   // 끝 화면 맨 위: 오늘 다닌 길 그림 + 지�
   $('endSummary').after(el);
 }
 function fillMine(){
+  /* 11/30 보스 '끝나고 내 코스 저장이 안 보여 기록에 가서 찾았다': 바깥 GPS 운동이면 끝 화면 맨 위 큰 칸 하나
+     · 추천 순환 코스(이미 내 코스)로 뛰었으면 '저장돼 있어요' + 실제 뛴 길로 다듬기 + ↻ 다시 뛰기
+     · 그냥 뛰었으면 이름 자동('상림 순환 3.9km') + 큰 '⭐ 내 코스로 저장' 하나 → 저장됨 + ↻ 다시 뛰기 · 공개 신청은 작은 글씨 */
   const t = GPS.track || [], d = trackLen(t), show = S.gps && S.free && !isClimb() && t.length > 10 && d >= MINE_MIN_M;
-  $('myGo').classList.add('hidden'); $('myPub').classList.add('hidden'); if (show) $('applyBox').classList.add('hidden');   // 11/19 검수 #4: 질문은 한 번에 하나 (내 코스 먼저, 답하면 반영 질문)
-  $('myBox').classList.toggle('hidden', !show); if (!show) return;
+  ['myGo', 'myPub', 'myAgain'].forEach(k => $(k).classList.add('hidden')); if (show) $('applyBox').classList.add('hidden');   // 11/19 검수 #4: 질문은 한 번에 하나
+  const box = $('myBox'); box.classList.toggle('top', !!show); if (show) $('endRes').after(box);
+  box.classList.toggle('hidden', !show); if (!show) return;
   trkKeep(S.sessionId, t, GPS.tt, GPS.t0, S.act);
-  const dt = new Date(); $('myTitle').textContent = T.myTitle.replace('{a}', (S.sessionM / 1000).toFixed(2));   // 거리 숫자는 끝 화면과 같은 것 하나
-  $('myName').value = '내 길 ' + (d / 1000).toFixed(1) + 'km (' + (dt.getMonth() + 1) + '/' + dt.getDate() + ')';
+  $('myNo').classList.add('hidden');
+  const fr = S.runRoute ? MINE.find(m => m.id === S.runRoute) : null;
+  if (fr){   // 순환 코스로 뛴 경우: 이미 내 코스 → 실제 뛴 길이 80% 넘으면 그 길로 다듬음
+    if (d >= (fr.lengthM || 0) * 0.8 && d <= (fr.lengthM || d) * 1.6 && !fr.real){ const ix = thinIdx(t.length, 800), tt = GPS.tt || [];
+      fr.path = ix.map(i => t[i]); fr.ts = tt.length === t.length ? ix.map(i => tt[i]) : undefined; fr.lengthM = Math.round(d); fr.real = true; fr.name = fr.name.replace(/\d+(\.\d)?km/, (d / 1000).toFixed(1) + 'km');
+      try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); window.MINE_NEW = true; } catch(e){} }
+    $('myTitle').textContent = fillT('my_onRoute', { n: fr.name }); myDoneUI(); myAfter(fr.id); return;
+  }
+  $('myTitle').textContent = T.myTitle.replace('{a}', (S.sessionM / 1000).toFixed(2));   // 거리 숫자는 끝 화면과 같은 것 하나
+  const pl = placeName(t[0]), loop = dM(t[0], t[t.length - 1]) < 150;
+  $('myName').value = (pl ? pl + ' ' : '') + (loop ? '순환 ' : '') + (d / 1000).toFixed(1) + 'km';
+  box.querySelector('.muted').textContent = T.my_sub;
   $('myYes').disabled = false; $('myNo').disabled = false;
 }
+function myAfter(id){   // 저장 뒤: ↻ 이 길 다시 뛰기(큰 버튼) · 공개 신청(작은 글씨)
+  $('myAgain').dataset.id = id; $('myAgain').classList.remove('hidden'); $('myPub').dataset.id = id; $('myPub').classList.remove('hidden'); $('myGo').classList.add('hidden');
+}
+$('myAgain').onclick = () => {   // 바깥 '그냥 시작'에 이 길을 깔아 둠 → 지도 따라 같은 길
+  const id = $('myAgain').dataset.id, m = MINE.find(x => x.id === id); if (!m) return;
+  DB.zone = 'out'; DB.outSite = false; DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = true; DB.free.route = id; DB.free.km = Math.round((m.lengthM || 0) / 100) / 10; saveDB();
+  try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload();
+};
 function mineFromTrack(t, tt, t0, act, name, recId, when){   // 11/30: 끝 화면·내 기록 둘 다 여기로 (같은 운동 = 같은 내 코스 하나)
   if (!t || t.length < 2) return null;
   const d = Math.round(trackLen(t)), id = 'my-' + Date.now().toString(36), loop = dM(t[0], t[t.length - 1]) < 150;
@@ -8049,7 +8088,7 @@ $('myYes').onclick = () => {
   if (S.hikeP) return saveMyMtn();
   const res = mineFromTrack(GPS.track || [], GPS.tt, GPS.t0, S.act, $('myName').value, S.sessionId); if (!res) return;
   const id = res.id, name = res.name;
-  $('myTitle').textContent = T.myDone.replace('{n}', name); myDoneUI(); $('myGo').dataset.id = id; $('myGo').classList.remove('hidden'); $('myPub').dataset.id = id; $('myPub').classList.remove('hidden');   // 11/19 검수 #5: 저장 직후 '이 코스로 가기'
+  $('myTitle').textContent = T.myDone.replace('{n}', name); myDoneUI(); myAfter(id);   // 11/30: 저장 직후 '↻ 이 길 다시 뛰기' (바깥에서 같은 길)
 };
 $('myNo').onclick = () => { $('myTitle').textContent = T.apLater; myDoneUI(); if (S.free && !S.gps && S.sessionM >= 1) $('applyBox').classList.remove('hidden'); };
 function myDoneUI(){ $('myName').classList.add('hidden'); $('myBox').querySelector('.mbtn').classList.add('hidden'); $('myBox').querySelector('.muted').classList.add('hidden'); }   // 답한 뒤엔 결과 한 줄만
