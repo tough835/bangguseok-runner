@@ -97,12 +97,12 @@
    "fin": "https://map.forest.go.kr/forest/?systype=mount&mntnCode=301103004"
   },
   {
-   "c": "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301105804",
+   "c": "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301105904",
    "ct": "text/html; charset=UTF-8",
    "disp": null,
    "len": null,
    "head": "0d0a0d0a",
-   "fin": "https://map.forest.go.kr/forest/?systype=mount&mntnCode=301105804"
+   "fin": "https://map.forest.go.kr/forest/?systype=mount&mntnCode=301105904"
   },
   {
    "c": "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301103104",
@@ -140,7 +140,7 @@
  "cand_err": [
   "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do Remote end closed connection without response",
   "https://www.forest.go.kr/mount/mountain.zip Remote end closed connection without response",
-  "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301105904 Remote end closed connection without response"
+  "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301105804 Remote end closed connection without response"
  ],
  "dl": {
   "size": 265601808
