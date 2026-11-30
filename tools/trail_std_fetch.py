@@ -1,147 +1,125 @@
-"""11/30 보스 승인: 산림청 전국등산로표준데이터(data.go.kr 15029184 = 파일 3034022, 산림청 PBD0000041)
-→ 함양 근처 등산로 구간만 뽑아 data/trail_std/hamyang.json (GitHub Actions에서 실행, 작업 서버는 접속이 막힘)
-1) 공공데이터포털·산림청 화면에서 내려받기 주소를 찾음 → 2) zip(SHP) 받기 → 3) 좌표계 확인·경위도로 바꿈
-4) 함양 상자 안 구간만 남김(속성 전부 + 좌표). 기록은 data/trail_std/probe.json"""
+"""11/30 보스 승인: 산림청 등산로(전국등산로표준데이터 15029184 = 산림청 PBD0000041 · 산림공간정보 등산로 API 15158970)
+→ 함양 산 등산로 구간을 받아 data/trail_std/ 에 남김. GitHub Actions에서 실행(작업 서버는 공공 사이트 접속이 막힘).
+ · 산림청 화면 '등산로정보'에서 산 이름으로 산코드를 찾음 → 산별 zip(SHP: PMNTN_산명_산코드.shp = 등산로 선)을 받음
+ · 좌표계: 산림청 안내 'GRS80 TM 중부(20,60)' = EPSG:5186 (prj 있으면 prj 우선) → 경위도
+ · 산림공간정보 등산로 API(getforestspatialdataservice): 키(TOUR_KEY)가 있으면 산 이름으로 불러 파일 주소 확인
+남김: data/trail_std/<산코드>.json {mntn, code, segs:[{a:속성, p:[[lat,lon]..]}], spots:[...]} · probe.json(기록)"""
 import io, json, os, re, sys, zipfile, urllib.request, urllib.parse, html as H
 
-OUT = 'data/trail_std'
-BOX = (35.30, 127.40, 35.85, 128.00)   # 함양 + 주변 (남, 서, 북, 동)
-UA = {'User-Agent': 'Mozilla/5.0 (bangguseok-runner trail-std)'}
-os.makedirs(OUT, exist_ok=True)
-log = {'tried': [], 'pages': {}, 'zips': [], 'shp': [], 'api': {}}
+OUT = 'data/trail_std'; os.makedirs(OUT, exist_ok=True)
+NAMES = ['감투산', '삼봉산', '대봉산', '백운산', '계관봉', '기백산', '황석산', '월봉산', '거망산', '영취산', '도숭산', '금원산', '와불산', '삼정산']
+BOX = (35.35, 127.45, 35.80, 127.95)   # 함양 상자 (같은 이름 다른 산 거르기)
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+BASE = 'https://www.forest.go.kr'
+log = {'search': {}, 'js': [], 'tried': [], 'api': {}, 'shp': []}
 
-def get(u, timeout=120):
-    req = urllib.request.Request(u, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+def get(u, timeout=90, ref=None):
+    h = dict(UA)
+    if ref: h['Referer'] = ref
+    with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=timeout) as r:
         return r.read(), r.headers.get('Content-Type', ''), r.geturl()
-
-PAGES = [
-    'https://www.data.go.kr/data/15029184/standard.do',
-    'https://www.data.go.kr/data/3034022/fileData.do',
-    'https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02',
-    'https://forest.go.kr/kfsweb/opda/dataMng/pblicDataPrusContView.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02',
-    'https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01',
-]
-# 산림공간정보 등산로 API(15158970)·백두대간 등산로(15158969) — 화면에서 기능 이름·항목을 찾고, 키(TOUR_KEY)가 있으면 한 번 불러 봄
-KEY = urllib.parse.quote(os.environ.get('TOUR_KEY', '').strip(), safe='')
-for did in ('15158970', '15158969'):
-    try:
-        raw, ct, fin = get('https://www.data.go.kr/data/%s/openapi.do' % did, 60); t = raw.decode('utf-8', 'ignore')
-        ops = sorted(set(re.findall(r'apis\.data\.go\.kr/1400000/[A-Za-z]+/[A-Za-z0-9_]+', t)))
-        sw = re.findall(r'(?s)swaggerJson\s*=\s*`(.*?)`', t) or re.findall(r"(?s)swaggerJson\s*=\s*'(.*?)';", t)
-        log['api'][did] = {'title': (re.findall(r'<title>([^<]*)', t) or [''])[0].strip(), 'ops': ops, 'swagger': (sw[0][:20000] if sw else ''),
-                           'snips': [t[max(0, m.start() - 200):m.end() + 400] for m in re.finditer(r'(?i)요청변수|출력결과|항목명|operation|상세기능', t)][:15]}
-        if KEY:
-            for op in ops[:6]:
-                try:
-                    r2, c2, _ = get('https://' + op + '?serviceKey=' + KEY + '&pageNo=1&numOfRows=3&mntnNm=%EB%8C%80%EB%B4%89%EC%82%B0', 30)
-                    log['api'][did].setdefault('call', {})[op] = r2[:3000].decode('utf-8', 'ignore')
-                except Exception as ex: log['api'][did].setdefault('call', {})[op] = 'ERR ' + str(ex)[:150]
-    except Exception as ex:
-        log['api'][did] = {'err': str(ex)[:200]}
-
-def links(base, txt):
-    out = []
-    for m in re.finditer(r'''(?:href|src|action)\s*=\s*["']([^"'#]+)["']''', txt, re.I):
-        out.append(urllib.parse.urljoin(base, H.unescape(m.group(1))))
-    for m in re.finditer(r"(FILE_\d{10,})", txt):
-        fid = m.group(1)
-        for sn in ('1', '0', '2'):
-            out.append('https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=%s&fileDetailSn=%s' % (fid, sn))
-    # onclick / script 안 다운로드 함수 인자 기록용
-    snip = [txt[max(0, m.start() - 150):m.end() + 250] for m in re.finditer(r'(?i)down|\.zip|\.shp|atchFile|fileSn|fileId', txt)][:40]
-    return out, snip
-
-cands = []
-for p in PAGES:
-    try:
-        raw, ct, fin = get(p, 60); txt = raw.decode('utf-8', 'ignore')
-        ls, snip = links(fin, txt)
-        good = [u for u in ls if re.search(r'(?i)down|\.zip|\.shp|file', u) and not re.search(r'(?i)\.(css|js|png|jpg|gif|ico|svg|woff)(\?|$)', u)]
-        log['pages'][p] = {'status': 'ok', 'final': fin, 'len': len(raw), 'title': (re.findall(r'<title>([^<]*)', txt) or [''])[0].strip(), 'links': good[:60], 'snips': snip}
-        cands += good
-    except Exception as ex:
-        log['pages'][p] = {'status': 'fail', 'err': str(ex)[:200]}
-
-def zips_from(raw, name):
-    """zip 안 zip까지 풀어서 (이름, ZipFile) 목록"""
-    out = []
-    try: z = zipfile.ZipFile(io.BytesIO(raw))
-    except Exception: return out
-    out.append((name, z))
-    for n in z.namelist():
-        if n.lower().endswith('.zip'): out += zips_from(z.read(n), name + '/' + n)
-    return out
-
-found = []
-for u in dict.fromkeys(cands):
-    if len(log['tried']) > 80: break
-    try:
-        raw, ct, fin = get(u)
-        rec = {'url': u, 'ct': ct, 'len': len(raw), 'head': raw[:8].hex()}
-        log['tried'].append(rec)
-        if raw[:2] == b'PK':
-            zs = zips_from(raw, u)
-            for nm, z in zs:
-                names = z.namelist(); log['zips'].append({'from': nm, 'n': len(names), 'names': names[:50]})
-                if any(n.lower().endswith('.shp') for n in names): found.append((nm, z))
-            if found: break
-    except Exception as ex:
-        log['tried'].append({'url': u, 'err': str(ex)[:160]})
 
 def save():
     json.dump(log, open(OUT + '/probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-if not found:
-    print('SHP 못 찾음'); save(); sys.exit(0)
+# 1) cm.fn_popup 정의 찾기 (실제 내려받기 주소 규칙)
+LIST = BASE + '/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02'
+try:
+    raw, _, _ = get(LIST); page = raw.decode('utf-8', 'ignore')
+    for js in dict.fromkeys(re.findall(r'<script[^>]+src="([^"]+)"', page)):
+        u = urllib.parse.urljoin(LIST, js)
+        try:
+            t = get(u, 30)[0].decode('utf-8', 'ignore')
+            for m in re.finditer(r'fn_popup\s*[:=]\s*function|function\s+fn_popup|fn_down\w*\s*[:=]\s*function|fileDown', t):
+                log['js'].append({'src': u, 'code': t[max(0, m.start() - 100):m.start() + 2500]})
+        except Exception as ex: log['js'].append({'src': u, 'err': str(ex)[:100]})
+    log['popup_html'] = [page[max(0, m.start() - 300):m.end() + 1500] for m in re.finditer(r'id="popup|class="popup|name="popFrm|fn_popupSubmit|purpose', page)][:6]
+except Exception as ex:
+    log['list_err'] = str(ex)[:200]
+
+# 2) 산 이름으로 검색 → (이름, 코드)
+codes = {}
+for nm in NAMES:
+    for cnd in ('', '0', '1'):
+        u = LIST + '&searchWrd=' + urllib.parse.quote(nm) + ('&searchCnd=' + cnd if cnd else '')
+        try:
+            t = get(u)[0].decode('utf-8', 'ignore')
+            rows = re.findall(r"/mount/(\d{6,12})\.zip','3','',''\);\"><img[^>]*alt=\"([^\"]*?) SHP\"", t)
+            if rows:
+                log['search'][nm] = rows; [codes.setdefault(c, a) for c, a in rows if nm in a]; break
+            log['search'][nm] = 'none(cnd=%s)' % cnd
+        except Exception as ex: log['search'][nm] = 'ERR ' + str(ex)[:100]
+log['codes'] = codes
+print('codes', codes, flush=True)
+
+# 3) 산림공간정보 등산로 API (키 있을 때)
+KEY = urllib.parse.quote(os.environ.get('TOUR_KEY', '').strip(), safe='')
+api_files = {}
+if KEY:
+    for nm in ['대봉산', '감투산', '삼봉산', '백운산', '지리산']:
+        try:
+            t = get('https://apis.data.go.kr/1400000/trailInfoService/getforestspatialdataservice?serviceKey=' + KEY + '&pageNo=1&numOfRows=20&mntnNm=' + urllib.parse.quote(nm), 40)[0].decode('utf-8', 'ignore')
+            log['api'][nm] = t[:4000]
+            for f in re.findall(r'<mntnfile>([^<]+)</mntnfile>', t): api_files.setdefault(nm, []).append(H.unescape(f))
+        except Exception as ex: log['api'][nm] = 'ERR ' + str(ex)[:150]
+else:
+    log['api'] = 'no key'
+
+# 4) 산별 zip 받기 (주소 규칙 여러 개 시도)
+def try_zip(code):
+    pats = [BASE + '/mount/%s.zip', 'http://www.forest.go.kr/mount/%s.zip', BASE + '/kfsweb/mount/%s.zip',
+            'https://map.forest.go.kr/mount/%s.zip', 'http://forest.go.kr/mount/%s.zip', 'https://www.forest.go.kr/images/mount/%s.zip']
+    for p in pats:
+        u = p % code
+        try:
+            raw, ct, fin = get(u, 60, ref=LIST)
+            log['tried'].append({'url': u, 'ct': ct, 'len': len(raw), 'head': raw[:4].hex()})
+            if raw[:2] == b'PK': return raw, u
+        except Exception as ex: log['tried'].append({'url': u, 'err': str(ex)[:120]})
+    return None, None
 
 import shapefile
 from pyproj import CRS, Transformer
+T5186 = Transformer.from_crs(5186, 4326, always_xy=True)
 
-CANDS = [5186, 5185, 5187, 5174, 2097, 5179, 5181, 4326]
-segs = []
-for nm, z in found:
-    shps = [n for n in z.namelist() if n.lower().endswith('.shp')]
-    for sp in shps:
+def read_zip(raw, code, name):
+    z = zipfile.ZipFile(io.BytesIO(raw)); names = z.namelist()
+    out = {'mntn': name, 'code': code, 'files': names, 'segs': [], 'spots': []}
+    for sp in [n for n in names if n.lower().endswith('.shp')]:
         stem = sp[:-4]
-        def rd(ext):
-            for n in z.namelist():
-                if n.lower() == (stem + ext).lower(): return z.read(n)
-            return None
-        prj = rd('.prj'); cpg = rd('.cpg'); dbf = rd('.dbf'); shx = rd('.shx')
-        enc = (cpg.decode('ascii', 'ignore').strip() if cpg else '') or 'cp949'
-        if enc.upper() in ('UTF8', 'UTF-8'): enc = 'utf-8'
-        try:
-            r = shapefile.Reader(shp=io.BytesIO(z.read(sp)), dbf=io.BytesIO(dbf) if dbf else None, shx=io.BytesIO(shx) if shx else None, encoding=enc, encodingErrors='replace')
-        except Exception as ex:
-            log['shp'].append({'file': sp, 'err': str(ex)[:200]}); continue
-        fields = [f[0] for f in r.fields[1:]]
-        bb = r.bbox
-        info = {'file': sp, 'type': r.shapeTypeName, 'n': len(r), 'fields': fields, 'bbox': bb, 'enc': enc, 'prj': (prj or b'')[:400].decode('utf-8', 'ignore')}
-        # 좌표계: prj → 없으면 후보 중 한국 안에 들어가는 것
-        tr = None
+        rd = lambda ext: next((z.read(n) for n in names if n.lower() == (stem + ext).lower()), None)
+        prj, dbf, shx = rd('.prj'), rd('.dbf'), rd('.shx')
+        r = None
+        for enc in ('cp949', 'utf-8'):
+            try:
+                r = shapefile.Reader(shp=io.BytesIO(z.read(sp)), dbf=io.BytesIO(dbf) if dbf else None, shx=io.BytesIO(shx) if shx else None, encoding=enc)
+                [rec for rec in r.records()][:1]; break
+            except Exception: r = None
+        if r is None: log['shp'].append({'file': sp, 'err': 'read'}); continue
+        tr, crs = T5186, 'EPSG:5186(산림청 안내)'
         if prj:
-            try: tr = Transformer.from_crs(CRS.from_wkt(prj.decode('utf-8', 'ignore')), 4326, always_xy=True); info['crs'] = 'prj'
-            except Exception as ex: info['prj_err'] = str(ex)[:120]
-        if tr is None:
-            cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
-            for c in CANDS:
-                t = Transformer.from_crs(c, 4326, always_xy=True); lo, la = t.transform(cx, cy)
-                if 124 < lo < 132 and 33 < la < 39: tr = t; info['crs'] = 'EPSG:%d(추정)' % c; break
-        if tr is None: info['err'] = '좌표계 모름'; log['shp'].append(info); continue
-        keep = 0
-        for sr in r.iterShapeRecords():
-            pts = sr.shape.points
-            if not pts: continue
-            ll = [tr.transform(x, y) for x, y in pts]
-            if not any(BOX[0] <= la <= BOX[2] and BOX[1] <= lo <= BOX[3] for lo, la in ll[::max(1, len(ll) // 5)] + [ll[-1]]): continue
-            parts = list(sr.shape.parts) + [len(ll)]
-            att = {k: (v if isinstance(v, (int, float, str)) or v is None else str(v)) for k, v in zip(fields, sr.record)}
+            try: tr = Transformer.from_crs(CRS.from_wkt(prj.decode('utf-8', 'ignore')), 4326, always_xy=True); crs = 'prj'
+            except Exception: pass
+        fields = [f[0] for f in r.fields[1:]]
+        log['shp'].append({'file': sp, 'type': r.shapeTypeName, 'n': len(r), 'fields': fields, 'bbox': r.bbox, 'crs': crs, 'prj': (prj or b'')[:300].decode('utf-8', 'ignore')})
+        kind = 'spots' if r.shapeType in (1, 11, 21, 8) else 'segs'
+        for s in r.iterShapeRecords():
+            att = {k: (v if isinstance(v, (int, float, str)) or v is None else str(v)) for k, v in zip(fields, s.record)}
+            pts = [tr.transform(x, y) for x, y in s.shape.points]
+            parts = list(s.shape.parts) + [len(pts)]
             for i in range(len(parts) - 1):
-                segs.append({'f': sp.split('/')[-1], 'a': att, 'p': [[round(la, 6), round(lo, 6)] for lo, la in ll[parts[i]:parts[i + 1]]]})
-            keep += 1
-        info['keep'] = keep; log['shp'].append(info)
-        print(sp, info.get('crs'), len(r), 'keep', keep, flush=True)
+                out[kind].append({'f': sp.split('/')[-1], 'a': att, 'p': [[round(la, 6), round(lo, 6)] for lo, la in pts[parts[i]:parts[i + 1]]]})
+    return out
 
-json.dump({'src': '산림청 전국등산로표준데이터(data.go.kr 15029184, PBD0000041)', 'box': BOX, 'segs': segs}, open(OUT + '/hamyang.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-save(); print('segs', len(segs))
+for code, name in codes.items():
+    raw, u = try_zip(code)
+    if not raw: continue
+    try:
+        o = read_zip(raw, code, name); o['url'] = u
+        ins = [p for s in o['segs'] for p in s['p'] if BOX[0] <= p[0] <= BOX[2] and BOX[1] <= p[1] <= BOX[3]]
+        o['inHamyang'] = len(ins)
+        json.dump(o, open('%s/%s.json' % (OUT, code), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(name, code, 'segs', len(o['segs']), 'spots', len(o['spots']), 'in box pts', len(ins), flush=True)
+    except Exception as ex:
+        log['tried'].append({'code': code, 'read_err': str(ex)[:200]})
+save()
