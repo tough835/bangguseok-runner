@@ -1078,6 +1078,11 @@
   </div>
   <div id="browsePane" class="hidden">
     <div class="zchips" id="topicChips"></div>
+    <div id="gpxRow" class="hidden" style="margin:10px 0 4px">   <!-- 11/30 GPX로 내 코스 추가 -->
+      <button class="toggle" id="bGpx" data-t="g_add" style="width:100%;margin:0">📂 GPX 파일로 내 코스 추가</button>
+      <div class="muted" data-t="g_help" style="font-size:12.5px;margin-top:6px;line-height:1.5;word-break:keep-all"></div>
+      <input type="file" id="gpxIn" style="display:none">
+    </div>
     <div class="zchips hidden" id="bZones"></div>
     <input id="bFind" class="find hidden" type="search" placeholder="🔍 산 이름으로 찾기" data-tp="h_findMtn" autocomplete="off">
     <div class="muted" id="nearNote" style="margin:10px 0;line-height:1.5" onclick="if(HERE_ERR==='perm'){try{if(BG)BG.openSettings();else document.getElementById('permBox').classList.remove('hidden')}catch(e){}}"></div><style>#nearNote:empty{display:none}</style>
@@ -1327,6 +1332,16 @@
     <div class="mbtn"><button id="pubNo" data-t="close">닫기</button><button id="pubYes" data-t="h_apply" class="go">신청</button></div>
   </div>
 </div>
+<div id="gpxBox" class="modal hidden">   <!-- 11/30 GPX 내 코스: 이름·종류(자동, 바꿀 수 있음)·길 점검 -->
+  <div class="sb">
+    <div class="st" data-t="g_title">📂 GPX 내 코스</div>
+    <div class="muted" id="gpxSub" style="margin-top:4px"></div>
+    <div class="form"><label data-t="h_pubName">코스 이름</label><input id="gpxName" maxlength="30"></div>
+    <div class="seg" id="gpxKind" style="margin-top:12px"><button data-k="walk" data-t="g_walk">🚶 걷기·조깅</button><button data-k="bike" data-t="g_bike">🚲 자전거</button><button data-k="mtn" data-t="g_mtn">⛰ 산</button></div>
+    <div class="muted" id="gpxChk" style="margin-top:10px;line-height:1.6;white-space:pre-line;word-break:keep-all"></div>
+    <div class="mbtn"><button id="gpxNo" data-t="close">닫기</button><button id="gpxYes" class="go" data-t="g_save">⭐ 저장</button></div>
+  </div>
+</div>
 <div id="hcFixBox" class="modal hidden">   <!-- 11/24 삼성 헬스 → 헬스 커넥트 보내기 켜기 안내 -->
   <div class="sb">
     <div class="st" style="text-align:center" data-t="h_hcFixTitle">👟 한 가지만 더</div>
@@ -1424,7 +1439,7 @@
 </div>
 
 <script>
-const BUILD = '202611301140';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2034,8 +2049,8 @@ if (MINE.length){
   const cs = {}, mt = MINE.filter(m => m.type === 'mtn');
   if (mt.length) cs['mine-mtn'] = { id: 'mine-mtn', name: { ko: '⛰ 내 산' }, mode: 'climb', kind: 'mountain', note: '직접 오른 길 (높이 = 지형 자료)',
     segments: mt.map(m => ({ id: m.id, geo: 'mine', geoP: m.p, name: { ko: m.name }, summit: m.summit, base: m.base, baseName: { ko: '출발' }, trail: { ko: '출발 → 가장 높은 곳 (' + (m.lengthM / 1000).toFixed(1) + 'km)' }, photo: null })) };
-  MINE.filter(m => m.type !== 'mtn').forEach(m => { const L = m.lengthM; cs[m.id] = { id: m.id, name: { ko: m.name }, short: { ko: m.name }, kind: '내 코스', mode: 'distance', lengthM: L, loop: m.loop !== false, pathReal: true,
-    elev: [[0, 0], [L, 0]], note: m.note || '', source: '내 주변 순환 코스 추천', segments: [ { from: 0, to: L, scene: m.scene || 'road' } ],
+  MINE.filter(m => m.type !== 'mtn').forEach(m => { const L = m.lengthM; cs[m.id] = { id: m.id, name: { ko: m.name }, short: { ko: m.name }, kind: '내 코스', act: m.act, mode: 'distance', lengthM: L, loop: m.loop !== false, pathReal: true,
+    elev: m.elev || [[0, 0], [L, 0]], note: m.note || '', source: m.src === 'gpx' ? 'GPX 파일' : '내 주변 순환 코스 추천', segments: [ { from: 0, to: L, scene: m.scene || 'road' } ],
     landmarks: [ { id: m.id + '-s', name: { ko: '출발' }, at: 10, side: 1, art: 'gate', photo: null, desc: { ko: '' } },
                  { id: m.id + '-h', name: { ko: '반환점' }, at: Math.round(L / 2), side: -1, art: 'sign', photo: null, desc: { ko: '절반 왔어요' }, hub: true },
                  { id: m.id + '-e', name: { ko: '도착' }, at: L - 20, side: 1, art: 'gate', photo: null, desc: { ko: '' }, hub: true } ],
@@ -2251,6 +2266,14 @@ Object.assign(TEXT.ja, {"mr_day": "日", "mr_hrNote": "時間帯の歩数はア�
 Object.assign(TEXT.vi, {"mr_day": "Ngày", "mr_hrNote": "Số bước theo giờ được tính khi ứng dụng đang mở nên có thể dồn vào một giờ"});
 Object.assign(TEXT.fr, {"mr_day": "Jour", "mr_hrNote": "Les pas par heure sont comptés quand l’appli est ouverte, certaines heures peuvent sembler groupées"});
 Object.assign(TEXT.es, {"mr_day": "Día", "mr_hrNote": "Los pasos por hora se cuentan con la app abierta, por eso algunas horas pueden verse agrupadas"});
+/* 11/30 GPX로 내 코스 추가 · 길 점검 · 공개 신청 '직접 다닌 기록' 동의 (다국어 표) */
+Object.assign(TEXT.ko, {"g_add": "📂 GPX 파일로 내 코스 추가", "g_help": "바깥 운동을 마치면 그 길을 내 코스로 저장할 수 있어요 · 트랭글·램블러·가민·스트라바 등에서 내보낸 GPX 파일도 돼요 (폰 안에서만 읽어요)", "g_title": "📂 GPX 내 코스", "g_sum": "{k}km · 오른 높이 {g}m", "g_sumNoEle": "{k}km · 높이 자료 없음", "g_walk": "🚶 걷기·조깅", "g_bike": "🚲 자전거", "g_mtn": "⛰ 산", "g_auto": "종류는 자동으로 골랐어요 · 눌러서 바꿀 수 있어요", "g_ok": "✅ 길 점검 통과 · 공개 신청도 할 수 있어요", "g_mid": "🟡 길 점검: 되짚은 곳이 조금 있어요 ({r}%) · 공개 신청은 확인 후 올라가요", "g_solo": "⚠ 같은 길을 되짚은 곳이 많아요 (되돌림·겹침 {r}%, 엉킴 {x}곳) · 나만 쓰는 코스로 저장돼요", "g_soloPub": "같은 길을 되짚은 곳이 많아 나만 쓰는 코스예요 (되돌림·겹침 {r}%, 엉킴 {x}곳)", "g_save": "⭐ 저장", "g_bad": "GPX 파일을 읽지 못했어요 · 길 기록이 든 .gpx 파일인지 확인해 주세요", "g_short": "길이 너무 짧아요 (1km 이상)", "g_noUp": "산으로 저장하려면 100m 이상 오른 기록이어야 해요", "g_reading": "높이 자료 읽는 중…", "g_saved": "⭐ 「{n}」 저장했어요", "g_defName": "내 길 {k}km ({md})", "h_pubAgree": "<a href=\"terms.html\" target=\"_blank\">이용약관</a>에 동의하고, 내가 직접 다닌 기록이에요"});
+Object.assign(TEXT.en, {"g_add": "📂 Add my course from a GPX file", "g_help": "After an outdoor workout you can save the route as your course · GPX files exported from other apps (Strava, Garmin, etc.) work too (read only on your phone)", "g_title": "📂 GPX course", "g_sum": "{k} km · climbed {g} m", "g_sumNoEle": "{k} km · no elevation data", "g_walk": "🚶 Walk·Jog", "g_bike": "🚲 Bike", "g_mtn": "⛰ Mountain", "g_auto": "Type picked automatically · tap to change", "g_ok": "✅ Route check passed · you can also submit it to share", "g_mid": "🟡 Route check: a little doubling back ({r}%) · sharing needs review", "g_solo": "⚠ Lots of doubling back (back-and-forth {r}%, tangles {x}) · saved as a private course", "g_soloPub": "Lots of doubling back, so this stays a private course (back-and-forth {r}%, tangles {x})", "g_save": "⭐ Save", "g_bad": "Couldn't read the GPX file · check it is a .gpx file with a track", "g_short": "Too short (1 km or more)", "g_noUp": "To save as a mountain, the record must climb 100 m or more", "g_reading": "Reading elevation…", "g_saved": "⭐ Saved “{n}”", "g_defName": "My route {k} km ({md})", "h_pubAgree": "I agree to the <a href=\"terms.html\" target=\"_blank\">Terms of use</a>, and this is a route I actually took"});
+Object.assign(TEXT.zh, {"g_add": "📂 用GPX文件添加我的路线", "g_help": "户外运动结束后可把路线存为我的路线 · 也可用从其他应用（Strava、Garmin等）导出的GPX文件（只在手机内读取）", "g_title": "📂 GPX路线", "g_sum": "{k}km · 爬升 {g}m", "g_sumNoEle": "{k}km · 无高度数据", "g_walk": "🚶 步行·慢跑", "g_bike": "🚲 骑行", "g_mtn": "⛰ 登山", "g_auto": "类型已自动选择 · 点按可更改", "g_ok": "✅ 路线检查通过 · 也可申请公开", "g_mid": "🟡 路线检查：有少量折返（{r}%）· 公开需审核", "g_solo": "⚠ 折返较多（折返·重叠 {r}%，缠绕 {x}处）· 存为仅自己用的路线", "g_soloPub": "折返较多，此路线仅供自己使用（折返·重叠 {r}%，缠绕 {x}处）", "g_save": "⭐ 保存", "g_bad": "无法读取GPX文件 · 请确认是含轨迹的.gpx文件", "g_short": "太短了（需1km以上）", "g_noUp": "存为登山需爬升100m以上", "g_reading": "正在读取高度…", "g_saved": "⭐ 已保存「{n}」", "g_defName": "我的路 {k}km（{md}）", "h_pubAgree": "我同意<a href=\"terms.html\" target=\"_blank\">使用条款</a>，且这是我亲自走过的记录"});
+Object.assign(TEXT.ja, {"g_add": "📂 GPXファイルでマイコース追加", "g_help": "屋外運動を終えるとその道をマイコースに保存できます · 他のアプリ（Strava・Garminなど）から書き出したGPXもOK（スマホ内でのみ読み込み）", "g_title": "📂 GPXコース", "g_sum": "{k}km · 登った高さ {g}m", "g_sumNoEle": "{k}km · 高さデータなし", "g_walk": "🚶 ウォーク·ジョグ", "g_bike": "🚲 自転車", "g_mtn": "⛰ 山", "g_auto": "種類は自動で選びました · タップで変更", "g_ok": "✅ 道チェック合格 · 公開申請もできます", "g_mid": "🟡 道チェック：少し引き返しがあります（{r}%）· 公開は確認後", "g_solo": "⚠ 引き返しが多いです（往復·重なり {r}%、絡み {x}か所）· 自分専用コースとして保存", "g_soloPub": "引き返しが多いため自分専用コースです（往復·重なり {r}%、絡み {x}か所）", "g_save": "⭐ 保存", "g_bad": "GPXファイルを読めませんでした · トラック入りの.gpxか確認してください", "g_short": "短すぎます（1km以上）", "g_noUp": "山として保存するには100m以上登った記録が必要です", "g_reading": "高さを読み込み中…", "g_saved": "⭐「{n}」を保存しました", "g_defName": "マイロード {k}km（{md}）", "h_pubAgree": "<a href=\"terms.html\" target=\"_blank\">利用規約</a>に同意し、自分で実際に歩いた記録です"});
+Object.assign(TEXT.vi, {"g_add": "📂 Thêm cung đường từ tệp GPX", "g_help": "Sau buổi tập ngoài trời bạn có thể lưu tuyến đường thành cung đường của tôi · Tệp GPX xuất từ ứng dụng khác (Strava, Garmin…) cũng được (chỉ đọc trên điện thoại)", "g_title": "📂 Cung đường GPX", "g_sum": "{k} km · leo {g} m", "g_sumNoEle": "{k} km · không có dữ liệu độ cao", "g_walk": "🚶 Đi bộ·Chạy", "g_bike": "🚲 Xe đạp", "g_mtn": "⛰ Leo núi", "g_auto": "Loại được chọn tự động · chạm để đổi", "g_ok": "✅ Đạt kiểm tra tuyến · có thể đăng ký công khai", "g_mid": "🟡 Kiểm tra tuyến: có chút đi lại ({r}%) · công khai cần duyệt", "g_solo": "⚠ Đi lại nhiều (đi lại·trùng {r}%, rối {x} chỗ) · lưu làm cung đường riêng", "g_soloPub": "Đi lại nhiều nên đây là cung đường riêng (đi lại·trùng {r}%, rối {x} chỗ)", "g_save": "⭐ Lưu", "g_bad": "Không đọc được tệp GPX · hãy kiểm tra tệp .gpx có tuyến", "g_short": "Quá ngắn (từ 1 km)", "g_noUp": "Để lưu là leo núi, cần leo từ 100 m", "g_reading": "Đang đọc độ cao…", "g_saved": "⭐ Đã lưu “{n}”", "g_defName": "Đường của tôi {k} km ({md})", "h_pubAgree": "Tôi đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản sử dụng</a>, và đây là tuyến tôi đã tự đi"});
+Object.assign(TEXT.fr, {"g_add": "📂 Ajouter mon parcours depuis un GPX", "g_help": "Après une séance dehors, vous pouvez enregistrer le tracé comme parcours · Les GPX exportés d'autres applis (Strava, Garmin…) marchent aussi (lus uniquement sur le téléphone)", "g_title": "📂 Parcours GPX", "g_sum": "{k} km · montée {g} m", "g_sumNoEle": "{k} km · pas d'altitude", "g_walk": "🚶 Marche·Jogging", "g_bike": "🚲 Vélo", "g_mtn": "⛰ Montagne", "g_auto": "Type choisi automatiquement · touchez pour changer", "g_ok": "✅ Tracé vérifié · vous pouvez aussi le proposer", "g_mid": "🟡 Vérification : quelques allers-retours ({r} %) · publication après revue", "g_solo": "⚠ Beaucoup d'allers-retours (allers-retours·doublons {r} %, nœuds {x}) · enregistré en privé", "g_soloPub": "Beaucoup d'allers-retours, ce parcours reste privé (allers-retours·doublons {r} %, nœuds {x})", "g_save": "⭐ Enregistrer", "g_bad": "Impossible de lire le GPX · vérifiez que c'est un .gpx avec une trace", "g_short": "Trop court (1 km minimum)", "g_noUp": "Pour une montagne, il faut au moins 100 m de montée", "g_reading": "Lecture de l'altitude…", "g_saved": "⭐ « {n} » enregistré", "g_defName": "Mon tracé {k} km ({md})", "h_pubAgree": "J'accepte les <a href=\"terms.html\" target=\"_blank\">Conditions d'utilisation</a>, et c'est un parcours que j'ai réellement fait"});
+Object.assign(TEXT.es, {"g_add": "📂 Añadir mi ruta desde un GPX", "g_help": "Tras un entreno al aire libre puedes guardar el recorrido como tu ruta · También sirven GPX exportados de otras apps (Strava, Garmin…) (se leen solo en el móvil)", "g_title": "📂 Ruta GPX", "g_sum": "{k} km · subida {g} m", "g_sumNoEle": "{k} km · sin datos de altura", "g_walk": "🚶 Caminar·Trotar", "g_bike": "🚲 Bici", "g_mtn": "⛰ Montaña", "g_auto": "Tipo elegido automáticamente · toca para cambiar", "g_ok": "✅ Ruta revisada · también puedes proponerla", "g_mid": "🟡 Revisión: algún ida y vuelta ({r} %) · publicar requiere revisión", "g_solo": "⚠ Muchos ida y vuelta (ida y vuelta·repetido {r} %, enredos {x}) · se guarda como ruta privada", "g_soloPub": "Muchos ida y vuelta, así que es una ruta privada (ida y vuelta·repetido {r} %, enredos {x})", "g_save": "⭐ Guardar", "g_bad": "No se pudo leer el GPX · comprueba que es un .gpx con un track", "g_short": "Demasiado corta (1 km o más)", "g_noUp": "Para guardarla como montaña debe subir 100 m o más", "g_reading": "Leyendo altura…", "g_saved": "⭐ «{n}» guardada", "g_defName": "Mi ruta {k} km ({md})", "h_pubAgree": "Acepto los <a href=\"terms.html\" target=\"_blank\">Términos de uso</a>, y es un recorrido que hice yo"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4338,7 +4361,7 @@ const TOPICS = [
   { id: 'mountain', ko: T.tp_mountain }, { id: 'tower', ko: T.tp_tower }, { id: 'mine', ko: T.tp_mine }
 ];
 function topicsOf(c){   // 길 코스 하나 → 주제 목록
-  if (c.cityId === 'mine') return ['mine'];
+  if (c.cityId === 'mine') return c.act === 'bike' ? ['mine', 'bike'] : ['mine'];   // 11/30 보스: 자전거로 다닌 내 코스는 자전거 주제에도
   if (c.seg) return [];   // 11/19 코리아둘레길 구간: 주제별엔 안 나옴 (장거리 여정과 겹침)
   const out = []; if (c.long) out.push('long'); if (/자전거/.test(c.kind || '')) out.push('bike');
   const len = {}; (c.segments || []).forEach(s => { len[s.scene] = (len[s.scene] || 0) + (s.to - s.from); });
@@ -4361,7 +4384,7 @@ const kmBetween = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * M
 function browseItems(){   // 길 + 산 + 빌딩을 한 목록으로
   const roads = Object.values(ALL_ROADS).filter(c => c.mode === 'distance' && mapOK(c)).map(c => ({ type: 'road', id: c.id, cid: c.cityId, c, topics: topicsOf(c), approx: !c.long && !(c.path && c.path.length) && !c.nearPt,
     pts: c.long ? (c.path || []) : c.nearPts ? c.nearPts : (c.path && c.path.length ? [c.path[0]] : c.nearPt ? [c.nearPt] : (cityCenter(c.cityId) ? [cityCenter(c.cityId)] : [])) }));
-  const ups = MOUNTAINS.concat(TOWERS).map(m => ({ type: 'climb', id: m.id, cid: m.cityId, m, topics: [m.kind === 'tower' ? 'tower' : 'mountain'], approx: !(Array.isArray(m.peak) && m.peak.length === 2),
+  const ups = MOUNTAINS.concat(TOWERS).map(m => ({ type: 'climb', id: m.id, cid: m.cityId, m, topics: m.kind === 'tower' ? ['tower'] : m.cityId === 'mine' ? ['mountain', 'mine'] : ['mountain'], approx: !(Array.isArray(m.peak) && m.peak.length === 2),
     pts: Array.isArray(m.peak) && m.peak.length === 2 ? [m.peak] : (cityCenter(m.cityId) ? [cityCenter(m.cityId)] : []) }));
   return roads.concat(ups);
 }
@@ -4393,9 +4416,9 @@ function refreshBrowse0(){
   if (br === 'region') return;
   const items = isFree() ? browseItems() : browseItems().filter(grpOK); let rows = '';
   $('topicChips').classList.toggle('hidden', br !== 'topic'); $('nearNote').classList.toggle('hidden', br !== 'near');
-  const mtnTools = br === 'topic' && DB.topic === 'mountain'; $('bZones').classList.toggle('hidden', !mtnTools); $('bFind').classList.toggle('hidden', !mtnTools);
+  const mtnTools = br === 'topic' && DB.topic === 'mountain'; $('gpxRow').classList.toggle('hidden', !(br === 'topic' && DB.topic === 'mine')); $('bZones').classList.toggle('hidden', !mtnTools); $('bFind').classList.toggle('hidden', !mtnTools);
   if (br === 'topic'){
-    const have = TOPICS.filter(t => items.some(it => it.topics.includes(t.id)));
+    const have = TOPICS.filter(t => t.id === 'mine' || items.some(it => it.topics.includes(t.id)));   // 11/30: 내 코스는 비어 있어도 (GPX 올리기 자리)
     if (!have.some(t => t.id === DB.topic)) DB.topic = have[0] ? have[0].id : 'long';
     $('topicChips').innerHTML = have.map(t => '<button data-tp="' + t.id + '" class="' + (t.id === DB.topic ? 'on' : '') + '">' + t.ko + ' ' + items.filter(it => it.topics.includes(t.id)).length + '</button>').join('');
     $('topicChips').querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { DB.topic = b.dataset.tp; bOpen = true; saveDB(); refreshBrowse(); });
@@ -8058,6 +8081,8 @@ function pubCut(path, ts, cut){
 }
 function pubOpen(id){
   const m = MINE.find(x => x.id === id); if (!m) return;
+  { const raw = (m.type === 'mtn' ? m.p : m.path) || [], a = rAudit(raw.map(q => [q[0], q[1]]), m.type !== 'mtn' && m.loop !== false);   // 11/30: 되돌림·엉킴 많은 길은 나만 쓰기
+    if (a.grade === '불량'){ if (!m.solo){ m.solo = true; try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){} } toastMsg(auditTxt('g_soloPub', a)); return; } }
   PUB.id = id; $('pubName').value = m.name || ''; $('pubNick').value = DB.nick || ''; $('pubYt').value = ''; $('pubMemo').value = '';
   $('pubSub').textContent = (m.pub === 'wait' ? '이미 신청한 코스예요 · 다시 보내면 새로 신청돼요' : ((m.lengthM || 0) / 1000).toFixed(1) + 'km · ' + (m.type === 'mtn' ? '등산' : '길'));
   $('pubYes').disabled = false; $('pubBox').classList.remove('hidden');
@@ -8104,7 +8129,7 @@ $('pubYes').onclick = async () => {
   if (ytRaw && !yt){ toastMsg('유튜브 링크를 확인해 주세요'); $('pubYt').focus(); return; }
   const raw = (m.type === 'mtn' ? m.p : m.path).map(q => [q[0], q[1]]), c = pubCut(raw, m.ts, 200), mid = c.p[Math.floor(c.p.length / 2)];
   const body = { did: telDid(), nick, name: name.slice(0, 40), kind: m.type === 'mtn' ? 'hike' : m.act === 'bike' ? 'bike' : 'walk', km: Math.max(0.01, Math.round(trackLen(c.p) / 10) / 100),
-    lat: mid[0], lon: mid[1], path: c.p, ts: c.ts || null, t0: m.t0 || null, yt, memo: $('pubMemo').value.trim() || null, build: BUILD };
+    lat: mid[0], lon: mid[1], path: c.p, ts: yt ? c.ts || null : null, t0: null, yt, memo: $('pubMemo').value.trim() || null, build: BUILD };   // 11/30: 출발 시각은 안 보냄 · 점별 시간은 영상 맞출 때만
   $('pubYes').disabled = true;
   try {
     const r = await fetch(PUB_URL, { method: 'POST', headers: { apikey: TEL.key, Authorization: 'Bearer ' + TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
@@ -8112,6 +8137,154 @@ $('pubYes').onclick = async () => {
     DB.nick = nick; saveDB(); m.pub = 'wait'; try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){}
     $('pubBox').classList.add('hidden'); toastMsg('🌍 신청했어요 · 확인되면 "개척: ' + nick + '"으로 올라가요');
   } catch(e){ $('pubYes').disabled = false; toastMsg('보내지 못했어요 · 인터넷을 확인해 주세요'); }
+};
+/* ---- 📂 GPX로 내 코스 추가 (11/30 보스 1안 "등산·조깅·자전거로 다닌 기록을 내 코스로") ----
+   다른 앱(트랭글·램블러·가민·스트라바 등)에서 내보낸 GPX → 폰 안에서만 읽어 내 코스(bgsj_mine)로 저장 · 서버로 안 보냄
+   종류 자동: 파일의 운동 종류 → 없으면 움직인 평균 속도 15km/h 이상 = 자전거, 100m 넘게 오르면 = 산, 나머지 = 걷기·조깅 (사용자가 바꿀 수 있음)
+   길 점검: tools/route_audit.py 와 같은 잣대(되돌림·겹침·교차·U턴) → '불량'이면 나만 쓰는 코스(공개 신청 안 됨) */
+function rAudit(pts0, loop){
+  const pts = pts0.filter((q, i) => i === 0 || q[0] !== pts0[i - 1][0] || q[1] !== pts0[i - 1][1]);
+  if (pts.length < 3) return { rev: 0, same: 0, cross: 0, uturn: 0, grade: '통과' };
+  if (loop && dM(pts[0], pts[pts.length - 1]) > 30) pts.push(pts[0]);
+  const H2 = Math.hypot, lat0 = pts[0][0], kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  const xy = pts.map(q => [(q[1] - pts[0][1]) * kx, (q[0] - lat0) * ky]);
+  let total = 0; for (let i = 1; i < xy.length; i++) total += H2(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
+  const step = total < 30000 ? 5 : total < 200000 ? 20 : 100;
+  const s = [xy[0]]; let carry = 0;
+  for (let i = 0; i < xy.length - 1; i++){
+    const a = xy[i], b = xy[i + 1], d = H2(b[0] - a[0], b[1] - a[1]); if (!d) continue;
+    let t = step - carry; while (t <= d){ s.push([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d]); t += step; }
+    carry = d - (t - step);
+  }
+  const lx = xy[xy.length - 1], ls = s[s.length - 1]; if (H2(ls[0] - lx[0], ls[1] - lx[1]) > step * 0.3) s.push(lx);
+  const n = s.length, L = (n - 1) * step, R = step <= 20 ? 12 : 60, cell = R, grid = new Map(), key = (x, y) => x + ',' + y;
+  s.forEach((q, i) => { const k = key(Math.floor(q[0] / cell), Math.floor(q[1] / cell)); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); });
+  const ang = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d) * 180 / Math.PI; };
+  const hw = Math.max(1, Math.floor(15 / step)), H = s.map((q, i) => { const a = s[Math.max(0, i - hw)], b = s[Math.min(n - 1, i + hw)]; return Math.atan2(b[1] - a[1], b[0] - a[0]); });
+  const rev = new Uint8Array(n), same = new Uint8Array(n), gap = Math.max(80, 4 * R);
+  s.forEach((q, i) => { const cx = Math.floor(q[0] / cell), cy = Math.floor(q[1] / cell);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const j of (grid.get(key(cx + dx, cy + dy)) || [])){
+      let ds = Math.abs(i - j) * step; if (loop) ds = Math.min(ds, L - ds); if (ds < gap) continue;
+      if (H2(s[j][0] - q[0], s[j][1] - q[1]) > R) continue;
+      const a = ang(H[i], H[j]); if (a > 135) rev[i] = 1; else if (a < 45) same[i] = 1;
+    } });
+  const w = Math.max(1, Math.floor(25 / step)), ut = [];
+  for (let i = w; i < n - w; i++){
+    const a = Math.atan2(s[i][1] - s[i - w][1], s[i][0] - s[i - w][0]), b = Math.atan2(s[i + w][1] - s[i][1], s[i + w][0] - s[i][0]);
+    if (ang(a, b) > 150 && (!ut.length || (i - ut[ut.length - 1]) * step > 60)) ut.push(i);
+  }
+  const k = Math.max(1, Math.floor(20 / step)), t = s.filter((q, i) => i % k === 0); if (loop && t[t.length - 1] !== s[n - 1]) t.push(s[n - 1]);
+  const m = t.length, st = step * k, g2 = new Map();
+  for (let i = 0; i < m - 1; i++){
+    const x0 = Math.min(t[i][0], t[i + 1][0]), x1 = Math.max(t[i][0], t[i + 1][0]), y0 = Math.min(t[i][1], t[i + 1][1]), y1 = Math.max(t[i][1], t[i + 1][1]);
+    for (let gx = Math.floor(x0 / 40); gx <= Math.floor(x1 / 40); gx++) for (let gy = Math.floor(y0 / 40); gy <= Math.floor(y1 / 40); gy++){ const kk = key(gx, gy); if (!g2.has(kk)) g2.set(kk, new Set()); g2.get(kk).add(i); }
+  }
+  const segX = (p1, p2, p3, p4) => { const d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0]); if (Math.abs(d) < 1e-9) return false;
+    const tt = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d, u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d; return tt > 0 && tt < 1 && u > 0 && u < 1; };
+  const xs = [], seen = new Set();
+  for (const set of g2.values()){
+    const cl = [...set].sort((a, b) => a - b);
+    for (let ai = 0; ai < cl.length; ai++) for (let bi = ai + 1; bi < cl.length; bi++){
+      const i = cl[ai], j = cl[bi], sk = i * 1e6 + j; if (seen.has(sk)) continue; seen.add(sk);
+      let ds = (j - i) * st; if (loop) ds = Math.min(ds, (m - 1) * st - ds); if (ds < 60) continue;
+      if (segX(t[i], t[i + 1], t[j], t[j + 1])){ const ii = Math.min(n - 1, i * k), jj = Math.min(n - 1, j * k); if (rev[ii] || rev[jj] || same[ii] || same[jj]) continue; xs.push(t[i]); }
+    }
+  }
+  const cxs = []; xs.forEach(p => { if (cxs.every(c => H2(p[0] - c[0], p[1] - c[1]) > 40)) cxs.push(p); });
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const r = { rev: Math.round(1000 * sum(rev) / n) / 10, same: Math.round(1000 * sum(same) / n) / 10, cross: cxs.length, uturn: ut.length };
+  const bad = r.rev + r.same;
+  r.grade = bad <= 3 && r.cross <= 1 && r.uturn <= 1 ? '통과' : bad <= 10 && r.cross <= 3 && r.uturn <= 3 ? '경계' : '불량';
+  return r;
+}
+const auditTxt = (key, a) => T[key].replace('{r}', Math.round(a.rev + a.same)).replace('{x}', a.cross + a.uturn);
+function gpxParse(txt){
+  let doc; try { doc = new DOMParser().parseFromString(txt, 'application/xml'); } catch(e){ return null; }
+  if (!doc || doc.getElementsByTagName('parsererror').length) return null;
+  const tag = (el, nm) => el.getElementsByTagNameNS('*', nm);
+  let nodes = [...tag(doc, 'trkpt')]; if (nodes.length < 2) nodes = [...tag(doc, 'rtept')];
+  const pts = [], ele = [], tm = [];
+  nodes.forEach(nd => {
+    const la = parseFloat(nd.getAttribute('lat')), lo = parseFloat(nd.getAttribute('lon'));
+    if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) return;
+    const p = pts[pts.length - 1]; if (p && p[0] === la && p[1] === lo) return;
+    const e = tag(nd, 'ele')[0], t = tag(nd, 'time')[0];
+    pts.push([la, lo]); ele.push(e ? parseFloat(e.textContent) : NaN); tm.push(t ? Date.parse(t.textContent) : NaN);
+  });
+  if (pts.length < 2) return null;
+  const trk = tag(doc, 'trk')[0] || tag(doc, 'rte')[0], nmEl = trk && tag(trk, 'name')[0], tyEl = tag(doc, 'type')[0];
+  return { pts, ele, tm, name: nmEl ? nmEl.textContent.trim().slice(0, 30) : '', type: tyEl ? tyEl.textContent.trim().toLowerCase() : '' };
+}
+const G = { g: null, kind: 'walk', tp: null, sm: null };
+function gpxKind(g, sm){
+  const ty = g.type, rise = sm ? Math.max(...sm) - sm[0] : 0;
+  if (/bik|cycl|ride|자전거/.test(ty)) return 'bike';
+  if (/hik|mount|trek|climb|등산/.test(ty)) return rise >= MINE_MIN_UP ? 'mtn' : 'walk';
+  if (/run|walk|jog|걷|달리/.test(ty)) return 'walk';
+  let md = 0, mt = 0;
+  for (let i = 1; i < g.pts.length; i++){ const dt = (g.tm[i] - g.tm[i - 1]) / 1000; if (!(dt > 0 && dt <= 120)) continue; const d = dM(g.pts[i - 1], g.pts[i]), v = d / dt * 3.6; if (v > 2 && v < 120){ md += d; mt += dt; } }
+  if (mt > 60 && md / mt * 3.6 >= 15) return 'bike';
+  return rise >= MINE_MIN_UP ? 'mtn' : 'walk';
+}
+function gpxPart(){   // 고른 종류에 따라 쓸 길: 산 = 출발 → 가장 높은 곳까지 (내 산 코스와 같은 방식)
+  if (G.kind !== 'mtn' || !G.sm) return { p: G.g.pts, loop: dM(G.g.pts[0], G.g.pts[G.g.pts.length - 1]) < 150 };
+  const im = G.sm.indexOf(Math.max(...G.sm)); return { p: G.tp.slice(0, im + 1), loop: false, im };
+}
+function gpxShow(){
+  const g = G.g, km = (trackLen(g.pts) / 1000).toFixed(1);
+  $('gpxSub').textContent = G.sm ? T.g_sum.replace('{k}', km).replace('{g}', upGain(G.sm)) : T.g_sumNoEle.replace('{k}', km);
+  $('gpxKind').querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === G.kind); b.disabled = b.dataset.k === 'mtn' && !G.sm; });
+  const part = gpxPart(), len = trackLen(part.p);
+  if (G.kind === 'mtn' && G.sm && G.sm[part.im] - G.sm[0] < MINE_MIN_UP){ $('gpxChk').textContent = T.g_noUp; $('gpxYes').disabled = true; return; }
+  if (G.kind !== 'mtn' && len < MINE_MIN_M){ $('gpxChk').textContent = T.g_short; $('gpxYes').disabled = true; return; }
+  G.au = rAudit(thinPath(part.p, 3000), part.loop);
+  $('gpxChk').textContent = T.g_auto + '\n' + (G.au.grade === '통과' ? T.g_ok : auditTxt(G.au.grade === '경계' ? 'g_mid' : 'g_solo', G.au));
+  $('gpxYes').disabled = false;
+}
+$('bGpx').onclick = () => { $('gpxIn').value = ''; $('gpxIn').click(); };
+$('gpxIn').onchange = () => {
+  const f = $('gpxIn').files && $('gpxIn').files[0]; if (!f) return;
+  if (f.size > 30e6){ toastMsg(T.g_bad); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const g = gpxParse(String(rd.result || '')); if (!g){ toastMsg(T.g_bad); return; }
+    G.g = g; const ix = thinIdx(g.pts.length, 600); G.tp = ix.map(i => g.pts[i]); G.sm = null;
+    const fin = e => {
+      if (e){ G.sm = e.map((v, i) => Math.round((e[Math.max(0, i - 1)] + v + e[Math.min(e.length - 1, i + 1)]) / 3)); }   // 앞뒤 평균으로 고르게 (fillHike와 같음)
+      G.kind = gpxKind(g, G.sm); const dt = new Date();
+      $('gpxName').value = g.name || T.g_defName.replace('{k}', (trackLen(g.pts) / 1000).toFixed(1)).replace('{md}', (dt.getMonth() + 1) + '/' + dt.getDate());
+      $('gpxBox').classList.remove('hidden'); gpxShow();
+    };
+    const ev = ix.map(i => g.ele[i]), okN = ev.filter(isFinite).length;
+    if (okN >= ev.length * 0.8){ let last = ev.find(isFinite); fin(ev.map(v => (isFinite(v) ? (last = v) : last))); }
+    else { $('gpxSub').textContent = T.g_reading; demEle(G.tp).then(fin, () => fin(null)); }   // 높이가 없는 파일 = 지형 자료로 (내 산 코스와 같음)
+  };
+  rd.onerror = () => toastMsg(T.g_bad);
+  rd.readAsText(f);
+};
+$('gpxKind').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (b.disabled) return; G.kind = b.dataset.k; gpxShow(); });
+$('gpxNo').onclick = () => { $('gpxBox').classList.add('hidden'); G.g = null; };
+$('gpxYes').onclick = () => {
+  if (!G.g) return;
+  const name = ($('gpxName').value || '').trim() || G.g.name || 'GPX', id = 'my-' + Date.now().toString(36), part = gpxPart(), note = 'GPX 파일 ' + new Date().toLocaleDateString('ko-KR');
+  let m;
+  if (G.kind === 'mtn'){
+    const up = part.p.map((q, i) => [q[0], q[1], G.sm[i]]);
+    m = { id, type: 'mtn', name, p: thinPath(up, 400), summit: G.sm[part.im], base: G.sm[0], lengthM: Math.round(trackLen(up)), note, src: 'gpx' };
+  } else {
+    const L = Math.round(trackLen(part.p)); let elev;
+    if (G.sm){ let d = 0; elev = G.tp.map((q, i) => { if (i) d += dM(G.tp[i - 1], q); return [Math.round(d), G.sm[i]]; }); elev = thinPath(elev, 80); elev[elev.length - 1] = [L, elev[elev.length - 1][1]]; }
+    m = { id, name, lengthM: L, path: thinPath(part.p, 800), act: G.kind === 'bike' ? 'bike' : 'walk', loop: part.loop, scene: 'road', note, src: 'gpx', elev };
+  }
+  if (G.au && G.au.grade === '불량') m.solo = true;
+  MINE = [m].concat(MINE).slice(0, 30);
+  try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
+  window.MINE_NEW = true; G.g = null; $('gpxBox').classList.add('hidden'); toastMsg(T.g_saved.replace('{n}', name));
+  DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; DB.browse = 'topic'; DB.topic = 'mine'; DB.region = { country: 'mine', prov: 'mine-p', city: 'mine' };
+  if (m.type === 'mtn'){ DB.pick = { type: 'climb', id }; DB.climb = DB.climb || {}; DB.climb.sel = id; DB.tab = 'mountain'; }
+  else { DB.pick = { type: 'road', id }; try { localStorage.setItem('bgsj_course', 'mine/' + id); } catch(e){} }
+  saveDB(); try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
+  setTimeout(() => location.reload(), 700);   // 내 코스 목록은 켤 때 만들어짐 → 새로 불러와 바로 그 코스
 };
 function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 — 지도 버튼 = 지도·위성·3D만, 🎬 영상은 오른쪽 따로
   const vOK = S.running && !S.gps;
