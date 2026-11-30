@@ -3,7 +3,7 @@
 GitHub 작업 서버에서 Overpass로 받음(클라우드 작업 서버는 막힘). 라이선스: ODbL, 출처 '© OpenStreetMap contributors' 표시.
 높이: height 태그 → 없으면 building:levels × 3.2m → 없으면 9m. 빌딩 자신(꼭대기 근처 300m 넘는 건물)은 카메라가 안에 있으니 뺌.
 """
-import json, os, re, sys, time, urllib.request, urllib.parse
+import json, math, os, re, sys, time, urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWERS = {'lotte': (37.51256, 127.10254, 2200)}   # (위도, 경도, 반경 m)
@@ -40,6 +40,8 @@ def main():
             h = num(t.get('height')) or ((num(t.get('building:levels')) or 0) * 3.2) or 9.0
             b = num(t.get('min_height')) or ((num(t.get('building:min_level')) or 0) * 3.2)
             if h > 300: continue   # 빌딩 자신
+            cx = sum(q['lon'] for q in g) / len(g); cy = sum(q['lat'] for q in g) / len(g)
+            if math.hypot((cx - lo) * 88000, (cy - la) * 111000) < 100: continue   # 빌딩 자신(층별 조각·포디엄)은 카메라가 그 안에 있으니 뺌
             ring = [[round(p['lon'], 6), round(p['lat'], 6)] for p in g]
             feats.append({'type': 'Feature', 'properties': {'h': round(h, 1), 'b': round(b, 1)}, 'geometry': {'type': 'Polygon', 'coordinates': [ring]}})
         out = {'type': 'FeatureCollection', 'src': '© OpenStreetMap contributors (ODbL)', 'at': time.strftime('%Y-%m-%d'), 'center': [lo, la], 'r': r, 'features': feats}
