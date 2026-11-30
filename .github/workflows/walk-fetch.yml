@@ -2,9 +2,6 @@ name: walk-fetch
 # 11/30 두루누비(한국관광공사) 걷기길 목록·GPX 받기 → 되돌림 점검 → 그림 지도(오픈스트리트맵) 대조 → data/walk* 저장 (앱 화면 변경 없음)
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths: [ 'tools/walk_fetch.py', 'tools/walk_audit.py', 'tools/walk_site_probe.py', '.github/workflows/walk-fetch.yml' ]
 permissions:
   contents: write
 jobs:
@@ -15,7 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python -u tools/walk_site_probe.py || true
       - run: python -u tools/walk_fetch.py
         env:
           TOUR_KEY: ${{ secrets.TOURAPI_KEY }}   # 공공데이터포털 디코딩 키 (값은 출력하지 않음)
@@ -28,6 +24,6 @@ jobs:
       - if: always()
         run: |
           git config user.name "walk-bot"; git config user.email "walk-bot@users.noreply.github.com"
-          for f in data/walk data/walk_list.json data/walk_fetch_log.json data/walk_audit.json data/walk_osm_list.json data/walk_osm.json data/walk_site_probe.json; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in data/walk data/walk_list.json data/walk_fetch_log.json data/walk_audit.json data/walk_osm_list.json data/walk_osm.json; do if [ -e "$f" ]; then git add "$f"; fi; done
           git commit -m "두루누비 걷기길 자료·점검 결과 (앱 화면 변경 없음)" || echo "no change"
-          git pull --rebase origin main && git push origin HEAD:main
+          git pull --rebase -X theirs origin main && git push origin HEAD:main

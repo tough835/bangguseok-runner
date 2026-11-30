@@ -1,0 +1,22 @@
+name: walk-probe
+# 11/30 두루누비 누리집 구조 살피기 → data/walk_site_probe.json (앱 화면 변경 없음)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'tools/walk_site_probe.py', '.github/workflows/walk-probe.yml' ]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -u tools/walk_site_probe.py
+      - run: |
+          git config user.name "walk-bot"; git config user.email "walk-bot@users.noreply.github.com"
+          git add data/walk_site_probe.json
+          git commit -m "두루누비 누리집 구조 살피기 결과 (앱 화면 변경 없음)" || echo "no change"
+          git pull --rebase -X theirs origin main && git push origin HEAD:main
