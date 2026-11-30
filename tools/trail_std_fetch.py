@@ -39,6 +39,13 @@ if not os.path.exists(ZIP):
             try:
                 r = req(c, ref=BASE + '/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02', timeout=900)
                 first = r.read(4)
+                if first[:2] != b'PK' and 'fileDownload=Y' in c:
+                    pg = (first + r.read()).decode('utf-8', 'ignore')
+                    log['fd_page'] = [pg[max(0, m.start() - 600):m.end() + 600] for m in re.finditer(r'fileDownload|mountain\.zip|iframe|/mount/', pg)][:10]
+                    more = re.findall(r'''(?:src|href|action|location\.href\s*=)\s*=?\s*["']([^"']*(?:mount|[Dd]own)[^"']*)["']''', pg)
+                    for mu in dict.fromkeys(more):
+                        u2 = urllib.parse.urljoin(c, mu.replace('&amp;', '&'))
+                        if u2 not in cands: cands.append(u2)
                 log.setdefault('cand_res', []).append({'c': c, 'ct': r.headers.get('Content-Type'), 'disp': r.headers.get('Content-Disposition'), 'len': r.headers.get('Content-Length'), 'head': first.hex(), 'fin': r.geturl()})
                 if first[:2] == b'PK':
                     class Pre:   # 앞 4바이트 붙여 읽기
