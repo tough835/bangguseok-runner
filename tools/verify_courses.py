@@ -17,6 +17,16 @@ import json, sys, re
 d = json.load(open('data/course_dump.json', encoding='utf-8'))
 P = json.load(open('data/route_osm_probe.json', encoding='utf-8'))
 A = {a['id']: a for a in json.load(open('data/route_audit.json', encoding='utf-8'))}
+# 11/30 산림청 등산로 새 산(std-*): 점검·대조 결과는 시·도 묶음 파일에서 (build_<시도>.json 의 audit/grade · osm_<시도>.json)
+#   + 위성·그림 지도 사진을 눈으로 본 결과(data/trail_std/mapok.json {id: '맞음'|이유}) — 사진 확인 전엔 실험실
+import glob as _g
+for f in _g.glob('data/trail_std/build_[0-9]*.json'):
+    for r in json.load(open(f, encoding='utf-8')):
+        if r.get('file'): A.setdefault('std-' + r['code'], {'id': 'std-' + r['code'], 'grade': r.get('grade')})
+for f in _g.glob('data/trail_std/osm_[0-9]*.json'):
+    for k, v in json.load(open(f, encoding='utf-8')).items(): P.setdefault(k, v)
+try: MAPOK = json.load(open('data/trail_std/mapok.json', encoding='utf-8'))
+except FileNotFoundError: MAPOK = {}
 
 
 def basis(src):
@@ -35,6 +45,7 @@ for kind, lst, fk in (('길', d['roads'], 'official'), ('산', d['mtns'], 'geo')
         why = []
         if not b and kind == '산': why.append('공식 노선 아님(지도 자동 생성 등산로)')
         if not b and kind == '길': bs = '지도 확인(공식 노선 없는 산책길 · 보스 11/27 "지도확인으로 충분") · ' + src   # ③ 그림 지도 대조 통과가 조건
+        if c['id'].startswith('std-') and MAPOK.get(c['id']) != '맞음': why.append('위성·그림 지도 사진 ' + ('안 맞음: ' + MAPOK[c['id']] if c['id'] in MAPOK else '미확인'))
         if a.get('grade') != '통과': why.append('되돌림·엉킴 ' + str(a.get('grade') or '점검 없음'))
         bike = '자전거' in (c.get('kind') or '')
         if b != 'gps':
