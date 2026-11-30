@@ -95,6 +95,7 @@ for f in glob.glob('data/mtn/*.json'):
         la = [q[0] for q in p]; lo = [q[1] for q in p]; boxes.append((min(la) - .03, min(lo) - .035, max(la) + .03, max(lo) + .035))
     except Exception: pass
 boxes.append(HY)
+KEEP = [x for x in os.environ.get('KEEP_PREFIX', '').split(',') if x]   # 시도 코드(48=경남 등) → 그 시도 산은 모두 저장
 def near(la, lo): return any(b[0] <= la <= b[2] and b[1] <= lo <= b[3] for b in boxes)
 
 def shp_read(z, sp):
@@ -145,7 +146,7 @@ def handle(z, label, index, sample):
     nm = next((s['a'].get('MNTN_NM') for s in out['segs'] if s['a'].get('MNTN_NM')), None)
     if nm: out['name'] = nm
     row = {'code': code, 'name': out['name'], 'c': [round(cla, 5), round(clo, 5)], 'seg': len(out['segs']), 'spot': len(out['spots']), 'km': round(km, 2)}
-    if near(cla, clo):
+    if near(cla, clo) or any(str(code).startswith(k) for k in KEEP):
         json.dump(out, open('%s/mtn/%s.json' % (OUT, code), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); row['kept'] = 1
     index.append(row)
 
