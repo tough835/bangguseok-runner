@@ -408,7 +408,7 @@
   .osBar span{flex:1;min-width:0}.osBar small{display:block;font-size:12px;font-weight:700;opacity:.75}.osBar b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .osBar button{flex:none;height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(var(--ink),.25);background:transparent;color:var(--tx);font-size:14px;font-weight:800}
   body.outSite #browseSeg,body.outSite #bChange,body.outSite #regionPane .sel3{display:none!important}
-  #bNearFam{margin-top:14px}#bNearFam h3{margin:0 2px 6px;font-size:15px;font-weight:900}
+  #bNearFam{margin:14px 0 4px}#bNearFam h3{margin:0 2px 6px;font-size:15px;font-weight:900}
   .nfc{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.18);background:rgba(var(--ink),.05);color:var(--tx);text-align:left}
   .nfc span{flex:1;min-width:0}.nfc b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nfc small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}.nfc i{font-style:normal;font-size:18px;opacity:.6}
   .nfp{display:block;width:100%;margin-top:4px;padding:6px 12px;border:0;border-radius:10px;background:rgba(232,87,74,.12);color:var(--tx);font-size:13px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -421,8 +421,8 @@
   .endTrk svg{display:block}.endTrk .cap{padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.5}.endTrk .cmp{display:block;color:var(--vtx);font-weight:900}
   .modeSeg button.on{background:#d7f548;color:#1b1c1f;border-color:#d7f548}
   .goalRow{display:flex;gap:8px;align-items:center;margin-top:8px}
-  .goalRow input{flex:1;height:52px;border-radius:12px;border:0;padding:0 14px;font-size:22px;font-weight:800;background:rgba(var(--ink),.1);color:var(--tx)}
-  .goalRow span{font-size:18px;font-weight:800;opacity:.8}
+  .goalRow input{flex:1;min-width:0;height:52px;border-radius:12px;border:0;padding:0 14px;font-size:22px;font-weight:800;background:rgba(var(--ink),.1);color:var(--tx)}
+  .goalRow span{flex:none;white-space:nowrap;font-size:18px;font-weight:800;opacity:.8}
   .myname{width:100%;margin-top:10px;height:46px;border-radius:12px;border:0;padding:0 12px;font-size:16px;background:rgba(var(--ink),.12);color:var(--tx)}
   #myBox{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,210,122,.12)}
   #applyBox,#trackBox{margin-top:14px;padding:14px;border-radius:16px;background:rgba(127,207,138,.14);border:1.5px solid rgba(127,207,138,.5)}
@@ -1084,8 +1084,8 @@
     <div class="goalRow"><input id="freeGoal" type="number" inputmode="decimal" step="0.1" min="0"><span id="freeUnit"></span></div>
     <div class="muted hidden" data-t="freeHelp" style="margin-top:8px;line-height:1.5"></div>
     <div id="freeRoute" class="geonote hidden"></div>
+    <div id="bNearFam" class="hidden"></div>   <!-- 11/30 보스: 바깥 = 그냥 시작 + 내 주변 진짜 코스 3개 (실험실 코스 빼고 · 순환 코스 버튼보다 위) -->   <!-- 11/19 보스: 바깥 일반에서 가까운 유명 길 추천 (등록된 길만 · 없으면 숨김) -->
     <button class="loopbtn hidden" id="bLoop" data-t="h_loopMake">🔄 내 주변 순환 코스 만들기</button>
-    <div id="bNearFam" class="hidden"></div>   <!-- 11/30 보스: 바깥 = 그냥 시작 + 내 주변 진짜 코스 3개 (실험실 코스 빼고) -->   <!-- 11/19 보스: 바깥 일반에서 가까운 유명 길 추천 (등록된 길만 · 없으면 숨김) -->
   </div>
 
   <div id="themeBox">
@@ -1458,7 +1458,7 @@
 </div>
 
 <script>
-const BUILD = '202611301520';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
