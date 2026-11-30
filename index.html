@@ -1466,7 +1466,7 @@
 </div>
 
 <script>
-const BUILD = '202611302110';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2403,6 +2403,7 @@ Object.assign(TEXT.ja, {"an_slope": "最も急な所（上り・下り）", "an_
 Object.assign(TEXT.vi, {"an_slope": "Dốc nhất (lên / xuống)", "an_dist": "Quãng đường", "an_time": "Thời gian", "an_up": "Leo lên", "an_more": "📊 Chi tiết", "an_avg": "Tốc độ TB", "an_avgMv": "TB khi di chuyển", "an_pace": "Pace", "an_vmax": "Tốc độ tối đa", "an_mv": "Thời gian di chuyển", "an_hi": "Điểm cao nhất", "an_lo": "Điểm thấp nhất", "an_down": "Đi xuống", "an_smax": "Dốc lên gắt nhất", "an_smin": "Dốc xuống gắt nhất", "an_gEle": "Độ cao", "an_gSpd": "Tốc độ", "an_noEle": "Đang lấy dữ liệu độ cao (cần internet)"});   // 11/30 바깥 운동 분석
 Object.assign(TEXT.fr, {"an_slope": "Plus raide (montée / descente)", "an_dist": "Distance", "an_time": "Durée", "an_up": "Dénivelé +", "an_more": "📊 Détails", "an_avg": "Vitesse moy.", "an_avgMv": "Moy. en mouvement", "an_pace": "Allure", "an_vmax": "Vitesse max", "an_mv": "Temps en mouvement", "an_hi": "Point haut", "an_lo": "Point bas", "an_down": "Dénivelé −", "an_smax": "Montée la plus raide", "an_smin": "Descente la plus raide", "an_gEle": "Altitude", "an_gSpd": "Vitesse", "an_noEle": "Récupération de l'altitude (internet requis)"});   // 11/30 바깥 운동 분석
 Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist": "Distancia", "an_time": "Tiempo", "an_up": "Desnivel +", "an_more": "📊 Detalles", "an_avg": "Velocidad media", "an_avgMv": "Media en movimiento", "an_pace": "Ritmo", "an_vmax": "Velocidad máx.", "an_mv": "Tiempo en movimiento", "an_hi": "Punto más alto", "an_lo": "Punto más bajo", "an_down": "Desnivel −", "an_smax": "Subida más empinada", "an_smin": "Bajada más empinada", "an_gEle": "Altitud", "an_gSpd": "Velocidad", "an_noEle": "Obteniendo datos de altitud (requiere internet)"});   // 11/30 바깥 운동 분석
+/* 11/30 지역별 2단계(큰 길 · 시·도) 글자 */ Object.assign(TEXT.ko, {"rg_bike": "🚲 국토종주 자전거길", "rg_kt": "🥾 코리아둘레길", "rg_m100": "⛰ 100대 명산", "rg_big": "큰 길", "rg_prov": "시·도"}); Object.assign(TEXT.en, {"rg_bike": "🚲 Cross-country bike paths", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ Top 100 Mountains", "rg_big": "Long routes", "rg_prov": "Provinces"}); Object.assign(TEXT.zh, {"rg_bike": "🚲 国土纵走自行车道", "rg_kt": "🥾 韩国环线步道", "rg_m100": "⛰ 百大名山", "rg_big": "长线路", "rg_prov": "省·市"}); Object.assign(TEXT.ja, {"rg_bike": "🚲 国土縦走自転車道", "rg_kt": "🥾 コリアトゥルレ道", "rg_m100": "⛰ 百名山", "rg_big": "長い道", "rg_prov": "道・市"}); Object.assign(TEXT.vi, {"rg_bike": "🚲 Đường xe đạp xuyên Hàn", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ 100 núi nổi tiếng", "rg_big": "Tuyến dài", "rg_prov": "Tỉnh·thành"}); Object.assign(TEXT.fr, {"rg_bike": "🚲 Pistes cyclables nationales", "rg_kt": "🥾 Sentier Korea Dulle", "rg_m100": "⛰ 100 grandes montagnes", "rg_big": "Grands itinéraires", "rg_prov": "Provinces"}); Object.assign(TEXT.es, {"rg_bike": "🚲 Rutas ciclistas nacionales", "rg_kt": "🥾 Sendero Korea Dulle", "rg_m100": "⛰ 100 grandes montañas", "rg_big": "Grandes rutas", "rg_prov": "Provincias"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4239,10 +4240,9 @@ function cityLists(cid0){
 }
 let listOpen = false, rOpenNow = true, bOpenNow = true;   // 지금 목록이 펼쳐져 있는지 (지역별 / 주제별·내 주변)
 function refreshCourses(){
-  if (rView === 'cards'){ rOpenNow = false; renderRegionCards(); $('regionPane').classList.add('shut'); distChips(); startLabel(); return; }
-  $('rCards').classList.add('hidden'); $('rCityView').classList.remove('hidden'); $('rBack').textContent = '‹'; $('rBack').classList.add('ico'); $('rBack').setAttribute('aria-label', (T.h_regionBack || '지역').replace(/^‹\s*/, ''));
-  $('rName').textContent = regionName(DB.region.city);
-  refreshCourses0(); $('regionPane').classList.toggle('shut', !rOpenNow); distChips();
+  if (rView === 'cards'){ rOpenNow = true; renderRegionCards(); $('regionPane').classList.add('shut'); distChips(); startLabel(); return; }   // 11/30: 고르기 카드에서도 거리 칩(코스 수가 바로 바뀜)
+  $('rCards').classList.add('hidden'); $('rCityView').classList.remove('hidden'); refreshRgList(); if (rView === 'cards') return; $('rBack').textContent = '‹'; $('rBack').classList.add('ico'); $('rBack').setAttribute('aria-label', (T.h_regionBack || '지역').replace(/^‹\s*/, ''));
+  $('regionPane').classList.toggle('shut', !rOpenNow); distChips();
 }
 /* 11/18 B3 (보스 승인): 지역별 = 지역 카드. 카드 한 장 = 지역 이름 · 그 운동 코스 수 · 정복 막대 · 📣 행사 점. 누르면 그 지역 코스 목록
    · 내가 뛴 지역이 묶음 안에서 위로 · 고른 운동에 맞는 코스가 없는 지역은 안 보임 · 나중에 행사·현장 인증·쿠폰을 카드에 붙임 */
@@ -4252,27 +4252,109 @@ function fitCount(cid){
   if (isFree()) return l.road.length + l.mountain.length + l.tower.length;
   const g = actGrp(S.act); return g === 'up' ? l.mountain.filter(upOK).length + l.tower.filter(upOK).length : l.road.filter(g === 'bike' ? c => bikeList(c) && bikeDistOK(c) : distOK).length;
 }
+/* 11/30 보스 '지역 표시도 없고 자전거길 찾기 힘듦 · 코스 찾는 기준이 없고 복잡': 지역별 = 2단계
+   ①고르기 카드: [나의 코스] · [큰 길: 🚲 국토종주 자전거길 · 🥾 코리아둘레길 · ⛰ 100대 명산] · [시·도 17곳] — 고른 운동에 맞는 코스 수, 0이면 카드 숨김
+   ②카드를 누르면 그 묶음의 코스 목록 (시·도는 시·군·둘레길·산책길을 한 목록으로, 줄마다 시·군 이름)
+   · 장거리 구간(자전거길·코리아둘레길 구간)과 100대 명산은 큰 길 카드에도, 출발 지점(산은 정상)에서 가장 가까운 국내 코스의 시·도 카드에도 들어감
+   · 지금 묶음에 고른 운동 코스가 없으면(예: 자전거인데 걷기 묶음) 빈 안내 대신 고르기 카드로 돌아감
+   · DB.rgKey = 'p:시도id' | 'g:bike|kt|m100|long|world' (예전 시·군 단위 DB.region.city는 코스 고르기·행사·정복에 그대로 씀) */
+const RG_BIG = [['bike', 'long-bike', 'rg_bike'], ['kt', 'long-kt', 'rg_kt'], ['m100', null, 'rg_m100'], ['long', 'long-kr', null], ['world', 'long-world', null]];
+let RG_PTS = null;
+function rgProvAt(pt){   // 좌표 → 가장 가까운 국내 코스(시·군)의 시·도
+  if (!RG_PTS){ RG_PTS = [];
+    Object.values(ALL_ROADS).forEach(c => { const r = regionOf(c.cityId); const q = c.path && c.path.length ? c.path[0] : c.nearPt; if (r && r.country === 'kr' && !c.long && q) RG_PTS.push([q, r.prov]); });
+    TARGETS.forEach(t => { const r = regionOf(t.cityId); if (r && r.country === 'kr' && Array.isArray(t.peak) && t.peak.length === 2) RG_PTS.push([t.peak, r.prov]); });
+    // 동네 코스가 없는 바닷가·산골 구간도 들어가게 시·도 중심 몇 곳 (시·도청·큰 도시 · 울산은 시·도 칸이 없어 경남)
+    [['seoul-si', 37.566, 126.978], ['busan-si', 35.180, 129.075], ['daegu-si', 35.871, 128.601], ['incheon-si', 37.456, 126.705], ['daejeon-si', 36.350, 127.385], ['sejong-si', 36.480, 127.289],
+     ['gyeonggi-do', 37.275, 127.009], ['gangwon', 37.885, 127.730], ['gangwon', 37.752, 128.876], ['gangwon', 37.450, 129.165], ['chungbuk', 36.635, 127.491], ['chungnam', 36.659, 126.673],
+     ['jeonbuk', 35.820, 127.108], ['jeonnam', 35.160, 126.851], ['jeonnam', 34.816, 126.463], ['gyeongbuk', 36.576, 128.505], ['gyeongbuk', 36.019, 129.343], ['gyeongbuk', 36.415, 129.365], ['gyeongbuk', 36.993, 129.400],
+     ['gyeongnam', 35.238, 128.692], ['gyeongnam', 35.539, 129.311], ['jeju-do', 33.499, 126.531]].forEach(([pv, la, lo]) => { if (regionOf(pv) === null && rgProvNode(pv)) RG_PTS.push([[la, lo], pv]); });
+  }
+  let best = null, bd = 1e9; if (!pt) return null;
+  RG_PTS.forEach(([p, pv]) => { const d = kmBetween(pt, p); if (d < bd){ bd = d; best = pv; } });
+  return bd < 150 ? best : null;
+}
+const RG_KEYS = {};
+function rgKeysOf(it){   // 코스 하나가 들어가는 묶음들
+  const k0 = it.type + ':' + it.id; if (RG_KEYS[k0]) return RG_KEYS[k0];
+  const r = regionOf(it.cid), out = []; if (!r) return RG_KEYS[k0] = out;
+  const big = RG_BIG.find(b => b[1] && b[1] === r.prov) || (r.country === 'm100' ? RG_BIG[2] : null);
+  if (big){ out.push('g:' + big[0]); if (big[0] !== 'long' && big[0] !== 'world'){ const pv = rgProvAt(it.pts[0]); if (pv) out.push('p:' + pv); } }
+  else out.push('p:' + r.prov);
+  return RG_KEYS[k0] = out;
+}
+function rgItems(){ const all = browseItems(); return isFree() ? all : all.filter(it => grpOK(it) && !(actGrp(S.act) === 'foot' && it.cid.indexOf('bk-') === 0)); }   // 걷기엔 국토종주 자전거길 구간 빼고
+function rgDefKey(){   // 저장된 묶음이 없으면 지금 고른 지역에서
+  const r = DB.region || {}, big = RG_BIG.find(b => b[1] && b[1] === r.prov);
+  return big ? 'g:' + big[0] : r.country === 'm100' ? 'g:m100' : 'p:' + (r.prov || 'gyeongnam');
+}
+function rgProvNode(pid){ for (const c of WORLD.regions) for (const p of c.children) if (p.id === pid) return { c, p }; return null; }
+const rgShort = s => s.replace(/^[^가-힣A-Za-z]+/, '').replace(/(특별자치도|특별자치시|광역시|특별시)$/, '').replace(/-?(gwangyeoksi|teukbyeolsi|teukbyeoljachido|teukbyeoljachisi)$/i, '');
+function rgName(key){
+  const [t, id] = [key.slice(0, 1), key.slice(2)];
+  if (t === 'g'){ const b = RG_BIG.find(x => x[0] === id); if (b && b[2]) return T[b[2]];
+    const n = b && rgProvNode(b[1]); return n ? (id === 'long' ? tr(n.c.name) : tr(n.p.children[0] ? n.p.children[0].name : n.p.name)) : id; }
+  const n = rgProvNode(id); if (!n) return '';
+  return n.c.id === 'mine' ? '⭐ ' + T.j_mine : n.c.id === 'kr' ? rgShort(tr(n.p.name)) : tr(n.c.name) + (n.c.children.length > 1 ? ' · ' + tr(n.p.name) : '');
+}
+function rgConq(list){ return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
 function renderRegionCards(){
   $('rCityView').classList.add('hidden'); $('rCards').classList.remove('hidden');
   $('rBack').textContent = T.j_closeX; $('rBack').classList.remove('ico'); $('rBack').removeAttribute('aria-label'); $('rName').textContent = T.j_pickRegion;
-  const grp = [['mine', T.j_mine], ['kr', T.j_kr], ['abroad', T.j_abroad], ['theme', T.j_themeJ]], out = {};
-  WORLD.regions.forEach(c => c.children.forEach(p => p.children.forEach(ci => {
-    const n = fitCount(ci.id); if (!n) return;
-    const g = c.id === 'mine' ? 'mine' : c.id === 'kr' ? 'kr' : (c.id === 'long' || c.id === 'm100') ? 'theme' : 'abroad';
-    const l = conqList(ci.id), d = l.filter(x => x.done).length, played = l.some(x => x.started || x.done) || d > 0;
-    (out[g] = out[g] || []).push({ ci, c, p, n, d, all: l.length, played, promo: promoNow(ci.id).length });
-  })));
-  let html = '';
-  grp.forEach(([g, lbl]) => { const list = out[g]; if (!list || !list.length) return;
-    list.sort((a, b) => (b.played - a.played) || (b.d - a.d));
-    html += '<div class="rcgrp">' + lbl + '</div>' + list.map(x => {
-      const sub = (x.c.id === 'kr' ? tr(x.p.name) : (x.c.children.length > 1 ? tr(x.p.name) : tr(x.c.name))).replace(/^[^가-힣A-Za-z]+/, '').replace(/(특별자치도|특별자치시|광역시|특별시)$/, '');   // 짧게: 제주특별자치도 → 제주
-      return '<button class="rcard' + (x.ci.id === DB.region.city ? ' on' : '') + '" data-rc="' + x.c.id + '|' + x.p.id + '|' + x.ci.id + '">' + (x.promo ? '<span class="dot">📣</span>' : '') +
-        '<b>' + (x.c.id === 'm100' ? tr({ ko: '100대명산' }) + ' ' + tr(x.p.name).replace(/\s*\d+$/, '') : tr(x.ci.name)) + '</b><small>' + fillT('w_nCourse', { n: x.n }) + (x.c.id !== 'm100' && sub && sub.indexOf(tr(x.ci.name)) !== 0 ? ' · ' + sub : '') + (x.all ? '<span style="float:right">🏴 ' + x.d + '/' + x.all + '</span>' : '') + '</small>' +
-        (x.all ? '<div class="bar"><i style="width:' + Math.round(x.d / x.all * 100) + '%"></i></div>' : '') + '</button>';
-    }).join(''); });
+  const items = rgItems(), cnt = {};
+  items.forEach(it => rgKeysOf(it).forEach(k => { (cnt[k] = cnt[k] || []).push(it); }));
+  const card = k => { const l = cnt[k]; if (!l || !l.length) return ''; const q = rgConq(l);
+    return '<button class="rcard' + (k === DB.rgKey ? ' on' : '') + '" data-rk="' + k + '"><b>' + rgName(k) + '</b><small>' + fillT('w_nCourse', { n: l.length }) + (q.d ? '<span style="float:right">🏴 ' + q.d + '</span>' : '') + '</small></button>'; };
+  const sec = (lbl, keys) => { const h = keys.map(card).join(''); return h ? '<div class="rcgrp">' + lbl + '</div>' + h : ''; };
+  const provs = c => (WORLD.regions.find(x => x.id === c) || { children: [] }).children.map(p => 'p:' + p.id);
+  const abroad = WORLD.regions.filter(c => !['mine', 'kr', 'long', 'm100'].includes(c.id)).reduce((a, c) => a.concat(provs(c.id)), []);
+  const html = sec(T.j_mine, provs('mine')) + sec(T.rg_big, RG_BIG.map(b => 'g:' + b[0])) + sec(T.rg_prov, provs('kr')) + (LAB_ON() ? sec(T.j_abroad, abroad) : '');
   $('rCards').innerHTML = html || '<div class="muted" style="padding:12px;grid-column:1/-1">' + T.noCourse + '</div>';
-  $('rCards').querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { const [c, p, ci] = b.dataset.rc.split('|'); DB.region = { country: c, prov: p, city: ci }; rView = 'city'; listOpen = true; saveDB(); refreshStart(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  $('rCards').querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { DB.rgKey = b.dataset.rk; rView = 'city'; listOpen = true; saveDB(); refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+}
+function rgList(key){   // 그 묶음의 코스 (가까운 순서 기준: 동네 코스 → 큰 길 구간, 같은 큰 길끼리 순서대로)
+  const order = {}; WORLD.regions.forEach(c => c.children.forEach(p => p.children.forEach((ci, i) => { order[ci.id] = Object.keys(order).length; })));
+  const big = it => { const r = regionOf(it.cid); return r && r.country !== 'kr' && r.country !== 'mine' ? 1 : 0; };
+  return rgItems().filter(it => rgKeysOf(it).includes(key)).sort((a, b) => (a.type !== b.type ? (a.type === 'road' ? -1 : 1) : 0) || big(a) - big(b) ||
+    (big(a) ? (order[a.cid] - order[b.cid]) || a.id.localeCompare(b.id, 'en', { numeric: true }) : 0) ||
+    (a.type === 'road' ? a.c.lengthM - b.c.lengthM : (a.m.kind === 'tower') - (b.m.kind === 'tower') || a.m.gain - b.m.gain));
+}
+function rgPlace(it, key){   // 줄마다 어디인지: 시·도 목록 = 시·군(큰 길 구간은 그 길 이름) · 큰 길 목록 = 길 이름 · 시·도
+  const cn = regionName(it.cid), pv = rgKeysOf(it).find(k => k[0] === 'p' && k !== key);
+  if (it.type === 'road') return key[0] === 'g' ? cn + (pv ? ' · ' + rgName(pv) : '') : (it.c.place || cn);
+  return (it.m.area && it.cid.indexOf('m100-') === 0 ? it.m.area : cn) + (key[0] === 'g' && pv ? ' · ' + rgName(pv) : '');
+}
+function refreshRgList(){
+  rOpenNow = true;
+  if (!DB.rgKey) DB.rgKey = rgDefKey();
+  let list = rgList(DB.rgKey);
+  if (!list.length){ rView = 'cards'; refreshCourses(); return; }   // 고른 운동 코스가 없는 묶음 → 고르기 카드로
+  $('rName').textContent = rgName(DB.rgKey); $('tabSeg').classList.add('hidden'); $('passLine').classList.add('hidden');
+  const q0 = rgConq(list), el = $('conqLine');
+  if (q0.d && !isFree()){ el.innerHTML = '🏴 ' + rgName(DB.rgKey) + ' ' + q0.d + ' / ' + q0.n + '<div class="bar"><b style="width:' + Math.round(q0.d / q0.n * 100) + '%"></b></div>'; el.classList.remove('hidden'); } else el.classList.add('hidden');
+  const selIt = list.find(bSel), ok = !!selIt && (isFree() || pickOK()), open = listOpen || !ok; rOpenNow = open;
+  $('bStart').classList.toggle('need', !ok && !isFree());
+  $('courseToggle').classList.toggle('hidden', !ok);
+  $('courseToggle').textContent = open ? T.closeList : T.changeCourse + ' (' + list.length + ')';
+  const big = open && list.length > MF_N && list.every(it => it.type !== 'road');   // 산이 많으면 이름 찾기 + 8곳만 먼저
+  if (MF.rKey !== DB.rgKey){ MF.rKey = DB.rgKey; MF.rq = ''; MF.rMore = false; $('rFind').value = ''; }
+  $('rFind').classList.toggle('hidden', !big);
+  const q = big ? MF.rq.trim() : '', hit = !open ? [selIt] : q ? list.filter(it => tr(it.m.name).includes(q)) : list, shown = big && !q && !MF.rMore ? hit.slice(0, MF_N) : hit;
+  const row = it => { const attr = 'data-bt="' + it.type + '" data-bid="' + it.id + '" data-bc="' + it.cid + '"', place = rgPlace(it, DB.rgKey);
+    return it.type === 'road' ? roadRow(it.c, { attr, sel: bSel(it), place }) : climbRow(it.m, { attr, sel: bSel(it), open, place }); };
+  const rows = shown.map(row).join('');
+  $('courseList').innerHTML = rows + (shown.length < hit.length ? '<button class="morebtn" id="rMore">' + T.j_moreLow.replace('{n}', hit.length - shown.length) + '</button>' : '') +
+    (q && !hit.length ? '<div class="muted" style="padding:12px">' + T.j_noMtnHere.replace('{q}', q.replace(/</g, '')) + '</div>' : '') + (open ? MARK_KEY(rows) : '');
+  if ($('rMore')) $('rMore').onclick = () => { MF.rMore = true; refreshCourses(); };
+  $('courseList').querySelectorAll('[data-jump]').forEach(b => b.onclick = e => { e.stopPropagation(); jumpTrail(b.dataset.jump); });
+  $('courseList').querySelectorAll('[data-bid]').forEach(r => r.onclick = () => {
+    if (!open){ listOpen = true; refreshCourses(); return; }
+    const rg = regionOf(r.dataset.bc); if (rg) DB.region = rg; listOpen = false;
+    if (r.dataset.bt === 'road'){ saveDB(); pickRoad(r.dataset.bc, r.dataset.bid); refreshStart(); return; }
+    const m = TGT(r.dataset.bid); DB.pick = { type: 'climb', id: m.id }; DB.climb.sel = m.id; DB.tab = m.kind === 'tower' ? 'tower' : 'mountain'; S.act = 'stair';
+    saveDB(); applyPick(); refreshStart(); askResume();
+  });
+  setTimeout(geoNote, 0);
 }
 $('rBack').onclick = () => { rView = rView === 'cards' ? 'city' : 'cards'; refreshCourses(); startLabel(); };
 function refreshCourses0(){
@@ -4637,7 +4719,7 @@ function fold(row, n){   // 고른 코스 한 줄 + '코스 바꾸기 (N)' — �
 }
 function browsePick(){
   $('browseList').querySelectorAll('[data-bid]').forEach(r => r.onclick = () => {
-    const rg = regionOf(r.dataset.bc); if (rg) DB.region = rg;   // 지역은 맞춰 두되(지역별을 누르면 그 지역), 화면은 고른 탭에 그대로
+    const rg = regionOf(r.dataset.bc); if (rg){ DB.region = rg; DB.rgKey = null; }   // 지역은 맞춰 두되(지역별을 누르면 그 지역), 화면은 고른 탭에 그대로
     bOpen = false; listOpen = false;
     if (r.dataset.bt === 'road'){ saveDB(); pickRoad(r.dataset.bc, r.dataset.bid); refreshStart(); return; }
     const m = TGT(r.dataset.bid); DB.pick = { type: 'climb', id: m.id }; DB.climb.sel = m.id; DB.tab = m.kind === 'tower' ? 'tower' : 'mountain'; S.act = 'stair';
