@@ -1466,7 +1466,7 @@
 </div>
 
 <script>
-const BUILD = '202611302240';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302300';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2404,6 +2404,7 @@ Object.assign(TEXT.vi, {"an_slope": "Dốc nhất (lên / xuống)", "an_dist": 
 Object.assign(TEXT.fr, {"an_slope": "Plus raide (montée / descente)", "an_dist": "Distance", "an_time": "Durée", "an_up": "Dénivelé +", "an_more": "📊 Détails", "an_avg": "Vitesse moy.", "an_avgMv": "Moy. en mouvement", "an_pace": "Allure", "an_vmax": "Vitesse max", "an_mv": "Temps en mouvement", "an_hi": "Point haut", "an_lo": "Point bas", "an_down": "Dénivelé −", "an_smax": "Montée la plus raide", "an_smin": "Descente la plus raide", "an_gEle": "Altitude", "an_gSpd": "Vitesse", "an_noEle": "Récupération de l'altitude (internet requis)"});   // 11/30 바깥 운동 분석
 Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist": "Distancia", "an_time": "Tiempo", "an_up": "Desnivel +", "an_more": "📊 Detalles", "an_avg": "Velocidad media", "an_avgMv": "Media en movimiento", "an_pace": "Ritmo", "an_vmax": "Velocidad máx.", "an_mv": "Tiempo en movimiento", "an_hi": "Punto más alto", "an_lo": "Punto más bajo", "an_down": "Desnivel −", "an_smax": "Subida más empinada", "an_smin": "Bajada más empinada", "an_gEle": "Altitud", "an_gSpd": "Velocidad", "an_noEle": "Obteniendo datos de altitud (requiere internet)"});   // 11/30 바깥 운동 분석
 /* 11/30 지역별 2단계(큰 길 · 시·도) 글자 */ Object.assign(TEXT.ko, {"rg_bike": "🚲 국토종주 자전거길", "rg_kt": "🥾 코리아둘레길", "rg_m100": "⛰ 100대 명산", "rg_big": "큰 길", "rg_prov": "시·도"}); Object.assign(TEXT.en, {"rg_bike": "🚲 Cross-country bike paths", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ Top 100 Mountains", "rg_big": "Long routes", "rg_prov": "Provinces"}); Object.assign(TEXT.zh, {"rg_bike": "🚲 国土纵走自行车道", "rg_kt": "🥾 韩国环线步道", "rg_m100": "⛰ 百大名山", "rg_big": "长线路", "rg_prov": "省·市"}); Object.assign(TEXT.ja, {"rg_bike": "🚲 国土縦走自転車道", "rg_kt": "🥾 コリアトゥルレ道", "rg_m100": "⛰ 百名山", "rg_big": "長い道", "rg_prov": "道・市"}); Object.assign(TEXT.vi, {"rg_bike": "🚲 Đường xe đạp xuyên Hàn", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ 100 núi nổi tiếng", "rg_big": "Tuyến dài", "rg_prov": "Tỉnh·thành"}); Object.assign(TEXT.fr, {"rg_bike": "🚲 Pistes cyclables nationales", "rg_kt": "🥾 Sentier Korea Dulle", "rg_m100": "⛰ 100 grandes montagnes", "rg_big": "Grands itinéraires", "rg_prov": "Provinces"}); Object.assign(TEXT.es, {"rg_bike": "🚲 Rutas ciclistas nacionales", "rg_kt": "🥾 Sendero Korea Dulle", "rg_m100": "⛰ 100 grandes montañas", "rg_big": "Grandes rutas", "rg_prov": "Provincias"});
+/* 11/30 주제 칩 강·바다·섬 */ Object.assign(TEXT.ko, {"tp_river": "🏞 강·호수", "tp_sea": "🌊 바다", "tp_island": "🏝 섬·제주"}); Object.assign(TEXT.en, {"tp_river": "🏞 River·Lake", "tp_sea": "🌊 Sea", "tp_island": "🏝 Islands·Jeju"}); Object.assign(TEXT.zh, {"tp_river": "🏞 江·湖", "tp_sea": "🌊 海边", "tp_island": "🏝 海岛·济州"}); Object.assign(TEXT.ja, {"tp_river": "🏞 川・湖", "tp_sea": "🌊 海", "tp_island": "🏝 島・済州"}); Object.assign(TEXT.vi, {"tp_river": "🏞 Sông·Hồ", "tp_sea": "🌊 Biển", "tp_island": "🏝 Đảo·Jeju"}); Object.assign(TEXT.fr, {"tp_river": "🏞 Rivière·Lac", "tp_sea": "🌊 Mer", "tp_island": "🏝 Îles·Jeju"}); Object.assign(TEXT.es, {"tp_river": "🏞 Río·Lago", "tp_sea": "🌊 Mar", "tp_island": "🏝 Islas·Jeju"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4283,7 +4284,7 @@ function rgKeysOf(it){   // 코스 하나가 들어가는 묶음들
   else out.push('p:' + r.prov);
   return RG_KEYS[k0] = out;
 }
-function rgItems(){ const all = browseItems(); return isFree() ? all : all.filter(it => grpOK(it) && !(actGrp(S.act) === 'foot' && it.cid.indexOf('bk-') === 0)); }   // 걷기엔 국토종주 자전거길 구간 빼고
+function rgItems(){ const all = browseItems(); return isFree() ? all : all.filter(grpOK); }
 function rgDefKey(){   // 저장된 묶음이 없으면 지금 고른 지역에서
   const r = DB.region || {}, big = RG_BIG.find(b => b[1] && b[1] === r.prov);
   return big ? 'g:' + big[0] : r.country === 'm100' ? 'g:m100' : 'p:' + (r.prov || 'gyeongnam');
@@ -4609,18 +4610,23 @@ const mtnZone = m => m.cityId.indexOf('m100-') === 0 ? m.cityId.slice(5) : ({ ha
 $('rFind').oninput = () => { MF.rq = $('rFind').value; refreshCourses(); };
 $('bFind').oninput = () => { MF.bq = $('bFind').value; refreshBrowse(); };
 const TOPICS = [
-  { id: 'forest', ko: T.tp_forest }, { id: 'water', ko: T.tp_water },   // 11/21 검수 A4: 첫 주제가 해외 장거리라 → 짧은 길부터
-  { id: 'city', ko: T.tp_city }, { id: 'village', ko: T.tp_village }, { id: 'bike', ko: T.tp_bike }, { id: 'long', ko: T.tp_long },
+  { id: 'river', ko: T.tp_river }, { id: 'sea', ko: T.tp_sea }, { id: 'island', ko: T.tp_island }, { id: 'forest', ko: T.tp_forest },   // 11/21 검수 A4: 첫 주제가 해외 장거리라 → 짧은 길부터
+  { id: 'city', ko: T.tp_city }, { id: 'village', ko: T.tp_village }, { id: 'long', ko: T.tp_long },
   { id: 'mountain', ko: T.tp_mountain }, { id: 'tower', ko: T.tp_tower }, { id: 'mine', ko: T.tp_mine }
 ];
+/* 11/30 보스 '자전거 위에 또 자전거 칩 · 107개를 물·숲처럼 나눠야': 주제 = 풍경으로만 (운동 이름과 겹치는 '자전거' 칩 없앰, 걷기·자전거 같은 체계)
+   · 바다·물가 하나에 자전거 100개가 몰리던 것 → 🏞 강·호수 / 🌊 바다 / 🏝 섬·제주 로 나눔 · 고른 운동에 0개인 칩은 원래대로 숨김 */
+const ISLAND_RE = /제주|섬(?!진)|우도|신수도|증도|금오도|흑산|비진도|욕지|거문도|청산도|울릉/;
 function topicsOf(c){   // 길 코스 하나 → 주제 목록
-  if (c.cityId === 'mine') return c.act === 'bike' ? ['mine', 'bike'] : ['mine'];   // 11/30 보스: 자전거로 다닌 내 코스는 자전거 주제에도
+  if (c.cityId === 'mine') return ['mine'];
   if (c.seg) return [];   // 11/19 코리아둘레길 구간: 주제별엔 안 나옴 (장거리 여정과 겹침)
-  const out = []; if (c.long) out.push('long'); if (/자전거/.test(c.kind || '')) out.push('bike');
+  const out = []; if (c.long) out.push('long');
+  const nm = ((c.name && c.name.ko) || '') + ' ' + (c.place || '') + ' ' + c.cityId;
+  if (!c.long && (ISLAND_RE.test(nm) || /jeju|bk-jj/.test(c.cityId))) return ['island'];
   const len = {}; (c.segments || []).forEach(s => { len[s.scene] = (len[s.scene] || 0) + (s.to - s.from); });
   const main = Object.keys(len).sort((a, b) => len[b] - len[a])[0] || '';
-  const g = { forest: 'forest', lotus: 'forest', cherry: 'forest', valley: 'forest', mtn: 'forest', coast: 'water', beach: 'water', river: 'water', bank: 'water', city: 'city', road: 'city', village: 'village' }[main];
-  if (g && !c.long && !(main === 'road' && out.includes('bike'))) out.push(g);
+  const g = { forest: 'forest', lotus: 'forest', cherry: 'forest', valley: 'forest', mtn: 'forest', coast: 'sea', beach: 'sea', river: 'river', bank: 'river', city: 'city', road: 'city', village: 'village' }[main];
+  if (g && !c.long) out.push(g);
   return out.length ? out : ['city'];
 }
 function regionOf(cid){   // 도시 id → 나라·시도·도시
@@ -4762,7 +4768,7 @@ function distChips(){
   box.innerHTML = L.map(([k, nm]) => '<button data-d="' + k + '" class="' + (k === (DB[key] || 'all') ? 'on' : '') + '">' + nm + '</button>').join('');
   box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { DB[key] = b.dataset.d; saveDB(); distChips(); listOpen = true; bOpen = true; refreshCourses(); refreshBrowse(); });
 }
-function grpOK(it){ const g = actGrp(S.act); return g === 'up' ? it.type !== 'road' && upOK(it.m) : it.type === 'road' && (g !== 'bike' || (bikeList(it.c) && bikeDistOK(it.c))) && (g !== 'foot' || distOK(it.c)); }
+function grpOK(it){ const g = actGrp(S.act); return g === 'up' ? it.type !== 'road' && upOK(it.m) : it.type === 'road' && (g !== 'bike' || (bikeList(it.c) && bikeDistOK(it.c))) && (g !== 'foot' || (distOK(it.c) && it.cid.indexOf('bk-') !== 0)); }   // 11/30: 걷기엔 국토종주 자전거길 구간 빼고(주제별·내 주변·지역별 같게)
 function pickOK(){ const g = actGrp(S.act); return g === 'up' ? DB.pick.type === 'climb' : DB.pick.type === 'road' && (g !== 'bike' || bikeList(ALL_ROADS[DB.pick.id])); }
 function actNote(){   // 11/17 보스 "자전거 코스인데 산길을 알려 줌 — 걷기가 맞는 길": 길 종류와 운동이 안 맞으면 알려 주고 맞는 코스 추천
   $('actNote').classList.add('hidden');   // 11/18 A9: 출발 버튼의 "↑ 코스를 먼저 골라 주세요"와 같은 말이라 뺌
