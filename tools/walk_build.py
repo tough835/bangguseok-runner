@@ -14,8 +14,11 @@ A = json.load(open('data/walk_audit.json', encoding='utf-8'))
 O = json.load(open('data/walk_osm.json', encoding='utf-8'))
 D = json.load(open('data/course_dump.json', encoding='utf-8'))
 dump = {c['id']: c for c in D['roads']}
-INC = re.compile(r'둘레길|올레|Olle|비렁길|자락길|산책|옛길|황톳길|에움길|누리길|서울로|바람길|노송길|달맞이길|바우길|서행길|해안')
-SKIP_NAMES = {'북한산둘레길'}   # 구간들이 따로 있어 통째 이름 하나는 뺌
+INC = re.compile(r'둘레길|올레|Olle|비렁길|자락길|산책|옛길|황톳길|에움길|누리길|서울로|바람길|노송길|달맞이길|바우길|서행길|해안|숲길|나들길|마실길|갈맷길|바래길|강변|호숫가|호수길|순례길|문화길|생태길|소풍길|이야기길|트레킹')
+SKIP_NAMES = {'북한산둘레길'}
+# 11/30 위성·그림 지도 사진으로 눈으로 본 결과 이상한 것 → 실험실 (보스 규칙: 애매하면 실험실)
+MAP_LAB = {'osm-5637062': '좁은 곶 들어갔다 나옴', 'osm-11304602': '중간에 곁가지 고리', 'osm-15662694': '끝에 들판 한 바퀴 덧붙음', 'osm-15663109': '두 갈래 길이 겹침',
+           'osm-21955973': '고속도로 건너 고리 엉킴', 'osm-22069922': '철길 옆 연결 구간만 있음(본 코스 아님)', 'osm-16262226': '강 건너 직선 구간'}   # 구간들이 따로 있어 통째 이름 하나는 뺌
 SIDO = {'서울특별시': 'seoul-si', '부산광역시': 'busan-si', '대구광역시': 'daegu-si', '대전광역시': 'daejeon-si', '세종특별자치시': 'sejong-si',
         '인천광역시': 'incheon-si', '광주광역시': 'jeonnam', '울산광역시': 'ulsan-si', '경기도': 'gyeonggi-do', '강원특별자치도': 'gangwon', '충청북도': 'chungbuk',
         '충청남도': 'chungnam', '전북특별자치도': 'jeonbuk', '전남광주통합특별시': 'jeonnam', '경상북도': 'gyeongbuk', '경상남도': 'gyeongnam', '제주특별자치도': 'jeju-do'}
@@ -53,7 +56,7 @@ for c in W:
     if not c['idx'].startswith('osm-'): continue
     nm = c['name'].strip()
     if not INC.search(nm) or nm in SKIP_NAMES: table.append(('제외', nm, '둘레길·산책길 이름 아님(산길·이름 없음)')); continue
-    dup = [x for x in A[c['idx']].get('over', []) if x[1] >= 60 and x[0] in dump and not dump[x[0]].get('long') and '자전거' not in (dump[x[0]].get('kind') or '')]
+    dup = [x for x in A[c['idx']].get('over', []) if x[1] >= 60 and x[0] in dump and not x[0].startswith(('dw', 'kt-dmz', 'kt-np-87')) and not dump[x[0]].get('long') and '자전거' not in (dump[x[0]].get('kind') or '')]
     if dup: table.append(('제외', nm, '이미 있는 코스와 같은 길: %s %d%%' % (dump[dup[0][0]]['name'], dup[0][1]))); continue
     tok = (c.get('sigun') or '').split()
     sd = SIDO.get(tok[0]) if tok else None
@@ -64,6 +67,8 @@ for c in W:
     sgg = tok[-1] if len(tok) > 1 else (tok[0] if tok and tok[0] not in SIDO else '')
     p = json.load(open('data/walk/%s.json' % c['idx']))['p']
     why = ok(c['idx'])
+    if c['idx'] in MAP_LAB: why.append('지도 사진 확인: ' + MAP_LAB[c['idx']])
+    if c.get('fixed') and c.get('gapm', 0) > 200: why.append('끊긴 묶음을 이어 붙임(틈 %dm)' % c['gapm'])   # 11/30 끊긴 묶음 고침: 이은 틈이 크면 실험실
     short = re.sub(r'^\[([^\]]+)\]\s*', r'\1 ', nm).replace(' / ', ' ')   # '[서울둘레길] 20코스' → '서울둘레길 20코스'
     rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm), 1 if why else 0, c['idx']])
     table.append(('실험실' if why else '오픈', nm, (SHORT[sd] + ' ' + sgg + ' · %.1fkm' % (c['len'] / 1000)) + (' · ' + ' / '.join(why) if why else '')))
