@@ -1466,7 +1466,7 @@
 </div>
 
 <script>
-const BUILD = '202611302100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611302110';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2504,6 +2504,8 @@ const trName = ko => { const k = ACTIVE.lang + '|' + ko; return RR_CACHE[k] || (
 const tr = v => { if (!v || typeof v !== 'object') return v ?? ''; const L = ACTIVE.lang; if (L === 'ko') return v.ko ?? '';
   const n = NAMES_I18N[v.ko], r = v[L] ?? (n && (n[L] ?? n.en)) ?? v.en;
   if (r != null) return r; if (v.ko && NAME_OBJ.has(v) && /[가-힣]/.test(v.ko)) return trName(v.ko); return v.ko ?? ''; };
+/* 11/30 코스 카드 지역 칸(부산·부산~창원·강화군 등) 외국어: 번역 표 → 없으면 로마자, 시·군·구는 -si/-gun/-gu */
+const trPlace = p => ACTIVE.lang === 'ko' || !/[가-힣]/.test(p) ? p : p.replace(/[가-힣]+/g, w => { const n = NAMES_I18N[w]; if (n) return n[ACTIVE.lang] || n.en; const m = /^(.+?)(시|군|구)$/.exec(w); return m ? trName(m[1]) + '-' + { 시: 'si', 군: 'gun', 구: 'gu' }[m[2]] : trName(w); });
 try { document.documentElement.lang = { zh: 'zh-Hans' }[ACTIVE.lang] || ACTIVE.lang; } catch(e){}
 /* 11/30 걷기 공공·지도 코스 이름 7개 언어: 알려진 길 이름(서울둘레길·DMZ 평화의 길 등)·'N구간'·안내 말은 번역, 나머지 지명은 기존 로마자(trName) */
 NAMES_I18N['DMZ 평화의 길 구간'] = {"en": "DMZ Peace Trail sections", "zh": "DMZ和平之路路段", "ja": "DMZ平和の道の区間", "vi": "Các chặng Con đường Hòa bình DMZ", "fr": "Tronçons du sentier de la paix de la DMZ", "es": "Tramos del Sendero de la Paz de la DMZ"};
@@ -4382,7 +4384,7 @@ function roadRow(c, o){
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
   const mk = cMarks(c);
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + (mk ? ' <span class="mk">' + mk + '</span>' : '') + '<br><span class="muted"><b class="km">' +
-    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (o.place ? o.place + ' · ' : '') + (o.extra ? o.extra : T.hubsN.replace('{n}', hubs)) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 개척 ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 신고</a>' : '') + '</span><span class="tag">' + kindIcon(c) + tr({ ko: c.kind }) + '</span>' +
+    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (o.place ? trPlace(o.place) + ' · ' : '') + (o.extra ? o.extra : T.hubsN.replace('{n}', hubs)) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 개척 ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 신고</a>' : '') + '</span><span class="tag">' + kindIcon(c) + tr({ ko: c.kind }) + '</span>' +
     (o.sel ? promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') +
     '<div class="r">' + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (laps ? '<br>✅ ' + laps + T.times : '') + '</div></div>';
 }
@@ -4507,7 +4509,7 @@ const flTx = (st, f) => st.m.eq ? Math.round(f === undefined ? st.climbed : f / 
 const towerSize = m => m.eq ? m.summit + 'm' + (m.steps ? ' · 계단 ' + m.steps.toLocaleString() + '개' : '') : m.floors + T.floorUnit + ' · ' + m.summit + 'm';   // eq = 층이 없는 탑(층수는 3m 환산)
 function climbRow(m, o){
   const total = climbTotal(m.id), done = Math.floor(total / m.gain), pct = Math.floor((total % m.gain) / m.gain * 100), real = realOf(m.id);
-  const info = (o.place ? o.place + ' · ' : '') + (m.kind === 'tower' ? towerSize(m) : m.summit.toLocaleString() + 'm · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm' + (m.distKm && !o.extra ? ' · ' + m.distKm + 'km' : '')) +
+  const info = (o.place ? trPlace(o.place) + ' · ' : '') + (m.kind === 'tower' ? towerSize(m) : m.summit.toLocaleString() + 'm · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm' + (m.distKm && !o.extra ? ' · ' + m.distKm + 'km' : '')) +
     ' · <b class="km">' + T.approx + ' ' + Math.max(1, Math.round(m.gain / climbMpm())) + T.min + '</b>' + (o.extra ? ' · <span class="nw">' + o.extra + '</span>' : '');   // 11/20 보스 "10분·20분 하는 경우도": 지금 레벨로 걸리는 시간 · 덧붙는 말은 낱말 가운데서 안 끊기게
   const sibs = peakTrails(m).filter(t => t.id !== m.id), showSibs = o.sel && o.open && sibs.length;   // 11/18 A10: '다른 길' 버튼은 목록을 펼쳤을 때만
   const others = showSibs ? '<div class="sibs">' + T.otherTrails + ' ' + sibs.map(t => '<button data-jump="' + t.id + '">🥾 ' + tr(t.trailName) + ' · ' + regionName(t.cityId) + (climbTotal(t.id) >= t.gain ? ' ✅' : '') + '</button>').join('') + '</div>' : '';
