@@ -1034,7 +1034,7 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": true
 },
 {
 "kind": "길",
@@ -5540,10 +5540,8 @@
 "trail": 0.0,
 "car": 66.8
 },
-"ok": false,
-"why": [
-"찻길 66.8%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5557,10 +5555,8 @@
 "trail": 0.0,
 "car": 85.3
 },
-"ok": false,
-"why": [
-"찻길 85.3%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5574,10 +5570,8 @@
 "trail": 0.0,
 "car": 83.8
 },
-"ok": false,
-"why": [
-"찻길 83.8%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5591,10 +5585,8 @@
 "trail": 0.2,
 "car": 52.0
 },
-"ok": false,
-"why": [
-"찻길 52.0%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5608,10 +5600,8 @@
 "trail": 0.0,
 "car": 48.8
 },
-"ok": false,
-"why": [
-"찻길 48.8%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5627,8 +5617,7 @@
 },
 "ok": false,
 "why": [
-"되돌림·엉킴 경계",
-"찻길 71.8%"
+"되돌림·엉킴 경계"
 ],
 "routeLab": false
 },
@@ -5643,10 +5632,8 @@
 "trail": 0.4,
 "car": 45.7
 },
-"ok": false,
-"why": [
-"찻길 45.7%"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
@@ -5660,9 +5647,334 @@
 "trail": 0.4,
 "car": 62.9
 },
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ara-01",
+"name": "아라 자전거길 (아라서해갑문 → 아라한강갑문)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
 "ok": false,
 "why": [
-"찻길 62.9%"
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-hg-01",
+"name": "한강 자전거길 (아라한강갑문 → 여의도서울마리나)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-hg-02",
+"name": "한강 자전거길 (여의도서울마리나 → 광나루자전거공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nh-01",
+"name": "남한강 자전거길 (팔당 → 양평군립미술관)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nh-02",
+"name": "남한강 자전거길 (양평군립미술관 → 이포보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nh-03",
+"name": "남한강 자전거길 (이포보 → 여주보)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nh-04",
+"name": "남한강 자전거길 (여주보 → 비내섬)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-nh-05",
+"name": "남한강 자전거길 (비내섬 → 충주댐)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-bh-01",
+"name": "북한강 자전거길 (밝은광장 → 샛터삼거리)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-bh-02",
+"name": "북한강 자전거길 (샛터삼거리 → 경강교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-bh-03",
+"name": "북한강 자전거길 (경강교 → 신매대교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-oc-01",
+"name": "오천 자전거길 (행촌교차로 → 괴강교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-oc-02",
+"name": "오천 자전거길 (괴강교 → 백로공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-oc-03",
+"name": "오천 자전거길 (백로공원 → 무심천교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-oc-04",
+"name": "오천 자전거길 (무심천교 → 합강공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-01",
+"name": "동해안(강원) 자전거길 (고성 통일전망대 → 북천철교)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-02",
+"name": "동해안(강원) 자전거길 (북천철교 → 봉포해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-03",
+"name": "동해안(강원) 자전거길 (봉포해변 → 동호해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-04",
+"name": "동해안(강원) 자전거길 (동호해변 → 지경공원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "경계",
+"probe": null,
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-05",
+"name": "동해안(강원) 자전거길 (지경공원 → 경포해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-06",
+"name": "동해안(강원) 자전거길 (경포해변 → 정동진)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-07",
+"name": "동해안(강원) 자전거길 (정동진 → 망상해변)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-08",
+"name": "동해안(강원) 자전거길 (망상해변 → 추암촛대바위)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-09",
+"name": "동해안(강원) 자전거길 (추암촛대바위 → 임원)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
+],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "bk-ea-10",
+"name": "동해안(강원) 자전거길 (임원 → 강원·경북 경계)",
+"basis": "행정안전부 국토종주 자전거길 DB(2024-02-29, 공공데이터포털)",
+"audit": "통과",
+"probe": null,
+"ok": false,
+"why": [
+"그림 지도 대조 미확인"
 ],
 "routeLab": false
 },
@@ -5815,7 +6127,7 @@
 },
 "ok": true,
 "why": [],
-"routeLab": false
+"routeLab": true
 },
 {
 "kind": "길",
@@ -5839,85 +6151,75 @@
 "kind": "산",
 "id": "gamtu",
 "name": "감투산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 97.6,
 "car": 2.4
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
 "kind": "산",
 "id": "sambong",
 "name": "삼봉산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 98.7,
 "car": 1.3
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
 "kind": "산",
 "id": "daebong",
 "name": "대봉산(계관봉)",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 99.5,
 "car": 0.5
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
 "kind": "산",
 "id": "baegun",
 "name": "백운산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 99.0,
 "car": 1.0
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {
 "kind": "산",
 "id": "wolbong",
 "name": "월봉산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 98.1,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false
 },
 {

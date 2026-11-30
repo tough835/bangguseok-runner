@@ -85,6 +85,36 @@ SMALL = [(18, 'bk-okcheon', '옥천 향수 100리 자전거길', '향수 100리�
          (43, 'bk-namhae', '남해 자전거길 (남해대교 → 남해읍 선소)', '남해대교→선소', 'coast'),
          (44, 'bk-gujwa', '제주 구좌읍 해맞이 해안로 자전거길', '구좌 해안로', 'coast')]
 
+# 조각난 노선(원본 순서가 뒤섞임): 조각을 끝점끼리 가까운 순서로 이어 붙임 (1.5km 넘게 떨어지면 멈춤 · 반대편 둑 조각은 남음)
+# (노선 번호, 코스 id 앞글자, 이름, 장면, 시작 조각 번호)
+FRAG = [(1, 'bk-ara', '아라 자전거길', 'river', (0, 3000, 1)),
+        (2, 'bk-hg', '한강 자전거길', 'river', (43, 3000, 1)),
+        (3, 'bk-nh', '남한강 자전거길', 'river', 0),
+        (8, 'bk-bh', '북한강 자전거길', 'river', 0),
+        (10, 'bk-oc', '오천 자전거길', 'river', 0),
+        (11, 'bk-ea', '동해안(강원) 자전거길', 'coast', (0, 1500, 10))]
+
+
+def chain(p, start, gap=300, reach=1500, minpts=1):
+    if isinstance(start, tuple): start, reach, minpts = start
+    pieces = [[p[0]]]
+    for a, b in zip(p, p[1:]):
+        if hav(a, b) > gap: pieces.append([b])
+        else: pieces[-1].append(b)
+    used = {start}; out = list(pieces[start])
+    while True:
+        best = None
+        for i, q in enumerate(pieces):
+            if i in used or len(q) < minpts: continue
+            for rev, e in ((False, q[0]), (True, q[-1])):
+                d = hav(out[-1], e)
+                if d <= reach and (best is None or d < best[0]): best = (d, i, rev)
+        if not best: break
+        _, i, rev = best; used.add(i); q = pieces[i][::-1] if rev else pieces[i]
+        out += q[1:] if hav(out[-1], q[0]) < 1 else q
+    return out
+
+
 os.makedirs(OUT, exist_ok=True)
 SEG = []   # [도시id, 코스id, 이름, 짧은이름, 길이m, 장면, nearPts, [[거점이름, at]...]]
 
@@ -97,8 +127,8 @@ def write(cid, name, p, marks):
     return p, L
 
 
-for no, pre, rname, scene, rev in RIVERS:
-    p = LINES[no][::-1] if rev else LINES[no]
+for no, pre, rname, scene, rev in RIVERS + [(f[0], f[1], f[2], f[3], ('chain', f[4])) for f in FRAG]:
+    p = chain(LINES[no], rev[1]) if isinstance(rev, tuple) else LINES[no][::-1] if rev else LINES[no]
     c = cum(p); hits = {}
     for n, la, lo in CERT:
         d, i = min((hav((la, lo), q), i) for i, q in enumerate(p))
@@ -113,8 +143,10 @@ for no, pre, rname, scene, rev in RIVERS:
         write('jeju-ring-gov', '제주 환상 자전거길 한 바퀴', ring, ms)
         p = ring; c = rc; cuts = [(j, n) for n, j in [(m[0], min(range(len(ring)), key=lambda t: abs(rc[t] - m[1]))) for m in ms]]
     # 노선 처음·끝이 인증센터에서 멀면 앞뒤 칸은 시작점/끝으로 (예: 낙동강 안동댐 → 상풍교)
-    if cuts[0][0] > 0 and c[cuts[0][0]] > 3000: cuts.insert(0, (0, {5: '안동댐', 12: '영덕 남정면'}.get(no, rname + ' 시작')))
-    if c[-1] - c[cuts[-1][0]] > 3000: cuts.append((len(p) - 1, {12: '울진 북면', 4: '상주 상풍교'}.get(no, rname + ' 끝')))
+    if cuts[0][0] > 0 and c[cuts[0][0]] > 3000: cuts.insert(0, (0, {5: '안동댐', 12: '영덕 남정면', 2: '행주산성 부근', 3: '팔당', 8: '밝은광장', 11: '고성 통일전망대'}.get(no, rname + ' 시작')))
+    if c[-1] - c[cuts[-1][0]] > 3000: cuts.append((len(p) - 1, {12: '울진 북면', 4: '상주 상풍교', 11: '강원·경북 경계'}.get(no, rname + ' 끝')))
+    if no == 2:   # 한강: 이어 붙이기가 광나루에서 반대편 둑으로 되돌아옴 → 광나루까지만
+        k = [j for j, (i, n) in enumerate(cuts) if n == '광나루자전거공원'][0]; cuts = cuts[:k + 1]
     # 12km보다 짧은 칸 합치기
     merged = [cuts[0]]
     for i, n in cuts[1:]:

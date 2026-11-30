@@ -3330,5 +3330,180 @@
 "kind": "자전거",
 "lab": true,
 "file": "data/bike/jeju-ring-gov.json"
+},
+{
+"id": "bk-ara-01",
+"name": "아라 자전거길 (아라서해갑문 → 아라한강갑문)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ara-01.json"
+},
+{
+"id": "bk-hg-01",
+"name": "한강 자전거길 (아라한강갑문 → 여의도서울마리나)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-hg-01.json"
+},
+{
+"id": "bk-hg-02",
+"name": "한강 자전거길 (여의도서울마리나 → 광나루자전거공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-hg-02.json"
+},
+{
+"id": "bk-nh-01",
+"name": "남한강 자전거길 (팔당 → 양평군립미술관)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nh-01.json"
+},
+{
+"id": "bk-nh-02",
+"name": "남한강 자전거길 (양평군립미술관 → 이포보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nh-02.json"
+},
+{
+"id": "bk-nh-03",
+"name": "남한강 자전거길 (이포보 → 여주보)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nh-03.json"
+},
+{
+"id": "bk-nh-04",
+"name": "남한강 자전거길 (여주보 → 비내섬)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nh-04.json"
+},
+{
+"id": "bk-nh-05",
+"name": "남한강 자전거길 (비내섬 → 충주댐)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-nh-05.json"
+},
+{
+"id": "bk-bh-01",
+"name": "북한강 자전거길 (밝은광장 → 샛터삼거리)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-bh-01.json"
+},
+{
+"id": "bk-bh-02",
+"name": "북한강 자전거길 (샛터삼거리 → 경강교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-bh-02.json"
+},
+{
+"id": "bk-bh-03",
+"name": "북한강 자전거길 (경강교 → 신매대교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-bh-03.json"
+},
+{
+"id": "bk-oc-01",
+"name": "오천 자전거길 (행촌교차로 → 괴강교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-oc-01.json"
+},
+{
+"id": "bk-oc-02",
+"name": "오천 자전거길 (괴강교 → 백로공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-oc-02.json"
+},
+{
+"id": "bk-oc-03",
+"name": "오천 자전거길 (백로공원 → 무심천교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-oc-03.json"
+},
+{
+"id": "bk-oc-04",
+"name": "오천 자전거길 (무심천교 → 합강공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-oc-04.json"
+},
+{
+"id": "bk-ea-01",
+"name": "동해안(강원) 자전거길 (고성 통일전망대 → 북천철교)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-01.json"
+},
+{
+"id": "bk-ea-02",
+"name": "동해안(강원) 자전거길 (북천철교 → 봉포해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-02.json"
+},
+{
+"id": "bk-ea-03",
+"name": "동해안(강원) 자전거길 (봉포해변 → 동호해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-03.json"
+},
+{
+"id": "bk-ea-04",
+"name": "동해안(강원) 자전거길 (동호해변 → 지경공원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-04.json"
+},
+{
+"id": "bk-ea-05",
+"name": "동해안(강원) 자전거길 (지경공원 → 경포해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-05.json"
+},
+{
+"id": "bk-ea-06",
+"name": "동해안(강원) 자전거길 (경포해변 → 정동진)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-06.json"
+},
+{
+"id": "bk-ea-07",
+"name": "동해안(강원) 자전거길 (정동진 → 망상해변)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-07.json"
+},
+{
+"id": "bk-ea-08",
+"name": "동해안(강원) 자전거길 (망상해변 → 추암촛대바위)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-08.json"
+},
+{
+"id": "bk-ea-09",
+"name": "동해안(강원) 자전거길 (추암촛대바위 → 임원)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-09.json"
+},
+{
+"id": "bk-ea-10",
+"name": "동해안(강원) 자전거길 (임원 → 강원·경북 경계)",
+"kind": "자전거",
+"lab": true,
+"file": "data/bike/bk-ea-10.json"
 }
 ]

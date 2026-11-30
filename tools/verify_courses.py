@@ -44,6 +44,8 @@ for kind, lst, fk in (('길', d['roads'], 'official'), ('산', d['mtns'], 'geo')
                 if kind == '길' and bike and p['trail'] > 3: why.append(f"자전거 코스에 산길 {p['trail']}%")
                 # 11/30 행안부 공식 자전거길: 찻길 옆 자전거 전용길(자전거길 80% 이상 겹침)은 찻길로 안 셈
                 gov_lane = '행정안전부' in src and p.get('cycle', 0) >= 80
+                # 11/30 보스 승인: 제주 환상 자전거길 구간(bk-jj-*)은 찻길 가장자리 공식 자전거길 → 찻길 기준 제외 (다른 기준은 그대로)
+                gov_lane = gov_lane or c['id'].startswith('bk-jj-')
                 if kind == '길' and p['car'] > 40 and c['id'] != 'tapjeong-road' and not gov_lane: why.append(f"찻길 {p['car']}%")
         rows.append(dict(kind=kind, id=c['id'], name=c['name'], basis=bs, audit=a.get('grade'),
                          probe=None if not p or 'err' in p else {k: p[k] for k in ('off', 'trail', 'car')},
