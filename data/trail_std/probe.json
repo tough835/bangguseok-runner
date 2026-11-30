@@ -49,6 +49,14 @@
    "fin": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd="
   },
   {
+   "c": "http://www.forest.go.kr/mount/mountain.zip",
+   "ct": "text/html; charset=utf-8",
+   "disp": null,
+   "len": "1508",
+   "head": "3c21444f",
+   "fin": "https://www.forest.go.kr/error.html"
+  },
+  {
    "c": "http://map.forest.go.kr/forest/?systype=mount&mntnCode=287201304",
    "ct": "text/html; charset=UTF-8",
    "disp": null,
@@ -132,7 +140,6 @@
  "cand_err": [
   "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do Remote end closed connection without response",
   "https://www.forest.go.kr/mount/mountain.zip Remote end closed connection without response",
-  "http://www.forest.go.kr/mount/mountain.zip Remote end closed connection without response",
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301105904 Remote end closed connection without response"
  ],
  "dl": {
