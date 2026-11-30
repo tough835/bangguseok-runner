@@ -10567,6 +10567,2123 @@
 },
 {
 "kind": "산",
+"id": "std-427700301",
+"name": "각희산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422300201",
+"name": "간대산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.3,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428100801",
+"name": "개인산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427600201",
+"name": "거문산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 99.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421100201",
+"name": "검봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427500201",
+"name": "계족산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 3.6,
+"trail": 96.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427200301",
+"name": "고양산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 77.6,
+"car": 1.4
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427709501",
+"name": "고토재산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 68.5,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427300201",
+"name": "관심산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 30.1,
+"car": 0.7
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421500401",
+"name": "괘장산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.4,
+"trail": 97.6,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427505101",
+"name": "구룡산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.5,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421100401",
+"name": "구봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 36.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422300801",
+"name": "근산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 60.3,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421100801",
+"name": "금병산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 32.6,
+"trail": 0.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"길 밖 32.6%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421500701",
+"name": "기마봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 95.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427201001",
+"name": "나산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 99.4,
+"car": 0.6
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427709801",
+"name": "나팔봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.6,
+"trail": 44.0,
+"car": 1.9
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427701901",
+"name": "노목산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 21.3,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421501001",
+"name": "노추산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422308901",
+"name": "대덕산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421101101",
+"name": "대룡산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 55.7,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427300501",
+"name": "덕고산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.4,
+"trail": 98.6,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421501601",
+"name": "덕우산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 2.3,
+"trail": 73.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 광산·채석장 옆 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421900601",
+"name": "덕항산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 79.8,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427702301",
+"name": "도름산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 87.9,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427303901",
+"name": "독재봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427900601",
+"name": "두류산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 97.1,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421101301",
+"name": "두리봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.3,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428203601",
+"name": "두백산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422309304",
+"name": "두수골",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 39.7,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427700201",
+"name": "두치산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.3,
+"trail": 85.7,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427601501",
+"name": "두타산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 4.0,
+"trail": 93.1,
+"car": 3.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421101501",
+"name": "드름산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427501301",
+"name": "마대산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 43.8,
+"trail": 53.4,
+"car": 0.7
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)",
+"길 밖 43.8%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421101701",
+"name": "마적산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427702501",
+"name": "만지산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 40.3,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427709001",
+"name": "만항산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422302301",
+"name": "면산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.3,
+"car": 3.7
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427501901",
+"name": "목우산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 66.2,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427202901",
+"name": "문암산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 12.6,
+"trail": 67.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"길 밖 12.6%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421902501",
+"name": "박월산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427708301",
+"name": "반론산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 92.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427301101",
+"name": "발교산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 52.5,
+"car": 47.5
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427502001",
+"name": "발산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 4.5,
+"trail": 74.6,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427602201",
+"name": "발왕산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428102201",
+"name": "방태산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 52.7,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427701201",
+"name": "배래치골산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 40.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427602301",
+"name": "백덕산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 78.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421901101",
+"name": "백병산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 8.9,
+"trail": 83.9,
+"car": 2.6
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)",
+"길 밖 8.9%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427203101",
+"name": "백우산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 33.6,
+"trail": 66.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"길 밖 33.6%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427703701",
+"name": "백이산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.1,
+"trail": 78.3,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427701501",
+"name": "버무덕골산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 41.5,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427902801",
+"name": "번암산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 66.7,
+"car": 1.2
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422306001",
+"name": "범바위봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427708501",
+"name": "병방산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427900901",
+"name": "병풍산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 84.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422302601",
+"name": "복두산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427301501",
+"name": "봉복산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427709101",
+"name": "부금산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.4,
+"trail": 74.8,
+"car": 8.8
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421102501",
+"name": "부용산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427902904",
+"name": "비래바위",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 99.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 정상 위치 의심 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428000601",
+"name": "비봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422303101",
+"name": "사금산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 92.1,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428000701",
+"name": "사명산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.9,
+"trail": 82.6,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427705401",
+"name": "사실골산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427702801",
+"name": "사자목이산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 14.3,
+"trail": 38.1,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)",
+"길 밖 14.3%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427603101",
+"name": "삼방산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 정상 위치 의심 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428302001",
+"name": "삼형제봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 7.3,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428107601",
+"name": "상하수내리봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.5,
+"car": 1.5
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421503701",
+"name": "새봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 86.9,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427503001",
+"name": "선달산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 5.6,
+"trail": 87.7,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)",
+"길 밖 5.6%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427207501",
+"name": "성치산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 97.6,
+"car": 0.6
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421105601",
+"name": "소주봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422302904",
+"name": "숲뒤산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 56.9,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428201701",
+"name": "신선봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.8,
+"car": 1.2
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427204601",
+"name": "아미산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 79.1,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421103301",
+"name": "안마산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427204701",
+"name": "약수봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 32.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427302301",
+"name": "어답산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 24.2,
+"trail": 75.8,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)",
+"길 밖 24.2%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421507101",
+"name": "오봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.6,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427205201",
+"name": "오음산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 4.9,
+"trail": 70.8,
+"car": 2.1
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427704301",
+"name": "옥실골산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 72.5,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427503901",
+"name": "완택산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 82.9,
+"car": 1.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422303304",
+"name": "용화곡내골",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421504901",
+"name": "운계봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 89.8,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427302401",
+"name": "운무산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427704401",
+"name": "운장산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 28.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428106201",
+"name": "원대봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 2.8,
+"trail": 97.2,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427205601",
+"name": "응봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427802804",
+"name": "잠곡초교뒷산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427604101",
+"name": "장미산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 32.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427604201",
+"name": "장암산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.8,
+"trail": 98.2,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427605401",
+"name": "재래봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421500203",
+"name": "전후치",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.7,
+"car": 99.3
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427902301",
+"name": "절산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.6,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428107104",
+"name": "조침령",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427902401",
+"name": "죽엽산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 24.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422305004",
+"name": "준경묘주변산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 2.4,
+"trail": 13.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422307501",
+"name": "지각산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 95.5,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427707201",
+"name": "지억산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 4.7,
+"trail": 81.3,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428100603",
+"name": "천도리52연대",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.5,
+"trail": 16.7,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421508704",
+"name": "철갑령",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 96.7,
+"car": 3.3
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422101501",
+"name": "청대산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 94.8,
+"car": 5.2
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-422308101",
+"name": "청옥산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 1.4,
+"trail": 98.6,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427604601",
+"name": "청옥산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421506201",
+"name": "칠봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 90.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421507001",
+"name": "칠성산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 90.1,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427303301",
+"name": "태기산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 99.2,
+"car": 0.8
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427705001",
+"name": "토끼봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 9.4,
+"trail": 6.8,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 지그재그 (지도 사진)",
+"길 밖 9.4%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427705201",
+"name": "푯대봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 19.8,
+"trail": 2.3,
+"car": 0.8
+},
+"ok": false,
+"why": [
+"길 밖 19.8%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421506501",
+"name": "피래산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.8,
+"trail": 87.2,
+"car": 0.8
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427705301",
+"name": "핏대봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 76.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-428105001",
+"name": "한석산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421902401",
+"name": "함백산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.8,
+"car": 1.2
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421904104",
+"name": "함백산오투리조트",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 산 이름 아님 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-421105201",
+"name": "향로산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427708001",
+"name": "향산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 78.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427505201",
+"name": "화채봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 18.6,
+"trail": 80.4,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)",
+"길 밖 18.6%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427605301",
+"name": "회령봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 2.9,
+"trail": 85.6,
+"car": 10.6
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427802701",
+"name": "회목봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.7,
+"trail": 88.4,
+"car": 2.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427903201",
+"name": "회목봉",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 27.4,
+"trail": 72.6,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"길 밖 27.4%"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
+"id": "std-427505001",
+"name": "회봉산",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
+],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "산",
 "id": "std-457700101",
 "name": "강천산 왕자봉",
 "basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
