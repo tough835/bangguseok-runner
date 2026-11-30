@@ -64,6 +64,7 @@ for m in idx:
     cands = []
     for s in d['spots']:
         if s['a'].get('MANAGE_SP2') != '시종점': continue
+        if not all(math.isfinite(v) for v in s['p'][0][:2]): continue   # 11/30 경북: 좌표 깨진 점(inf) 건너뜀
         nm = (s['a'].get('DETAIL_SPO') or '').replace('시종점', '').strip(', ') or ''
         i, gg = T.nearest_node(nodes, {k: adj[k] for k in dist}, s['p'][0])
         if gg < 40: cands.append((0 if nm else 1, i, nm))
