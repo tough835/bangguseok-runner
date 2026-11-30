@@ -18,22 +18,36 @@ def req(u, data=None, ref=None, timeout=120):
     if ref: h['Referer'] = ref
     return op.open(urllib.request.Request(u, data=data, headers=h), timeout=timeout)
 
+DT = os.environ.get('TRAIL_DT', '/mount/mountain.zip')   # 산 하나만: /mount/<산코드>.zip
+GDRIVE = os.environ.get('GDRIVE_ID', '')   # 보스 드라이브 공유 파일(링크 공개) id
 ZIP = '/tmp/mountain.zip'
+if GDRIVE and not os.path.exists(ZIP):
+    try:
+        u = 'https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t' % GDRIVE
+        r0 = req(u, timeout=1800)
+        with open(ZIP, 'wb') as f:
+            while True:
+                b = r0.read(1 << 20)
+                if not b: break
+                f.write(b)
+        log['gdrive'] = os.path.getsize(ZIP)
+        if open(ZIP, 'rb').read(2) != b'PK': log['gdrive_head'] = open(ZIP, 'rb').read(300).decode('utf-8', 'ignore'); os.remove(ZIP)
+    except Exception as ex: log['gdrive_err'] = str(ex)[:200]
 if not os.path.exists(ZIP):
     LIST = BASE + '/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02'
     req(LIST).read()
     back = '/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle='
-    pop = BASE + '/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&fileNum=/mount/mountain.zip&url=' + urllib.parse.quote(back)
+    pop = BASE + '/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&fileNum=' + DT + '&url=' + urllib.parse.quote(back)
     html = req(pop, ref=LIST).read().decode('utf-8', 'ignore')
     act = re.search(r'<form name="frm" action ="([^"]+)"', html).group(1)
-    body = urllib.parse.urlencode({'useAgree01': 'Y', 'dataType': '/mount/mountain.zip', 'url': back, 'pblicDataId': 'PBD0000041', 'tabs': '3',
+    body = urllib.parse.urlencode({'useAgree01': 'Y', 'dataType': DT, 'url': back, 'pblicDataId': 'PBD0000041', 'tabs': '3',
                                    'searchSrvc': '', 'searchWrd': '', 'searchCnd': '', 'dnldPrps': '1', 'dnldDetlPrps': ''}).encode()
     r = req(BASE + act, body, ref=pop, timeout=900)
     if 'html' in (r.headers.get('Content-Type') or ''):   # 기록 남긴 뒤 창이 다시 열리며 실제 파일 주소로 보냄
         h2 = r.read().decode('utf-8', 'ignore'); fin = r.geturl()
         log['after'] = [h2[max(0, m.start() - 400):m.end() + 400] for m in re.finditer(r'mountain\.zip|location|download|fileDown|submit', h2)][:12]
         cands = re.findall(r'''["']([^"']*(?:fileDown|download|Down)[^"']*)["']''', h2) + re.findall(r'''(?:location\.href|location\.replace\(|window\.open\()\s*=?\s*["']([^"']+)["']''', h2)
-        cands = [urllib.parse.urljoin(fin, c) for c in dict.fromkeys(cands)] + [BASE + '/mount/mountain.zip', 'http://www.forest.go.kr/mount/mountain.zip']
+        cands = [urllib.parse.urljoin(fin, c) for c in dict.fromkeys(cands)] + [BASE + DT, 'http://www.forest.go.kr/mount/mountain.zip']
         log['cands'] = cands
         for c in cands:
             try:
