@@ -10576,10 +10576,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10594,10 +10592,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10612,10 +10608,8 @@
 "trail": 88.9,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10630,10 +10624,8 @@
 "trail": 86.3,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10648,10 +10640,8 @@
 "trail": 57.5,
 "car": 1.1
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10668,7 +10658,6 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
 "길 밖 15.6%"
 ],
 "routeLab": false,
@@ -10685,10 +10674,8 @@
 "trail": 97.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10703,10 +10690,8 @@
 "trail": 69.9,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10723,7 +10708,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -10739,10 +10724,8 @@
 "trail": 95.1,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10759,7 +10742,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)",
 "길 밖 41.6%"
 ],
 "routeLab": false,
@@ -10778,7 +10761,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -10794,10 +10777,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10814,7 +10795,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -10830,10 +10811,8 @@
 "trail": 87.9,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10848,10 +10827,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10868,7 +10845,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -10884,10 +10861,8 @@
 "trail": 46.8,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10904,7 +10879,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -10920,10 +10895,8 @@
 "trail": 47.4,
 "car": 1.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10938,10 +10911,8 @@
 "trail": 94.5,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10956,10 +10927,8 @@
 "trail": 96.8,
 "car": 3.2
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10974,10 +10943,8 @@
 "trail": 91.6,
 "car": 0.6
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -10992,10 +10959,8 @@
 "trail": 99.4,
 "car": 0.6
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11012,7 +10977,6 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
 "길 밖 22.5%"
 ],
 "routeLab": false,
@@ -11031,7 +10995,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
+"위성·그림 지도 사진 안 맞음: 노선 근거 약함 (지도 사진)",
 "길 밖 14.8%"
 ],
 "routeLab": false,
@@ -11048,10 +11012,8 @@
 "trail": 49.6,
 "car": 0.8
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11068,7 +11030,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11084,10 +11046,8 @@
 "trail": 78.3,
 "car": 11.7
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11102,10 +11062,8 @@
 "trail": 75.5,
 "car": 1.9
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11122,7 +11080,6 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
 "길 밖 8.9%"
 ],
 "routeLab": false,
@@ -11139,10 +11096,8 @@
 "trail": 86.5,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11157,10 +11112,8 @@
 "trail": 52.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11177,7 +11130,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11195,7 +11148,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11211,10 +11164,8 @@
 "trail": 94.3,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11229,10 +11180,8 @@
 "trail": 97.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11247,10 +11196,8 @@
 "trail": 92.1,
 "car": 7.9
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11265,10 +11212,8 @@
 "trail": 99.2,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11285,7 +11230,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11303,7 +11248,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11319,10 +11264,8 @@
 "trail": 99.3,
 "car": 0.7
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11337,10 +11280,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11355,10 +11296,8 @@
 "trail": 57.8,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11373,10 +11312,8 @@
 "trail": 99.3,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11391,10 +11328,8 @@
 "trail": 99.1,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11409,10 +11344,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11427,10 +11360,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11445,10 +11376,8 @@
 "trail": 38.1,
 "car": 0.9
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11463,10 +11392,8 @@
 "trail": 34.2,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11481,10 +11408,8 @@
 "trail": 85.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11499,10 +11424,8 @@
 "trail": 99.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11519,7 +11442,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11535,10 +11458,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11555,7 +11476,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11573,7 +11494,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11589,10 +11510,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11607,10 +11526,8 @@
 "trail": 98.2,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11627,7 +11544,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11645,7 +11562,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11661,10 +11578,8 @@
 "trail": 52.8,
 "car": 13.9
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11681,7 +11596,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11697,10 +11612,8 @@
 "trail": 99.2,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11715,10 +11628,8 @@
 "trail": 40.5,
 "car": 59.5
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11735,7 +11646,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)",
 "길 밖 9.5%"
 ],
 "routeLab": false,
@@ -11754,7 +11665,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11772,7 +11683,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11790,7 +11701,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)",
 "길 밖 13.3%"
 ],
 "routeLab": false,
@@ -11809,7 +11720,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11825,10 +11736,8 @@
 "trail": 73.9,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11843,10 +11752,8 @@
 "trail": 67.3,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11861,10 +11768,8 @@
 "trail": 47.3,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11881,7 +11786,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11897,10 +11802,8 @@
 "trail": 99.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11915,10 +11818,8 @@
 "trail": 62.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11933,10 +11834,8 @@
 "trail": 64.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -11953,7 +11852,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 출발 쪽 엉킴 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11971,7 +11870,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -11989,7 +11888,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12005,10 +11904,8 @@
 "trail": 88.4,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12025,7 +11922,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12043,7 +11940,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12059,10 +11956,8 @@
 "trail": 90.8,
 "car": 1.8
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12079,7 +11974,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12097,7 +11992,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12113,10 +12008,8 @@
 "trail": 99.5,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12133,7 +12026,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12149,10 +12042,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12167,10 +12058,8 @@
 "trail": 97.3,
 "car": 2.7
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12185,10 +12074,8 @@
 "trail": 62.6,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12203,10 +12090,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12221,10 +12106,8 @@
 "trail": 74.6,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12241,7 +12124,6 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
 "길 밖 6.7%"
 ],
 "routeLab": false,
@@ -12260,7 +12142,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12278,7 +12160,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12294,10 +12176,8 @@
 "trail": 98.3,
 "car": 0.4
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12312,10 +12192,8 @@
 "trail": 99.6,
 "car": 0.4
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12332,7 +12210,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12350,7 +12228,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12368,7 +12246,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 돌아가는 길 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12386,7 +12264,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 정상 위치 의심 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12402,10 +12280,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12420,10 +12296,8 @@
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12438,10 +12312,8 @@
 "trail": 47.8,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12456,10 +12328,8 @@
 "trail": 57.1,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12474,10 +12344,8 @@
 "trail": 77.5,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"위성·그림 지도 사진 미확인"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -12494,7 +12362,6 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인",
 "길 밖 6.1%"
 ],
 "routeLab": false,
@@ -12513,7 +12380,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12531,7 +12398,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 찻길·마을길 구간 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
@@ -12549,7 +12416,7 @@
 },
 "ok": false,
 "why": [
-"위성·그림 지도 사진 미확인"
+"위성·그림 지도 사진 안 맞음: 갈고리 (지도 사진)"
 ],
 "routeLab": false,
 "carHeavy": false
