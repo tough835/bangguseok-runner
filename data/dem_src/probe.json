@@ -1,0 +1,190 @@
+{
+ "at": "2026-11-30 05:45:05",
+ "vworld": [
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 8,
+   "x": 2187,
+   "y": 893,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 9,
+   "x": 4375,
+   "y": 1786,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 10,
+   "x": 8751,
+   "y": 3572,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 11,
+   "x": 17503,
+   "y": 7145,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 12,
+   "x": 35007,
+   "y": 14290,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 13,
+   "x": 70014,
+   "y": 28580,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 14,
+   "x": 140029,
+   "y": 57161,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 15,
+   "x": 280058,
+   "y": 114322,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "https://xdworld.vworld.kr/XDServer/requestLayerNode",
+   "L": 16,
+   "x": 560116,
+   "y": 228645,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 8,
+   "x": 2187,
+   "y": 893,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 9,
+   "x": 4375,
+   "y": 1786,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 10,
+   "x": 8751,
+   "y": 3572,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 11,
+   "x": 17503,
+   "y": 7145,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 12,
+   "x": 35007,
+   "y": 14290,
+   "status": 502,
+   "bytes": 15,
+   "ctype": "",
+   "head": "502 Bad Gateway"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 13,
+   "x": 70014,
+   "y": 28580,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 14,
+   "x": 140029,
+   "y": 57161,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 15,
+   "x": 280058,
+   "y": 114322,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  },
+  {
+   "url": "http://xdworld.vworld.kr:8080/XDServer/requestLayerNode",
+   "L": 16,
+   "x": 560116,
+   "y": 228645,
+   "status": -1,
+   "bytes": 45,
+   "ctype": "",
+   "head": "Remote end closed connection without response"
+  }
+ ],
+ "sites": {
+  "data.go.kr": 200,
+  "ngii": 400,
+  "vworld_api": -1
+ }
+}
