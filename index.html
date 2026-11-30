@@ -412,6 +412,10 @@
   .nfc{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.18);background:rgba(var(--ink),.05);color:var(--tx);text-align:left}
   .nfc span{flex:1;min-width:0}.nfc b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nfc small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}.nfc i{font-style:normal;font-size:18px;opacity:.6}
   .nfp{display:block;width:100%;margin-top:4px;padding:6px 12px;border:0;border-radius:10px;background:rgba(232,87,74,.12);color:var(--tx);font-size:13px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #recFin{margin:10px 0 0}#recFin>button{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--vt);background:rgba(215,245,72,.12);color:var(--tx);font-size:15px;font-weight:900;text-align:left;padding:0 14px}
+  #recFin .rfl{margin-top:6px;padding:8px 12px;border-radius:12px;background:rgba(var(--ink),.05);font-size:13.5px;line-height:1.7}
+  .finAsk{margin-top:8px;font-size:13px;font-weight:600;line-height:1.5}.finAsk .mbtn{margin-top:6px}
+  .nfe{display:block;width:100%;margin-top:4px;padding:6px 12px;border:0;border-radius:10px;background:rgba(80,140,230,.13);color:var(--tx);font-size:13px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .endFin{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:rgba(215,245,72,.18);border:2px solid var(--vt);font-size:15px;font-weight:800;line-height:1.5}
   .endTrk{margin:0 0 12px;border-radius:14px;overflow:hidden;position:relative;background:rgba(var(--ink),.06)}
   .endTrk svg{display:block}.endTrk .cap{padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.5}.endTrk .cmp{display:block;color:var(--vtx);font-weight:900}
@@ -1197,7 +1201,8 @@
   <div class="mrWeek" id="mrWeek"></div>
   <div class="recCap" id="recCap"></div>
   <div class="card hidden" id="recCal"></div>   <!-- 11/29 보스: '11월 합계' 옆 📅 누르면 그 달 달력 -->
-  <div class="sum4" id="recSum"></div>   <!-- 11/17 습관 달력: 운동한 날 · 날짜를 누르면 그날 기록만 -->
+  <div class="sum4" id="recSum"></div>
+  <div id="recFin" class="hidden"></div>   <!-- 11/30 내 현장 도장 N개 (누르면 코스별 날짜) -->   <!-- 11/17 습관 달력: 운동한 날 · 날짜를 누르면 그날 기록만 -->
   <div class="card hidden" id="meterBox" style="margin-top:10px;font-size:13px;line-height:1.6"></div>   <!-- 11/17 측정 평균 (측정 보기를 켠 폰만) -->
   <div id="stampBox">
     <h2 id="stampTitle"></h2>
@@ -1235,6 +1240,8 @@
     </div>
   </details>
   <button id="bTel" class="toggle" style="margin-top:10px"></button>
+  <button id="bFinSend" class="toggle" style="margin-top:10px"></button>   <!-- 11/30 보스 승인: 현장 완주 1건만 보내기 (기본 꺼짐) -->
+  <div class="muted" data-t="o_finSendSub" style="font-size:12px;line-height:1.5;margin:4px 2px 0;word-break:keep-all"></div>
   </div>
   <div style="text-align:center;margin-top:10px;font-size:13px"><a href="privacy.html" target="_blank" style="color:var(--mut)" data-t="h_privacy">개인정보처리방침</a> <span style="color:var(--mut)">·</span> <a href="terms.html" target="_blank" style="color:var(--mut)" data-t="h_terms">이용약관</a></div>
   <button id="bReset" class="x2 hidden"></button>   <!-- 11/17 보스 승인: 출발 전 '이어서 할까요?' 창의 '처음부터'와 겹쳐서 숨김 -->
@@ -1451,7 +1458,7 @@
 </div>
 
 <script>
-const BUILD = '202611301400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301500';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2293,6 +2300,13 @@ Object.assign(TEXT.ja, {"o_promoOn": "🎁 {c} イベント開催中", "o_siteOn
 Object.assign(TEXT.vi, {"o_promoOn": "🎁 Sự kiện tại {c}", "o_siteOn": "📍 Đi cung đường tại chỗ", "o_siteOff": "✕ Chỉ ghi lại", "o_trkCap": "🟢 Xuất phát · 🔴 Kết thúc · Đường hôm nay {d}km", "o_cmpFast": "Nhanh hơn lần trước ({md}) {t} trên cùng đường 🎉", "o_cmpSlow": "Chậm hơn lần trước ({md}) {t} trên cùng đường", "o_cmpSame": "Gần bằng lần trước ({md}) trên cùng đường", "o_recMine": "⭐ Lưu cung đường", "o_recMineDone": "⭐ Đã lưu \"{n}\" vào cung đường của tôi", "o_nearTitle": "📍 Cung đường gần tôi", "o_nearFrom": "cách đây {d}", "o_nearOff": "📍 Bật vị trí để xem cung đường gần bạn", "o_finDone": "🏅 Hoàn thành tại chỗ · {c}", "o_finCount": "Dấu tại chỗ của tôi: {n}", "o_finShort": "Hoàn thành tại chỗ"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.fr, {"o_promoOn": "🎁 Événement à {c}", "o_siteOn": "📍 Parcours sur place", "o_siteOff": "✕ Juste enregistrer", "o_trkCap": "🟢 Départ · 🔴 Arrivée · Trajet du jour {d} km", "o_cmpFast": "{t} plus rapide que la dernière fois ({md}) sur ce trajet 🎉", "o_cmpSlow": "{t} plus lent que la dernière fois ({md}) sur ce trajet", "o_cmpSame": "Presque pareil que la dernière fois ({md}) sur ce trajet", "o_recMine": "⭐ Mon parcours", "o_recMineDone": "⭐ « {n} » ajouté à mes parcours", "o_nearTitle": "📍 Parcours près de moi", "o_nearFrom": "à {d} d'ici", "o_nearOff": "📍 Activez la localisation pour voir les parcours proches", "o_finDone": "🏅 Terminé sur place · {c}", "o_finCount": "Mes tampons sur place : {n}", "o_finShort": "Terminé sur place"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.es, {"o_promoOn": "🎁 Evento en {c}", "o_siteOn": "📍 Ruta en el lugar", "o_siteOff": "✕ Solo registrar", "o_trkCap": "🟢 Salida · 🔴 Llegada · Recorrido de hoy {d} km", "o_cmpFast": "{t} más rápido que la última vez ({md}) en esta ruta 🎉", "o_cmpSlow": "{t} más lento que la última vez ({md}) en esta ruta", "o_cmpSame": "Casi igual que la última vez ({md}) en esta ruta", "o_recMine": "⭐ Mi ruta", "o_recMineDone": "⭐ «{n}» guardada en mis rutas", "o_nearTitle": "📍 Rutas cerca de mí", "o_nearFrom": "a {d} de aquí", "o_nearOff": "📍 Activa la ubicación para ver rutas cercanas", "o_finDone": "🏅 Completada en el lugar · {c}", "o_finCount": "Mis sellos en el lugar: {n}", "o_finShort": "Completada en el lugar"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
+Object.assign(TEXT.ko, {"o_finSendName": "🏅 현장 완주 1건만 보내기", "o_finSendSub": "켜면 '어느 코스를 어느 날 완주했는지'만 보내요. 위치·시각·기기 정보는 안 보내요. 지역 방문 통계에 쓰여요.", "o_finAsk": "지역 방문 통계에 '이 코스 완주 1건'만 보낼까요? 위치·시각·기기 정보는 안 보내요.", "o_finYes": "보내기", "o_finNo": "안 보내기", "o_finYesDone": "✅ 완주 1건만 보내요 (설정에서 끌 수 있어요)", "o_finNoDone": "보내지 않아요 (설정에서 켤 수 있어요)", "o_evLine": "📅 근처 행사 · {n} ({p})", "o_evTitle": "📅 근처 행사", "o_evBy": "주최", "o_evCheck": "일정·내용은 주최 측에서 꼭 확인하세요.", "o_evLink": "주최 측 누리집 ›", "o_evSrc": "자료:"});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.en, {"o_finSendName": "🏅 Share on-site finishes only", "o_finSendSub": "When on, only which course you finished and on which day is sent. No location, time or device info. Used for local visit statistics.", "o_finAsk": "Share just '1 finish of this course' for local visit statistics? No location, time or device info is sent.", "o_finYes": "Share", "o_finNo": "Don't share", "o_finYesDone": "✅ Sharing finishes only (you can turn it off in Settings)", "o_finNoDone": "Not sharing (you can turn it on in Settings)", "o_evLine": "📅 Nearby event · {n} ({p})", "o_evTitle": "📅 Nearby event", "o_evBy": "Host", "o_evCheck": "Please check dates and details with the host.", "o_evLink": "Host website ›", "o_evSrc": "Data:"});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.zh, {"o_finSendName": "🏅 仅发送现场完走记录", "o_finSendSub": "开启后只发送“哪天完走了哪条路线”。不发送位置、时间、设备信息。用于地区到访统计。", "o_finAsk": "要为地区到访统计只发送“本路线完走1次”吗？不发送位置、时间、设备信息。", "o_finYes": "发送", "o_finNo": "不发送", "o_finYesDone": "✅ 只发送完走记录（可在设置中关闭）", "o_finNoDone": "不发送（可在设置中开启）", "o_evLine": "📅 附近活动 · {n} ({p})", "o_evTitle": "📅 附近活动", "o_evBy": "主办", "o_evCheck": "日程和内容请向主办方确认。", "o_evLink": "主办方网站 ›", "o_evSrc": "资料："});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.ja, {"o_finSendName": "🏅 現地完歩1件だけ送る", "o_finSendSub": "オンにすると「どのコースをいつ完歩したか」だけを送ります。位置・時刻・端末情報は送りません。地域の訪問統計に使われます。", "o_finAsk": "地域の訪問統計に「このコース完歩1件」だけ送りますか？位置・時刻・端末情報は送りません。", "o_finYes": "送る", "o_finNo": "送らない", "o_finYesDone": "✅ 完歩1件だけ送ります（設定でオフにできます）", "o_finNoDone": "送りません（設定でオンにできます）", "o_evLine": "📅 近くのイベント · {n} ({p})", "o_evTitle": "📅 近くのイベント", "o_evBy": "主催", "o_evCheck": "日程・内容は必ず主催者にご確認ください。", "o_evLink": "主催者のサイト ›", "o_evSrc": "資料："});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.vi, {"o_finSendName": "🏅 Chỉ gửi lượt hoàn thành tại chỗ", "o_finSendSub": "Khi bật, chỉ gửi bạn hoàn thành cung đường nào vào ngày nào. Không gửi vị trí, giờ hay thông tin thiết bị. Dùng cho thống kê lượt đến địa phương.", "o_finAsk": "Chỉ gửi '1 lượt hoàn thành cung đường này' cho thống kê lượt đến địa phương? Không gửi vị trí, giờ hay thông tin thiết bị.", "o_finYes": "Gửi", "o_finNo": "Không gửi", "o_finYesDone": "✅ Chỉ gửi lượt hoàn thành (có thể tắt trong Cài đặt)", "o_finNoDone": "Không gửi (có thể bật trong Cài đặt)", "o_evLine": "📅 Sự kiện gần đây · {n} ({p})", "o_evTitle": "📅 Sự kiện gần đây", "o_evBy": "Đơn vị tổ chức", "o_evCheck": "Vui lòng kiểm tra lịch và nội dung với đơn vị tổ chức.", "o_evLink": "Trang của đơn vị tổ chức ›", "o_evSrc": "Nguồn:"});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.fr, {"o_finSendName": "🏅 Partager seulement les parcours terminés sur place", "o_finSendSub": "Activé, seuls le parcours terminé et le jour sont envoyés. Ni position, ni heure, ni appareil. Sert aux statistiques de visite locales.", "o_finAsk": "Partager seulement « 1 parcours terminé » pour les statistiques de visite locales ? Ni position, ni heure, ni appareil.", "o_finYes": "Partager", "o_finNo": "Ne pas partager", "o_finYesDone": "✅ Partage des parcours terminés seulement (désactivable dans Réglages)", "o_finNoDone": "Pas de partage (activable dans Réglages)", "o_evLine": "📅 Événement proche · {n} ({p})", "o_evTitle": "📅 Événement proche", "o_evBy": "Organisateur", "o_evCheck": "Vérifiez les dates et le contenu auprès de l'organisateur.", "o_evLink": "Site de l'organisateur ›", "o_evSrc": "Données :"});   // 11/30 완주 보내기·근처 행사
+Object.assign(TEXT.es, {"o_finSendName": "🏅 Compartir solo rutas completadas en el lugar", "o_finSendSub": "Si está activado, solo se envía qué ruta completaste y qué día. Sin ubicación, hora ni datos del dispositivo. Se usa para estadísticas de visitas locales.", "o_finAsk": "¿Compartir solo «1 ruta completada» para estadísticas de visitas locales? Sin ubicación, hora ni datos del dispositivo.", "o_finYes": "Compartir", "o_finNo": "No compartir", "o_finYesDone": "✅ Se comparten solo rutas completadas (se puede desactivar en Ajustes)", "o_finNoDone": "No se comparte (se puede activar en Ajustes)", "o_evLine": "📅 Evento cercano · {n} ({p})", "o_evTitle": "📅 Evento cercano", "o_evBy": "Organiza", "o_evCheck": "Confirma fechas y detalles con el organizador.", "o_evLink": "Web del organizador ›", "o_evSrc": "Datos:"});   // 11/30 완주 보내기·근처 행사
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4564,11 +4578,13 @@ function nearFamLine(){
   const el = $('bNearFam'); if (!el) return;
   const on = DB.zone === 'out' && isFree() && !isClimb() && S.act !== 'hike';
   if (on && !HERE) askHere();
+  if (on) evLoad();
   const L3 = on ? nearFams(3) : [];
   if (!L3.length){ const msg = on && !HERE && HERE_ERR ? T.o_nearOff : ''; el.classList.toggle('hidden', !msg); el.innerHTML = msg ? '<div class="muted" style="font-size:13px;line-height:1.5">' + msg + '</div>' : ''; return; }
   el.classList.remove('hidden');
   const km = m => m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km';
-  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + L3.map((b, i) => '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + km(b.c.lengthM || 0) + ' · ' + fillT('o_nearFrom', { d: km(b.d * 1000) }) + '</small></span><i>›</i></button>' + (promoNow(b.c.cityId).length ? '<button class="nfp" data-np="' + esc(b.c.cityId) + '">' + fillT('o_promoOn', { c: esc(WORLD.cities[b.c.cityId] ? tr(WORLD.cities[b.c.cityId].name) : '') }) + ' · ' + esc(promoNow(b.c.cityId)[0].title) + ' ›</button>' : '')).join('');   // 11/30 보스: 지자체 행사가 있는 코스만 한 줄 (실제 행사 없으면 실험실 예시만)
+  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + L3.map((b, i) => '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + km(b.c.lengthM || 0) + ' · ' + fillT('o_nearFrom', { d: km(b.d * 1000) }) + '</small></span><i>›</i></button>' + (promoNow(b.c.cityId).length ? '<button class="nfp" data-np="' + esc(b.c.cityId) + '">' + fillT('o_promoOn', { c: esc(WORLD.cities[b.c.cityId] ? tr(WORLD.cities[b.c.cityId].name) : '') }) + ' · ' + esc(promoNow(b.c.cityId)[0].title) + ' ›</button>' : '') + (() => { const e = evNear(b.c); return e ? '<button class="nfe" data-ne="' + i + '">' + fillT('o_evLine', { n: esc(e.n), p: e.s.slice(5).replace('-', '.') + '~' + e.e.slice(5).replace('-', '.') }) + ' ›</button>' : ''; })()).join('');   // 11/30 보스: 지자체 행사가 있는 코스만 한 줄 (실제 행사 없으면 실험실 예시만) · 📅 근처 행사(공공 자료)
+  el.querySelectorAll('[data-ne]').forEach(btn => btn.onclick = () => { const e = evNear(L3[+btn.dataset.ne].c); if (e) evOpen(e); });
   el.querySelectorAll('[data-np]').forEach(btn => btn.onclick = () => promoOpen(btn.dataset.np));
   el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => { const b = L3[+btn.dataset.nf];   // 고르면 그 코스 길 안내 (현장 코스)
     DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id); });
@@ -6168,7 +6184,7 @@ function refreshRec(){
     '<div><span>' + T.sCount + '</span><b>' + cnt + T.cntUnit + '</b></div>' +
     '<div><span>' + T.sTime + '</span><b>' + (sec >= 3600 ? (sec / 3600).toFixed(1) + T.hourUnit : Math.round(sec / 60) + T.min) + '</b></div>';   // 11/26: 칼로리 칸은 위 오늘 카드·주·월 합계로 옮김 (같은 숫자 한 곳)
   $('bBody').textContent = T.bodyBtn;
-  mrFill();
+  mrFill(); try { recFinFill(); } catch(e){}
   /* 11/21 보스 "기록이 날마다 다 나열돼 지저분" → 날짜 줄만 보이고(그날 합계), 누르면 그날 기록이 펼쳐짐. 기록 줄은 예전처럼 한 줄 + 오른쪽 수정·삭제
      기록 글을 누르면 지나온 거점(사진·설명) · 내 코스면 공개 신청 */
   const groups = [];
@@ -6409,7 +6425,7 @@ function openRec(){ REC.sv = 'week'; REC.wk = 0; REC.mo = 0; REC.dk = ''; REC.de
 $('bRec').onclick = () => { REC.fromHome = false; openRec(); };
 /* 11/28 보스 '설정을 톱니바퀴로 첫 화면 오른쪽 위에': 설정 칸을 따로 화면으로 (내 기록의 '⚙️ 설정 ▾' 접기 버튼은 숨김) */
 $('setHost').append($('setBox')); $('setBox').classList.remove('hidden'); $('bSet').classList.add('hidden');
-function openSet(){ $('setTitle').textContent = (T.h_settingsOpen || '⚙️ 설정').replace(/\s*[▾▴]\s*$/, ''); $('bBody').textContent = T.bodyBtn; try { skinBtn(); saverBtn(); telBtn(); } catch(e){}
+function openSet(){ $('setTitle').textContent = (T.h_settingsOpen || '⚙️ 설정').replace(/\s*[▾▴]\s*$/, ''); $('bBody').textContent = T.bodyBtn; try { skinBtn(); saverBtn(); telBtn(); finSendBtn(); } catch(e){}
   $('homeScreen').classList.add('hidden'); $('setScreen').classList.remove('hidden'); $('setScreen').scrollTop = 0; }
 $('bSetHome').onclick = openSet;
 $('setBack').onclick = () => { $('setScreen').classList.add('hidden'); showHome(); };
@@ -7448,12 +7464,72 @@ async function siteFinCheck(){
   if (!st.includes(day)) st.push(day); saveDB();
   return best;
 }
+/* ---- 11/30 보스 승인 '완주 1건만 보내기' (기본 꺼짐)
+   · 켜면 보내는 것: 코스 이름표(id) · 완주한 날짜(일 단위) 두 가지뿐. 위치·시각·기기 번호·폰 종류는 안 보냄
+   · 기존 통계 표(bgr_event)에 넣기만 (표 구조 그대로: ev='site_fin', did='anon'(모든 폰 같은 값), plat='-')
+   · 같은 코스·같은 날은 한 번만. 인터넷이 없으면 폰에 모았다가 다음에. 실험실 폰·시험 주소는 안 보냄(통계 오염 방지) */
+function finSendOne(course, day){
+  if (!course || !day) return;
+  DB.finSent = DB.finSent || {}; const k = course + '|' + day; if (DB.finSent[k]) return;
+  let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_finq') || '[]'); } catch(e){}
+  if (!q.some(x => x.course === course && x.at.slice(0, 10) === day)) q.push({ at: day + 'T00:00:00+09:00', did: 'anon', ev: 'site_fin', plat: '-', build: '-', course: String(course).slice(0, 60) });
+  try { localStorage.setItem('bgsj_finq', JSON.stringify(q.slice(-50))); } catch(e){}
+  DB.finSent[k] = 1; saveDB(); finFlush();
+}
+function finFlush(){
+  if (DB.finSend !== true || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || !navigator.onLine) return;
+  let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_finq') || '[]'); } catch(e){} if (!q.length) return;
+  fetch(TEL.url, { method: 'POST', headers: { apikey: TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(q), keepalive: true })
+    .then(r => { if (r.ok || r.status === 400) localStorage.setItem('bgsj_finq', '[]'); }).catch(() => {});
+}
+function finSendBtn(){ const b = $('bFinSend'); if (!b) return; b.classList.add('swrow'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', DB.finSend === true); b.innerHTML = swHtml(T.o_finSendName, DB.finSend === true); }
+$('bFinSend').onclick = () => { DB.finSend = DB.finSend !== true; saveDB(); finSendBtn(); if (DB.finSend){ Object.keys(DB.finStamps || {}).forEach(c => (DB.finStamps[c] || []).forEach(d => { try { finSendOne(c, localYmd(new Date(d))); } catch(e){} })); } toastMsg(DB.finSend ? T.o_finYesDone : T.o_finNoDone); };
+window.addEventListener('online', () => { try { finFlush(); } catch(e){} });
+setTimeout(() => { try { finFlush(); } catch(e){} }, 4000);
+let REC_FIN_OPEN = false;
+function recFinFill(){
+  const el = $('recFin'), st = DB.finStamps || {}, ids = Object.keys(st).filter(k => (st[k] || []).length);
+  el.classList.toggle('hidden', !ids.length); if (!ids.length) return;
+  const md = d => { const t = new Date(d); return (t.getMonth() + 1) + '/' + t.getDate(); };
+  el.innerHTML = '<button id="recFinBtn">' + fillT('o_finCount', { n: ids.length }).replace(/^/, '🏅 ') + ' ' + (REC_FIN_OPEN ? '▴' : '▾') + '</button>' +
+    (REC_FIN_OPEN ? '<div class="rfl">' + ids.map(k => '🏅 <b>' + esc(roadName(k) || k) + '</b> · ' + st[k].map(md).join(', ')).join('<br>') + '</div>' : '');
+  $('recFinBtn').onclick = () => { REC_FIN_OPEN = !REC_FIN_OPEN; recFinFill(); };
+}
+/* ---- 11/30 보스 승인 '근처 행사': data/events.json (하루 한 번 GitHub 작업이 공공 자료로 만듦)
+   · 코스 3km 안 + 오늘이 시작~종료 사이인 행사만 · 글자만(사진 없음) · '공식·제휴' 같은 말 안 씀 · 주최 측 확인 문구 */
+let EVENTS = null, EV_ASK = 0;
+function evLoad(){
+  if (EVENTS || Date.now() - EV_ASK < 60000) return; EV_ASK = Date.now();
+  fetch('data/events.json?d=' + localYmd()).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.items)){ EVENTS = j; try { nearFamLine(); } catch(e){} } }).catch(() => {});
+}
+function evNear(c){
+  if (!EVENTS || !EVENTS.items.length) return null;
+  const t = localYmd(), pts = c.nearPts || (c.path && c.path.length ? c.path.filter(p => p && p.length > 1) : c.nearPt ? [c.nearPt] : []); if (!pts.length) return null;
+  const step = Math.max(1, Math.floor(pts.length / 40)), pp = pts.filter((p, i) => i % step === 0);
+  let best = null;
+  EVENTS.items.forEach(e => { if (!(e.s <= t && e.e >= t)) return; const d = Math.min(...pp.map(p => kmBetween(p, [e.lat, e.lon]))); if (d <= 3 && (!best || d < best.d)) best = { e, d }; });
+  return best && best.e;
+}
+function evOpen(e){
+  const cr = (EVENTS && EVENTS.credit) || {}, md = s => s.slice(5).replace('-', '.');
+  $('prTitle').textContent = T.o_evTitle;
+  $('prList').innerHTML = '<div class="prc"><b>' + esc(e.n) + '</b><br><span class="muted">' + md(e.s) + ' ~ ' + md(e.e) + (e.place ? ' · ' + esc(e.place) : '') + (e.by ? '<br>' + T.o_evBy + ' ' + esc(e.by) : '') + '</span><br>' + T.o_evCheck +
+    (e.url && /^https?:\/\//.test(e.url) ? '<br><a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + T.o_evLink + '</a>' : '') +
+    '<br><span class="muted" style="font-size:12px">' + T.o_evSrc + ' ' + esc(cr[e.src] || '') + '</span></div>';
+  $('promoBox').classList.remove('hidden');
+}
 async function endFinCard(){
   const old = document.querySelector('#endScreen .endFin'); if (old) old.remove();
   const sid = S.sessionId, b = await siteFinCheck(); if (!b || sid !== S.sessionId || $('endScreen').classList.contains('hidden')) return;
   const el = document.createElement('div'); el.className = 'endFin';
-  el.innerHTML = fillT('o_finDone', { c: esc(tr(b.c.short || b.c.name)) }) + '<br><small style="font-weight:700;opacity:.8">' + fillT('o_finCount', { n: Object.keys(DB.finStamps || {}).length }) + '</small>';
+  el.innerHTML = fillT('o_finDone', { c: esc(tr(b.c.short || b.c.name)) }) + '<br><small style="font-weight:700;opacity:.8">' + fillT('o_finCount', { n: Object.keys(DB.finStamps || {}).length }) + '</small>' +
+    (DB.finSend == null ? '<div class="finAsk">' + T.o_finAsk + '<div class="mbtn"><button id="finNo">' + T.o_finNo + '</button><button id="finYes" class="go">' + T.o_finYes + '</button></div></div>' : '');
   $('endSummary').after(el);
+  const day = localYmd();
+  if (DB.finSend === true) finSendOne(b.c.id, day);
+  if (DB.finSend == null){   // 처음 완주 때 한 번만 묻기 (기본 꺼짐 · 설정에서 바꿀 수 있음)
+    $('finYes').onclick = () => { DB.finSend = true; saveDB(); finSendOne(b.c.id, day); el.querySelector('.finAsk').textContent = T.o_finYesDone; };
+    $('finNo').onclick = () => { DB.finSend = false; saveDB(); el.querySelector('.finAsk').textContent = T.o_finNoDone; }; }
   try { celebrate(T.o_finShort); } catch(e){}
 }
 function endTrkCard(){   // 끝 화면 맨 위: 오늘 다닌 길 그림 + 지난번 같은 길과 비교 (300m 이상)

@@ -1,0 +1,25 @@
+name: events
+# 근처 행사 자료 → data/events.json (하루 한 번). 키(TOURAPI_KEY 비밀값)가 없으면 공개 파일을 시도하고, 그것도 안 되면 쉼
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * *'   # 한국시간 새벽 3시 30분
+  push:
+    paths: [ 'tools/events_fetch.py', '.github/workflows/events.yml' ]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/events_fetch.py
+        env:
+          TOUR_KEY: ${{ secrets.TOURAPI_KEY }}   # 보스가 넣은 공공데이터포털 디코딩 키 (값은 출력하지 않음)
+      - run: |
+          git config user.name "events-bot"; git config user.email "events-bot@users.noreply.github.com"
+          git add data/events.json 2>/dev/null || true
+          git commit -m "근처 행사 자료 갱신" || echo "no change"
+          git pull --rebase origin main && git push origin HEAD:main
