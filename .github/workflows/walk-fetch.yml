@@ -15,8 +15,11 @@ jobs:
       - run: python -u tools/walk_fetch.py
         env:
           TOUR_KEY: ${{ secrets.TOURAPI_KEY }}   # 공공데이터포털 디코딩 키 (값은 출력하지 않음)
-      - run: python -u tools/walk_audit.py
       - run: pip install osmium
+      - run: curl -sSL -o south-korea-latest.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
+      - run: timeout 3000 python -u tools/walk_osm_rel.py
+        continue-on-error: true
+      - run: python -u tools/walk_audit.py
       - run: timeout 4800 python -u tools/route_osm_local.py
         env:
           OSM_LIST: data/walk_osm_list.json
