@@ -31,7 +31,7 @@ def sgg(code, area):
     if area: return area
     if code[:3] == '481' and code[:5] != '48170': return '창원'
     return ''
-SKIPNAME = re.compile(r'(종주|둘레길)')
+SKIPNAME = re.compile(r'(종주|둘레길|정맥)')
 for P in sys.argv[1:]:
     rows = json.load(open('data/trail_std/build_%s.json' % P, encoding='utf-8'))
     osm = json.load(open('data/trail_std/osm_%s.json' % P, encoding='utf-8')) if os.path.exists('data/trail_std/osm_%s.json' % P) else {}
