@@ -1,1 +1,6950 @@
-[]
+[
+{
+"idx": "T_CRS_MNG0000005624",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 1코스",
+"sigun": "인천 강화군",
+"km": "16",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005624.gpx",
+"mod": "20260410070117",
+"kt": "DMZ",
+"summary": "- 강화 평화전망대에서 출발해 연미정을 지나 김포 문수산성 남문까지 이어지는 구간이다.  - 강화도의 북동쪽 해안선을 따라 걸으며 휴전선에 해당하는 한강하구 중립수역과 북한을 조망할 수 있다. - 조선 시대 한성 방어의 최전선이었던 강화도의 역사 유적지도 함께 둘러보면 좋다. ",
+"len": 15592,
+"n": 87,
+"start": [
+37.82513,
+126.43456
+],
+"end": [
+37.73074,
+126.52957
+],
+"gap": 13413
+},
+{
+"idx": "T_CRS_MNG0000005626",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 3코스",
+"sigun": "경기 김포시",
+"km": "17",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005626.gpx",
+"mod": "20260511122221",
+"kt": "DMZ",
+"summary": "- 애기봉 입구에서 김포평야를 지나 전류리포구까지 이어지는 구간이다. - 김포평야의 탁 트인 농로와 한강의 철책 사잇길을 걷는 길이다. - 겨울철에는 재두루미 등 철새 관찰 가능하다.",
+"len": 16720,
+"n": 103,
+"start": [
+37.74191,
+126.59389
+],
+"end": [
+37.70115,
+126.66225
+],
+"gap": 7529
+},
+{
+"idx": "T_CRS_MNG0000005627",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 4코스",
+"sigun": "경기 김포시",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/11/fe201480b08e4decbd7bb7481f65af92.gpx",
+"mod": "20260610041334",
+"kt": "DMZ",
+"summary": "- 전류리포구에서 고양종합운동장까지 걷는 코스다. - 하동천 생태탐방로, 한강야생조류생태공원 등 김포의 생태관광지를 연결하는 길이다. - 한강 하구를 조망할 수 있는 일산대교를 지나 고양시로 들어서는 구간이다.",
+"len": 15315,
+"n": 86,
+"start": [
+37.70115,
+126.66225
+],
+"end": [
+37.67886,
+126.74062
+],
+"gap": 7328
+},
+{
+"idx": "T_CRS_MNG0000005629",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 5코스",
+"sigun": "경기 고양시",
+"km": "21",
+"min": "450",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/957ddd307c814b2f9c8fba8ef20212bb.gpx",
+"mod": "20260616081039",
+"kt": "DMZ",
+"summary": "- 고양종합운동장을 출발해 파주 통일동산까지 걷는 길이다. - 철새도래지, 철책 등 한강하구의 다양한 면모를 만나볼 수 있는 구간이다. - 파주출판도시를 거쳐 통일동산까지 이어지는 시골길을 경험할 수 있는 코스다.",
+"len": 54135,
+"n": 441,
+"start": [
+37.67886,
+126.74062
+],
+"end": [
+37.7862,
+126.69065
+],
+"gap": 12719
+},
+{
+"idx": "T_CRS_MNG0000005631",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 7코스",
+"sigun": "경기 파주시",
+"km": "12",
+"min": "240",
+"level": "2",
+"cycle": "순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005631.gpx",
+"mod": "20260225034202",
+"kt": "DMZ",
+"summary": "- 낙하IC에서 임진각관광지까지 이어지는 코스다. - 황희가 세웠다는 정자, 반구정에서 쉬어가면 좋다. - 대표적인 평화관광지 임진각에서 끝맺는 길",
+"len": 12064,
+"n": 99,
+"start": [
+37.83747,
+126.73499
+],
+"end": [
+37.88881,
+126.74699
+],
+"gap": 5805
+},
+{
+"idx": "T_CRS_MNG0000005632",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 8코스 (예약노선)",
+"sigun": "경기 파주시",
+"km": "10",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005632.gpx",
+"mod": "20260806082821",
+"kt": "DMZ",
+"summary": "- 임진각관광지에서 율곡습지공원으로 이어지는 구간이다. - 사전예약을 통해 민통선 내부로 진입하는 코스다. - 봄에는 유채, 가을에는 코스모스로 꾸며지는 길이다.",
+"len": 9846,
+"n": 76,
+"start": [
+37.88882,
+126.74697
+],
+"end": [
+37.89147,
+126.81323
+],
+"gap": 5822
+},
+{
+"idx": "T_CRS_MNG0000005633",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 9코스 ",
+"sigun": "경기 파주시",
+"km": "9",
+"min": "180",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005633.gpx",
+"mod": "20260702044311",
+"kt": "DMZ",
+"summary": "- 율곡습지공원에서 리비교 거점센터까지 이어지는 코스다. - 조용한 마을과 농로를 따라 걷는 길이다. - 임진강을 따라 철책길이 이어진다.",
+"len": 8528,
+"n": 73,
+"start": [
+37.89147,
+126.81323
+],
+"end": [
+37.94534,
+126.83521
+],
+"gap": 6293
+},
+{
+"idx": "T_CRS_MNG0000005634",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 10코스",
+"sigun": "경기 파주시",
+"km": "10",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005634.gpx",
+"mod": "20260702054647",
+"kt": "DMZ",
+"summary": "- 리비교 거점센터에서 원당리 장남교에 이르는 코스다. - 파주시와 연천군의 경계를 지나는 구간이 있다. - 한적한 시골길을 따라 자연 경관을 감상하며 걷는 길이다.",
+"len": 9572,
+"n": 75,
+"start": [
+37.94534,
+126.83521
+],
+"end": [
+37.97262,
+126.88718
+],
+"gap": 5474
+},
+{
+"idx": "T_CRS_MNG0000005635",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 11코스 ",
+"sigun": "경기 연천군",
+"km": "21",
+"min": "390",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005635.gpx",
+"mod": "20260702054747",
+"kt": "DMZ",
+"summary": "- 장남교에서 출발해 숭의전지까지 걷는 길이다. - 임진강의 지류인 사미천과 그 주변으로 펼쳐지는 연천평야를 감상할 수 있는 구간이다. - 선사시대 고인돌부터 조선시대 사당까지 이어지는, 역사 탐방 코스다.",
+"len": 21130,
+"n": 148,
+"start": [
+37.97262,
+126.88723
+],
+"end": [
+38.02436,
+126.97259
+],
+"gap": 9437
+},
+{
+"idx": "T_CRS_MNG0000005637",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 13코스",
+"sigun": "경기 연천군",
+"km": "20",
+"min": "450",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005637.gpx",
+"mod": "20261016122833",
+"kt": "DMZ",
+"summary": "- 군남홍수조절지(두루미테마파크)에서 대광리역으로 향하는 길이다. - 남북평화의 의미를 담은 ‘그리팅맨’과 멋진 전망으로 유명한 옥녀봉을 지난다. - 연천의 남쪽에서 북쪽으로, DMZ에 더욱더 가까워지는 코스다.",
+"len": 19860,
+"n": 203,
+"start": [
+38.10178,
+127.0208
+],
+"end": [
+38.18577,
+127.10491
+],
+"gap": 11888
+},
+{
+"idx": "T_CRS_MNG0000005638",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 14코스",
+"sigun": "경기 연천군",
+"km": "12",
+"min": "240",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005638.gpx",
+"mod": "20261016122913",
+"kt": "DMZ",
+"summary": "- 대광리역에서 백마고지역으로 이어지는 기찻길을 따라 이동하는 길이다. - 1914년 8월 14일 완공한 경원선 철도를 따라 걷는 코스다. - 6.25전쟁의 상흔이 곳곳에 남아 있는 역사문화 자원이 많은 구간이다.",
+"len": 11978,
+"n": 99,
+"start": [
+38.18577,
+127.10491
+],
+"end": [
+38.258,
+127.16688
+],
+"gap": 9686
+},
+{
+"idx": "T_CRS_MNG0000005640",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 16코스 (예약노선)",
+"sigun": "강원 철원군",
+"km": "21",
+"min": "420",
+"level": "2",
+"cycle": "순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/07/b1b67b64ee664320a2dd7bad599ac9db.gpx",
+"mod": "20260527060708",
+"kt": "DMZ",
+"summary": "- DMZ두루미평화타운에서 도창리 검문소로 이어지는 길이다. - 일부 구간은 민간인통제구역 내로 들어서기 때문에 예약이 필요한 코스다. - 청정 구역으로 겨울 철새를 다수 만나볼 수 있는 구간이다.",
+"len": 20842,
+"n": 146,
+"start": [
+38.26597,
+127.28248
+],
+"end": [
+38.2465,
+127.35358
+],
+"gap": 6575
+},
+{
+"idx": "T_CRS_MNG0000005642",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 18코스",
+"sigun": "강원 철원군",
+"km": "15",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005642.gpx",
+"mod": "20260527060826",
+"kt": "DMZ",
+"summary": "- 와수리를 출발해 도덕동버스정류장(잠곡3리)으로 이어지는 코스다. - DMZ 인접 마을을 경유하며 최전방에서 살아가는 사람들의 모습을 엿볼 수 있는 구간이다. - 화강의 아름다운 풍경을 감상하며 걷는 길이다.",
+"len": 14955,
+"n": 126,
+"start": [
+38.23778,
+127.43235
+],
+"end": [
+38.1665,
+127.46081
+],
+"gap": 8307
+},
+{
+"idx": "T_CRS_MNG0000005643",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 19코스",
+"sigun": "강원 철원군",
+"km": "14",
+"min": "420",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005643.gpx",
+"mod": "20260526044656",
+"kt": "DMZ",
+"summary": "- 도덕동버스정류장에서 명월2리 정류장으로 이어지는 코스다. - 복주산과 복계산 깊숙이 뻗은 임도를 따라 걷는 구간이다. - DMZ 인접 마을을 경유하며 최전방에서 살아가는 사람들의 모습을 엿볼 수 있는 구간이다.",
+"len": 13984,
+"n": 183,
+"start": [
+38.16643,
+127.46077
+],
+"end": [
+38.14086,
+127.52867
+],
+"gap": 6583
+},
+{
+"idx": "T_CRS_MNG0000005644",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 20코스",
+"sigun": "강원 화천군",
+"km": "10",
+"min": "240",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005644.gpx",
+"mod": "20260429040507",
+"kt": "DMZ",
+"summary": "- 명월2리 정류장에서 산천어밸리까지 이어지는 길이다. - 비교적 난이도가 높은 임도 구간, 계곡 통과 구간 등이 일부 포함된다.",
+"len": 10326,
+"n": 109,
+"start": [
+38.14085,
+127.52868
+],
+"end": [
+38.13744,
+127.62169
+],
+"gap": 8143
+},
+{
+"idx": "T_CRS_MNG0000005645",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 21코스",
+"sigun": "강원 화천군",
+"km": "13",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005645.gpx",
+"mod": "20260429051528",
+"kt": "DMZ",
+"summary": "- 산천어밸리~화천대교 회전교차로로 연결되는 구간이다. - 마을길 및 농로를 지나는 구간으로, 쉽고 안전하게 걸을 수 있는 길이다. - 북한강을 따라 이어지는 산소길에서는 붕어섬을 조망할 수 있다.",
+"len": 12794,
+"n": 104,
+"start": [
+38.13743,
+127.62168
+],
+"end": [
+38.10259,
+127.70898
+],
+"gap": 8563
+},
+{
+"idx": "T_CRS_MNG0000005646",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 22코스",
+"sigun": "강원 화천군",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005646.gpx",
+"mod": "20261023120810",
+"kt": "DMZ",
+"summary": "- 화천대교 회전교차로에서 풍산교까지 이어지는 길이다. - 화천읍 시내 구간을 지나 북한강의 절경을 만끽할 수 있는 구간이다. - 화천의 대표 관광지인 딴산유원지와 꺼먹다리, 숲으로다리 등을 지나는 코스다.",
+"len": 15349,
+"n": 101,
+"start": [
+38.10259,
+127.70898
+],
+"end": [
+38.16326,
+127.74731
+],
+"gap": 7533
+},
+{
+"idx": "T_CRS_MNG0000005647",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 23코스",
+"sigun": "강원 화천군",
+"km": "21",
+"min": "450",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/760ba56effc04203943a8e773817ca8f.gpx",
+"mod": "20261023120918",
+"kt": "DMZ",
+"summary": "- 풍산교에서 출발해 평화의댐이 있는 국제평화아트파크까지 걷는 길이다. - 평화누리 자전거길과 함께 걸어 안전하게 이용 가능한 코스다. - 평화의댐과 양의대습지, 안동철교 등 DMZ 인접 지역의 풍경을 조망할 수 있는 구간이다.",
+"len": 51867,
+"n": 363,
+"start": [
+38.16327,
+127.74731
+],
+"end": [
+38.20993,
+127.85337
+],
+"gap": 10623
+},
+{
+"idx": "T_CRS_MNG0000005653",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 29코스",
+"sigun": "강원 양구군",
+"km": "13",
+"min": "300",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/08/d902e96db3954fa8ab6a1f6f2020b678.gpx",
+"mod": "20261118075159",
+"kt": "DMZ",
+"summary": "- 양구 통일관에서 인제 피스빌리지로 이어지는 길이다, - 펀치볼 동쪽 오르막길을 지나는 등 난도가 높은 코스다.",
+"len": 13159,
+"n": 158,
+"start": [
+38.28961,
+128.14554
+],
+"end": [
+38.2567,
+128.20864
+],
+"gap": 6613
+},
+{
+"idx": "T_CRS_MNG0000005654",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 30코스 (예약노선)",
+"sigun": "강원 인제군",
+"km": "22",
+"min": "510",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005654.gpx",
+"mod": "20260518052635",
+"kt": "DMZ",
+"summary": "- 인제 피스빌리지부터 진부령 미술관까지 이어지는 길이다. - 본격적으로 백두대간을 넘어가는 구간이다. - 대암산 용늪 등 청정 생태계를 자랑하는 관광지를 지나는 코스다.",
+"len": 21669,
+"n": 264,
+"start": [
+38.2567,
+128.20864
+],
+"end": [
+38.26502,
+128.35869
+],
+"gap": 13133
+},
+{
+"idx": "T_CRS_MNG0000005655",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 31코스 ",
+"sigun": "강원 고성군",
+"km": "15",
+"min": "300",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005655.gpx",
+"mod": "20260527071622",
+"kt": "DMZ",
+"summary": "- 인제 진부령미술관에서 출발해 고성 소똥령마을에 이르는 구간이다. - 수백 년의 수령을 자랑하는 소나무로 이루어진 숲길을 가로지르는 길이다. - 길은 DMZ트레일(적계로) 및 향로봉 일원과 연결되어 있다.",
+"len": 14459,
+"n": 185,
+"start": [
+38.26502,
+128.3587
+],
+"end": [
+38.33184,
+128.38006
+],
+"gap": 7660
+},
+{
+"idx": "T_CRS_MNG0000005656",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 32코스",
+"sigun": "강원 고성군",
+"km": "9",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005656.gpx",
+"mod": "20260127041042",
+"kt": "DMZ",
+"summary": "- 소똥령마을을 출발해 금강산 건봉사까지 걷는 길이다. - 백두대간 동쪽의 고즈넉한 농로, 숲길 등을 다채롭게 지나는 구간이다. - 소똥령마을에서 농촌 체험과 캠핑을 즐길 수 있다.",
+"len": 8800,
+"n": 82,
+"start": [
+38.33183,
+128.38005
+],
+"end": [
+38.40108,
+128.38472
+],
+"gap": 7710
+},
+{
+"idx": "T_CRS_MNG0000005657",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 33코스",
+"sigun": "강원 고성군",
+"km": "19",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/568aaa0abfc4484b8eef57f36f7b2eae.gpx",
+"mod": "20261116052442",
+"kt": "DMZ",
+"summary": "- 금강산 건봉사를 출발해 통일안보공원으로 향하는 코스다. - 백두대간을 넘어 동해안으로 이어지는 구간이다. - 난도가 쉬운 편에 속해 누구나 쉽게 걸을 수 있는 길이다.",
+"len": 19266,
+"n": 167,
+"start": [
+38.40107,
+128.38475
+],
+"end": [
+38.51397,
+128.41661
+],
+"gap": 12856
+},
+{
+"idx": "T_CRS_MNG0000005658",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 34코스",
+"sigun": "강원 고성군",
+"km": "11",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/b07588622b3d4ea8a1bc427409e2c595.gpx",
+"mod": "20261019080143",
+"kt": "DMZ",
+"summary": "- 통일안보공원을 출발해 통일전망대까지 이어지는 길이다. - DMZ 평화의 길 주노선의 마지막 코스이자 해파랑길의 마지막 코스이기도 한 구간이다. - 통일안보공원, DMZ박물관, 통일전망대, 동해안 해안 철책 등을 둘러볼 수 있는 안보관광 코스다.",
+"len": 11512,
+"n": 93,
+"start": [
+38.51398,
+128.41668
+],
+"end": [
+38.58471,
+128.37533
+],
+"gap": 8648
+},
+{
+"idx": "T_CRS_MNG0000005671",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 4-1코스(지선코스)",
+"sigun": "경기 고양시",
+"km": "18",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005671.gpx",
+"mod": "20261118121155",
+"kt": "DMZ",
+"summary": "- 행주산성에서 시작해 고양종합운동장으로 이어지는 코스다. - DMZ 평화의길 고양시 테마노선으로 운영하는 구간이다. - 한강하류의 장항습지, 한강 군 철책길 등을 둘러보는 길이다.",
+"len": 17553,
+"n": 111,
+"start": [
+37.59987,
+126.82457
+],
+"end": [
+37.67875,
+126.74101
+],
+"gap": 11448
+},
+{
+"idx": "T_CRS_MNG0000005673",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 26-1코스(우회로)",
+"sigun": "강원 양구군",
+"km": "13",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005673.gpx",
+"mod": "20260824072627",
+"kt": "DMZ",
+"summary": "- 양구 두타연갤러리에서 피의능선 전투전적비까지 걷는 길이다. - 26코스 우회노선으로 도로를 이용하는 구간이 다수 포함되어 있는 코스다.",
+"len": 12641,
+"n": 82,
+"start": [
+38.22694,
+127.9832
+],
+"end": [
+38.22081,
+128.04365
+],
+"gap": 5325
+},
+{
+"idx": "T_CRS_MNG0000005675",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 3-1코스(우회로)",
+"sigun": "경기 김포시",
+"km": "10",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/11/91ad93e403b84a7197604de0abe6400c.gpx",
+"mod": "20260807011732",
+"kt": "DMZ",
+"summary": "- 통진성당에서 전류리포구까지 이어지는 구간이다. - 통진읍내를 지나서 농로를 따라 한강하구로 이어지는 코스다.",
+"len": 9785,
+"n": 68,
+"start": [
+37.69267,
+126.59693
+],
+"end": [
+37.70113,
+126.66225
+],
+"gap": 5823
+},
+{
+"idx": "T_CRS_MNG0000005676",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 32-1코스(우회로)",
+"sigun": "강원 고성군",
+"km": "22",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/60d3a57fd0c84a28b7319e5a75f598bd.gpx",
+"mod": "20261026064645",
+"kt": "DMZ",
+"summary": "- 소똥령마을을 출발해 거진항으로 이어지는 길이다. - 백두대간 동쪽의 고즈넉한 숲길을 지나 동해의 해안길을 거닐 수 있는 코스다.",
+"len": 21771,
+"n": 142,
+"start": [
+38.33183,
+128.38005
+],
+"end": [
+38.44909,
+128.46241
+],
+"gap": 14883
+},
+{
+"idx": "T_CRS_MNG0000005677",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 33-1코스(우회로)",
+"sigun": "강원 고성군",
+"km": "12",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/06/2f47b789cfb94d87bb3edbbef01577b7.gpx",
+"mod": "20260618051152",
+"kt": "DMZ",
+"summary": "- 거진항에서 출발해 통일안보공원으로 이어지는 길이다. - 산과 호수, 바다를 지나는 구간으로 고성의 생태 문화 자원을 만끽할 수 있는 매력적인 코스다.",
+"len": 11667,
+"n": 140,
+"start": [
+38.44906,
+128.46246
+],
+"end": [
+38.51399,
+128.41658
+],
+"gap": 8251
+},
+{
+"idx": "T_CRS_MNG0000005701",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 19-1코스(우회로)",
+"sigun": "서울 강동구",
+"km": "26",
+"min": "540",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/71bc6c823278465888a78590f2f2a9d1.gpx",
+"mod": "20261118065347",
+"kt": "DMZ",
+"summary": "- 와수리에서 복주산자연휴양림을 거쳐 명월2리 정류장으로 이어지는 코스다. - 복주산 숲길과 마을을 지나는 코스로 노선 거리가 길어 많은 체력이 필요한 노선이다.",
+"len": 26256,
+"n": 211,
+"start": [
+38.16644,
+127.46082
+],
+"end": [
+38.13808,
+127.531
+],
+"gap": 6899
+},
+{
+"idx": "T_CRS_MNG0000005702",
+"route": "DMZ 평화의 길",
+"routeIdx": "T_ROUTE_MNG0000000047",
+"name": "DMZ 평화의 길 31-1코스(우회로)",
+"sigun": "서울 강남구",
+"km": "11",
+"min": "210",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005702.gpx",
+"mod": "20261012072602",
+"kt": "DMZ",
+"summary": "- 진부령미술관에서 소똥령마을까지 이어지는 코스다. - 장날에 소를 팔러 가기 위해 능선을 넘던 소똥령길을 따라 이어지는 숲길이다.",
+"len": 10806,
+"n": 107,
+"start": [
+38.26499,
+128.35874
+],
+"end": [
+38.33183,
+128.38005
+],
+"gap": 7662
+},
+{
+"idx": "T_CRS_MNG0000005116",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 1코스",
+"sigun": "부산 남구",
+"km": "19",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005116.gpx",
+"mod": "20260813020541",
+"kt": "남파랑길",
+"summary": "- 해파랑길 시종점인 오륙도 해맞이 공원에서부터 부산 중구 부산대교까지 이어지는 구간 - 신선이 노닐던 신선대 및 부산항의 역동적인 파노라마를 만끽할 수 있는 구간으로 세계에서 하나뿐인 UN기념공원 및 부산박물관, 영화 “친구”로 유명한 부산 일대의 명소를 함께 체험할 수 있는 코스 - 아름다운 해안경관과 우리나라 제1의 항구도시 부산의 매력을 느낄 수 있",
+"len": 18771,
+"n": 213,
+"start": [
+35.09969,
+129.12371
+],
+"end": [
+35.11455,
+129.04075
+],
+"gap": 7725
+},
+{
+"idx": "T_CRS_MNG0000005117",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 2코스",
+"sigun": "부산 중구",
+"km": "19",
+"min": "450",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/68620ddb4d99438f9843b3ae6c324595.gpx",
+"mod": "20261110040724",
+"kt": "남파랑길",
+"summary": "- 부산역에서 시작하여 걷기 좋은 봉래산을 지나 흰여울문화마을로 이어지는 코스  - 영도구에 조성되어 있는 봉래산 둘레길 및 태종대 일원을 걷는 구간이 포함되어 있어 숲길과 바닷길, 마을길 등을 다양하게 접할 수 있는 매력을 보유하고 있는 구간 - 6.25전쟁 때 피난민의 추억과 애환이 서린 부산 최초의 연륙교인 영도대교를 포하하여 영도구 원도심 개발에 따",
+"len": 18781,
+"n": 182,
+"start": [
+35.11454,
+129.04076
+],
+"end": [
+35.09728,
+129.03573
+],
+"gap": 1973
+},
+{
+"idx": "T_CRS_MNG0000005118",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 3코스",
+"sigun": "부산 영도구",
+"km": "14",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/3f30e10cbbb240548119c5c2566c21b3.gpx",
+"mod": "20261110040852",
+"kt": "남파랑길",
+"summary": "- 부산의 가장 떠오르는 관광명소인 송도해상케이블카와 송도해수욕장, 암남공원, 감천항까지 이어지는 코스 - 부산의 유명 관광지들을 둘러볼 수 있는 다채로운 코스이자 동양의 나폴리라 불리울 만큼 바다와 자연을 어우르는 아름다운 해안경관을 감상할 수 있는 구간 - 부산 갈맷길 4-1코스가 포함되어 있는 코스",
+"len": 14659,
+"n": 164,
+"start": [
+35.09726,
+129.03574
+],
+"end": [
+35.08747,
+129.00449
+],
+"gap": 3045
+},
+{
+"idx": "T_CRS_MNG0000005119",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 4코스",
+"sigun": "부산 사하구",
+"km": "22",
+"min": "450",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005119.gpx",
+"mod": "20260424064007",
+"kt": "남파랑길",
+"summary": "- 몰운대, 다대포 해변공원, 아미산 전망대를 거쳐 사하구까지 이어지는 구간으로 국가지질공원으로 지정된 주요 자원을 두루 살펴볼 수 있는 코스 - 기암괴석과 해송으로 우거진 숲, 수려한 모래해안으로 빼어난 경관을 자랑하고, 국가지질공원에 포함된 몰운대와 일몰 명소 아미산 전망대가 포함된 부산의 각광받는 관광명소 - 다대포항을 지나면서 어촌 골목 곳곳을 구경",
+"len": 22659,
+"n": 250,
+"start": [
+35.08747,
+129.00448
+],
+"end": [
+35.09639,
+128.95534
+],
+"gap": 4580
+},
+{
+"idx": "T_CRS_MNG0000005123",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 8코스",
+"sigun": "경남 창원시",
+"km": "16",
+"min": "390",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005123.gpx",
+"mod": "20260811014737",
+"kt": "남파랑길",
+"summary": "- 상리마을 입구 천자봉부터 웅산, 불모산 둘레를 따라 장복산 진해드림로드 입구까지 가는 코스 - 전체 구간이 임도로 구성되어 걷기에 어렵지 않으며, 계졀에 따라 다양한 분위기를 연출하는 숲길로 매력적인 구간 - 천자봉부터 장복산까지 산 둘레를 따라 임도를 걸으며 아름다운 해안경관과 창원시의 도시경관을 두루 바라보며 걸을 수 있는 코스 - 코스내 해병대훈련",
+"len": 15483,
+"n": 210,
+"start": [
+35.1257,
+128.71174
+],
+"end": [
+35.17413,
+128.65551
+],
+"gap": 7426
+},
+{
+"idx": "T_CRS_MNG0000005124",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 9코스",
+"sigun": "경남 창원시",
+"km": "15",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005124.gpx",
+"mod": "20260811014903",
+"kt": "남파랑길",
+"summary": "- 진해드림로드에서 마산항까지 이어지는 구간으로 숲길, 도심길, 해안길 등 다양한 걷기여행길을 만날 수 있는 코스  - 추산근린공원, 문신미술관, 창원시립마산박물관 등 마산 원도심의 주요 자원을 경유하며, 가고파 꼬부랑 벽화마을 등을 다양한 관광 포인트들을 연계하여 즐기며 걸을 수 있는 코스 - 웅남동, 봉암교, 마산항제3부두를 지나 노산동, 임항선 그린웨",
+"len": 14955,
+"n": 142,
+"start": [
+35.17413,
+128.65551
+],
+"end": [
+35.19397,
+128.56899
+],
+"gap": 8166
+},
+{
+"idx": "T_CRS_MNG0000005125",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 10코스",
+"sigun": "경남 창원시",
+"km": "16",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005125.gpx",
+"mod": "20261019080446",
+"kt": "남파랑길",
+"summary": "- 마산항 일원을 따라 걷는 구간으로 우리나라 최초의 해상유원지인 돝섬 해상유원지와 마창대교를 바라보며 걸을 수 있으며, 마산항 일원을 거쳐 천마산 일원의 등산로 구간으로 연결됨   - 월영마을을 지나 청량산 산길을 걷는 코스는 마산시내를 내려다 볼 수 있고 마창대교도 볼수 있는 걷기 좋은 길 - 코스 내에 일부 걷기여행 안전성이 떨어지는 도로구간이 포함되",
+"len": 15996,
+"n": 173,
+"start": [
+35.19397,
+128.56899
+],
+"end": [
+35.12136,
+128.53655
+],
+"gap": 8595
+},
+{
+"idx": "T_CRS_MNG0000005129",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 14코스",
+"sigun": "경남 통영시",
+"km": "13",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/916a3966b6034850b7b1ca421fd25c37.gpx",
+"mod": "20260819075328",
+"kt": "남파랑길",
+"summary": "- 통영 광도면 황리사거리에서 용남면 장문리 충무도서관까지 이어지는 구간으로 대부분 통영의 해안길을 따라 걷는 구간임   - 구간 내에 내죽도 수변공원, 죽림소공원, 죽립수산시장 등이 입지하고 있음  - 초보자도 쉽게 걸을 수 있으며 산길과 바닷길을 모두 걸을 수 있는 평이한 코스",
+"len": 13656,
+"n": 126,
+"start": [
+34.95756,
+128.41167
+],
+"end": [
+34.87399,
+128.42071
+],
+"gap": 9329
+},
+{
+"idx": "T_CRS_MNG0000005130",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 15코스",
+"sigun": "경남 통영시",
+"km": "16",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/b24145b0e3a84316b475605810ff6b16.gpx",
+"mod": "20261008080607",
+"kt": "남파랑길",
+"summary": "- 통영과 거제가 연결되는 구간으로 신 거제대교에서 바라보는 도시와 해안경관이 특히 아름다운 코스  - 출발지 부분에 있는 산길과 이후의 해안가로 이어진 마을을 따라 다양한 길을 걸을 수 있는 코스 - 남파랑길 통영 구간의 마지막 코스로, 종점 부근에서 아름다운 해안을 감상할 수 있음",
+"len": 15846,
+"n": 163,
+"start": [
+34.87398,
+128.42072
+],
+"end": [
+34.91957,
+128.52213
+],
+"gap": 10547
+},
+{
+"idx": "T_CRS_MNG0000005131",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 16코스",
+"sigun": "경남 거제시",
+"km": "14",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005131.gpx",
+"mod": "20261008052857",
+"kt": "남파랑길",
+"summary": "- 한려해상국립공원의 해안 경관이 아름다운 ‘한려길'의 거제 코스 - 거제시 조선산업의 위용을 체험할 수 있는 구간으로 대규모 조선소의 모습과 작은 어촌마을 등이 어우러져 거제시의 독특한 경관 감상이 가능함  - 시종점 교통편이 잘 되어있어 접근성이 좋은 코스",
+"len": 13249,
+"n": 139,
+"start": [
+34.91957,
+128.52212
+],
+"end": [
+34.89098,
+128.62485
+],
+"gap": 9893
+},
+{
+"idx": "T_CRS_MNG0000005132",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 17코스",
+"sigun": "경남 거제시",
+"km": "19",
+"min": "450",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005132.gpx",
+"mod": "20261116052345",
+"kt": "남파랑길",
+"summary": "- 고현버스터미널에서 시작하여 석름봉과 대성사를 지나 장목파출소에서 끝나는 코스 - 대부분의 노선이 숲길로 이어지는 구간으로 곳곳에 쉼터, 정자 등이 잘 갖춰져 있어 쾌적한 걷기여행이 가능함  - 맹종죽순체험길로 명명되어 있는 거제시의 ‘섬&섬길’ 일부가 포함한 아름다운 산길을 걸으며 힐링할 수 있는 코스",
+"len": 19964,
+"n": 217,
+"start": [
+34.89098,
+128.62484
+],
+"end": [
+34.98729,
+128.681
+],
+"gap": 11870
+},
+{
+"idx": "T_CRS_MNG0000005133",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 18코스",
+"sigun": "경남 거제시",
+"km": "16",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/5c2d9fc03c9d48b3b95e3e1c5757fd42.gpx",
+"mod": "20260819053009",
+"kt": "남파랑길",
+"summary": "- 두모 몽돌해수욕장, 흥남해수욕장, 외포항, 김영삼 전 대통령 생가 등의 자원을 둘러볼 수 있는 코스 - 해안경관이 아름다운 구간으로 다양한 볼거리와 편의시설을 이용할 수 있는 코스",
+"len": 16551,
+"n": 203,
+"start": [
+34.98729,
+128.681
+],
+"end": [
+34.93109,
+128.71556
+],
+"gap": 6997
+},
+{
+"idx": "T_CRS_MNG0000005134",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 19코스",
+"sigun": "경남 거제시",
+"km": "15",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005134.gpx",
+"mod": "20260819053046",
+"kt": "남파랑길",
+"summary": "- 김영삼 대통령 생가에서 장승포까지 이어지는 구간으로 거제시가 조성한 ‘섬&섬길’ 중 ‘충무공 이순신 만나러가는 길’이 있는 코스 - 코스가 어렵지 않아 초보자도 쉽게 걸을 수 있고, 대중교통이 용이해 접근성이 좋은 코스 - 덕포해수욕장, 옥포대첩 기념관 등 관광코스를 즐길 수 있으며 해안가 데크가 잘 되어있어 바다를 조망하며 걷는 코스",
+"len": 16349,
+"n": 143,
+"start": [
+34.93109,
+128.71556
+],
+"end": [
+34.87473,
+128.73108
+],
+"gap": 6425
+},
+{
+"idx": "T_CRS_MNG0000005135",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 20코스",
+"sigun": "경남 거제시",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005135.gpx",
+"mod": "20261116072223",
+"kt": "남파랑길",
+"summary": "- ‘섬&섬길’ 중 양지암등대길 일부 코스가 포함된 구간으로 곳곳에 잘 정비된 공원길이 조성되어 있으며, 한려해상의 아름다운 해안경관을 감상할 수 있는 코스 - 다양한 관광 포인트들을 즐길 수 있고, 편의시설을 이용할 수 있는 코스 - 해안데크, 공원, 해안도로 등 조성이 잘 되어 있어 아름다운 거제 해안을 바라보며 걷기여행을 추천하고 싶은 최적의 코스",
+"len": 17030,
+"n": 201,
+"start": [
+34.87494,
+128.73115
+],
+"end": [
+34.83325,
+128.70174
+],
+"gap": 5356
+},
+{
+"idx": "T_CRS_MNG0000005136",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 21코스",
+"sigun": "경남 거제시",
+"km": "15",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005136.gpx",
+"mod": "20261117123325",
+"kt": "남파랑길",
+"summary": "- ‘섬&섬길’ 중 천주교 순례길 구간이 일부 포함되는 구간으로 지세포항을 지나 와현모래숲 해수욕장, 구조라항 등의 자원을 지나며 아름다운 해안경관과 숲길 등을 만날 수 있는 코스 - 해수욕장, 항구 등 바다의 다양한 모습을 감상할 수 있는 코스",
+"len": 11387,
+"n": 133,
+"start": [
+34.83325,
+128.70174
+],
+"end": [
+34.80545,
+128.69499
+],
+"gap": 3153
+},
+{
+"idx": "T_CRS_MNG0000005137",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 22코스",
+"sigun": "경남 거제시",
+"km": "13",
+"min": "330",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/cac114940cdc4da09059c4e555da480e.gpx",
+"mod": "20260819053231",
+"kt": "남파랑길",
+"summary": "- 구조라항, 구조라 해수욕장, 망치몽돌 해수욕장을 지나 등산로로 진입하게 되며, 등산로에서 한려해상국립공원의 절경을 감상할 수 있는 코스 - 대부분 등산로를 따라 걷는 길로 산 정상을 오르는 가파른 등산로가 있어 난이도가 높은 코스 - 바닷길과 산길을 모두 경험하고 싶은 사람에게 추천하는 코스",
+"len": 13390,
+"n": 173,
+"start": [
+34.80545,
+128.69499
+],
+"end": [
+34.78317,
+128.63256
+],
+"gap": 6216
+},
+{
+"idx": "T_CRS_MNG0000005138",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 23코스",
+"sigun": "경남 거제시",
+"km": "9",
+"min": "300",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/40a9f2a4ba594c92bddcb75bb6f0752c.gpx",
+"mod": "20260819053307",
+"kt": "남파랑길",
+"summary": "- 학동고개에서 명사해변까지 이어지는 구간으로 병대도 전망대 등 거제의 가장 아름다운 해안경관을 감상할 수 있는 거제 마지막 코스 - 거제시가 ‘무지개길’로 명명할 만큼 아름다운 경관을 보유한 코스",
+"len": 8976,
+"n": 107,
+"start": [
+34.78317,
+128.63256
+],
+"end": [
+34.7309,
+128.60691
+],
+"gap": 6267
+},
+{
+"idx": "T_CRS_MNG0000005139",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 24코스",
+"sigun": "경남 거제시",
+"km": "11",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005139.gpx",
+"mod": "20260819053339",
+"kt": "남파랑길",
+"summary": "- 명사해수욕장을 지나 매물도, 장사도를 오가는 여객선 터미널, 쌍근 어촌체험마을 등의 자원을 경유하는 코스 - 아름다운 숲길, 소박한 어촌마을 등을 지나는 구간으로 안전하게 걷기여행을 즐길 수 있는 걷기 좋은 코스",
+"len": 10485,
+"n": 138,
+"start": [
+34.73094,
+128.60703
+],
+"end": [
+34.76668,
+128.60153
+],
+"gap": 4006
+},
+{
+"idx": "T_CRS_MNG0000005140",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 25코스",
+"sigun": "경남 거제시",
+"km": "14",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005140.gpx",
+"mod": "20260819053418",
+"kt": "남파랑길",
+"summary": "- 탑포리 탑포마을에서 거제면 거제파출소까지 연결되는 구간으로 마을길 및 해안길, 숲길 임도구간이 반복적으로 펼쳐지는 코스 - 노선 곳곳에서 섬과 바다, 아름다운 리아스식 해변 경관을 감상할 수 있는 코스",
+"len": 14471,
+"n": 138,
+"start": [
+34.76668,
+128.60153
+],
+"end": [
+34.84756,
+128.58885
+],
+"gap": 9067
+},
+{
+"idx": "T_CRS_MNG0000005141",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 26코스",
+"sigun": "경남 거제시",
+"km": "13",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005141.gpx",
+"mod": "20260819053501",
+"kt": "남파랑길",
+"summary": "- 거제 스포츠파크를 거쳐 거제를 대표하는 작가 유치진의 생가와 기념관 등을 체험할 수 있으며, 대봉산, 산방산 등의 숲길 구간이 연결되는 코스 - 임도가 길어 걷기 좋은 구간",
+"len": 12973,
+"n": 163,
+"start": [
+34.84756,
+128.58885
+],
+"end": [
+34.85522,
+128.51701
+],
+"gap": 6611
+},
+{
+"idx": "T_CRS_MNG0000005142",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 27코스",
+"sigun": "경남 거제시",
+"km": "10",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005142.gpx",
+"mod": "20260819053533",
+"kt": "남파랑길",
+"summary": "- 신 거제대교에서 출발한 거제시 구간이 완료되는 구간으로 청마기념관과 거제 둔덕기성 등의 자원을 경유하는 코스",
+"len": 10147,
+"n": 110,
+"start": [
+34.85522,
+128.51699
+],
+"end": [
+34.88468,
+128.46875
+],
+"gap": 5487
+},
+{
+"idx": "T_CRS_MNG0000005143",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 28코스",
+"sigun": "경남 통영시",
+"km": "15",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005143.gpx",
+"mod": "20260819075424",
+"kt": "남파랑길",
+"summary": "- 통영 세자트라 숲, 이순신공원, 남망산 조각공원 입구까지 이어지는 구간으로 이순신 공원에서 바라보는 바다 경관이 아름다운 코스 - 해안 둘레길을 걷기에 최적의 코스이자 통영의 대표 걷기여행길인 토영 이야기길과 만나는 걷기에 편안 코스",
+"len": 14832,
+"n": 187,
+"start": [
+34.88468,
+128.46874
+],
+"end": [
+34.84332,
+128.42699
+],
+"gap": 5971
+},
+{
+"idx": "T_CRS_MNG0000005144",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 29코스",
+"sigun": "경남 통영시",
+"km": "17",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005144.gpx",
+"mod": "20261118121611",
+"kt": "남파랑길",
+"summary": "- 토영 이야기길을 따라 통영을 대표하는 동피랑마을, 서피랑마을, 해저터널 등 핵심 자원을 두루 경유하는 코스 - 동피랑 벽화마을, 서피랑 공원의 이곳저곳을 구경하고 예쁜 어촌마을을 볼 수 있으며 평인일주도로에서는 한적함을 느낄 수 있는 코스 - 다양한 살거리, 먹거리를 보유하고 있으며 활기찬 통영의 모습을 살펴볼 수 있는 매력적인 구간",
+"len": 17036,
+"n": 195,
+"start": [
+34.84341,
+128.42693
+],
+"end": [
+34.86135,
+128.42015
+],
+"gap": 2088
+},
+{
+"idx": "T_CRS_MNG0000005149",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 34코스",
+"sigun": "경남 사천시",
+"km": "10",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005149.gpx",
+"mod": "20260508060921",
+"kt": "남파랑길",
+"summary": "- 사천시가 조성한 ‘이순신 바닷길’중 삼천포 코끼리길이 포함되는 구간으로 삼천포 신항, 노산공원, 삼천포항 수산물 시장 등을 지나는 코스 - 남일대 해수욕장에서 해변의 정취를 느끼고 삼천포항과 삼천포 수산시장까지 어촌의 활기찬 생활모습을 체험할 수 있는 코스 - 볼거리, 먹거리가 다양하게 마련되어 있는 구간",
+"len": 10118,
+"n": 95,
+"start": [
+34.92846,
+128.12272
+],
+"end": [
+34.93278,
+128.05812
+],
+"gap": 5908
+},
+{
+"idx": "T_CRS_MNG0000005150",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 35코스",
+"sigun": "경남 사천시",
+"km": "13",
+"min": "300",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005150.gpx",
+"mod": "20260429014001",
+"kt": "남파랑길",
+"summary": "- '이순신 바닷길' 중 최초 거북선길 및 실안노을길 일부가 포함되는 구간으로 실안노을길에서 바라보는 경관이 특히 유명한 코스 - 산과 바다를 고루 즐길 수 있는 코스 - 한려해상국립공원의 빼어난 아름다움을 감상할 수 있는 코스",
+"len": 12735,
+"n": 167,
+"start": [
+34.93278,
+128.05812
+],
+"end": [
+34.93226,
+128.05378
+],
+"gap": 400
+},
+{
+"idx": "T_CRS_MNG0000005151",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 36코스",
+"sigun": "경남 남해군",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005151.gpx",
+"mod": "20260508061022",
+"kt": "남파랑길",
+"summary": "- 사천시에서 삼천포 대교를 지나 남해 창선으로 연결되는 구간 - 삼천포대교, 늑도대교, 창선대교를 지나 남해로 들어가는 코스로 바다를 둘러보며 걷기 좋은 구간 - 동대만과 곤유마을을 한눈에 내려다 볼 수 있는 편백숲 임도를 길게 걸을 수 있는 코스",
+"len": 17475,
+"n": 195,
+"start": [
+34.93226,
+128.05379
+],
+"end": [
+34.85766,
+128.01273
+],
+"gap": 9101
+},
+{
+"idx": "T_CRS_MNG0000005153",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 38코스",
+"sigun": "경남 남해군",
+"km": "12",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005153.gpx",
+"mod": "20260528072339",
+"kt": "남파랑길",
+"summary": "- 고려시대 적량에서 군마를 사육하던 역사적 스토리를 활용하여 말발굽길로 명명된  코스 - 남해도와 창선도 사이의 지족해협에서 원시어업의 형태인 죽방렴의 정경을 감상할 수 있는 구간 - 그림같은 바다풍경과 마을이 이어지는 골목길을 따라 잘 정비된 추섬공원을 지나는 길로 산책하듯 편하게 걸을 수 있는 코스 ",
+"len": 12175,
+"n": 128,
+"start": [
+34.8596,
+128.05765
+],
+"end": [
+34.83211,
+128.00006
+],
+"gap": 6080
+},
+{
+"idx": "T_CRS_MNG0000005158",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 42코스",
+"sigun": "경남 남해군",
+"km": "15",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/fb955a3dd31741f7a2bf5672453f7bbc.gpx",
+"mod": "20260203034312",
+"kt": "남파랑길",
+"summary": "- 원천마을에서 파도치는 소리가 앵무새 소리와 닮았다고 하여 '앵강만'이라고 불리는 만곡진 바다를 걷는 길  - 꽃무릇 군락으로 이름 난 앵강다숲길과 앵강만이 내려다보이는 마을길을 지나 해안숲으로 이어지는 코스  - 수려한 해안경관 및 숲길, 마을길 등이 잘 어우러져 있는 코스로 이용객들이 많은 구간 ",
+"len": 16289,
+"n": 180,
+"start": [
+34.77902,
+127.95117
+],
+"end": [
+34.7271,
+127.89275
+],
+"gap": 7863
+},
+{
+"idx": "T_CRS_MNG0000005160",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 44코스",
+"sigun": "경남 남해군",
+"km": "14",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005160.gpx",
+"mod": "20261109064820",
+"kt": "남파랑길",
+"summary": "- 임진왜란 당시 축성되어 지역을 수호한 임진성으로 향하는 길  - 평산항을 출발해 조붓한 농로와 숲길을 걸으며 임진성을 통과하여 마을길, 천황산 숲길로 이어지는 코스  - 아름다운 뷰를 선사하는 천황산 숲길를 지나 노을이 아름다운 남해스포츠파크에서 마무리하는 코스 ",
+"len": 13537,
+"n": 163,
+"start": [
+34.76752,
+127.84765
+],
+"end": [
+34.80848,
+127.83444
+],
+"gap": 4712
+},
+{
+"idx": "T_CRS_MNG0000005162",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 46코스",
+"sigun": "경남 남해군",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/05/2cd7f13c90e64e739afdaa08296cebdb.gpx",
+"mod": "20260921081042",
+"kt": "남파랑길",
+"summary": "- 400여년전 이순신 장군의 운구행렬이 지나간 역사의 숨결과 호국정신을 느낄 수 있는 코스 - 바다와 떨어져 목가적인 느낌이 물씬한 마을길과 숲길을 따라 걷는 아름다운 구간",
+"len": 17592,
+"n": 203,
+"start": [
+34.87276,
+127.83005
+],
+"end": [
+34.94762,
+127.87116
+],
+"gap": 9129
+},
+{
+"idx": "T_CRS_MNG0000005164",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 48코스",
+"sigun": "전남 광양시",
+"km": "13",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005164.gpx",
+"mod": "20261103050546",
+"kt": "남파랑길",
+"summary": "- 경상도와 전라도를 잇는 섬진교에서 시작하는 코스 - 섬진강 강변길 따라 섬진강의 수려한 자연경관을 감상하는 걷기여행길 - 봄이면 아름다운 매화 및 벚꽃으로 아름다운 경관을 자랑하며 계절에 따라 다양한 아름다움을 경험할 수 있는 구간",
+"len": 13351,
+"n": 71,
+"start": [
+35.06428,
+127.74189
+],
+"end": [
+34.97894,
+127.76138
+],
+"gap": 9653
+},
+{
+"idx": "T_CRS_MNG0000005165",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 49코스",
+"sigun": "전남 광양시",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/09/afcde37935b4452a89d914ca587905df.gpx",
+"mod": "20261103050742",
+"kt": "남파랑길",
+"summary": "- 망덕포구를 지나 광양을 대표하는 광양제철소를 따라 구간이 연결되어 광양의 산업, 생태, 문화를 다양하게 접할 수 있는 코스 - 간 내에 망덕포구와 윤동주 유고를 보관했던 정병욱 가옥이 입지하고 있음",
+"len": 15236,
+"n": 110,
+"start": [
+34.97895,
+127.76136
+],
+"end": [
+34.93051,
+127.69428
+],
+"gap": 8148
+},
+{
+"idx": "T_CRS_MNG0000005167",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 51코스",
+"sigun": "전남 광양시",
+"km": "14",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005167.gpx",
+"mod": "20260909042642",
+"kt": "남파랑길",
+"summary": "- 광양에서 순천시 해룡면을 지나 여수 율촌면으로 이어지는 구간으로 전형적인 농촌경관을 따라 걷는 코스 - 순천왜성 및 하천변을 따라 잘 조성된 산책로를 따라 여수까지 이어짐",
+"len": 14497,
+"n": 108,
+"start": [
+34.97003,
+127.58972
+],
+"end": [
+34.88354,
+127.57814
+],
+"gap": 9674
+},
+{
+"idx": "T_CRS_MNG0000005170",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 54코스",
+"sigun": "전남 여수시",
+"km": "8",
+"min": "180",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/7d2dbcbd94684b9dacb728769b1de1c6.gpx",
+"mod": "20261008080710",
+"kt": "남파랑길",
+"summary": "- 여수종합버스터미널에서 여수해양공원까지 이어지는 구간 - 여수엑스포공원, 자산공원, 오동도, 하멜기념관, 하멜등대 등 해양관광자원이 분포하여 걷기와 연계 관광을 즐길 수 있는 코스",
+"len": 7192,
+"n": 68,
+"start": [
+34.75821,
+127.71643
+],
+"end": [
+34.73797,
+127.74433
+],
+"gap": 3401
+},
+{
+"idx": "T_CRS_MNG0000005171",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 55코스",
+"sigun": "전남 여수시",
+"km": "16",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005171.gpx",
+"mod": "20260806082446",
+"kt": "남파랑길",
+"summary": "- 여수해양공원에서부터 여수 소호동 소호요트장까지 연결되는 구간 - 이순신광장, 해양공원, 고소동1004벽화마을, 여수항과 국동항, 웅천해변문화공원, 웅천친수공원(해수욕장), 선소유적지, 소호동동다리 등 다수의 관광지가 분포하여 다양한 볼거리와 먹거리가 풍부한 코스",
+"len": 15572,
+"n": 113,
+"start": [
+34.73797,
+127.74433
+],
+"end": [
+34.73764,
+127.64955
+],
+"gap": 8660
+},
+{
+"idx": "T_CRS_MNG0000005172",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 56코스",
+"sigun": "전남 여수시",
+"km": "15",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/191301d0cde74800bcdd75aaf70a4a16.gpx",
+"mod": "20261014042101",
+"kt": "남파랑길",
+"summary": "- 소호 요트장을 출발하여 해안가를 따라 돌담이 아름다운 마을 및 한적한 해수욕장 등 조용한 걷기여행이 가능한 코스 - 돌담이 아름다운 마을, 한적한 해수욕장을 끼고 있는 어촌마을 등 다양한 마을을 지나며, 마을주민들의 푸근한 인심을 경험할 수 있는 코스",
+"len": 13585,
+"n": 116,
+"start": [
+34.73763,
+127.64955
+],
+"end": [
+34.65967,
+127.62405
+],
+"gap": 8976
+},
+{
+"idx": "T_CRS_MNG0000005175",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 59코스",
+"sigun": "전남 여수시",
+"km": "8",
+"min": "180",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005175.gpx",
+"mod": "20260528072557",
+"kt": "남파랑길",
+"summary": "- 창무마을에서 궁항마을까지 농로와 자전거길로 이어진 코스로 노선에서 조망되는 여자만 풍광이 아름다운 코스 - 리아스식 해안이 만들어내는 독특한 해안경관과 한적한 어촌마을들을 지나며 소소한 경관을 즐길 수 있는 코스",
+"len": 7780,
+"n": 77,
+"start": [
+34.74846,
+127.59437
+],
+"end": [
+34.77783,
+127.56974
+],
+"gap": 3966
+},
+{
+"idx": "T_CRS_MNG0000005177",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 61코스",
+"sigun": "전남 순천시",
+"km": "15",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/9b900195f15d44f3ba9d031b367d1891.gpx",
+"mod": "20261030125348",
+"kt": "남파랑길",
+"summary": "- 와온해변에서 별량면 학산리 별량화포까지 이어지는 구간으로 순천만 갈대길이 포함된 코스 - 순천만 습지공원의 절경을 감상할 수 있는 구간으로 대부분의 노선이 안전 관리가 잘된 흙길과 자전거길로 구성 - 순천만 습지공원의 용산전망대에서 특히나 아름답다는 일몰경관을 감상할 수 있는 코스 ",
+"len": 13713,
+"n": 124,
+"start": [
+34.84522,
+127.52577
+],
+"end": [
+34.84023,
+127.48481
+],
+"gap": 3779
+},
+{
+"idx": "T_CRS_MNG0000005180",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 63코스",
+"sigun": "전남 보성군",
+"km": "21",
+"min": "420",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/98693df8432c4c31bba92c6f53baaa31.gpx",
+"mod": "20261127122859",
+"kt": "남파랑길",
+"summary": "- 보성군의 기 조성길인 ‘태백산맥 문학길’을 따라 걷는 구간으로 소설 태백산맥에 등장하는 보성여관, 홍교, 채동선 생가 등의 자원을 두루 체험하며 걷기여행을 즐길 수 있는 코스 - 벌교꼬막거리, 시장 등이 형성되어 있어 먹거리, 살거리가 풍부함  ",
+"len": 21172,
+"n": 206,
+"start": [
+34.84471,
+127.34914
+],
+"end": [
+34.76002,
+127.36759
+],
+"gap": 9567
+},
+{
+"idx": "T_CRS_MNG0000005181",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 64코스",
+"sigun": "전남 고흥군",
+"km": "12",
+"min": "240",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/7e6dbae4d8d4403ca3dde4f632c92211.gpx",
+"mod": "20261008080744",
+"kt": "남파랑길",
+"summary": "- 보성군에서 고흥군으로 이어지는 구간으로 전형적인 해안가의 농촌 지역을 지나는 코스 - 걷기여행 중 전국 100대 명산으로 뽑히는 팔영산 및 백일도, 진지도 등을 조망하며 걷기여행을 즐길 수 있는 코스 - 다양한 농촌풍경을 보여주는 농로 구간을 지나며 작은 마을, 포구 등을 경유함에 따라 계절에 따라 다양한 풍경 감상이 가능한 구간 - 코스 주변에 경관이",
+"len": 11906,
+"n": 117,
+"start": [
+34.76,
+127.36759
+],
+"end": [
+34.70329,
+127.39936
+],
+"gap": 6943
+},
+{
+"idx": "T_CRS_MNG0000005183",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 66코스",
+"sigun": "전남 고흥군",
+"km": "11",
+"min": "330",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005183.gpx",
+"mod": "20260522034536",
+"kt": "남파랑길",
+"summary": "- 고흥의 기 조성 걷기여행길인 ‘미르마루길’이 포함된 구간으로 용암전망대, 우암전망대, 천년오솔길, 우주발사전망대, 다랭이논 등 주요 자원을 두루 경유하는 매력적인 걷기여행길 - 우미산 임도와 등산로로 안전성과 보행 쾌적성이 양호하며 다도해의 수려한 해안경관을 감상할 수 있는 코스",
+"len": 11202,
+"n": 161,
+"start": [
+34.61136,
+127.48569
+],
+"end": [
+34.57976,
+127.47742
+],
+"gap": 3594
+},
+{
+"idx": "T_CRS_MNG0000005186",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 69코스",
+"sigun": "전남 고흥군",
+"km": "16",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005186.gpx",
+"mod": "20260522034624",
+"kt": "남파랑길",
+"summary": "- 고흥군의 천등산 일원을 통과하는 구간으로 기 조성 걷기여행길인 ‘싸목싸목길’ 및 ‘천등산 먼나무길’ 등이 일부 포함된 코스 - 천등산에서 바라보는 해안경관이 일품으로 아름다운 숲길을 따라 쾌적하게 걷기여행을 즐길 수 있는 코스 - 안전성과 쾌적성이 양호하며 노선의 대부분인 천등산 임도 구간은 경사가 심하지 않아 편안하게 걸을 수 있는 구간",
+"len": 15631,
+"n": 193,
+"start": [
+34.50902,
+127.31751
+],
+"end": [
+34.52988,
+127.2358
+],
+"gap": 7838
+},
+{
+"idx": "T_CRS_MNG0000005192",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 75코스",
+"sigun": "전남 고흥군",
+"km": "20",
+"min": "420",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/608f0d9dcd264888be54394ac57a1406.gpx",
+"mod": "20261008080812",
+"kt": "남파랑길",
+"summary": "- 고흥군의 마지막 구간으로 마을길, 농로, 방파제 등을 지나며 푸근한 남도의 풍경을 즐길 수 있는 코스 - 우도가는 길(신비의 바닷길)을 지나 밀물과 썰물이 만들어내는 독특한 경관감상 및 체험을 할 수 있음 - 안전성이 양호하고 고흥만의 아름다운 풍광을 바라보면서 걷는 코스",
+"len": 21009,
+"n": 216,
+"start": [
+34.72748,
+127.33905
+],
+"end": [
+34.73338,
+127.26488
+],
+"gap": 6810
+},
+{
+"idx": "T_CRS_MNG0000005200",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 83코스",
+"sigun": "전남 강진군",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005200.gpx",
+"mod": "20260319071205",
+"kt": "남파랑길",
+"summary": "- 강진만 생태공원, 백련사, 다산초당, 석문공원으로 이어지는 구간으로 강진군 주요 관광자원을 경유하는 코스 - 정약용의 남도유배길’, ‘강진 바스락길’ 등의 기 조성 걷기여행길이 포함된 구간으로 다양한 볼거리, 체험거리를 즐길 수 있음",
+"len": 18249,
+"n": 192,
+"start": [
+34.63269,
+126.78411
+],
+"end": [
+34.54748,
+126.72802
+],
+"gap": 10776
+},
+{
+"idx": "T_CRS_MNG0000005202",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 85코스",
+"sigun": "전남 해남군",
+"km": "18",
+"min": "390",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005202.gpx",
+"mod": "20260305010915",
+"kt": "남파랑길",
+"summary": "- 사내방조제를 지나 해남의 두륜산을 조망하며 해안을 따라 걷는 구간으로 ‘해남 삼남길’이 포함된 코스 - 해남군의 두륜산과 남해안 바다 조망이 가능하며 걷기여행 안전성이 확보되어 안전하게 걷기여행을 즐길 수 있음 - 완도군 코스와 연결되나, 완도군 코스를 경유하지 않고 바로 다음 해남군 구간을 이어 여행할 수 있음 ",
+"len": 17776,
+"n": 147,
+"start": [
+34.47238,
+126.74785
+],
+"end": [
+34.40487,
+126.62779
+],
+"gap": 13326
+},
+{
+"idx": "T_CRS_MNG0000005203",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 86코스",
+"sigun": "전남 완도군",
+"km": "25",
+"min": "480",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2024/12/b84f83b82977415a928122fca9175805.gpx",
+"mod": "20260519014834",
+"kt": "남파랑길",
+"summary": "- 해남에서 완도대교를 지나 완도항까지 연결되는 구간으로 완도군의 핵심 관광 콘텐츠인 청해진 유적지, 장보고공원, 장보고 기념관 등을 체험할 수 있는 코스 - 완도 해양생태전시관, 전복거리 등을 경유하며 완도대교와 해남의 달마산, 남해안의 수려한 해안경관을 즐기며 완도의 매력을 오롯이 느낄 수 있는 걷기 좋은 코스",
+"len": 64370,
+"n": 511,
+"start": [
+34.40487,
+126.62778
+],
+"end": [
+34.32102,
+126.74821
+],
+"gap": 14460
+},
+{
+"idx": "T_CRS_MNG0000005204",
+"route": "남파랑길",
+"routeIdx": "T_ROUTE_MNG0000000001",
+"name": "남파랑길 87코스",
+"sigun": "전남 완도군",
+"km": "20",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005204.gpx",
+"mod": "20261116051959",
+"kt": "남파랑길",
+"summary": "- 완도항, 다도해 일출공원, 완도타워, 자갈해변 등을 지나 청해포구 촬영장까지 연결되는 코스 - 완도군의 남쪽 해안가를 따라 남해안의 아름다운 해안 풍광을 감상할 수 있으며 숲길, 마을길, 해안길 등 변화무쌍한 경관을 감상할 수 있는 구간",
+"len": 16271,
+"n": 168,
+"start": [
+34.32103,
+126.74821
+],
+"end": [
+34.32461,
+126.70162
+],
+"gap": 4296
+},
+{
+"idx": "T_CRS_MNG0000005277",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 3코스",
+"sigun": "전남 해남군",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005277.gpx",
+"mod": "20260421020324",
+"kt": "서해랑길",
+"summary": "- 울창한 갈대숲과 비상하는 새들의 모습을 감상할 수 있는 길 - 오천년 세월을 품고 있는 바다와 갯벌을 지나 돌담이 예쁜 마을길을 지나는 길",
+"len": 14934,
+"n": 130,
+"start": [
+34.46844,
+126.47245
+],
+"end": [
+34.54504,
+126.44303
+],
+"gap": 8934
+},
+{
+"idx": "T_CRS_MNG0000005283",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 9코스",
+"sigun": "전남 진도군",
+"km": "13",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/4c2ba3d731194674b5396407912a28af.gpx",
+"mod": "20261008081335",
+"kt": "서해랑길",
+"summary": "- 서남해안의 수려한 경관과 다양한 생태가 살아 있는 옛길 - 헌복동에서 서망까지 가는 길은 바다를 끼고 구불구불, 오르락 내리락 하는 오솔길",
+"len": 12259,
+"n": 117,
+"start": [
+34.3833,
+126.22454
+],
+"end": [
+34.367,
+126.13627
+],
+"gap": 8302
+},
+{
+"idx": "T_CRS_MNG0000005284",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 10코스",
+"sigun": "전남 진도군",
+"km": "16",
+"min": "330",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005284.gpx",
+"mod": "20261030071542",
+"kt": "서해랑길",
+"summary": "- 생동감 있는 바다의 숨결을 느끼며, 다도해의 풍광을 느낄수 있는 길 - 소박한 항구를 품은 마을을 잇는 길로 어촌의 삶을 엿볼 수 있는 코스",
+"len": 13596,
+"n": 94,
+"start": [
+34.36663,
+126.1362
+],
+"end": [
+34.43564,
+126.12488
+],
+"gap": 7743
+},
+{
+"idx": "T_CRS_MNG0000005288",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 14코스",
+"sigun": "전남 해남군",
+"km": "18",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005288.gpx",
+"mod": "20260819015655",
+"kt": "서해랑길",
+"summary": "- 서해바다의 아름다운 해안비경과 소박한 마을 풍경을 즐길 수 있는 코스",
+"len": 18271,
+"n": 143,
+"start": [
+34.6448,
+126.2799
+],
+"end": [
+34.73122,
+126.29939
+],
+"gap": 9774
+},
+{
+"idx": "T_CRS_MNG0000005290",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 16코스",
+"sigun": "전남 해남군",
+"km": "17",
+"min": "330",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/d4b69741aeda4fdfbd6096534e0adec9.gpx",
+"mod": "20261008083312",
+"kt": "서해랑길",
+"summary": "- 우리나라의 대표적인 철새 도래지인 영암호를 따라 걷는 길 - 환경부에서 지정한 멸종 위기 야생 동식물을 관찰할 수 있는 수변길",
+"len": 43429,
+"n": 160,
+"start": [
+34.71201,
+126.37779
+],
+"end": [
+34.74506,
+126.48307
+],
+"gap": 10298
+},
+{
+"idx": "T_CRS_MNG0000005291",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 18코스",
+"sigun": "전남 목포시",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005291.gpx",
+"mod": "20260416044205",
+"kt": "서해랑길",
+"summary": "- 근대역사의 흔적을 따라 조선시대와 일제강점기, 현재를 넘나드는 역사, 문화의 길 - 하늘을 빨갛게 물들이는 해넘이와 항구도시 목포의 모습을 감상하며 걷는 코스 - 바위와 수목이 어우러진 산길과 오랜 세월동안 전설과 사연을 둘러보며 걷는 길",
+"len": 18098,
+"n": 176,
+"start": [
+34.80237,
+126.4375
+],
+"end": [
+34.81631,
+126.39965
+],
+"gap": 3787
+},
+{
+"idx": "T_CRS_MNG0000005293",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 20코스",
+"sigun": "전남 무안군",
+"km": "18",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/08/ef5b05cc53e94286b77ea4fbe77ce0f0.gpx",
+"mod": "20261015120856",
+"kt": "서해랑길",
+"summary": "- 시골길과 들길을 지나 넓은 백사장과 해송 숲이 조화를 이루어 아름다운 경관을 자랑하는 톱머리해변으로 향하는 길",
+"len": 18783,
+"n": 148,
+"start": [
+34.90899,
+126.43
+],
+"end": [
+34.99799,
+126.36431
+],
+"gap": 11567
+},
+{
+"idx": "T_CRS_MNG0000005297",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 24코스",
+"sigun": "전남 무안군",
+"km": "21",
+"min": "420",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/f4d5245a9f5d439abaa93178bd1de228.gpx",
+"mod": "20260520123219",
+"kt": "서해랑길",
+"summary": "- 울창한 해송과 긴 백사장을 걷는 해변길과 마을길, 들길을 걷는 코스 - 코스 대부분이 바다를 보며 걸을 수 있으며 갯벌체험을 즐길 수 있는 코스",
+"len": 47459,
+"n": 386,
+"start": [
+35.04993,
+126.38
+],
+"end": [
+35.05317,
+126.31056
+],
+"gap": 6331
+},
+{
+"idx": "T_CRS_MNG0000005299",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 26코스",
+"sigun": "전남 신안군",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005299.gpx",
+"mod": "20260514124610",
+"kt": "서해랑길",
+"summary": "- 지도에서 솔섬과 사옥도를 잇는 다리를 건너 세 섬을 지나는 코스 - 조용한 마을길과 갯벌과 해변을 바라보며 걷는 코스",
+"len": 14652,
+"n": 125,
+"start": [
+35.057,
+126.20486
+],
+"end": [
+34.99656,
+126.17602
+],
+"gap": 7215
+},
+{
+"idx": "T_CRS_MNG0000005301",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 28코스",
+"sigun": "전남 신안군",
+"km": "16",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005301.gpx",
+"mod": "20260522034836",
+"kt": "서해랑길",
+"summary": "- 공해없는 자연을 인정받아 아시아 최초 슬로시티에 지정된 슬로시티 증로를 걷는 코스",
+"len": 15592,
+"n": 192,
+"start": [
+35.00259,
+126.13927
+],
+"end": [
+35.01548,
+126.16037
+],
+"gap": 2398
+},
+{
+"idx": "T_CRS_MNG0000005302",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 29코스",
+"sigun": "전남 신안군",
+"km": "17",
+"min": "330",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/efadbe739f674a469c52847cd8ee0abd.gpx",
+"mod": "20261008081406",
+"kt": "서해랑길",
+"summary": "- 자연이 고스란히 보존된 증도에서 갯벌과 광활한 염전을 즐길 수 있는 코스 - 섬이지만 연도교가 생기면서 육지화 된 세개의 섬과 섬을 연결하는 다리를 건너는 코스",
+"len": 16878,
+"n": 119,
+"start": [
+35.01549,
+126.16039
+],
+"end": [
+35.08946,
+126.15734
+],
+"gap": 8231
+},
+{
+"idx": "T_CRS_MNG0000005307",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 34코스",
+"sigun": "전남 무안군",
+"km": "17",
+"min": "330",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/5e1be8f1ba0c4a22ac2e24e27631c1a8.gpx",
+"mod": "20260520122933",
+"kt": "서해랑길",
+"summary": "- 함평군과 무안군 사이로 깊숙이 들어가 있는 함평만의 마을과 마을을 잇는 길 - 코스 종점 근처에 다다르면 서해와 갯벌이 펼쳐지는 해변길을 걸을 수 있는 코스",
+"len": 40205,
+"n": 336,
+"start": [
+35.04102,
+126.39118
+],
+"end": [
+35.0863,
+126.43882
+],
+"gap": 6645
+},
+{
+"idx": "T_CRS_MNG0000005309",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 36코스",
+"sigun": "전남 영광군",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005309.gpx",
+"mod": "20261118122024",
+"kt": "서해랑길",
+"summary": "- 칠산타워에서 설도항을 지나 해변을 따라 걷는 농촌과 어촌의 모습을 두루 살필 수 있는 코스",
+"len": 13913,
+"n": 66,
+"start": [
+35.16955,
+126.35976
+],
+"end": [
+35.21403,
+126.34245
+],
+"gap": 5190
+},
+{
+"idx": "T_CRS_MNG0000005310",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 37코스",
+"sigun": "전남 영광군",
+"km": "20",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/08/321917f2e5d54ed2b9b86402debac20a.gpx",
+"mod": "20261021060337",
+"kt": "서해랑길",
+"summary": "- 서해바다와 갯벌을 바라보며 마을과 마을을 잇는 밭과 염전을 지나는 코스 ",
+"len": 19906,
+"n": 137,
+"start": [
+35.21403,
+126.34245
+],
+"end": [
+35.25894,
+126.34347
+],
+"gap": 4995
+},
+{
+"idx": "T_CRS_MNG0000005311",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 38코스",
+"sigun": "전남 영광군",
+"km": "15",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/02/0ce8852f67ad4847a14faa68629fb136.gpx",
+"mod": "20260601012702",
+"kt": "서해랑길",
+"summary": "- 서해의 바닷바람을 이용한 풍력발전단지를 지나는 코스 ",
+"len": 15378,
+"n": 72,
+"start": [
+35.25894,
+126.34347
+],
+"end": [
+35.31069,
+126.38225
+],
+"gap": 6746
+},
+{
+"idx": "T_CRS_MNG0000005312",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 39코스",
+"sigun": "전남 영광군",
+"km": "16",
+"min": "390",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005312.gpx",
+"mod": "20261123042633",
+"kt": "서해랑길",
+"summary": "- 영광의 대표적인 포구 법성포로 이어지는 와탄천의 물돌이를 따라 돌아 걷는 코스 - 법성포 굴비와 맛깔나는 남도 음식을 즐길 수 있는 코스",
+"len": 16415,
+"n": 180,
+"start": [
+35.3106,
+126.38229
+],
+"end": [
+35.35779,
+126.44581
+],
+"gap": 7793
+},
+{
+"idx": "T_CRS_MNG0000005316",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 42코스",
+"sigun": "전북 고창군",
+"km": "11",
+"min": "330",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005316.gpx",
+"mod": "20260915081055",
+"kt": "서해랑길",
+"summary": "- 사계절 고운 자태를 선보이는 고창의 보물 선운사를 지나는 코스",
+"len": 11593,
+"n": 131,
+"start": [
+35.524,
+126.5512
+],
+"end": [
+35.50258,
+126.5872
+],
+"gap": 4036
+},
+{
+"idx": "T_CRS_MNG0000005317",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 43코스",
+"sigun": "전북 고창군",
+"km": "21",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005317.gpx",
+"mod": "20260814034542",
+"kt": "서해랑길",
+"summary": "- 서해안 열린 하구로 멸종위기생물 등 생물다양성이 풍부한 습지보호지역을 지나는 코스 - 숲길과 마을길을 두루 거치며 갯벌을 따라 바닷길을 걸을 수 있는 코스",
+"len": 21130,
+"n": 185,
+"start": [
+35.50259,
+126.58723
+],
+"end": [
+35.54751,
+126.67917
+],
+"gap": 9705
+},
+{
+"idx": "T_CRS_MNG0000005320",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 46코스",
+"sigun": "전북 부안군",
+"km": "10",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/3af54051bc6d4293ab9bb6f91eb441a7.gpx",
+"mod": "20261008083341",
+"kt": "서해랑길",
+"summary": "- 해안을 따라 걸으며 변산반도의 수려한 풍경을 감상하며 걸을 수 있는 길 - 바다와 노을 감상은 물론 맛 좋기로 유명한 남도의 별미를 맛볼 수 있는 코스",
+"len": 25830,
+"n": 277,
+"start": [
+35.58304,
+126.50826
+],
+"end": [
+35.62473,
+126.47028
+],
+"gap": 5769
+},
+{
+"idx": "T_CRS_MNG0000005321",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 47코스",
+"sigun": "전북 부안군",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/04/60f9b85db15441d181434c04bf271695.gpx",
+"mod": "20260416043806",
+"kt": "서해랑길",
+"summary": "- 변산반도의 수천 만 년 자연이 만들어낸 바위 절벽의 해안 절경을 마주하는 코스 - 적벽강과 채석강 등 언제나 관광객이 붐비는 부안의 대표 명소를 지나는 코스",
+"len": 14277,
+"n": 205,
+"start": [
+35.62465,
+126.47022
+],
+"end": [
+35.68288,
+126.53175
+],
+"gap": 8534
+},
+{
+"idx": "T_CRS_MNG0000005322",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 48코스",
+"sigun": "전북 부안군",
+"km": "10",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/04/cb66f91e730b40f2a6726b1ca5e5a326.gpx",
+"mod": "20261102060341",
+"kt": "서해랑길",
+"summary": "- 부안 앞바다를 붉게 물들이는 아름다운 노을을 감상할 수 있는 코스 - 바다를 가르는 길 단군 이래 최대의 건설이라는 새만금간척사업의 시초 새만금방조제를 감상하며 걸을 수 있는 길 ",
+"len": 9953,
+"n": 98,
+"start": [
+35.6829,
+126.53173
+],
+"end": [
+35.71378,
+126.60203
+],
+"gap": 7218
+},
+{
+"idx": "T_CRS_MNG0000005323",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 49코스",
+"sigun": "전북 부안군",
+"km": "20",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005323.gpx",
+"mod": "20261030072235",
+"kt": "서해랑길",
+"summary": "- 수천 년 전의 고인돌과 현재의 마을이 사이좋게 이웃한 길을 걷는 코스",
+"len": 19016,
+"n": 175,
+"start": [
+35.71377,
+126.60204
+],
+"end": [
+35.73162,
+126.73224
+],
+"gap": 11920
+},
+{
+"idx": "T_CRS_MNG0000005324",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 50코스",
+"sigun": "전북 부안군",
+"km": "11",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/12/976edee965874be1a41da61a50b2aa7e.gpx",
+"mod": "20251204121600",
+"kt": "서해랑길",
+"summary": "- 부안과 김제의 경계로 향하는 길로 항일 시인의 문학과 내륙 마을의 풍경을 만날 수 있는 코스",
+"len": 10591,
+"n": 128,
+"start": [
+35.73159,
+126.73225
+],
+"end": [
+35.75806,
+126.77966
+],
+"gap": 5194
+},
+{
+"idx": "T_CRS_MNG0000005330",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 56코스",
+"sigun": "충남 서천군",
+"km": "15",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/5dbe1bb5b65341919393daad17b81eeb.gpx",
+"mod": "20261028045509",
+"kt": "서해랑길",
+"summary": "- 서해안을 따라 걷는 길로 장항항과 산림욕장을 지나는 코스 - 금강하구에서 바다로 이어지는 서천의 장항항에서 풍부한 해선물을 맛볼 수 있는 코스",
+"len": 38753,
+"n": 249,
+"start": [
+36.0081,
+126.69361
+],
+"end": [
+36.07398,
+126.63291
+],
+"gap": 9135
+},
+{
+"idx": "T_CRS_MNG0000005331",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 57코스",
+"sigun": "충남 서천군",
+"km": "16",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005331.gpx",
+"mod": "20260724014242",
+"kt": "서해랑길",
+"summary": "- 해변길을 걸으며 어촌마을과 풍경을 두루 볼 수 있는 코스",
+"len": 15963,
+"n": 140,
+"start": [
+36.07398,
+126.63291
+],
+"end": [
+36.13298,
+126.58226
+],
+"gap": 7985
+},
+{
+"idx": "T_CRS_MNG0000005332",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 58코스",
+"sigun": "충남 서천군",
+"km": "13",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/ea4f03255c834657a25dc324d2dc3a05.gpx",
+"mod": "20260519040839",
+"kt": "서해랑길",
+"summary": "- 비인해변에서 출발하여 춘장대해변에 이르는 코스 - 서해의 해변과 마을을 감상하며 걷는 코스",
+"len": 30689,
+"n": 181,
+"start": [
+36.13299,
+126.58225
+],
+"end": [
+36.16409,
+126.52641
+],
+"gap": 6091
+},
+{
+"idx": "T_CRS_MNG0000005334",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 60코스",
+"sigun": "충남 보령시",
+"km": "17",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/06/dd4e370cc47f4dee843e796df65651d6.gpx",
+"mod": "20260623035638",
+"kt": "서해랑길",
+"summary": "- 서해안 해산물의 집산지이자 인근 섬을 연결하는 해상교통의 요충지 대천항 일대를 지나는 코스 - 세계적인 머드축제로 유명한 대천해변에서 넉넉한 바다가 내주는 서해 바다의 싱싱한 해산물을 맛볼 수 있는 코스",
+"len": 48634,
+"n": 263,
+"start": [
+36.3142,
+126.5111
+],
+"end": [
+36.39572,
+126.50186
+],
+"gap": 9103
+},
+{
+"idx": "T_CRS_MNG0000005336",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 62코스",
+"sigun": "충남 보령시",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2024/12/cf6053bef0f44a0c88f5427a49aa0a9d.gpx",
+"mod": "20260519013854",
+"kt": "서해랑길",
+"summary": "- 서해 바다가 품은 풍성한 해산물과 싱싱한 굴을 맛볼 수 있는 코스 - 역사가 깃든 마을과 저수지를 지나는 길로 내륙의 풍경을 마주하는 코스",
+"len": 39642,
+"n": 320,
+"start": [
+36.43899,
+126.52229
+],
+"end": [
+36.5082,
+126.48465
+],
+"gap": 8399
+},
+{
+"idx": "T_CRS_MNG0000005340",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 66코스",
+"sigun": "충남 태안군",
+"km": "23",
+"min": "420",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005340.gpx",
+"mod": "20261002034857",
+"kt": "서해랑길",
+"summary": "- 작은 어선들이 드나드는 항구와 서해의 갯벌과 염전 등 어촌의 삶을 한껏 느낄 수 있는 코스",
+"len": 22825,
+"n": 237,
+"start": [
+36.66726,
+126.28917
+],
+"end": [
+36.69566,
+126.20954
+],
+"gap": 7771
+},
+{
+"idx": "T_CRS_MNG0000005341",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 67코스",
+"sigun": "충남 태안군",
+"km": "18",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2024/12/027cf3564c4445be9d8504a671a158bc.gpx",
+"mod": "20260522034713",
+"kt": "서해랑길",
+"summary": "- 해안선을 따라 이어지는 송림과 기암괴석이 어우러진 경관을 볼 수 있는 해변과 어촌 풍경을 두루 볼 수 있는 코스 ",
+"len": 43436,
+"n": 320,
+"start": [
+36.69566,
+126.20953
+],
+"end": [
+36.76226,
+126.17684
+],
+"gap": 7958
+},
+{
+"idx": "T_CRS_MNG0000005343",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 69코스",
+"sigun": "충남 태안군",
+"km": "13",
+"min": "270",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/12/2fc7e02baa704d209dc9c2b391854b2e.gpx",
+"mod": "20260522034758",
+"kt": "서해랑길",
+"summary": "- 다양한 수종과 희귀식물이 어우러진 천리포식물원과 자연의 신비로운 절경을 선사하는 서해의 해변이 이어지는 코스",
+"len": 30580,
+"n": 322,
+"start": [
+36.78554,
+126.14237
+],
+"end": [
+36.83211,
+126.1676
+],
+"gap": 5644
+},
+{
+"idx": "T_CRS_MNG0000005344",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 70코스",
+"sigun": "충남 태안군",
+"km": "19",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/5025637e590245528adb26923942a480.gpx",
+"mod": "20261030125424",
+"kt": "서해랑길",
+"summary": "- 천연기념물 동식물이 서식하는 생태습지와 수천 만 년 전 자연의 신비를 느낄 수 있는 해안사구에서 자연의 소중함을 경험할 수 있는 코스 - 인간의 역사와 자연의 신비를 두루 확인할 수 있는 코스 ",
+"len": 18934,
+"n": 194,
+"start": [
+36.83183,
+126.16775
+],
+"end": [
+36.90066,
+126.20532
+],
+"gap": 8352
+},
+{
+"idx": "T_CRS_MNG0000005345",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 71코스",
+"sigun": "충남 태안군",
+"km": "21",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/069da10890c549a9bb8d1bb4cec60c00.gpx",
+"mod": "20261008083416",
+"kt": "서해랑길",
+"summary": "- 바위와 섬, 해변과 송림의 실루엣이 어우러진 노을 명소를 거닐 수 있는 코스 - 농어촌 풍경이 어우러진 마을에서 다양한 체험을 즐길 수 있는 코스",
+"len": 49472,
+"n": 327,
+"start": [
+36.90066,
+126.20531
+],
+"end": [
+36.93618,
+126.29256
+],
+"gap": 8704
+},
+{
+"idx": "T_CRS_MNG0000005346",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 72코스",
+"sigun": "충남 태안군",
+"km": "9",
+"min": "180",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005346.gpx",
+"mod": "20260629015834",
+"kt": "서해랑길",
+"summary": "- 작고 아름다운 해변과 조용한 숲길을 걸으며 시원한 바닷바람을 즐길 수 있는 코스",
+"len": 8447,
+"n": 137,
+"start": [
+36.93619,
+126.29256
+],
+"end": [
+36.96723,
+126.30426
+],
+"gap": 3605
+},
+{
+"idx": "T_CRS_MNG0000005347",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 73코스",
+"sigun": "충남 태안군",
+"km": "12",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/ce6dbc83b7544c03a6a4b21f1ba83b22.gpx",
+"mod": "20260520122412",
+"kt": "서해랑길",
+"summary": "- 만대항에서 시작하여 바다가 보이는 조용한 임도가 이어지는 후망산을 지나는 코스 - 어촌의 풍경을 감상할 수 있는 마을길, 숲길, 해안길을 고루 거니는 코스",
+"len": 30934,
+"n": 280,
+"start": [
+36.96724,
+126.30426
+],
+"end": [
+36.90735,
+126.30333
+],
+"gap": 6660
+},
+{
+"idx": "T_CRS_MNG0000005348",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 74코스",
+"sigun": "충남 태안군",
+"km": "16",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005348.gpx",
+"mod": "20261106081825",
+"kt": "서해랑길",
+"summary": "- 바다가 내려다 보이는 노인봉, 국사봉, 마봉산을 지나는 고즈넉한 숲길을 걷는 코스",
+"len": 16218,
+"n": 211,
+"start": [
+36.90734,
+126.30333
+],
+"end": [
+36.83175,
+126.312
+],
+"gap": 8441
+},
+{
+"idx": "T_CRS_MNG0000005350",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 76코스",
+"sigun": "충남 태안군",
+"km": "13",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/07/bb63c12ed6694478a47c5b2ea185f013.gpx",
+"mod": "20260706065623",
+"kt": "서해랑길",
+"summary": "- 생태계의 보고 가로림만에 위치한 갯벌체험장을 지나는 생태 탐방길 - 어촌 마을길과 갯벌, 숲길 등 다양한 길을 만날 수 있는 코스",
+"len": 13909,
+"n": 168,
+"start": [
+36.82754,
+126.32785
+],
+"end": [
+36.82668,
+126.36298
+],
+"gap": 3129
+},
+{
+"idx": "T_CRS_MNG0000005355",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 81코스",
+"sigun": "충남 당진시",
+"km": "22",
+"min": "420",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/56320f9d7c454296b5780878fd49cb80.gpx",
+"mod": "20261008081441",
+"kt": "서해랑길",
+"summary": "- 간척지를 개발하여 농경지를 늘려 식량 증산을 이루고자 추진된 개발사업의 현장을 마주할 수 있는 코스",
+"len": 18307,
+"n": 80,
+"start": [
+37.02896,
+126.56175
+],
+"end": [
+36.96126,
+126.68644
+],
+"gap": 13389
+},
+{
+"idx": "T_CRS_MNG0000005356",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 82코스",
+"sigun": "충남 당진시",
+"km": "15",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/e4f22fc3334d42f5a4984607288b7ddb.gpx",
+"mod": "20261008083443",
+"kt": "서해랑길",
+"summary": "- 바다를 메운 땅 위에 오손도손 모여있는 마을과 마을을 잇는 코스 - 주변 경관과 조화를 이루며 웅장함을 자랑을 자랑하는 서해대교로 이어지는 코스",
+"len": 37790,
+"n": 269,
+"start": [
+36.96125,
+126.68645
+],
+"end": [
+36.94171,
+126.78684
+],
+"gap": 9181
+},
+{
+"idx": "T_CRS_MNG0000005358",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 84코스",
+"sigun": "충남 아산시",
+"km": "18",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/3bf6f88abd254d24a41abf32ba07aaed.gpx",
+"mod": "20261008083508",
+"kt": "서해랑길",
+"summary": "- 근대 산업의 발전으로 생성된 아산만방조제와 간척지 위에 생성된 조요한 농촌 풍경을 마주할 수 있는 코스 ",
+"len": 47382,
+"n": 201,
+"start": [
+36.87171,
+126.88176
+],
+"end": [
+36.93509,
+126.99229
+],
+"gap": 12094
+},
+{
+"idx": "T_CRS_MNG0000005359",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 85코스",
+"sigun": "충남 아산시",
+"km": "24",
+"min": "450",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/08/33fdf3cc60d2481bbfe0318066ac75ff.gpx",
+"mod": "20260828053150",
+"kt": "서해랑길",
+"summary": "- 평택호의 맑은 물에 깃든 역사와 문화를 만날 수 있는 코스",
+"len": 61565,
+"n": 449,
+"start": [
+36.93509,
+126.99229
+],
+"end": [
+36.95826,
+126.84738
+],
+"gap": 13133
+},
+{
+"idx": "T_CRS_MNG0000005360",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 86코스",
+"sigun": "경기 평택시",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/6d7f68f6ac5c4850a0bf0ece4745a64f.gpx",
+"mod": "20261112080929",
+"kt": "서해랑길",
+"summary": "- 평택과 화성의 경계를 짓는 남양호로 향하는 코스 - 산업단지와 농촌마을, 방조제 주변을 걷는 코스",
+"len": 14208,
+"n": 109,
+"start": [
+36.95818,
+126.84738
+],
+"end": [
+37.0265,
+126.79478
+],
+"gap": 8918
+},
+{
+"idx": "T_CRS_MNG0000005361",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 87코스",
+"sigun": "경기 화성시",
+"km": "19",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/d832c8c24c8d478db86b016513f50e73.gpx",
+"mod": "20261030125457",
+"kt": "서해랑길",
+"summary": "- 미공군 폭격장으로 사용된 흔적을 통해 역사적 아픔을 간접적으로 느낄 수 있는 코스 - 시원한 바다 풍경 속 어촌 마을과 농촌 마을과 산업단지를 두루 볼 수 있는 코스",
+"len": 18030,
+"n": 79,
+"start": [
+37.02652,
+126.79478
+],
+"end": [
+37.11683,
+126.6832
+],
+"gap": 14101
+},
+{
+"idx": "T_CRS_MNG0000005363",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 89코스",
+"sigun": "경기 안산시",
+"km": "19",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005363.gpx",
+"mod": "20260914011539",
+"kt": "서해랑길",
+"summary": "- 서해 어민들의 삶과 갯벌 체험이 가능한 관광지 전곡항 일대를 지나는 코스 - 농어촌 마을의 생활을 엿볼 수 있는 논밭길, 염전길을 걷는 코스 ",
+"len": 18997,
+"n": 195,
+"start": [
+37.19062,
+126.65562
+],
+"end": [
+37.21783,
+126.5761
+],
+"gap": 7665
+},
+{
+"idx": "T_CRS_MNG0000005364",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 90코스",
+"sigun": "경기 안산시",
+"km": "16",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005364.gpx",
+"mod": "20260914011816",
+"kt": "서해랑길",
+"summary": "- 청정갯벌과 바다 위 바위섬으로 모습을 감추는 아름다운 일몰을 감상할 수 있는 코스",
+"len": 15278,
+"n": 171,
+"start": [
+37.21781,
+126.57609
+],
+"end": [
+37.2375,
+126.56729
+],
+"gap": 2324
+},
+{
+"idx": "T_CRS_MNG0000005365",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 91코스",
+"sigun": "경기 안산시",
+"km": "15",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/08/48eba595ec184b26a4220ad11ae5d349.gpx",
+"mod": "20260806082106",
+"kt": "서해랑길",
+"summary": "- 대부해솔길에 포함되는 코스로 바다 전망과 어우러진 낙조가 일품이 코스 - 섬마을 곳곳에서 다양한 체험과, 푸짐한 조개구이와 너른 갯벌을 즐길 수 있는 코스",
+"len": 15226,
+"n": 177,
+"start": [
+37.2375,
+126.56727
+],
+"end": [
+37.28967,
+126.57807
+],
+"gap": 5879
+},
+{
+"idx": "T_CRS_MNG0000005366",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 92코스",
+"sigun": "경기 안산시",
+"km": "17",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005366.gpx",
+"mod": "20260908064955",
+"kt": "서해랑길",
+"summary": "- 안산의 대표적인 드라이브 코스 시화방조제를 걷는 길로 방조제 끝 위치한 오이도에서 풍부한 먹거리를 즐길 수 있는 코스 - 걷는 재미 뿐만하니라 곳곳에 전망대와 박물관 등 체험시설과 먹거리가 많아 관광객들이 끊이지 않는 코스",
+"len": 15935,
+"n": 53,
+"start": [
+37.28964,
+126.5781
+],
+"end": [
+37.35485,
+126.70184
+],
+"gap": 13126
+},
+{
+"idx": "T_CRS_MNG0000005367",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 93코스",
+"sigun": "경기 시흥시",
+"km": "12",
+"min": "240",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/315faf4698034e038545c1f66d67fa43.gpx",
+"mod": "20261008081511",
+"kt": "서해랑길",
+"summary": "- 이국적인 느낌이 풀씬 풍기는 습지공원과 과거의 향기가 물씬 풍기는 소래포구를 지나는 역사, 문화, 생태 코스 - 수도권에서 제일 가까운 바닷가 수산시장 소래포구 등 관광객들이 많이 찾는 명소들을 잇는 코스",
+"len": 12018,
+"n": 111,
+"start": [
+37.35485,
+126.70184
+],
+"end": [
+37.43339,
+126.73538
+],
+"gap": 9223
+},
+{
+"idx": "T_CRS_MNG0000005368",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 94코스",
+"sigun": "인천 남동구",
+"km": "13",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/a44c1a4fc92e48f3871a671bf895bbfd.gpx",
+"mod": "20261008081537",
+"kt": "서해랑길",
+"summary": "- 봄나들이를 즐기기 좋은 공원과 도심을 지나는 코스",
+"len": 12416,
+"n": 116,
+"start": [
+37.4334,
+126.73538
+],
+"end": [
+37.42679,
+126.69856
+],
+"gap": 3333
+},
+{
+"idx": "T_CRS_MNG0000005369",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 95코스",
+"sigun": "인천 연수구",
+"km": "17",
+"min": "360",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/af9ab3dfd04d49c7aac21128cab0a762.gpx",
+"mod": "20261008081601",
+"kt": "서해랑길",
+"summary": "- 물길이 열리고 새 문물이 밀려들었던 인천에서 만나는 역사 문화거리를 지나는 코스  - 개항기의 흔적이 남은 다양한 박물관과 이국적 정취가 흐르는 차이나타운에서 인천항이 간직한 옛이야기와 마주하는 코스",
+"len": 16584,
+"n": 152,
+"start": [
+37.42677,
+126.69856
+],
+"end": [
+37.47579,
+126.6205
+],
+"gap": 8786
+},
+{
+"idx": "T_CRS_MNG0000005372",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 98코스",
+"sigun": "인천 서구",
+"km": "12",
+"min": "270",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/09/6ed70e9965e2459ead5f2cdc72363b0d.gpx",
+"mod": "20260915081530",
+"kt": "서해랑길",
+"summary": "- 아라뱃길을 건너 인천과 김포를 잇는 낮은 산의 능선을 잇는 코스 - 완만한 임도로 조성되어 있어 산길이지만 큰 무리없이 걸을 수 있는 코스",
+"len": 11893,
+"n": 137,
+"start": [
+37.56884,
+126.67413
+],
+"end": [
+37.6273,
+126.63059
+],
+"gap": 7548
+},
+{
+"idx": "T_CRS_MNG0000005375",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 101코스",
+"sigun": "인천 강화군",
+"km": "14",
+"min": "300",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/11903aadcc6b4ad7adfc31cc4c74ce8f.gpx",
+"mod": "20260519040102",
+"kt": "서해랑길",
+"summary": "- 곳곳에 숨어있는 고려시대의 역사 문화를 찾으며 강화의 마을과 논밭을 거니는 코스 ",
+"len": 13346,
+"n": 144,
+"start": [
+37.66325,
+126.46517
+],
+"end": [
+37.70081,
+126.38102
+],
+"gap": 8502
+},
+{
+"idx": "T_CRS_MNG0000005380",
+"route": "서해랑길",
+"routeIdx": "T_ROUTE_MNG0000000043",
+"name": "서해랑길 64-3(지선3코스)",
+"sigun": "충남 서산시",
+"km": "18",
+"min": "390",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/08/3019f36628c44b87b696367381cad889.gpx",
+"mod": "20260504080103",
+"kt": "서해랑길",
+"summary": "- 시간을 거슬러 오르는 삼국시대의 문화와 건축의 숨결을 마주할 수 있는 역사기행 - 싱그러운 숲길과 봄꽃의 아름다움을 곳곳에서 만날 수 있는 코스",
+"len": 17625,
+"n": 201,
+"start": [
+36.7107,
+126.54821
+],
+"end": [
+36.81096,
+126.58573
+],
+"gap": 11640
+},
+{
+"idx": "T_CRS_MNG0000004190",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 5코스",
+"sigun": "울산 울주군",
+"km": "18",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004190.gpx",
+"mod": "20260907074834",
+"kt": "해파랑길",
+"summary": "- 진하해변을 출발해 덕하역까지 구간 - 해파랑길 울산 구간이 시작되는 코스 - 회야강 물줄기와 나란히 이어지는 길",
+"len": 17638,
+"n": 110,
+"start": [
+35.38591,
+129.34757
+],
+"end": [
+35.49495,
+129.30577
+],
+"gap": 12702
+},
+{
+"idx": "T_CRS_MNG0000004191",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 6코스",
+"sigun": "울산 남구",
+"km": "16",
+"min": "390",
+"level": "3",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/29872a789ac146dda632e136a3f3d228.gpx",
+"mod": "20260907074909",
+"kt": "해파랑길",
+"summary": "- 덕하역을 출발해 태화강전망대까지 구간 - 솔향 풍기는 산길에서 호숫가 산책까지 겸할 수 있는 코스 - 함월산을 오르는 것을 시작으로 대부분 산길",
+"len": 15689,
+"n": 223,
+"start": [
+35.49495,
+129.30579
+],
+"end": [
+35.54498,
+129.29374
+],
+"gap": 5670
+},
+{
+"idx": "T_CRS_MNG0000004192",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 9코스",
+"sigun": "울산 동구",
+"km": "20",
+"min": "420",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/11/e08ac53ee6944db7ab46d17049f34aff.gpx",
+"mod": "20261123122542",
+"kt": "해파랑길",
+"summary": "- 일산해변에서 출발해 정자항까지 구간 - 자연과 산업화된 도시가 어우러진 울산의 모습을 감상할 수 있는 대표 코스",
+"len": 19817,
+"n": 185,
+"start": [
+35.49484,
+129.43063
+],
+"end": [
+35.61411,
+129.44952
+],
+"gap": 13372
+},
+{
+"idx": "T_CRS_MNG0000004193",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 13코스",
+"sigun": "경북 포항시",
+"km": "20",
+"min": "390",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/09/2f8249323524434dbb299a1fa91f428c.gpx",
+"mod": "20260730120816",
+"kt": "해파랑길",
+"summary": "- 양포항에서 출발해 구룡포항까지 구간 - 줄곧 해안을 따라 걸으며 수려한 바다 풍광을 감상, 다양한 문화관광지 위치 - 항구에서 싱싱한 회와 다양한 먹거리를 만나볼 수 있는 코스 ",
+"len": 19911,
+"n": 207,
+"start": [
+35.88155,
+129.51987
+],
+"end": [
+35.99022,
+129.56089
+],
+"gap": 12636
+},
+{
+"idx": "T_CRS_MNG0000004194",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 17코스",
+"sigun": "경북 포항시",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/fba43dcc2b234c7f8db980f79460c0b0.gpx",
+"mod": "20260107121503",
+"kt": "해파랑길",
+"summary": "- 송도해변에서 시작해 칠포해변까지 구간 - 공업도시 포항을 벗어나 시원한 바다와 함께 걷는 길 - 대한민국 산업화의 상징 포스코를 조망하며 걸어보는 코스",
+"len": 18056,
+"n": 127,
+"start": [
+36.03438,
+129.38082
+],
+"end": [
+36.13275,
+129.39831
+],
+"gap": 11051
+},
+{
+"idx": "T_CRS_MNG0000004195",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 18코스",
+"sigun": "경북 포항시",
+"km": "18",
+"min": "390",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/eaffbe89b9874639b8cef1b5474df00b.gpx",
+"mod": "20260909125646",
+"kt": "해파랑길",
+"summary": "- 칠보해변에서 시작해 화진해변까지 구간 - 물이 맑고 수심이 얕은 여러 해변을 걷는 코스로 쉬운 난이도 - 백사장이 길게 늘어져 있는 크고 작은 해변을 서로 비교하며 걸을 수 있는 길",
+"len": 50013,
+"n": 368,
+"start": [
+36.13286,
+129.39816
+],
+"end": [
+36.25235,
+129.37295
+],
+"gap": 13477
+},
+{
+"idx": "T_CRS_MNG0000004196",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 19코스(영덕 블루로드 1, 2코스)",
+"sigun": "경북 포항시",
+"km": "15",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004196.gpx",
+"mod": "20260730124111",
+"kt": "해파랑길",
+"summary": "- 해파랑길 19번 째 코스이자 영덕구간으로 블루로드 1, 2구간  - 화진해변에서 시작해 장사해변과 남호해변을 거쳐 강구항에 이르는 걷는 길 - 바다와 항구를 지나며 어촌의 생활상을 엿볼수 있는 마을 길로 조성",
+"len": 15625,
+"n": 153,
+"start": [
+36.25234,
+129.37294
+],
+"end": [
+36.35875,
+129.3825
+],
+"gap": 11863
+},
+{
+"idx": "T_CRS_MNG0000004197",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 20코스(영덕 블루로드 3코스)",
+"sigun": "경북 영덕군",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004197.gpx",
+"mod": "20261118121421",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 20번째 코스이자 영덕 구간으로 블루로드 3구간 - 강구항에서 시작해 고불봉을 지나 영덕해맞이공원까지 이어지는 길 - 산과 바다를 양쪽으로 끼고 걷는 길로 풍력발전기와 산에서 조망하는 바다 풍경이 일품",
+"len": 17034,
+"n": 223,
+"start": [
+36.35874,
+129.38252
+],
+"end": [
+36.42679,
+129.43461
+],
+"gap": 8888
+},
+{
+"idx": "T_CRS_MNG0000004198",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 21코스(영덕 블루로드 4코스)",
+"sigun": "경북 영덕군",
+"km": "12",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/09/463da5811b7f43d0b330a231578ef112.gpx",
+"mod": "20261112081444",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 21번째 코스이자 영덕 구간으로 블루로드 4구간 - 영덕 해맞이공원에서 오보해변과 경정리 대게탑을 지나 축산항에 이르는 구간 - 작은 숲길과 끝없이 이어진 해안길로 어촌마을과 해변을 지나는 조용한 코스",
+"len": 12276,
+"n": 158,
+"start": [
+36.42681,
+129.4346
+],
+"end": [
+36.50905,
+129.44684
+],
+"gap": 9210
+},
+{
+"idx": "T_CRS_MNG0000004200",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 23코스(영덕 블루로드 8코스)",
+"sigun": "경북 영덕군",
+"km": "12",
+"min": "240",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004200.gpx",
+"mod": "20260106021226",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 23번째 코스로 울진 구간에 속하는 병곡면에서 후포항을 잇는 길로 블루로드 8구간 - 고래불해변에서 출발해 백석해변과 금곡교를 거쳐 후포항에 이르는 구간 - 바다를 배경으로 어촌마을과 해변을 지나는 조용한 코스  - 두 곳의 휴게소를 지나는 코스이므로 비교적 편리",
+"len": 11628,
+"n": 69,
+"start": [
+36.59953,
+129.41079
+],
+"end": [
+36.68208,
+129.45885
+],
+"gap": 10132
+},
+{
+"idx": "T_CRS_MNG0000004202",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 30코스",
+"sigun": "강원 삼척시",
+"km": "7",
+"min": "150",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/0339fb64082b4637aa0037dc8b83fec9.gpx",
+"mod": "20261104123628",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 30번 째 코스로 삼척 동해 구간 중 용화리와 궁촌리를 잇는 구간 - 용화 레일바이크역에서 출발해 황영조 기념공원을 지나 궁촌 레일바이크까지 이어지는 구간 - 낮은 언덕과 레일바이크 선로를 따라 바다를 조망하며 걷는 길  ",
+"len": 7094,
+"n": 83,
+"start": [
+37.28832,
+129.30242
+],
+"end": [
+37.32404,
+129.26531
+],
+"gap": 5153
+},
+{
+"idx": "T_CRS_MNG0000004203",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 31코스",
+"sigun": "강원 삼척시",
+"km": "10",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/d02ae59727f74c9b96be3cfb531d09cc.gpx",
+"mod": "20261104123821",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 31번째 코스로 삼척동해구간 중 용화리와 근덕면을 잇는 길  - 궁촌 레일바이크역에서 출발해 동막교와 부남교를 거쳐 덕산해변까지 이어지는 걷는 길 - 도로와 둑길, 마을, 해안로를 번갈아 지나며 전통과 어촌 정경을 느낄 수 있음 ",
+"len": 9536,
+"n": 60,
+"start": [
+37.32405,
+129.26529
+],
+"end": [
+37.38786,
+129.23539
+],
+"gap": 7571
+},
+{
+"idx": "T_CRS_MNG0000004204",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 32코스",
+"sigun": "강원 삼척시",
+"km": "22",
+"min": "480",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004204.gpx",
+"mod": "20261118045542",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 32번째 코스로 삼척 동해 구간 중 삼척시 근덕면에서 동해시 추암동을 잇는 길 - 덕산 해변에서 출발해 상맹방해변과 죽서루, 삼척항을 거쳐 추암해변에 이르는 도보길 - 바닷길과 오십천 강변길, 하천길과 산촌마을 등 다채로운 길을 지남",
+"len": 21934,
+"n": 199,
+"start": [
+37.38783,
+129.23534
+],
+"end": [
+37.4786,
+129.15761
+],
+"gap": 12206
+},
+{
+"idx": "T_CRS_MNG0000004205",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 33코스",
+"sigun": "강원 동해시",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/06/a5b1d7b2e6dd434d801732ddd2bb7291.gpx",
+"mod": "20261118045636",
+"kt": "해파랑길",
+"summary": "- 추암해변에서 출발해 동해역과 한섬해변을 거쳐 묵호역 입구에 이르는 코스 - 동해시내에 잘 조성된 산책로와 정감이 넘치는 옛 역사의 추억을 느끼며 해변길을 따라 이어진 해안절벽과 바위섬의 웅장함을 느낄 수 있는 길 ",
+"len": 13715,
+"n": 109,
+"start": [
+37.4786,
+129.15762
+],
+"end": [
+37.54738,
+129.10836
+],
+"gap": 8795
+},
+{
+"idx": "T_CRS_MNG0000004206",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 34코스",
+"sigun": "강원 동해시",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/ec9ca197affd4bad90eab05ffb27ae53.gpx",
+"mod": "20261118045725",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 34번째 코스로 삼척 동해 구간 중 동해시 발한동에서 옥계면을 잇는 길 - 묵호역에서 출발해 묵호등대공원과 망상 해변을 지나 옥계 시장에 이르는 걷는 길 - 바닷길과 어촌마을, 망운산 골짜기길이 어우러진 길 - 동해시에서 강릉을 넘어가는 구간",
+"len": 14451,
+"n": 91,
+"start": [
+37.54738,
+129.10837
+],
+"end": [
+37.62872,
+129.04584
+],
+"gap": 10590
+},
+{
+"idx": "T_CRS_MNG0000004207",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 35코스 바우길 09구간",
+"sigun": "강원 강릉시",
+"km": "10",
+"min": "210",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004207.gpx",
+"mod": "20261118045812",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 35번째 코스이자 강릉 구간으로 바우길 09구간 - 옥계 시장에서 출발해 옥계해변과 금진항, 심곡항을 지나 정동진역에 이르는 걷는 길 - 옥계해변까지 어촌 정경과 탁 트인 해안길, 정동진을 향하는 숲길로 다채롭게 구성",
+"len": 9899,
+"n": 104,
+"start": [
+37.62875,
+129.0458
+],
+"end": [
+37.69036,
+129.03133
+],
+"gap": 6968
+},
+{
+"idx": "T_CRS_MNG0000004209",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 38코스 바우길 06구간",
+"sigun": "강원 강릉시",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004209.gpx",
+"mod": "20260727013238",
+"kt": "해파랑길",
+"summary": "- 오독떼기전수관에서 출발해 모산봉, 중앙시장을 거쳐 솔바람다리까지 이어지는 걷는 길 - 강릉의 전형적인 농촌마을과 전통시장, 낙락장송 산책길로 조성 - 내륙을 관통하는 길로 길 찾기에 어려움이 있을 수 있음",
+"len": 17666,
+"n": 200,
+"start": [
+37.70628,
+128.88876
+],
+"end": [
+37.76706,
+128.95166
+],
+"gap": 8734
+},
+{
+"idx": "T_CRS_MNG0000004210",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 40코스 바우길 12구간",
+"sigun": "강원 강릉시",
+"km": "13",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/d8ac5c44daf6406ba7399ed0b94a9f84.gpx",
+"mod": "20260106021702",
+"kt": "해파랑길",
+"summary": "- 사천진 해변에서 출발해 연곡해변, 주문진항을 지나 주문진해변에 이르는 걷는 길 - 어시장과 해안길, 등대와 백사장을 거니는 전형적인 해안길",
+"len": 12567,
+"n": 103,
+"start": [
+37.83835,
+128.87657
+],
+"end": [
+37.9106,
+128.81919
+],
+"gap": 9482
+},
+{
+"idx": "T_CRS_MNG0000004211",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 42코스",
+"sigun": "강원 양양군",
+"km": "10",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004211.gpx",
+"mod": "20251226070029",
+"kt": "해파랑길",
+"summary": "- 죽도정 입구에서 38선 휴게소와 하조대를 지나 하조대해변까지 이어지는 걷는 길 - 동해바다와 함께 조선시대 우국충정이 깃든 하조대와 38선 분단 역사를 둘러보는 코스",
+"len": 9665,
+"n": 95,
+"start": [
+37.97228,
+128.75948
+],
+"end": [
+38.02131,
+128.72691
+],
+"gap": 6154
+},
+{
+"idx": "T_CRS_MNG0000004213",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 44코스",
+"sigun": "강원 양양군",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004213.gpx",
+"mod": "20261113070346",
+"kt": "해파랑길",
+"summary": "- 수산항에서 출발해 낙산 해변과 낙산사를 지나 설악해맞이공원에 이르는 길 - 역사와 전통을 지닌 낙산사와 동해안 관동팔경을 감상할 수 있는 코스",
+"len": 13784,
+"n": 96,
+"start": [
+38.07741,
+128.67434
+],
+"end": [
+38.16358,
+128.60844
+],
+"gap": 11183
+},
+{
+"idx": "T_CRS_MNG0000004214",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 46코스",
+"sigun": "강원 고성군",
+"km": "15",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/5459ac8972914d97aebb24617ec42672.gpx",
+"mod": "20260316120210",
+"kt": "해파랑길",
+"summary": "- 장사항에서 출발해 청간정과 천학정, 능파대를 거쳐 삼포해변에 이르는 길 - 해안길을 따라 문화유적지, 송림과 해안 절벽을 지나는 코스",
+"len": 14840,
+"n": 133,
+"start": [
+38.22694,
+128.58743
+],
+"end": [
+38.31699,
+128.53242
+],
+"gap": 11105
+},
+{
+"idx": "T_CRS_MNG0000004215",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 47코스",
+"sigun": "강원 고성군",
+"km": "10",
+"min": "210",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/09/4de56cba4aed4faeadddb5bd0178860d.gpx",
+"mod": "20261007125711",
+"kt": "해파랑길",
+"summary": "- 삼포해변에서 시작해 송지호 철새관망타워와 왕곡 한옥마을을 지나 가진항에 이르는 길 - 전통 민속마을과 호수길, 해안길 등 다양한 볼거리가 많은 코스",
+"len": 9751,
+"n": 93,
+"start": [
+38.31699,
+128.53241
+],
+"end": [
+38.36775,
+128.50999
+],
+"gap": 5973
+},
+{
+"idx": "T_CRS_MNG0000004216",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 48코스",
+"sigun": "강원 고성군",
+"km": "14",
+"min": "270",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004216.gpx",
+"mod": "20261022124033",
+"kt": "해파랑길",
+"summary": "- 가진항에서 출발해 남천교와 북천철교를 지나 거진항에 이르는 걷는 길 - 해안길을 따라 걸으며 해수와 담수가 만나는 생태환경을 관찰 가능",
+"len": 13570,
+"n": 95,
+"start": [
+38.36775,
+128.50999
+],
+"end": [
+38.44907,
+128.46246
+],
+"gap": 9946
+},
+{
+"idx": "T_CRS_MNG0000004217",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 49코스",
+"sigun": "강원 고성군",
+"km": "12",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/e943a9a168eb44fe9dfb33a66ef6bf2a.gpx",
+"mod": "20260106020321",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 49번째 코스로 고성 구간에 속함 - 거진항에서 출발해 김일성별장, 금강산콘도를 지나 통일전망대 출입신고소에 이르는 길 - 산과 호수, 바다를 모두 걷는 구간으로 고성의 지리적, 역사적 특성을 고루 갖춤",
+"len": 12339,
+"n": 157,
+"start": [
+38.44907,
+128.46243
+],
+"end": [
+38.51508,
+128.41777
+],
+"gap": 8305
+},
+{
+"idx": "T_CRS_MNG0000004218",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 50코스",
+"sigun": "강원 고성군",
+"km": "11",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/10/4a82ffab2af84e31885eb6668d741dea.gpx",
+"mod": "20261019080113",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 50번째 코스이자 마지막 코스로 고성 구간에 속함 - 통일전망대 출입신고소에서 시작해 명파해변과 제진검문소를 지나 통일전망대에 이르는 길 - 제진검문소까지 도보를 이용하나 이후부터 통일전망대까지는 도보이용금지, 차량이용구간임 - DMZ구간으로 역사와 안보의식, 통일에 대해 생각해볼 수 있는 구간",
+"len": 10956,
+"n": 110,
+"start": [
+38.51507,
+128.41777
+],
+"end": [
+38.5846,
+128.37486
+],
+"gap": 8585
+},
+{
+"idx": "T_CRS_MNG0000004219",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 39코스 바우길 05구간",
+"sigun": "강원 강릉시",
+"km": "16",
+"min": "330",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/b129a327604844ad8c4155b792d30684.gpx",
+"mod": "20261012070957",
+"kt": "해파랑길",
+"summary": "- 솔바람다리를 시작으로 허륜, 허난설헌 기념관과 경포대를 거쳐 사천진 해변에 이르는 길 - 유적지와 함께 전 구간 해송숲길과 호수길, 해안길로 구성",
+"len": 15942,
+"n": 144,
+"start": [
+37.76707,
+128.95166
+],
+"end": [
+37.83835,
+128.87657
+],
+"gap": 10312
+},
+{
+"idx": "T_CRS_MNG0000004220",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 7코스",
+"sigun": "울산 남구",
+"km": "18",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004220.gpx",
+"mod": "20261109064550",
+"kt": "해파랑길",
+"summary": "- 울산 남구에서 중구까지 이어지는 코스 - 태화강 전망대에서 출발해 십리대숲과 내황교를 지나 염포삼거리에 이르는 구간 - 강변길을 따라 바다를 만나는 코스로 다채로운 산책길과 대밭 길을 지남",
+"len": 18015,
+"n": 116,
+"start": [
+35.54501,
+129.29382
+],
+"end": [
+35.52614,
+129.40338
+],
+"gap": 10134
+},
+{
+"idx": "T_CRS_MNG0000004221",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 45코스",
+"sigun": "강원 속초시",
+"km": "17",
+"min": "360",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004221.gpx",
+"mod": "20261014120932",
+"kt": "해파랑길",
+"summary": "- 설악해맞이공원에서 시작해 아바이마을과 속초 등대를 지나 장사항에 이르는 구간 - 설악산과 동해바다, 호수, 어촌마을의 전통문화를 엿보며 걷는 길",
+"len": 17473,
+"n": 167,
+"start": [
+38.16359,
+128.60844
+],
+"end": [
+38.22693,
+128.58743
+],
+"gap": 7279
+},
+{
+"idx": "T_CRS_MNG0000004222",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 41코스",
+"sigun": "강원 강릉시",
+"km": "13",
+"min": "240",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/f0b73cb2109140cd9f2cb94dd4f3fe6e.gpx",
+"mod": "20260106021426",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 41번째 코스로 양양 속초 구간에 속함 - 주문진 해변에서 출발해 남애항과 광진 해변을 지나 죽도정 입구에 이르는 구간 - 여러 항구를 거치는 해안을 따라 석호와 소나무숲, 대나무숲을 지나는 코스",
+"len": 12899,
+"n": 116,
+"start": [
+37.91061,
+128.81921
+],
+"end": [
+37.97226,
+128.75949
+],
+"gap": 8627
+},
+{
+"idx": "T_CRS_MNG0000004223",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 4코스",
+"sigun": "울산 울주군",
+"km": "19",
+"min": "450",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/77edd535ec2d4eda95c8974d6b5f1d6d.gpx",
+"mod": "20260907074753",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 네 번째 코스로 부산 기장군에서 울주군 서생면을 잇는 길 - 임랑 해변에서 출발해 봉태산 숲길, 나사해변, 간절곶을 지나 진하 해변에 이르는 구간 - 부산과 울산의 경계를 넘는 길로 숲길과 해안길을 걷는 코스",
+"len": 16477,
+"n": 145,
+"start": [
+35.31883,
+129.26415
+],
+"end": [
+35.38589,
+129.34757
+],
+"gap": 10623
+},
+{
+"idx": "T_CRS_MNG0000004224",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 28코스",
+"sigun": "경북 울진군",
+"km": "14",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/d4f560af43804d98ae6110986f7b7fe9.gpx",
+"mod": "20260423041802",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 28번째 코스로 삼척 동해 구간이며 울진군 북면에서 삼척시 원덕읍을 잇는 길 - 부구삼거리에서 출발해 도화동산과 갈령재를 지나 호산 버스터미널에 이르는 구간 - 해안보다 내륙 구간이 많은 코스이나 이 코스의 해안 풍경이 절경",
+"len": 10695,
+"n": 118,
+"start": [
+37.10115,
+129.37284
+],
+"end": [
+37.17191,
+129.3376
+],
+"gap": 8466
+},
+{
+"idx": "T_CRS_MNG0000004225",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 8코스",
+"sigun": "울산 북구",
+"km": "12",
+"min": "270",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004225.gpx",
+"mod": "20260907075025",
+"kt": "해파랑길",
+"summary": "- 해파랑길 8번째 코스로 울산 구간에 속하며 울산 북구 염포동에서 동구 일산동을 잇는 길 - 염포삼거리에서 출발해 울산대교와 방어진항, 대왕암공원을 거쳐 일산 해수욕장에 이르는 구간 - 솔마루길과 염포산 숲길, 항구와 해안을 두루 잇는 길   - 내륙과 해안길이 적절히 섞인 코스",
+"len": 11809,
+"n": 149,
+"start": [
+35.52613,
+129.40338
+],
+"end": [
+35.49485,
+129.43063
+],
+"gap": 4264
+},
+{
+"idx": "T_CRS_MNG0000004226",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 27코스",
+"sigun": "경북 울진군",
+"km": "11",
+"min": "240",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004226.gpx",
+"mod": "20261006061101",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 27번째 코스로 울진 구간 울진군 죽변면에서 북면을 잇는 길 - 죽변항 입구에서 출발해 죽변등대와 옥계서원유허비각을 지나 부구삼거리에 이르는 구간 - 어촌마을과 유적지, 울진도심 등 다양한 울진의 모습을 발견할 수 있는 길 - 울진 구간 내 가장 짧은 코스",
+"len": 10996,
+"n": 82,
+"start": [
+37.05386,
+129.41487
+],
+"end": [
+37.10115,
+129.3726
+],
+"gap": 6458
+},
+{
+"idx": "T_CRS_MNG0000004228",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 3코스",
+"sigun": "부산 기장군",
+"km": "17",
+"min": "360",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/10/17121ea2ab0649ef843eab889b2f52bb.gpx",
+"mod": "20261027124941",
+"kt": "해파랑길",
+"summary": "- 해파랑길 세 번째 코스로 부산 구간 기장읍 대변리와 임랑리를 잇는 길 - 대변항에서 출발해 봉대산 봉수대와 기장군청, 일광해변을 지나 임랑 해변에 이르는 구간 - 해안 도로 개통 전 이용되던 옛 산길과 항구를 잇는 바닷길을 걷는 코스 - 산길도 해안길도 걷기에 무난한 수준",
+"len": 16821,
+"n": 164,
+"start": [
+35.22339,
+129.22719
+],
+"end": [
+35.31877,
+129.26411
+],
+"gap": 11122
+},
+{
+"idx": "T_CRS_MNG0000004229",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 26코스",
+"sigun": "경북 울진군",
+"km": "13",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/3789170a6f8d42cf9f2a91c254eabce3.gpx",
+"mod": "20260106023740",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 26번째 코스로 울진 구간 울진군 근남면에서 죽변면을 잇는 구간 - 수신교에서 시작해 울진엑스포공원과 연호공원, 봉평 해변을 지나 죽변항 입구에 이르는 걷는 길 - 두 개의 공원과 해변과 숲길, 등대 등 다채로운 볼거리가 있는 길",
+"len": 12703,
+"n": 108,
+"start": [
+36.96423,
+129.39802
+],
+"end": [
+37.05386,
+129.41487
+],
+"gap": 10077
+},
+{
+"idx": "T_CRS_MNG0000004230",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 25코스",
+"sigun": "경북 울진군",
+"km": "23",
+"min": "510",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/5fe7fc5c94f0463b8f64b7dc2bc3fdf4.gpx",
+"mod": "20260106023117",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 25번째 코스로 울진 구간 울진군 기성면에서 근남면을 잇는 길 - 기성 버스터미널에서 출발해 망양휴게소와 망양정을 지나 수산교에 이르는 구간 - 동해안을 벗삼아 시를 읊던 묵객들의 발자취를 따라가는 해안길",
+"len": 23201,
+"n": 182,
+"start": [
+36.79834,
+129.45307
+],
+"end": [
+36.96423,
+129.39836
+],
+"gap": 19077
+},
+{
+"idx": "T_CRS_MNG0000004231",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 24코스",
+"sigun": "경북 울진군",
+"km": "18",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/85afaef4a4e54f59a7c8e3aeddb37164.gpx",
+"mod": "20260106021455",
+"kt": "해파랑길",
+"summary": "- 해파랑길 24번째 코스 울진 구간으로 울진군 후포면에서 기성면을 잇는 구간 - 후포항에서 출발해 등기산공원, 월송정과 대풍헌을 지나 기성 버스터미널에 이르는 구간 - 해안 도로를 따라 숲길과 갯벌, 백사장과 온천이 조성된 힐링 코스",
+"len": 18118,
+"n": 140,
+"start": [
+36.68208,
+129.45886
+],
+"end": [
+36.79832,
+129.45307
+],
+"gap": 12935
+},
+{
+"idx": "T_CRS_MNG0000004233",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 15코스",
+"sigun": "경북 포항시",
+"km": "13",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2025/09/e85b4f36e7274a6e8908287eed1df9fc.gpx",
+"mod": "20260515054250",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 15번째 코스로 포항구간 포항 남구 호미곶면에서 동해면을 잇는 길 - 호미곶에서 출발해 대보저수지와 동호사, 임도사거리를 거쳐 흥환보건소에 이르는 구간 - 일출 명소 호미곶과 등대, 박물관 등 동해안 유명 명소를 두루 지나는 코스",
+"len": 12965,
+"n": 160,
+"start": [
+36.077,
+129.56935
+],
+"end": [
+36.02407,
+129.50331
+],
+"gap": 8360
+},
+{
+"idx": "T_CRS_MNG0000004234",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 16코스",
+"sigun": "경북 포항시",
+"km": "19",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004234.gpx",
+"mod": "20260730120615",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 16번째 코스로 포항구간 남구 동해면 흥환리에서 송도동을 잇는 구간 - 흥환보건소에서 시작해 연오랑세오녀 테마공원과 도구해변, 형산강변을 지나 송도해변에 이름 - 숲길과 해변, 철강회사 포스코를 지나는 코스로 산업시설과 동해가 조화를 이루는 구간",
+"len": 18982,
+"n": 136,
+"start": [
+36.02408,
+129.5033
+],
+"end": [
+36.03438,
+129.38082
+],
+"gap": 11073
+},
+{
+"idx": "T_CRS_MNG0000004237",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 12코스",
+"sigun": "경북 경주시",
+"km": "13",
+"min": "300",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/26e5d60f032743da9ea48849ff70c862.gpx",
+"mod": "20260615063537",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 12번째 코스로 경주구간 경주 감포읍에서 포항시 남구 장기면을 잇는 길 - 감포항에서 출발해 송대말등대와 오류고아라해변, 연동마을을 지나 양포항에 이르는 구간 - 어촌마을, 미항을 잇는 해안로로 동해경관과 마을 정서를 느낄 수 있음",
+"len": 35405,
+"n": 324,
+"start": [
+35.80434,
+129.50506
+],
+"end": [
+35.88156,
+129.51987
+],
+"gap": 8689
+},
+{
+"idx": "T_CRS_MNG0000004239",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 1코스",
+"sigun": "부산 남구",
+"km": "17",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/01/8428fa3f0ee449a9bee30f2db4fe8a7d.gpx",
+"mod": "20260818075646",
+"kt": "해파랑길",
+"summary": "- 해파랑길 첫 번째 코스로 부산시 남구 용호동과 해운대를 잇는 해안길 - 오륙도 해맞이공원에서 출발해 광안리해변과 APEC해변을 지나 해운대에 이르는 구간 - 해식절벽과 동해안의 자연경관은 물론 화려하고 번화한 광안리, 해운대 관광을 겸할 수 있음",
+"len": 16378,
+"n": 159,
+"start": [
+35.09969,
+129.12371
+],
+"end": [
+35.15898,
+129.16027
+],
+"gap": 7384
+},
+{
+"idx": "T_CRS_MNG0000004337",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 37코스 바우길 07구간",
+"sigun": "강원 강릉시",
+"km": "16",
+"min": "330",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/file/2026/05/c9d099ac936440c88b2fd383819632f1.gpx",
+"mod": "20260511065327",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 37번째 코스이자 강릉구간이며 바우길 07구간 - 안인해변에서 출발해 오독떼기전수관으로 이어지는 18km의 길 - 굴산사지당간지주 등 다양한 볼거리기 많은 강릉의 내륙 정취를 맛볼 수 있는 구간",
+"len": 16016,
+"n": 161,
+"start": [
+37.73264,
+128.99013
+],
+"end": [
+37.70628,
+128.88876
+],
+"gap": 9386
+},
+{
+"idx": "T_CRS_MNG0000004338",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 11코스",
+"sigun": "경북 경주시",
+"km": "17",
+"min": "390",
+"level": "2",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004338.gpx",
+"mod": "20261026122514",
+"kt": "해파랑길",
+"summary": "- 해파랑길의 11번째 코스이자 경주구간 양남면과 감포읍을 잇는 길 - 나아해변에서 출발해 봉길대왕암해변, 이견대와 전촌항을 지나 감포항에 이르는 걷기길 - 역사적 명승지와 문화재가 있는 역사탐방길이자 어항과 미항을 거치는 코스 - 코스 초반 봉길터널은 차량통행만 가능한 곳으로 반드시 대중교통이나 자차로 이동해야 함",
+"len": 16410,
+"n": 118,
+"start": [
+35.70095,
+129.47296
+],
+"end": [
+35.80434,
+129.50507
+],
+"gap": 11856
+},
+{
+"idx": "T_CRS_MNG0000004378",
+"route": "해파랑길",
+"routeIdx": "T_THEME_MNG0000011235",
+"name": "해파랑길 2코스",
+"sigun": "부산 해운대구",
+"km": "14",
+"min": "300",
+"level": "1",
+"cycle": "비순환형",
+"gpx": "https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000004378.gpx",
+"mod": "20261020080439",
+"kt": "해파랑길",
+"summary": "- 해운대의 삼포라 불리는 미포, 청사포, 구덕포를 거쳐 송정해변을 지나 대변항에 이르는 코스",
+"len": 14060,
+"n": 125,
+"start": [
+35.15897,
+129.16027
+],
+"end": [
+35.22339,
+129.22719
+],
+"gap": 9396
+},
+{
+"idx": "osm-2452055",
+"route": "",
+"name": "2코스",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "2코스",
+"name:en": "Course 2"
+},
+"len": 1905,
+"n": 24,
+"start": [
+35.72843,
+127.77769
+],
+"end": [
+35.73085,
+127.76107
+],
+"gap": 1524
+},
+{
+"idx": "osm-2457967",
+"route": "",
+"name": "유안청폭포",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"name:en": "Yuanchang Waterfall"
+},
+"len": 1145,
+"n": 22,
+"start": [
+35.72836,
+127.78843
+],
+"end": [
+35.72843,
+127.77769
+],
+"gap": 969
+},
+{
+"idx": "osm-2863235",
+"route": "",
+"name": "당동 - 금귀봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "1코스",
+"name:en": "Dangdong - Geumguibong"
+},
+"len": 1228,
+"n": 27,
+"start": [
+35.72274,
+127.95172
+],
+"end": [
+35.72889,
+127.95612
+],
+"gap": 791
+},
+{
+"idx": "osm-2863237",
+"route": "",
+"name": "위동 - 금귀봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "3코스",
+"name:en": "Uidong - Geumguibong"
+},
+"len": 1207,
+"n": 17,
+"start": [
+35.72542,
+127.94549
+],
+"end": [
+35.72889,
+127.95612
+],
+"gap": 1034
+},
+{
+"idx": "osm-2863271",
+"route": "",
+"name": "구산 - 취우령",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "9코스",
+"name:en": "Gusan - Chuiuryeong"
+},
+"len": 3457,
+"n": 56,
+"start": [
+35.72815,
+127.90191
+],
+"end": [
+35.72931,
+127.88145
+],
+"gap": 1852
+},
+{
+"idx": "osm-2920265",
+"route": "lwn",
+"name": "넘터 - 취우령",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "8코수",
+"network": "lwn",
+"name:en": "Neomteo - Chuiuryeong"
+},
+"len": 8476,
+"n": 123,
+"start": [
+35.78996,
+127.8687
+],
+"end": [
+35.72931,
+127.88145
+],
+"gap": 6842
+},
+{
+"idx": "osm-2926685",
+"route": "",
+"name": "지내 - 취우령",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "11코스",
+"name:en": "Jinae - Chuiuryeong"
+},
+"len": 3782,
+"n": 59,
+"start": [
+35.70958,
+127.89193
+],
+"end": [
+35.72931,
+127.88145
+],
+"gap": 2389
+},
+{
+"idx": "osm-2926686",
+"route": "",
+"name": "지내 - 건흥산",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "11코스",
+"name:en": "Jinae - Geonheungsan"
+},
+"len": 3230,
+"n": 52,
+"start": [
+35.70958,
+127.89193
+],
+"end": [
+35.70265,
+127.87885
+],
+"gap": 1410
+},
+{
+"idx": "osm-2926687",
+"route": "lwn",
+"name": "원당 - 취우령",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "7코스",
+"network": "lwn",
+"name:en": "Wondang - Chuiuryeong"
+},
+"len": 6392,
+"n": 82,
+"start": [
+35.77489,
+127.86583
+],
+"end": [
+35.72931,
+127.88145
+],
+"gap": 5261
+},
+{
+"idx": "osm-2945920",
+"route": "",
+"name": "건계정 - 망실봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "1코스",
+"name:en": "Geongyejeong - Mangsilbong"
+},
+"len": 2963,
+"n": 39,
+"start": [
+35.69191,
+127.87993
+],
+"end": [
+35.6694,
+127.87693
+],
+"gap": 2518
+},
+{
+"idx": "osm-2945921",
+"route": "",
+"name": "금강도 - 망실봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "5코스",
+"name:en": "Geumgangdo - Mangsilbong"
+},
+"len": 1510,
+"n": 20,
+"start": [
+35.67283,
+127.89045
+],
+"end": [
+35.6694,
+127.87693
+],
+"gap": 1279
+},
+{
+"idx": "osm-3234519",
+"route": "",
+"name": "남령 - 금원산",
+"sigun": "경상남도 함양군",
+"kt": "",
+"osm": {
+"ref": "코수1"
+},
+"len": 8732,
+"n": 126,
+"start": [
+35.74963,
+127.70592
+],
+"end": [
+35.73085,
+127.76107
+],
+"gap": 5398
+},
+{
+"idx": "osm-3234667",
+"route": "",
+"name": "월성 - 월봉산",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "코수2"
+},
+"len": 7954,
+"n": 96,
+"start": [
+35.76412,
+127.74113
+],
+"end": [
+35.72771,
+127.72075
+],
+"gap": 4447
+},
+{
+"idx": "osm-3304304",
+"route": "",
+"name": "도리 - 비계산#",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "2코스",
+"name:en": "Dori - Bigyesan"
+},
+"len": 2035,
+"n": 29,
+"start": [
+35.70728,
+128.06516
+],
+"end": [
+35.72197,
+128.06936
+],
+"gap": 1677
+},
+{
+"idx": "osm-3323409",
+"route": "",
+"name": "거창항노화힐링랜드 주차장 - 장군봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "1코스"
+},
+"len": 2117,
+"n": 28,
+"start": [
+35.73651,
+128.04064
+],
+"end": [
+35.74039,
+128.02428
+],
+"gap": 1539
+},
+{
+"idx": "osm-3323410",
+"route": "",
+"name": "거창항노화힐링랜드 주차장 - 의상봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "1코스"
+},
+"len": 2054,
+"n": 39,
+"start": [
+35.73651,
+128.04064
+],
+"end": [
+35.74994,
+128.04083
+],
+"gap": 1494
+},
+{
+"idx": "osm-3323411",
+"route": "",
+"name": "거창항노화힐링랜드 주차장 - 의상봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "2코스",
+"name:en": "Gogyeon Temple Car Park - Uisangbong"
+},
+"len": 3997,
+"n": 57,
+"start": [
+35.73744,
+128.04162
+],
+"end": [
+35.74989,
+128.04047
+],
+"gap": 1389
+},
+{
+"idx": "osm-3323412",
+"route": "",
+"name": "산재치 - 비계산",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "1코스",
+"name:en": "Sanjaechi - Bigyesan"
+},
+"len": 2023,
+"n": 30,
+"start": [
+35.71053,
+128.0717
+],
+"end": [
+35.72197,
+128.06936
+],
+"gap": 1290
+},
+{
+"idx": "osm-3809942",
+"route": "rwn",
+"name": "올레길4 (Ollegil 4)",
+"sigun": "제주특별자치도 서귀포시",
+"kt": "",
+"osm": {
+"ref": "JOT4",
+"network": "rwn",
+"name:en": "Olle trail 4"
+},
+"len": 18967,
+"n": 207,
+"start": [
+33.27812,
+126.7197
+],
+"end": [
+33.32543,
+126.8426
+],
+"gap": 12575
+},
+{
+"idx": "osm-4208010",
+"route": "",
+"name": "구로올레길 하천형 2코스",
+"sigun": "서울특별시 구로구",
+"kt": "",
+"osm": {
+"ref": "구로올레길 하천형 2코스"
+},
+"len": 2760,
+"n": 11,
+"start": [
+37.49184,
+126.87143
+],
+"end": [
+37.51409,
+126.87941
+],
+"gap": 2572
+},
+{
+"idx": "osm-6083186",
+"route": "lwn",
+"name": "인천둘레길 1코스",
+"sigun": "인천광역시 계양구",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 4862,
+"n": 56,
+"start": [
+37.54676,
+126.71195
+],
+"end": [
+37.54676,
+126.71195
+],
+"gap": 0
+},
+{
+"idx": "osm-6089589",
+"route": "rwn",
+"name": "올레길3B",
+"sigun": "제주특별자치도 서귀포시",
+"kt": "",
+"osm": {
+"ref": "JOT3B",
+"network": "rwn",
+"name:en": "Ollegil 3B"
+},
+"len": 7435,
+"n": 77,
+"start": [
+33.36013,
+126.8673
+],
+"end": [
+33.40096,
+126.90342
+],
+"gap": 5644
+},
+{
+"idx": "osm-6718844",
+"route": "",
+"name": "1.631 km",
+"sigun": "경기도 양주시",
+"kt": "",
+"osm": {},
+"len": 1027,
+"n": 18,
+"start": [
+37.74541,
+126.93313
+],
+"end": [
+37.74885,
+126.93178
+],
+"gap": 401
+},
+{
+"idx": "osm-6718845",
+"route": "",
+"name": "3.01 km",
+"sigun": "경기도 파주시",
+"kt": "",
+"osm": {},
+"len": 3316,
+"n": 55,
+"start": [
+37.77124,
+126.92575
+],
+"end": [
+37.76558,
+126.91751
+],
+"gap": 960
+},
+{
+"idx": "osm-6718846",
+"route": "",
+"name": "5.822 km",
+"sigun": "경기도 파주시",
+"kt": "",
+"osm": {},
+"len": 5876,
+"n": 102,
+"start": [
+37.7534,
+126.91373
+],
+"end": [
+37.77355,
+126.92854
+],
+"gap": 2592
+},
+{
+"idx": "osm-6760627",
+"route": "",
+"name": "내촌 - 단지봉",
+"sigun": "경상남도 거창군",
+"kt": "",
+"osm": {
+"ref": "3코스",
+"name:en": "Naechon - Danjibong"
+},
+"len": 4169,
+"n": 65,
+"start": [
+35.80294,
+128.02603
+],
+"end": [
+35.82894,
+128.01182
+],
+"gap": 3162
+},
+{
+"idx": "osm-7248523",
+"route": "",
+"name": "Ollegil 11",
+"sigun": "제주특별자치도 서귀포시",
+"kt": "",
+"osm": {},
+"len": 17048,
+"n": 184,
+"start": [
+33.21916,
+126.25279
+],
+"end": [
+33.27462,
+126.23673
+],
+"gap": 6346
+},
+{
+"idx": "osm-8731814",
+"route": "lwn",
+"name": "서울로 7017",
+"sigun": "서울특별시 중구",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Seoullo 7017"
+},
+"len": 1054,
+"n": 7,
+"start": [
+37.55836,
+126.97809
+],
+"end": [
+37.55514,
+126.96778
+],
+"gap": 977
+},
+{
+"idx": "osm-9149294",
+"route": "rcn",
+"name": "올레길 16코스",
+"sigun": "제주특별자치도 제주시",
+"kt": "",
+"osm": {
+"network": "rcn",
+"name:en": "Jeju Olle Trail 16"
+},
+"len": 15797,
+"n": 197,
+"start": [
+33.46694,
+126.3381
+],
+"end": [
+33.46094,
+126.43897
+],
+"gap": 9381
+},
+{
+"idx": "osm-10267988",
+"route": "",
+"name": "평화누리길 11코스(임진적벽길)",
+"sigun": "경기도 연천군",
+"kt": "",
+"osm": {},
+"len": 4256,
+"n": 26,
+"start": [
+38.05526,
+127.01457
+],
+"end": [
+38.02084,
+127.01584
+],
+"gap": 3829
+},
+{
+"idx": "osm-11288178",
+"route": "",
+"name": "[북한산둘레길] 4구간 솔샘길",
+"sigun": "서울특별시 성북구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 4 - Solsaem-gil",
+"from": "북한산생태숲 앞",
+"to": "정릉탐방지원센터 주차장 앞"
+},
+"len": 1514,
+"n": 25,
+"start": [
+37.6183,
+126.99645
+],
+"end": [
+37.62122,
+127.00699
+],
+"gap": 983
+},
+{
+"idx": "osm-11304603",
+"route": "",
+"name": "[북한산둘레길] 18구간 도봉옛길",
+"sigun": "경기도 의정부시",
+"kt": "",
+"osm": {},
+"len": 3363,
+"n": 41,
+"start": [
+37.69406,
+127.03945
+],
+"end": [
+37.67791,
+127.03566
+],
+"gap": 1827
+},
+{
+"idx": "osm-11312768",
+"route": "",
+"name": "북한산둘레길",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "Bukhansan Dulle-gil"
+},
+"len": 9257,
+"n": 154,
+"start": [
+37.62088,
+127.00816
+],
+"end": [
+37.66397,
+127.01192
+],
+"gap": 4803
+},
+{
+"idx": "osm-11312769",
+"route": "",
+"name": "[북한산둘레길] 3구간 흰구름길",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"name:en": "[Bukhansan Dulle-gil] Huingureum-gil",
+"from": "이준열사묘역 입구",
+"to": "북한산생태숲 앞"
+},
+"len": 4161,
+"n": 68,
+"start": [
+37.62088,
+127.00816
+],
+"end": [
+37.64228,
+127.00219
+],
+"gap": 2438
+},
+{
+"idx": "osm-11340574",
+"route": "",
+"name": "[북한산둘레길] 2구간 순례길",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"name:en": "[Bukhansan Dulle-gil] Sullye-gil",
+"from": "솔밭근린공원 상단",
+"to": "이준열사묘역 입구"
+},
+"len": 2234,
+"n": 43,
+"start": [
+37.65083,
+127.01042
+],
+"end": [
+37.64228,
+127.00219
+],
+"gap": 1195
+},
+{
+"idx": "osm-11340616",
+"route": "",
+"name": "[북한산둘레길] 1구간 소나무숲길",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 1 - Sonamusup-gil",
+"from": "우이우이령길 입구",
+"to": "솔밭근린공원 상단"
+},
+"len": 2465,
+"n": 41,
+"start": [
+37.6534,
+127.01043
+],
+"end": [
+37.66397,
+127.01192
+],
+"gap": 1183
+},
+{
+"idx": "osm-11378651",
+"route": "lcn",
+"name": "차탄천 에움길",
+"sigun": "경기도 연천군",
+"kt": "",
+"osm": {
+"network": "lcn",
+"from": "차탄교",
+"to": "은대리성"
+},
+"len": 9566,
+"n": 90,
+"start": [
+38.08783,
+127.07213
+],
+"end": [
+38.02358,
+127.05958
+],
+"gap": 7228
+},
+{
+"idx": "osm-11484964",
+"route": "lwn",
+"name": "여수 금오도 비렁길",
+"sigun": "전남광주통합특별시 여수시",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Yeosu Geumodo Bireong-gil",
+"from": "함구미선착장",
+"to": "장지"
+},
+"len": 20766,
+"n": 283,
+"start": [
+34.5376,
+127.70969
+],
+"end": [
+34.49207,
+127.79312
+],
+"gap": 9169
+},
+{
+"idx": "osm-11484965",
+"route": "",
+"name": "여수 금오도 비렁길 1코스",
+"sigun": "전남광주통합특별시 여수시",
+"kt": "",
+"osm": {
+"from": "함구미",
+"to": "두포"
+},
+"len": 6475,
+"n": 82,
+"start": [
+34.5376,
+127.70969
+],
+"end": [
+34.52632,
+127.73427
+],
+"gap": 2577
+},
+{
+"idx": "osm-11485443",
+"route": "",
+"name": "여수 금오도 비렁길 2코스",
+"sigun": "전남광주통합특별시 여수시",
+"kt": "",
+"osm": {
+"distance": "3.5km",
+"name:en": "Yeosu Geumodo Bireong-gil, Course 2",
+"from": "두포",
+"to": "직포"
+},
+"len": 3710,
+"n": 43,
+"start": [
+34.52632,
+127.73427
+],
+"end": [
+34.50788,
+127.74123
+],
+"gap": 2148
+},
+{
+"idx": "osm-11485444",
+"route": "lwn",
+"name": "여수 금오도 비렁길 3코스",
+"sigun": "전남광주통합특별시 여수시",
+"kt": "",
+"osm": {
+"network": "lwn",
+"distance": "3.5km",
+"name:en": "Yeosu Geumodo Bireong-gil, Course 3",
+"from": "직포",
+"to": "학동"
+},
+"len": 3791,
+"n": 72,
+"start": [
+34.50788,
+127.74123
+],
+"end": [
+34.50486,
+127.75397
+],
+"gap": 1215
+},
+{
+"idx": "osm-11485471",
+"route": "lwn",
+"name": "여수 금오도 비렁길 5코스",
+"sigun": "여수시",
+"kt": "",
+"osm": {
+"network": "lwn",
+"distance": "3.3km",
+"name:en": "Yeosu Geumodo Bireong-gil, Course 5",
+"from": "심포",
+"to": "장지"
+},
+"len": 3725,
+"n": 47,
+"start": [
+34.50021,
+127.7729
+],
+"end": [
+34.49207,
+127.79312
+],
+"gap": 2063
+},
+{
+"idx": "osm-11514826",
+"route": "",
+"name": "[북한산둘레길] 14구간 산너미길",
+"sigun": "경기도 양주시",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 14 - Sanneomi-gil",
+"from": "원각사입구",
+"to": "안골계곡"
+},
+"len": 2791,
+"n": 39,
+"start": [
+37.72175,
+126.99675
+],
+"end": [
+37.73161,
+127.01959
+],
+"gap": 2288
+},
+{
+"idx": "osm-11589490",
+"route": "rwn",
+"name": "[북한산둘레길] 15구간 송추마을길",
+"sigun": "경기도 양주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"operator": "북한산국립공원",
+"name:en": "[Bukhansan Dulle-gil] Route 15 - Songchumaeul-gil",
+"from": "교현 우이령길 입구",
+"to": "원각사 입구"
+},
+"len": 4973,
+"n": 60,
+"start": [
+37.70029,
+126.97021
+],
+"end": [
+37.72175,
+126.99675
+],
+"gap": 3338
+},
+{
+"idx": "osm-11606773",
+"route": "",
+"name": "[북한산둘레길] 11구간 효자길",
+"sigun": "경기도 고양시",
+"kt": "",
+"osm": {
+"name:en": "[Bukhansan Dulle-gil] Section 11 - Hyoja-gil",
+"from": "효자동 공설묘지",
+"to": "사기막골"
+},
+"len": 3086,
+"n": 46,
+"start": [
+37.66248,
+126.95091
+],
+"end": [
+37.67916,
+126.96127
+],
+"gap": 2067
+},
+{
+"idx": "osm-11627660",
+"route": "",
+"name": "[북한산둘레길] 21구간 우이령길",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 21 - Uiryeong-gil",
+"from": "교현 우이령길 입구",
+"to": "우이 우이령길 입구"
+},
+"len": 6647,
+"n": 72,
+"start": [
+37.6643,
+127.01171
+],
+"end": [
+37.7003,
+126.97012
+],
+"gap": 5424
+},
+{
+"idx": "osm-11627661",
+"route": "",
+"name": "[북한산둘레길] 16구간 보루길",
+"sigun": "경기도 의정부시",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhanasan Dulle-gil] Route 16 - Boru-gil",
+"from": "회룡탐방지원센터",
+"to": "원도봉입구"
+},
+"len": 2922,
+"n": 50,
+"start": [
+37.70723,
+127.03751
+],
+"end": [
+37.72315,
+127.0359
+],
+"gap": 1776
+},
+{
+"idx": "osm-11639674",
+"route": "",
+"name": "[북한산둘레길] 7구간 옛성길",
+"sigun": "서울특별시 종로구",
+"kt": "",
+"osm": {
+"name:en": "[Bukhansan Dulle-gil] Route 7 - Yetseong-gil",
+"from": "탕춘대성암문 입구",
+"to": "북한산생태공원 상단"
+},
+"len": 2871,
+"n": 46,
+"start": [
+37.60858,
+126.95656
+],
+"end": [
+37.61165,
+126.93952
+],
+"gap": 1540
+},
+{
+"idx": "osm-11639675",
+"route": "",
+"name": "[북한산둘레길] 6구간 평창마을길",
+"sigun": "서울특별시 종로구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 6 - Pyeongchangmaeul-gil",
+"from": "형제봉 입구",
+"to": "탕춘대성암문 입구"
+},
+"len": 4538,
+"n": 67,
+"start": [
+37.61281,
+126.98213
+],
+"end": [
+37.60858,
+126.95656
+],
+"gap": 2301
+},
+{
+"idx": "osm-11639676",
+"route": "",
+"name": "[북한산둘레길] 5구간 명상길",
+"sigun": "서울특별시 종로구",
+"kt": "",
+"osm": {
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 5 - Myeongsang-gil",
+"from": "정릉탐방안내소 주차장",
+"to": "형제봉 매표소"
+},
+"len": 2120,
+"n": 40,
+"start": [
+37.61281,
+126.98213
+],
+"end": [
+37.6183,
+126.99645
+],
+"gap": 1402
+},
+{
+"idx": "osm-11639794",
+"route": "lwn",
+"name": "[북한산둘레길] 8구간 구름정원길",
+"sigun": "서울특별시 은평구",
+"kt": "",
+"osm": {
+"network": "lwn",
+"operator": "북한산국립공원관리공단",
+"name:en": "[Bukhansan Dulle-gil] Route 8 - Gureumjeongwon-gil",
+"from": "북한산생태공원 상단",
+"to": "진관생태다리 앞"
+},
+"len": 2088,
+"n": 33,
+"start": [
+37.61165,
+126.93952
+],
+"end": [
+37.62323,
+126.93314
+],
+"gap": 1405
+},
+{
+"idx": "osm-11879980",
+"route": "lwn",
+"name": "산성산 등산로",
+"sigun": "경기도 양주시",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 1290,
+"n": 22,
+"start": [
+37.78302,
+127.0069
+],
+"end": [
+37.79005,
+127.01191
+],
+"gap": 897
+},
+{
+"idx": "osm-15635353",
+"route": "lwn",
+"name": "지리산둘레길 (가탄-송정)",
+"sigun": "전남광주통합특별시 구례군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Gatan - Songjeong)",
+"website": "http://jirisantrail.kr"
+},
+"len": 10175,
+"n": 173,
+"start": [
+35.20601,
+127.57274
+],
+"end": [
+35.20054,
+127.63403
+],
+"gap": 5602
+},
+{
+"idx": "osm-15635510",
+"route": "lwn",
+"name": "지리산둘레길 (동강-수철)",
+"sigun": "경상남도 함양군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Donggang-Soocheol)",
+"website": "http://jirisantrail.kr"
+},
+"len": 11703,
+"n": 147,
+"start": [
+35.43671,
+127.76397
+],
+"end": [
+35.4049,
+127.82608
+],
+"gap": 6646
+},
+{
+"idx": "osm-15635568",
+"route": "lwn",
+"name": "지리산둘레길 (성심원-어천-운리)",
+"sigun": "경상남도 산청군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Sungsimwon-Ucheon-Woonri)",
+"website": "http://jirisantrail.kr"
+},
+"len": 14635,
+"n": 203,
+"start": [
+35.37517,
+127.90928
+],
+"end": [
+35.3155,
+127.90027
+],
+"gap": 6686
+},
+{
+"idx": "osm-15635696",
+"route": "lwn",
+"name": "지리산둘레길 (위태-하동호)",
+"sigun": "경상남도 하동군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Witae_Hadongho(lake))"
+},
+"len": 11022,
+"n": 153,
+"start": [
+35.21693,
+127.82866
+],
+"end": [
+35.16269,
+127.78507
+],
+"gap": 7216
+},
+{
+"idx": "osm-15635698",
+"route": "lwn",
+"name": "지리산둘레길 (운리-덕산)",
+"sigun": "경상남도 산청군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Woonri-Deoksan)",
+"website": "http://jirisantrail.kr"
+},
+"len": 12267,
+"n": 161,
+"start": [
+35.31548,
+127.90027
+],
+"end": [
+35.27398,
+127.84985
+],
+"gap": 6499
+},
+{
+"idx": "osm-15662861",
+"route": "lwn",
+"name": "지리산둘레길 (방광–산동)",
+"sigun": "전남광주통합특별시 구례군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Banggwang - Sandongs)",
+"website": "http://jirisantrail.kr"
+},
+"len": 12829,
+"n": 199,
+"start": [
+35.31569,
+127.43906
+],
+"end": [
+35.26301,
+127.46356
+],
+"gap": 6266
+},
+{
+"idx": "osm-15664838",
+"route": "lwn",
+"name": "지리산둘레길 (송정-오미)",
+"sigun": "전남광주통합특별시 구례군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail ( Songjeong-Omi)",
+"website": "http://jirisantrail.kr"
+},
+"len": 10293,
+"n": 157,
+"start": [
+35.20601,
+127.57274
+],
+"end": [
+35.20552,
+127.51463
+],
+"gap": 5280
+},
+{
+"idx": "osm-15688853",
+"route": "lwn",
+"name": "지리산둘레길 (오미-방광)",
+"sigun": "전남광주통합특별시 구례군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Omi-Bangkwang)",
+"website": "http://jirisantrail.kr"
+},
+"len": 11951,
+"n": 151,
+"start": [
+35.26295,
+127.46355
+],
+"end": [
+35.20552,
+127.51463
+],
+"gap": 7893
+},
+{
+"idx": "osm-15688970",
+"route": "lwn",
+"name": "지리산둘레길 (원부춘-가탄)",
+"sigun": "경상남도 하동군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Wonboochoon - Gatan)",
+"website": "http://jirisantrail.kr"
+},
+"len": 11375,
+"n": 158,
+"start": [
+35.18073,
+127.65931
+],
+"end": [
+35.20054,
+127.63403
+],
+"gap": 3183
+},
+{
+"idx": "osm-15689317",
+"route": "lwn",
+"name": "지리산둘레길 (하동읍–서당)",
+"sigun": "경상남도 하동군",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Hadongeup-Seodang)",
+"website": "http://jirisantrail.kr"
+},
+"len": 6650,
+"n": 94,
+"start": [
+35.07159,
+127.7471
+],
+"end": [
+35.10232,
+127.76063
+],
+"gap": 3632
+},
+{
+"idx": "osm-15691452",
+"route": "lwn",
+"name": "지리산둘레길 (주천-운봉)",
+"sigun": "전북특별자치도 남원시",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Jirisan Trail (Joocheon-Woonbong)",
+"website": "http://jirisantrail.kr"
+},
+"len": 14457,
+"n": 147,
+"start": [
+35.39104,
+127.44865
+],
+"end": [
+35.44146,
+127.52887
+],
+"gap": 9180
+},
+{
+"idx": "osm-16555366",
+"route": "rwn",
+"name": "성판악코스",
+"sigun": "제주특별자치도 제주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Seongpanak Trail",
+"from": "성판악",
+"to": "한라산 백록담"
+},
+"len": 9252,
+"n": 106,
+"start": [
+33.38485,
+126.61907
+],
+"end": [
+33.361,
+126.53572
+],
+"gap": 8182
+},
+{
+"idx": "osm-16555367",
+"route": "rwn",
+"name": "관음사코스",
+"sigun": "제주특별자치도 서귀포시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Gwaneumsa Trail",
+"from": "관음사지구야영장",
+"to": "동능정상"
+},
+"len": 8345,
+"n": 103,
+"start": [
+33.361,
+126.53572
+],
+"end": [
+33.42194,
+126.55023
+],
+"gap": 6909
+},
+{
+"idx": "osm-16569289",
+"route": "rwn",
+"name": "수통골2코스",
+"sigun": "대전광역시 유성구",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Sutonggol Course 2"
+},
+"len": 8169,
+"n": 108,
+"start": [
+36.34572,
+127.28951
+],
+"end": [
+36.34519,
+127.28917
+],
+"gap": 66
+},
+{
+"idx": "osm-16569290",
+"route": "rwn",
+"name": "수통골1코스",
+"sigun": "대전광역시 유성구",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Sutonggol Course 1"
+},
+"len": 2943,
+"n": 50,
+"start": [
+36.32904,
+127.28079
+],
+"end": [
+36.34477,
+127.28822
+],
+"gap": 1872
+},
+{
+"idx": "osm-16569670",
+"route": "rwn",
+"name": "동학사1코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"distance": "4.4 km",
+"name:en": "Donghaksa Course 1",
+"from": "동학사주차장",
+"to": "관음봉"
+},
+"len": 3892,
+"n": 53,
+"start": [
+36.35788,
+127.23693
+],
+"end": [
+36.35128,
+127.20084
+],
+"gap": 3315
+},
+{
+"idx": "osm-16569672",
+"route": "rwn",
+"name": "갑사1코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Gapsa Course 1",
+"from": "갑사주차장",
+"to": "삼불봉"
+},
+"len": 3146,
+"n": 47,
+"start": [
+36.36749,
+127.18288
+],
+"end": [
+36.36239,
+127.21149
+],
+"gap": 2624
+},
+{
+"idx": "osm-16569673",
+"route": "rwn",
+"name": "갑사2코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Gapsa Course 2",
+"from": "갑사주차장",
+"to": "동학사주차장"
+},
+"len": 8576,
+"n": 107,
+"start": [
+36.36749,
+127.18288
+],
+"end": [
+36.35788,
+127.23693
+],
+"gap": 4956
+},
+{
+"idx": "osm-16569674",
+"route": "rwn",
+"name": "신원사1코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Shinwonsa Temple Course 1",
+"from": "신원사주차장",
+"to": "연천봉"
+},
+"len": 2825,
+"n": 39,
+"start": [
+36.35058,
+127.19389
+],
+"end": [
+36.33342,
+127.18182
+],
+"gap": 2194
+},
+{
+"idx": "osm-16569675",
+"route": "rwn",
+"name": "신원사2코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Shinwonsa Temple Course 2",
+"from": "신원사주차장",
+"to": "동학사주차장"
+},
+"len": 8803,
+"n": 114,
+"start": [
+36.35788,
+127.23693
+],
+"end": [
+36.33342,
+127.18182
+],
+"gap": 5636
+},
+{
+"idx": "osm-16569676",
+"route": "rwn",
+"name": "천정코스",
+"sigun": "충청남도 공주시",
+"kt": "",
+"osm": {
+"network": "rwn",
+"name:en": "Donghaksa Temple Trail Loop",
+"from": "천정탐방지원센터",
+"to": "천정탐방지원센터"
+},
+"len": 5959,
+"n": 62,
+"start": [
+36.35312,
+127.22141
+],
+"end": [
+36.35312,
+127.22141
+],
+"gap": 0
+},
+{
+"idx": "osm-16629620",
+"route": "",
+"name": "송정옛길",
+"sigun": "부산광역시 해운대구",
+"kt": "",
+"osm": {},
+"len": 1069,
+"n": 14,
+"start": [
+35.17595,
+129.18342
+],
+"end": [
+35.1779,
+129.19304
+],
+"gap": 901
+},
+{
+"idx": "osm-16630424",
+"route": "lwn",
+"name": "송정옛길(산책로 구간)",
+"sigun": "부산광역시 해운대구",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 1669,
+"n": 23,
+"start": [
+35.17595,
+129.18342
+],
+"end": [
+35.17898,
+129.19284
+],
+"gap": 921
+},
+{
+"idx": "osm-17412311",
+"route": "lwn",
+"name": "계족산 황톳길",
+"sigun": "대전광역시 대덕구",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Gyejoksan Mountain Red Clay Trail"
+},
+"len": 12889,
+"n": 189,
+"start": [
+36.40229,
+127.45275
+],
+"end": [
+36.40229,
+127.45275
+],
+"gap": 0
+},
+{
+"idx": "osm-17465267",
+"route": "lwn",
+"name": "Iljasan Mountain Forest Trail",
+"sigun": "경기도 하남시",
+"kt": "",
+"osm": {
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "Iljasan Mountain Forest Trail"
+},
+"len": 3411,
+"n": 45,
+"start": [
+37.54212,
+127.16805
+],
+"end": [
+37.52243,
+127.14617
+],
+"gap": 2918
+},
+{
+"idx": "osm-17486182",
+"route": "lwn",
+"name": "명일산책길",
+"sigun": "서울특별시 강동구",
+"kt": "",
+"osm": {
+"network": "lwn",
+"name:en": "Myeongil Walkway"
+},
+"len": 1901,
+"n": 27,
+"start": [
+37.54581,
+127.16675
+],
+"end": [
+37.55524,
+127.15686
+],
+"gap": 1364
+},
+{
+"idx": "osm-17486304",
+"route": "",
+"name": "서울둘레길 일자산코스",
+"sigun": "서울특별시 송파구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 7"
+},
+"len": 7181,
+"n": 83,
+"start": [
+37.51235,
+127.14041
+],
+"end": [
+37.55527,
+127.15697
+],
+"gap": 4991
+},
+{
+"idx": "osm-17496414",
+"route": "",
+"name": "서울둘레길 5-1코스 아차산코스1",
+"sigun": "서울특별시 광진구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 5-1"
+},
+"len": 3533,
+"n": 49,
+"start": [
+37.55315,
+127.09993
+],
+"end": [
+37.57874,
+127.1031
+],
+"gap": 2859
+},
+{
+"idx": "osm-17500297",
+"route": "lwn",
+"name": "[서울둘레길] 21코스 / 북한산 도봉코스",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"ref": "21",
+"network": "lwn",
+"distance": "7.3 km",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 21 / Bukhansan Dobong Course"
+},
+"len": 7270,
+"n": 106,
+"start": [
+37.66397,
+127.01192
+],
+"end": [
+37.68931,
+127.04698
+],
+"gap": 4178
+},
+{
+"idx": "osm-17500325",
+"route": "lwn",
+"name": "[서울둘레길] 20코스",
+"sigun": "서울특별시 강북구",
+"kt": "",
+"osm": {
+"ref": "20",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 20"
+},
+"len": 7281,
+"n": 119,
+"start": [
+37.63312,
+127.00931
+],
+"end": [
+37.66397,
+127.01192
+],
+"gap": 3438
+},
+{
+"idx": "osm-17505902",
+"route": "lwn",
+"name": "[서울둘레길] 19코스",
+"sigun": "서울특별시 종로구",
+"kt": "",
+"osm": {
+"ref": "19",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 19"
+},
+"len": 5334,
+"n": 93,
+"start": [
+37.61419,
+126.98527
+],
+"end": [
+37.63312,
+127.00931
+],
+"gap": 2986
+},
+{
+"idx": "osm-17506000",
+"route": "lwn",
+"name": "[서울둘레길] 17코스",
+"sigun": "서울특별시 은평구",
+"kt": "",
+"osm": {
+"ref": "17",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 17"
+},
+"len": 5801,
+"n": 72,
+"start": [
+37.63623,
+126.91897
+],
+"end": [
+37.611,
+126.9413
+],
+"gap": 3426
+},
+{
+"idx": "osm-17506001",
+"route": "lwn",
+"name": "[서울둘레길] 18코스",
+"sigun": "서울특별시 은평구",
+"kt": "",
+"osm": {
+"ref": "18",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 18"
+},
+"len": 7552,
+"n": 112,
+"start": [
+37.611,
+126.9413
+],
+"end": [
+37.61419,
+126.98527
+],
+"gap": 3889
+},
+{
+"idx": "osm-17506050",
+"route": "lwn",
+"name": "[서울둘레길] 16코스",
+"sigun": "서울특별시 서대문구",
+"kt": "",
+"osm": {
+"ref": "16",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 16"
+},
+"len": 8917,
+"n": 110,
+"start": [
+37.58234,
+126.9084
+],
+"end": [
+37.63623,
+126.91897
+],
+"gap": 6064
+},
+{
+"idx": "osm-17506202",
+"route": "lwn",
+"name": "[서울둘레길] 15코스",
+"sigun": "서울특별시 서대문구",
+"kt": "",
+"osm": {
+"ref": "15",
+"network": "lwn",
+"roundtrip": "no",
+"name:en": "[Seoul Trail] Course 15"
+},
+"len": 7460,
+"n": 42,
+"start": [
+37.58234,
+126.9084
+],
+"end": [
+37.56376,
+126.85657
+],
+"gap": 5014
+},
+{
+"idx": "osm-17506639",
+"route": "",
+"name": "서울둘레길 고덕산코스",
+"sigun": "서울특별시 광진구",
+"kt": "",
+"osm": {
+"roundtrip": "no",
+"name:en": "[Seoul Trail 2.0] Course 6"
+},
+"len": 8614,
+"n": 86,
+"start": [
+37.54602,
+127.10904
+],
+"end": [
+37.55527,
+127.15697
+],
+"gap": 4349
+},
+{
+"idx": "osm-18078845",
+"route": "lwn",
+"name": "국립대전현충원 보훈둘레길",
+"sigun": "대전광역시 유성구",
+"kt": "",
+"osm": {
+"network": "lwn",
+"operator": "국립대전현충원"
+},
+"len": 6746,
+"n": 49,
+"start": [
+36.36588,
+127.29922
+],
+"end": [
+36.36588,
+127.29922
+],
+"gap": 0
+},
+{
+"idx": "osm-18183899",
+"route": "",
+"name": "가마바우길",
+"sigun": "강원특별자치도 원주시",
+"kt": "",
+"osm": {
+"ref": "1",
+"operator": "원주시",
+"website": "http://gubigil.kr/"
+},
+"len": 6597,
+"n": 70,
+"start": [
+37.34072,
+127.91793
+],
+"end": [
+37.31307,
+127.88446
+],
+"gap": 4267
+},
+{
+"idx": "osm-18183918",
+"route": "",
+"name": "700년노송길",
+"sigun": "강원특별자치도 원주시",
+"kt": "",
+"osm": {
+"ref": "2",
+"operator": "원주시",
+"website": "http://gubigil.kr/"
+},
+"len": 14561,
+"n": 230,
+"start": [
+37.31307,
+127.88446
+],
+"end": [
+37.24337,
+127.89837
+],
+"gap": 7847
+},
+{
+"idx": "osm-18184168",
+"route": "",
+"name": "회촌달맞이길",
+"sigun": "강원특별자치도 원주시",
+"kt": "",
+"osm": {
+"ref": "3",
+"operator": "원주시",
+"website": "http://gubigil.kr/"
+},
+"len": 17498,
+"n": 244,
+"start": [
+37.24337,
+127.89837
+],
+"end": [
+37.28382,
+127.94072
+],
+"gap": 5855
+},
+{
+"idx": "osm-18184377",
+"route": "",
+"name": "치악산바람길",
+"sigun": "강원특별자치도 원주시",
+"kt": "",
+"osm": {
+"ref": "4",
+"operator": "원주시",
+"website": "http://gubigil.kr/"
+},
+"len": 11223,
+"n": 90,
+"start": [
+37.32337,
+127.99383
+],
+"end": [
+37.36482,
+127.93195
+],
+"gap": 7153
+},
+{
+"idx": "osm-19072992",
+"route": "lcn",
+"name": "서행길",
+"sigun": "서울특별시 서초구",
+"kt": "",
+"osm": {
+"ref": "5",
+"network": "lcn",
+"distance": "4.5 km",
+"from": "방백역",
+"to": "고석터미널역"
+},
+"len": 3663,
+"n": 54,
+"start": [
+37.48146,
+126.99765
+],
+"end": [
+37.50294,
+127.00609
+],
+"gap": 2502
+},
+{
+"idx": "osm-21622745",
+"route": "",
+"name": "안산자락길",
+"sigun": "서울특별시 서대문구",
+"kt": "",
+"osm": {
+"operator": "서대문구 푸른도시과",
+"from": "회전형",
+"to": "회전형"
+},
+"len": 6711,
+"n": 117,
+"start": [
+37.5704,
+126.9518
+],
+"end": [
+37.57039,
+126.9518
+],
+"gap": 1
+},
+{
+"idx": "osm-21955834",
+"route": "",
+"name": "서울둘레길 수락산코스",
+"sigun": "서울특별시 도봉구",
+"kt": "",
+"osm": {},
+"len": 5875,
+"n": 102,
+"start": [
+37.68947,
+127.04735
+],
+"end": [
+37.67305,
+127.07105
+],
+"gap": 2772
+},
+{
+"idx": "osm-22020366",
+"route": "",
+"name": "서울둘레길 3코스 불암산코스",
+"sigun": "서울특별시 노원구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 3"
+},
+"len": 6828,
+"n": 84,
+"start": [
+37.62044,
+127.08512
+],
+"end": [
+37.66835,
+127.08371
+],
+"gap": 5328
+},
+{
+"idx": "osm-22069936",
+"route": "",
+"name": "서울둘레길 망우.용마산코스",
+"sigun": "서울특별시 구리시",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 4-2"
+},
+"len": 6297,
+"n": 74,
+"start": [
+37.57874,
+127.1031
+],
+"end": [
+37.61503,
+127.09609
+],
+"gap": 4082
+},
+{
+"idx": "osm-22122646",
+"route": "lwn",
+"name": "송정해안산책로",
+"sigun": "부산광역시 해운대구",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 4617,
+"n": 21,
+"start": [
+35.17907,
+129.19892
+],
+"end": [
+35.16006,
+129.17074
+],
+"gap": 3321
+},
+{
+"idx": "osm-22122647",
+"route": "lwn",
+"name": "송정해안산책로",
+"sigun": "부산광역시 해운대구",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 2206,
+"n": 13,
+"start": [
+35.17907,
+129.19892
+],
+"end": [
+35.16143,
+129.19204
+],
+"gap": 2059
+},
+{
+"idx": "osm-22122702",
+"route": "",
+"name": "서울둘레길 아차산코스2",
+"sigun": "서울특별시 광진구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 5-2"
+},
+"len": 1620,
+"n": 23,
+"start": [
+37.54602,
+127.10904
+],
+"end": [
+37.55315,
+127.09993
+],
+"gap": 1129
+},
+{
+"idx": "osm-22123162",
+"route": "lwn",
+"name": "이기대해안산책로",
+"sigun": "부산광역시 남구",
+"kt": "",
+"osm": {
+"network": "lwn"
+},
+"len": 4289,
+"n": 65,
+"start": [
+35.13216,
+129.12042
+],
+"end": [
+35.10173,
+129.12281
+],
+"gap": 3391
+},
+{
+"idx": "osm-22212862",
+"route": "",
+"name": "서울둘레길 장지.탄천코스",
+"sigun": "서울특별시 강남구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 8"
+},
+"len": 9494,
+"n": 70,
+"start": [
+37.48644,
+127.10238
+],
+"end": [
+37.51235,
+127.14041
+],
+"gap": 4422
+},
+{
+"idx": "osm-22232403",
+"route": "",
+"name": "서울둘레길 대모.구룡산코스",
+"sigun": "서울특별시 서초구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 9"
+},
+"len": 10359,
+"n": 142,
+"start": [
+37.46989,
+127.03694
+],
+"end": [
+37.48644,
+127.10238
+],
+"gap": 6061
+},
+{
+"idx": "osm-22272889",
+"route": "",
+"name": "서울둘레길 우면산코스",
+"sigun": "서울특별시 서초구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 10"
+},
+"len": 8286,
+"n": 117,
+"start": [
+37.47002,
+127.03683
+],
+"end": [
+37.46961,
+126.97817
+],
+"gap": 5178
+},
+{
+"idx": "osm-22329774",
+"route": "",
+"name": "서울둘레길 관악산코스",
+"sigun": "서울특별시 관악구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 11"
+},
+"len": 5023,
+"n": 77,
+"start": [
+37.46961,
+126.97817
+],
+"end": [
+37.46758,
+126.94689
+],
+"gap": 2770
+},
+{
+"idx": "osm-22354828",
+"route": "",
+"name": "서울둘레길 호암산코스",
+"sigun": "서울특별시 관악구",
+"kt": "",
+"osm": {
+"name:en": "[Seoul Trail 2.0] Course 12"
+},
+"len": 7149,
+"n": 100,
+"start": [
+37.46758,
+126.94689
+],
+"end": [
+37.43429,
+126.90217
+],
+"gap": 5412
+}
+]

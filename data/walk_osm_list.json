@@ -1,1 +1,1976 @@
-[]
+[
+{
+"id": "T_CRS_MNG0000005624",
+"name": "DMZ 평화의 길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005624.json"
+},
+{
+"id": "T_CRS_MNG0000005626",
+"name": "DMZ 평화의 길 3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005626.json"
+},
+{
+"id": "T_CRS_MNG0000005627",
+"name": "DMZ 평화의 길 4코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005627.json"
+},
+{
+"id": "T_CRS_MNG0000005629",
+"name": "DMZ 평화의 길 5코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005629.json"
+},
+{
+"id": "T_CRS_MNG0000005631",
+"name": "DMZ 평화의 길 7코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005631.json"
+},
+{
+"id": "T_CRS_MNG0000005632",
+"name": "DMZ 평화의 길 8코스 (예약노선)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005632.json"
+},
+{
+"id": "T_CRS_MNG0000005633",
+"name": "DMZ 평화의 길 9코스 ",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005633.json"
+},
+{
+"id": "T_CRS_MNG0000005634",
+"name": "DMZ 평화의 길 10코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005634.json"
+},
+{
+"id": "T_CRS_MNG0000005635",
+"name": "DMZ 평화의 길 11코스 ",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005635.json"
+},
+{
+"id": "T_CRS_MNG0000005637",
+"name": "DMZ 평화의 길 13코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005637.json"
+},
+{
+"id": "T_CRS_MNG0000005638",
+"name": "DMZ 평화의 길 14코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005638.json"
+},
+{
+"id": "T_CRS_MNG0000005640",
+"name": "DMZ 평화의 길 16코스 (예약노선)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005640.json"
+},
+{
+"id": "T_CRS_MNG0000005642",
+"name": "DMZ 평화의 길 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005642.json"
+},
+{
+"id": "T_CRS_MNG0000005643",
+"name": "DMZ 평화의 길 19코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005643.json"
+},
+{
+"id": "T_CRS_MNG0000005644",
+"name": "DMZ 평화의 길 20코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005644.json"
+},
+{
+"id": "T_CRS_MNG0000005645",
+"name": "DMZ 평화의 길 21코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005645.json"
+},
+{
+"id": "T_CRS_MNG0000005646",
+"name": "DMZ 평화의 길 22코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005646.json"
+},
+{
+"id": "T_CRS_MNG0000005647",
+"name": "DMZ 평화의 길 23코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005647.json"
+},
+{
+"id": "T_CRS_MNG0000005653",
+"name": "DMZ 평화의 길 29코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005653.json"
+},
+{
+"id": "T_CRS_MNG0000005654",
+"name": "DMZ 평화의 길 30코스 (예약노선)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005654.json"
+},
+{
+"id": "T_CRS_MNG0000005655",
+"name": "DMZ 평화의 길 31코스 ",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005655.json"
+},
+{
+"id": "T_CRS_MNG0000005656",
+"name": "DMZ 평화의 길 32코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005656.json"
+},
+{
+"id": "T_CRS_MNG0000005657",
+"name": "DMZ 평화의 길 33코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005657.json"
+},
+{
+"id": "T_CRS_MNG0000005658",
+"name": "DMZ 평화의 길 34코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005658.json"
+},
+{
+"id": "T_CRS_MNG0000005671",
+"name": "DMZ 평화의 길 4-1코스(지선코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005671.json"
+},
+{
+"id": "T_CRS_MNG0000005673",
+"name": "DMZ 평화의 길 26-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005673.json"
+},
+{
+"id": "T_CRS_MNG0000005675",
+"name": "DMZ 평화의 길 3-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005675.json"
+},
+{
+"id": "T_CRS_MNG0000005676",
+"name": "DMZ 평화의 길 32-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005676.json"
+},
+{
+"id": "T_CRS_MNG0000005677",
+"name": "DMZ 평화의 길 33-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005677.json"
+},
+{
+"id": "T_CRS_MNG0000005701",
+"name": "DMZ 평화의 길 19-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005701.json"
+},
+{
+"id": "T_CRS_MNG0000005702",
+"name": "DMZ 평화의 길 31-1코스(우회로)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005702.json"
+},
+{
+"id": "T_CRS_MNG0000005116",
+"name": "남파랑길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005116.json"
+},
+{
+"id": "T_CRS_MNG0000005117",
+"name": "남파랑길 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005117.json"
+},
+{
+"id": "T_CRS_MNG0000005118",
+"name": "남파랑길 3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005118.json"
+},
+{
+"id": "T_CRS_MNG0000005119",
+"name": "남파랑길 4코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005119.json"
+},
+{
+"id": "T_CRS_MNG0000005123",
+"name": "남파랑길 8코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005123.json"
+},
+{
+"id": "T_CRS_MNG0000005124",
+"name": "남파랑길 9코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005124.json"
+},
+{
+"id": "T_CRS_MNG0000005125",
+"name": "남파랑길 10코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005125.json"
+},
+{
+"id": "T_CRS_MNG0000005129",
+"name": "남파랑길 14코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005129.json"
+},
+{
+"id": "T_CRS_MNG0000005130",
+"name": "남파랑길 15코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005130.json"
+},
+{
+"id": "T_CRS_MNG0000005131",
+"name": "남파랑길 16코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005131.json"
+},
+{
+"id": "T_CRS_MNG0000005132",
+"name": "남파랑길 17코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005132.json"
+},
+{
+"id": "T_CRS_MNG0000005133",
+"name": "남파랑길 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005133.json"
+},
+{
+"id": "T_CRS_MNG0000005134",
+"name": "남파랑길 19코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005134.json"
+},
+{
+"id": "T_CRS_MNG0000005135",
+"name": "남파랑길 20코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005135.json"
+},
+{
+"id": "T_CRS_MNG0000005136",
+"name": "남파랑길 21코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005136.json"
+},
+{
+"id": "T_CRS_MNG0000005137",
+"name": "남파랑길 22코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005137.json"
+},
+{
+"id": "T_CRS_MNG0000005138",
+"name": "남파랑길 23코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005138.json"
+},
+{
+"id": "T_CRS_MNG0000005139",
+"name": "남파랑길 24코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005139.json"
+},
+{
+"id": "T_CRS_MNG0000005140",
+"name": "남파랑길 25코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005140.json"
+},
+{
+"id": "T_CRS_MNG0000005141",
+"name": "남파랑길 26코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005141.json"
+},
+{
+"id": "T_CRS_MNG0000005142",
+"name": "남파랑길 27코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005142.json"
+},
+{
+"id": "T_CRS_MNG0000005143",
+"name": "남파랑길 28코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005143.json"
+},
+{
+"id": "T_CRS_MNG0000005144",
+"name": "남파랑길 29코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005144.json"
+},
+{
+"id": "T_CRS_MNG0000005149",
+"name": "남파랑길 34코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005149.json"
+},
+{
+"id": "T_CRS_MNG0000005150",
+"name": "남파랑길 35코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005150.json"
+},
+{
+"id": "T_CRS_MNG0000005151",
+"name": "남파랑길 36코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005151.json"
+},
+{
+"id": "T_CRS_MNG0000005153",
+"name": "남파랑길 38코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005153.json"
+},
+{
+"id": "T_CRS_MNG0000005158",
+"name": "남파랑길 42코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005158.json"
+},
+{
+"id": "T_CRS_MNG0000005160",
+"name": "남파랑길 44코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005160.json"
+},
+{
+"id": "T_CRS_MNG0000005162",
+"name": "남파랑길 46코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005162.json"
+},
+{
+"id": "T_CRS_MNG0000005164",
+"name": "남파랑길 48코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005164.json"
+},
+{
+"id": "T_CRS_MNG0000005165",
+"name": "남파랑길 49코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005165.json"
+},
+{
+"id": "T_CRS_MNG0000005167",
+"name": "남파랑길 51코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005167.json"
+},
+{
+"id": "T_CRS_MNG0000005170",
+"name": "남파랑길 54코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005170.json"
+},
+{
+"id": "T_CRS_MNG0000005171",
+"name": "남파랑길 55코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005171.json"
+},
+{
+"id": "T_CRS_MNG0000005172",
+"name": "남파랑길 56코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005172.json"
+},
+{
+"id": "T_CRS_MNG0000005175",
+"name": "남파랑길 59코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005175.json"
+},
+{
+"id": "T_CRS_MNG0000005177",
+"name": "남파랑길 61코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005177.json"
+},
+{
+"id": "T_CRS_MNG0000005180",
+"name": "남파랑길 63코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005180.json"
+},
+{
+"id": "T_CRS_MNG0000005181",
+"name": "남파랑길 64코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005181.json"
+},
+{
+"id": "T_CRS_MNG0000005183",
+"name": "남파랑길 66코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005183.json"
+},
+{
+"id": "T_CRS_MNG0000005186",
+"name": "남파랑길 69코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005186.json"
+},
+{
+"id": "T_CRS_MNG0000005192",
+"name": "남파랑길 75코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005192.json"
+},
+{
+"id": "T_CRS_MNG0000005200",
+"name": "남파랑길 83코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005200.json"
+},
+{
+"id": "T_CRS_MNG0000005202",
+"name": "남파랑길 85코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005202.json"
+},
+{
+"id": "T_CRS_MNG0000005203",
+"name": "남파랑길 86코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005203.json"
+},
+{
+"id": "T_CRS_MNG0000005204",
+"name": "남파랑길 87코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005204.json"
+},
+{
+"id": "T_CRS_MNG0000005277",
+"name": "서해랑길 3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005277.json"
+},
+{
+"id": "T_CRS_MNG0000005283",
+"name": "서해랑길 9코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005283.json"
+},
+{
+"id": "T_CRS_MNG0000005284",
+"name": "서해랑길 10코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005284.json"
+},
+{
+"id": "T_CRS_MNG0000005288",
+"name": "서해랑길 14코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005288.json"
+},
+{
+"id": "T_CRS_MNG0000005290",
+"name": "서해랑길 16코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005290.json"
+},
+{
+"id": "T_CRS_MNG0000005291",
+"name": "서해랑길 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005291.json"
+},
+{
+"id": "T_CRS_MNG0000005293",
+"name": "서해랑길 20코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005293.json"
+},
+{
+"id": "T_CRS_MNG0000005297",
+"name": "서해랑길 24코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005297.json"
+},
+{
+"id": "T_CRS_MNG0000005299",
+"name": "서해랑길 26코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005299.json"
+},
+{
+"id": "T_CRS_MNG0000005301",
+"name": "서해랑길 28코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005301.json"
+},
+{
+"id": "T_CRS_MNG0000005302",
+"name": "서해랑길 29코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005302.json"
+},
+{
+"id": "T_CRS_MNG0000005307",
+"name": "서해랑길 34코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005307.json"
+},
+{
+"id": "T_CRS_MNG0000005309",
+"name": "서해랑길 36코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005309.json"
+},
+{
+"id": "T_CRS_MNG0000005310",
+"name": "서해랑길 37코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005310.json"
+},
+{
+"id": "T_CRS_MNG0000005311",
+"name": "서해랑길 38코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005311.json"
+},
+{
+"id": "T_CRS_MNG0000005312",
+"name": "서해랑길 39코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005312.json"
+},
+{
+"id": "T_CRS_MNG0000005316",
+"name": "서해랑길 42코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005316.json"
+},
+{
+"id": "T_CRS_MNG0000005317",
+"name": "서해랑길 43코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005317.json"
+},
+{
+"id": "T_CRS_MNG0000005320",
+"name": "서해랑길 46코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005320.json"
+},
+{
+"id": "T_CRS_MNG0000005321",
+"name": "서해랑길 47코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005321.json"
+},
+{
+"id": "T_CRS_MNG0000005322",
+"name": "서해랑길 48코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005322.json"
+},
+{
+"id": "T_CRS_MNG0000005323",
+"name": "서해랑길 49코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005323.json"
+},
+{
+"id": "T_CRS_MNG0000005324",
+"name": "서해랑길 50코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005324.json"
+},
+{
+"id": "T_CRS_MNG0000005330",
+"name": "서해랑길 56코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005330.json"
+},
+{
+"id": "T_CRS_MNG0000005331",
+"name": "서해랑길 57코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005331.json"
+},
+{
+"id": "T_CRS_MNG0000005332",
+"name": "서해랑길 58코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005332.json"
+},
+{
+"id": "T_CRS_MNG0000005334",
+"name": "서해랑길 60코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005334.json"
+},
+{
+"id": "T_CRS_MNG0000005336",
+"name": "서해랑길 62코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005336.json"
+},
+{
+"id": "T_CRS_MNG0000005340",
+"name": "서해랑길 66코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005340.json"
+},
+{
+"id": "T_CRS_MNG0000005341",
+"name": "서해랑길 67코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005341.json"
+},
+{
+"id": "T_CRS_MNG0000005343",
+"name": "서해랑길 69코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005343.json"
+},
+{
+"id": "T_CRS_MNG0000005344",
+"name": "서해랑길 70코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005344.json"
+},
+{
+"id": "T_CRS_MNG0000005345",
+"name": "서해랑길 71코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005345.json"
+},
+{
+"id": "T_CRS_MNG0000005346",
+"name": "서해랑길 72코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005346.json"
+},
+{
+"id": "T_CRS_MNG0000005347",
+"name": "서해랑길 73코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005347.json"
+},
+{
+"id": "T_CRS_MNG0000005348",
+"name": "서해랑길 74코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005348.json"
+},
+{
+"id": "T_CRS_MNG0000005350",
+"name": "서해랑길 76코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005350.json"
+},
+{
+"id": "T_CRS_MNG0000005355",
+"name": "서해랑길 81코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005355.json"
+},
+{
+"id": "T_CRS_MNG0000005356",
+"name": "서해랑길 82코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005356.json"
+},
+{
+"id": "T_CRS_MNG0000005358",
+"name": "서해랑길 84코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005358.json"
+},
+{
+"id": "T_CRS_MNG0000005359",
+"name": "서해랑길 85코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005359.json"
+},
+{
+"id": "T_CRS_MNG0000005360",
+"name": "서해랑길 86코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005360.json"
+},
+{
+"id": "T_CRS_MNG0000005361",
+"name": "서해랑길 87코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005361.json"
+},
+{
+"id": "T_CRS_MNG0000005363",
+"name": "서해랑길 89코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005363.json"
+},
+{
+"id": "T_CRS_MNG0000005364",
+"name": "서해랑길 90코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005364.json"
+},
+{
+"id": "T_CRS_MNG0000005365",
+"name": "서해랑길 91코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005365.json"
+},
+{
+"id": "T_CRS_MNG0000005366",
+"name": "서해랑길 92코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005366.json"
+},
+{
+"id": "T_CRS_MNG0000005367",
+"name": "서해랑길 93코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005367.json"
+},
+{
+"id": "T_CRS_MNG0000005368",
+"name": "서해랑길 94코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005368.json"
+},
+{
+"id": "T_CRS_MNG0000005369",
+"name": "서해랑길 95코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005369.json"
+},
+{
+"id": "T_CRS_MNG0000005372",
+"name": "서해랑길 98코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005372.json"
+},
+{
+"id": "T_CRS_MNG0000005375",
+"name": "서해랑길 101코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005375.json"
+},
+{
+"id": "T_CRS_MNG0000005380",
+"name": "서해랑길 64-3(지선3코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000005380.json"
+},
+{
+"id": "T_CRS_MNG0000004190",
+"name": "해파랑길 5코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004190.json"
+},
+{
+"id": "T_CRS_MNG0000004191",
+"name": "해파랑길 6코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004191.json"
+},
+{
+"id": "T_CRS_MNG0000004192",
+"name": "해파랑길 9코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004192.json"
+},
+{
+"id": "T_CRS_MNG0000004193",
+"name": "해파랑길 13코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004193.json"
+},
+{
+"id": "T_CRS_MNG0000004194",
+"name": "해파랑길 17코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004194.json"
+},
+{
+"id": "T_CRS_MNG0000004195",
+"name": "해파랑길 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004195.json"
+},
+{
+"id": "T_CRS_MNG0000004196",
+"name": "해파랑길 19코스(영덕 블루로드 1, 2코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004196.json"
+},
+{
+"id": "T_CRS_MNG0000004197",
+"name": "해파랑길 20코스(영덕 블루로드 3코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004197.json"
+},
+{
+"id": "T_CRS_MNG0000004198",
+"name": "해파랑길 21코스(영덕 블루로드 4코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004198.json"
+},
+{
+"id": "T_CRS_MNG0000004200",
+"name": "해파랑길 23코스(영덕 블루로드 8코스)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004200.json"
+},
+{
+"id": "T_CRS_MNG0000004202",
+"name": "해파랑길 30코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004202.json"
+},
+{
+"id": "T_CRS_MNG0000004203",
+"name": "해파랑길 31코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004203.json"
+},
+{
+"id": "T_CRS_MNG0000004204",
+"name": "해파랑길 32코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004204.json"
+},
+{
+"id": "T_CRS_MNG0000004205",
+"name": "해파랑길 33코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004205.json"
+},
+{
+"id": "T_CRS_MNG0000004206",
+"name": "해파랑길 34코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004206.json"
+},
+{
+"id": "T_CRS_MNG0000004207",
+"name": "해파랑길 35코스 바우길 09구간",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004207.json"
+},
+{
+"id": "T_CRS_MNG0000004209",
+"name": "해파랑길 38코스 바우길 06구간",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004209.json"
+},
+{
+"id": "T_CRS_MNG0000004210",
+"name": "해파랑길 40코스 바우길 12구간",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004210.json"
+},
+{
+"id": "T_CRS_MNG0000004211",
+"name": "해파랑길 42코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004211.json"
+},
+{
+"id": "T_CRS_MNG0000004213",
+"name": "해파랑길 44코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004213.json"
+},
+{
+"id": "T_CRS_MNG0000004214",
+"name": "해파랑길 46코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004214.json"
+},
+{
+"id": "T_CRS_MNG0000004215",
+"name": "해파랑길 47코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004215.json"
+},
+{
+"id": "T_CRS_MNG0000004216",
+"name": "해파랑길 48코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004216.json"
+},
+{
+"id": "T_CRS_MNG0000004217",
+"name": "해파랑길 49코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004217.json"
+},
+{
+"id": "T_CRS_MNG0000004218",
+"name": "해파랑길 50코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004218.json"
+},
+{
+"id": "T_CRS_MNG0000004219",
+"name": "해파랑길 39코스 바우길 05구간",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004219.json"
+},
+{
+"id": "T_CRS_MNG0000004220",
+"name": "해파랑길 7코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004220.json"
+},
+{
+"id": "T_CRS_MNG0000004221",
+"name": "해파랑길 45코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004221.json"
+},
+{
+"id": "T_CRS_MNG0000004222",
+"name": "해파랑길 41코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004222.json"
+},
+{
+"id": "T_CRS_MNG0000004223",
+"name": "해파랑길 4코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004223.json"
+},
+{
+"id": "T_CRS_MNG0000004224",
+"name": "해파랑길 28코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004224.json"
+},
+{
+"id": "T_CRS_MNG0000004225",
+"name": "해파랑길 8코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004225.json"
+},
+{
+"id": "T_CRS_MNG0000004226",
+"name": "해파랑길 27코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004226.json"
+},
+{
+"id": "T_CRS_MNG0000004228",
+"name": "해파랑길 3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004228.json"
+},
+{
+"id": "T_CRS_MNG0000004229",
+"name": "해파랑길 26코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004229.json"
+},
+{
+"id": "T_CRS_MNG0000004230",
+"name": "해파랑길 25코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004230.json"
+},
+{
+"id": "T_CRS_MNG0000004231",
+"name": "해파랑길 24코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004231.json"
+},
+{
+"id": "T_CRS_MNG0000004233",
+"name": "해파랑길 15코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004233.json"
+},
+{
+"id": "T_CRS_MNG0000004234",
+"name": "해파랑길 16코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004234.json"
+},
+{
+"id": "T_CRS_MNG0000004237",
+"name": "해파랑길 12코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004237.json"
+},
+{
+"id": "T_CRS_MNG0000004239",
+"name": "해파랑길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004239.json"
+},
+{
+"id": "T_CRS_MNG0000004337",
+"name": "해파랑길 37코스 바우길 07구간",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004337.json"
+},
+{
+"id": "T_CRS_MNG0000004338",
+"name": "해파랑길 11코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004338.json"
+},
+{
+"id": "T_CRS_MNG0000004378",
+"name": "해파랑길 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/T_CRS_MNG0000004378.json"
+},
+{
+"id": "osm-2452055",
+"name": "2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2452055.json"
+},
+{
+"id": "osm-2457967",
+"name": "유안청폭포",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2457967.json"
+},
+{
+"id": "osm-2863235",
+"name": "당동 - 금귀봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2863235.json"
+},
+{
+"id": "osm-2863237",
+"name": "위동 - 금귀봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2863237.json"
+},
+{
+"id": "osm-2863271",
+"name": "구산 - 취우령",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2863271.json"
+},
+{
+"id": "osm-2920265",
+"name": "넘터 - 취우령",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2920265.json"
+},
+{
+"id": "osm-2926685",
+"name": "지내 - 취우령",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2926685.json"
+},
+{
+"id": "osm-2926686",
+"name": "지내 - 건흥산",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2926686.json"
+},
+{
+"id": "osm-2926687",
+"name": "원당 - 취우령",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2926687.json"
+},
+{
+"id": "osm-2945920",
+"name": "건계정 - 망실봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2945920.json"
+},
+{
+"id": "osm-2945921",
+"name": "금강도 - 망실봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-2945921.json"
+},
+{
+"id": "osm-3234519",
+"name": "남령 - 금원산",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3234519.json"
+},
+{
+"id": "osm-3234667",
+"name": "월성 - 월봉산",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3234667.json"
+},
+{
+"id": "osm-3304304",
+"name": "도리 - 비계산#",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3304304.json"
+},
+{
+"id": "osm-3323409",
+"name": "거창항노화힐링랜드 주차장 - 장군봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3323409.json"
+},
+{
+"id": "osm-3323410",
+"name": "거창항노화힐링랜드 주차장 - 의상봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3323410.json"
+},
+{
+"id": "osm-3323411",
+"name": "거창항노화힐링랜드 주차장 - 의상봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3323411.json"
+},
+{
+"id": "osm-3323412",
+"name": "산재치 - 비계산",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3323412.json"
+},
+{
+"id": "osm-3809942",
+"name": "올레길4 (Ollegil 4)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-3809942.json"
+},
+{
+"id": "osm-4208010",
+"name": "구로올레길 하천형 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-4208010.json"
+},
+{
+"id": "osm-6083186",
+"name": "인천둘레길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6083186.json"
+},
+{
+"id": "osm-6089589",
+"name": "올레길3B",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6089589.json"
+},
+{
+"id": "osm-6718844",
+"name": "1.631 km",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6718844.json"
+},
+{
+"id": "osm-6718845",
+"name": "3.01 km",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6718845.json"
+},
+{
+"id": "osm-6718846",
+"name": "5.822 km",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6718846.json"
+},
+{
+"id": "osm-6760627",
+"name": "내촌 - 단지봉",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-6760627.json"
+},
+{
+"id": "osm-7248523",
+"name": "Ollegil 11",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-7248523.json"
+},
+{
+"id": "osm-8731814",
+"name": "서울로 7017",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-8731814.json"
+},
+{
+"id": "osm-9149294",
+"name": "올레길 16코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-9149294.json"
+},
+{
+"id": "osm-10267988",
+"name": "평화누리길 11코스(임진적벽길)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-10267988.json"
+},
+{
+"id": "osm-11288178",
+"name": "[북한산둘레길] 4구간 솔샘길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11288178.json"
+},
+{
+"id": "osm-11304603",
+"name": "[북한산둘레길] 18구간 도봉옛길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11304603.json"
+},
+{
+"id": "osm-11312768",
+"name": "북한산둘레길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11312768.json"
+},
+{
+"id": "osm-11312769",
+"name": "[북한산둘레길] 3구간 흰구름길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11312769.json"
+},
+{
+"id": "osm-11340574",
+"name": "[북한산둘레길] 2구간 순례길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11340574.json"
+},
+{
+"id": "osm-11340616",
+"name": "[북한산둘레길] 1구간 소나무숲길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11340616.json"
+},
+{
+"id": "osm-11378651",
+"name": "차탄천 에움길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11378651.json"
+},
+{
+"id": "osm-11484964",
+"name": "여수 금오도 비렁길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11484964.json"
+},
+{
+"id": "osm-11484965",
+"name": "여수 금오도 비렁길 1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11484965.json"
+},
+{
+"id": "osm-11485443",
+"name": "여수 금오도 비렁길 2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11485443.json"
+},
+{
+"id": "osm-11485444",
+"name": "여수 금오도 비렁길 3코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11485444.json"
+},
+{
+"id": "osm-11485471",
+"name": "여수 금오도 비렁길 5코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11485471.json"
+},
+{
+"id": "osm-11514826",
+"name": "[북한산둘레길] 14구간 산너미길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11514826.json"
+},
+{
+"id": "osm-11589490",
+"name": "[북한산둘레길] 15구간 송추마을길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11589490.json"
+},
+{
+"id": "osm-11606773",
+"name": "[북한산둘레길] 11구간 효자길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11606773.json"
+},
+{
+"id": "osm-11627660",
+"name": "[북한산둘레길] 21구간 우이령길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11627660.json"
+},
+{
+"id": "osm-11627661",
+"name": "[북한산둘레길] 16구간 보루길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11627661.json"
+},
+{
+"id": "osm-11639674",
+"name": "[북한산둘레길] 7구간 옛성길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11639674.json"
+},
+{
+"id": "osm-11639675",
+"name": "[북한산둘레길] 6구간 평창마을길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11639675.json"
+},
+{
+"id": "osm-11639676",
+"name": "[북한산둘레길] 5구간 명상길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11639676.json"
+},
+{
+"id": "osm-11639794",
+"name": "[북한산둘레길] 8구간 구름정원길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11639794.json"
+},
+{
+"id": "osm-11879980",
+"name": "산성산 등산로",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-11879980.json"
+},
+{
+"id": "osm-15635353",
+"name": "지리산둘레길 (가탄-송정)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635353.json"
+},
+{
+"id": "osm-15635510",
+"name": "지리산둘레길 (동강-수철)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635510.json"
+},
+{
+"id": "osm-15635568",
+"name": "지리산둘레길 (성심원-어천-운리)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635568.json"
+},
+{
+"id": "osm-15635696",
+"name": "지리산둘레길 (위태-하동호)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635696.json"
+},
+{
+"id": "osm-15635698",
+"name": "지리산둘레길 (운리-덕산)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15635698.json"
+},
+{
+"id": "osm-15662861",
+"name": "지리산둘레길 (방광–산동)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15662861.json"
+},
+{
+"id": "osm-15664838",
+"name": "지리산둘레길 (송정-오미)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15664838.json"
+},
+{
+"id": "osm-15688853",
+"name": "지리산둘레길 (오미-방광)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15688853.json"
+},
+{
+"id": "osm-15688970",
+"name": "지리산둘레길 (원부춘-가탄)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15688970.json"
+},
+{
+"id": "osm-15689317",
+"name": "지리산둘레길 (하동읍–서당)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15689317.json"
+},
+{
+"id": "osm-15691452",
+"name": "지리산둘레길 (주천-운봉)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-15691452.json"
+},
+{
+"id": "osm-16555366",
+"name": "성판악코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16555366.json"
+},
+{
+"id": "osm-16555367",
+"name": "관음사코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16555367.json"
+},
+{
+"id": "osm-16569289",
+"name": "수통골2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569289.json"
+},
+{
+"id": "osm-16569290",
+"name": "수통골1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569290.json"
+},
+{
+"id": "osm-16569670",
+"name": "동학사1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569670.json"
+},
+{
+"id": "osm-16569672",
+"name": "갑사1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569672.json"
+},
+{
+"id": "osm-16569673",
+"name": "갑사2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569673.json"
+},
+{
+"id": "osm-16569674",
+"name": "신원사1코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569674.json"
+},
+{
+"id": "osm-16569675",
+"name": "신원사2코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569675.json"
+},
+{
+"id": "osm-16569676",
+"name": "천정코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16569676.json"
+},
+{
+"id": "osm-16629620",
+"name": "송정옛길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16629620.json"
+},
+{
+"id": "osm-16630424",
+"name": "송정옛길(산책로 구간)",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-16630424.json"
+},
+{
+"id": "osm-17412311",
+"name": "계족산 황톳길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17412311.json"
+},
+{
+"id": "osm-17465267",
+"name": "Iljasan Mountain Forest Trail",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17465267.json"
+},
+{
+"id": "osm-17486182",
+"name": "명일산책길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17486182.json"
+},
+{
+"id": "osm-17486304",
+"name": "서울둘레길 일자산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17486304.json"
+},
+{
+"id": "osm-17496414",
+"name": "서울둘레길 5-1코스 아차산코스1",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17496414.json"
+},
+{
+"id": "osm-17500297",
+"name": "[서울둘레길] 21코스 / 북한산 도봉코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17500297.json"
+},
+{
+"id": "osm-17500325",
+"name": "[서울둘레길] 20코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17500325.json"
+},
+{
+"id": "osm-17505902",
+"name": "[서울둘레길] 19코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17505902.json"
+},
+{
+"id": "osm-17506000",
+"name": "[서울둘레길] 17코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17506000.json"
+},
+{
+"id": "osm-17506001",
+"name": "[서울둘레길] 18코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17506001.json"
+},
+{
+"id": "osm-17506050",
+"name": "[서울둘레길] 16코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17506050.json"
+},
+{
+"id": "osm-17506202",
+"name": "[서울둘레길] 15코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17506202.json"
+},
+{
+"id": "osm-17506639",
+"name": "서울둘레길 고덕산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-17506639.json"
+},
+{
+"id": "osm-18078845",
+"name": "국립대전현충원 보훈둘레길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18078845.json"
+},
+{
+"id": "osm-18183899",
+"name": "가마바우길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18183899.json"
+},
+{
+"id": "osm-18183918",
+"name": "700년노송길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18183918.json"
+},
+{
+"id": "osm-18184168",
+"name": "회촌달맞이길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18184168.json"
+},
+{
+"id": "osm-18184377",
+"name": "치악산바람길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-18184377.json"
+},
+{
+"id": "osm-19072992",
+"name": "서행길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-19072992.json"
+},
+{
+"id": "osm-21622745",
+"name": "안산자락길",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-21622745.json"
+},
+{
+"id": "osm-21955834",
+"name": "서울둘레길 수락산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-21955834.json"
+},
+{
+"id": "osm-22020366",
+"name": "서울둘레길 3코스 불암산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22020366.json"
+},
+{
+"id": "osm-22069936",
+"name": "서울둘레길 망우.용마산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22069936.json"
+},
+{
+"id": "osm-22122646",
+"name": "송정해안산책로",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22122646.json"
+},
+{
+"id": "osm-22122647",
+"name": "송정해안산책로",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22122647.json"
+},
+{
+"id": "osm-22122702",
+"name": "서울둘레길 아차산코스2",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22122702.json"
+},
+{
+"id": "osm-22123162",
+"name": "이기대해안산책로",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22123162.json"
+},
+{
+"id": "osm-22212862",
+"name": "서울둘레길 장지.탄천코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22212862.json"
+},
+{
+"id": "osm-22232403",
+"name": "서울둘레길 대모.구룡산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22232403.json"
+},
+{
+"id": "osm-22272889",
+"name": "서울둘레길 우면산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22272889.json"
+},
+{
+"id": "osm-22329774",
+"name": "서울둘레길 관악산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22329774.json"
+},
+{
+"id": "osm-22354828",
+"name": "서울둘레길 호암산코스",
+"kind": "도보",
+"lab": false,
+"file": "data/walk/osm-22354828.json"
+}
+]
