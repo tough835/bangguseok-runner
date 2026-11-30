@@ -37,10 +37,19 @@ if not os.path.exists(ZIP):
         log['cands'] = cands
         for c in cands:
             try:
-                r = req(c, ref=fin, timeout=900)
-                if 'html' not in (r.headers.get('Content-Type') or ''): break
+                r = req(c, ref=BASE + '/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02', timeout=900)
+                first = r.read(4)
+                log.setdefault('cand_res', []).append({'c': c, 'ct': r.headers.get('Content-Type'), 'disp': r.headers.get('Content-Disposition'), 'len': r.headers.get('Content-Length'), 'head': first.hex(), 'fin': r.geturl()})
+                if first[:2] == b'PK':
+                    class Pre:   # 앞 4바이트 붙여 읽기
+                        def __init__(s, f, r): s.f, s.r = f, r; s.h = r.headers
+                        def read(s, n=-1):
+                            if s.f: b, s.f = s.f, b''; return b + s.r.read(max(0, n - len(b))) if n > 0 else b + s.r.read()
+                            return s.r.read(n)
+                        def geturl(s): return s.r.geturl()
+                    r = Pre(first, r); break
             except Exception as ex: log.setdefault('cand_err', []).append(c + ' ' + str(ex)[:80])
-    log['dl'] = {'url': r.geturl(), 'ct': r.headers.get('Content-Type'), 'disp': r.headers.get('Content-Disposition')}
+    log['dl'] = {'url': r.geturl(), 'ct': r.headers.get('Content-Type'), 'disp': r.headers.get('Content-Disposition')} if hasattr(r, 'headers') else {}
     with open(ZIP, 'wb') as f:
         while True:
             b = r.read(1 << 20)
