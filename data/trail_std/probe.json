@@ -15,11 +15,45 @@
   "https://www.forest.go.kr/mount/mountain.zip",
   "http://www.forest.go.kr/mount/mountain.zip"
  ],
+ "cand_res": [
+  {
+   "c": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=",
+   "ct": "text/html; charset=utf-8",
+   "disp": null,
+   "len": null,
+   "head": "3c21444f",
+   "fin": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd="
+  },
+  {
+   "c": "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do",
+   "ct": "text/html; charset=utf-8",
+   "disp": null,
+   "len": null,
+   "head": "3c21444f",
+   "fin": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDownloadPopup.do?HistoryInsertOK=Y&dataType=&url=&pblicDataId=null&tabs=1&subTitle=&searchSrvc=null&searchWrd=&searchCnd="
+  },
+  {
+   "c": "https://www.forest.go.kr/mount/mountain.zip",
+   "ct": "text/html; charset=utf-8",
+   "disp": null,
+   "len": "1508",
+   "head": "3c21444f",
+   "fin": "https://www.forest.go.kr/error.html"
+  },
+  {
+   "c": "http://www.forest.go.kr/mount/mountain.zip",
+   "ct": "text/html; charset=utf-8",
+   "disp": null,
+   "len": "1508",
+   "head": "3c21444f",
+   "fin": "https://www.forest.go.kr/error.html"
+  }
+ ],
  "dl": {
   "url": "https://www.forest.go.kr/error.html",
   "ct": "text/html; charset=utf-8",
   "disp": null,
-  "size": 1508,
-  "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n<meta http-equiv=\"cache-control\" content=\"no-cache\" />\r\n<meta http-equiv=\"pragma\" content=\"no-cache\" />\r\n<meta name=\"author\" content=\"산"
+  "size": 1504,
+  "head": "CTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"ko\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n<meta http-equiv=\"cache-control\" content=\"no-cache\" />\r\n<meta http-equiv=\"pragma\" content=\"no-cache\" />\r\n<meta name=\"author\" content=\"산림청"
  }
 }
