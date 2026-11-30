@@ -78,12 +78,12 @@ if KEY:
             brd = c.get('brdDiv', '')
             if brd == 'DNBW': bikes += 1; continue
             rn = routes.get(c.get('routeIdx'), {}).get('name', '')
-            if any(w in (rn + c.get('crsKorNm', '')) for w in KT_WORDS): continue
+            kt = next((w for w in KT_WORDS[:3] + ('DMZ',) if w in (rn + c.get('crsKorNm', ''))), '')   # 코리아둘레길도 받아 앱에 빠진 코스 확인용
             if not c.get('gpxpath'): LOG['skip'].append((c.get('crsKorNm'), 'GPX 주소 없음')); continue
             courses.append({'idx': c.get('crsIdx'), 'route': rn, 'routeIdx': c.get('routeIdx'), 'name': c.get('crsKorNm', ''),
                             'sigun': c.get('sigun', ''), 'km': c.get('crsDstnc'), 'min': c.get('crsTotlRqrmHour'), 'level': c.get('crsLevel'),
                             'cycle': c.get('crsCycle', ''), 'gpx': c.get('gpxpath'), 'mod': c.get('modifiedtime', ''),
-                            'summary': re.sub(r'<[^>]+>', ' ', c.get('crsSummary', '') or '')[:200]})
+                            'kt': kt, 'summary': re.sub(r'<[^>]+>', ' ', c.get('crsSummary', '') or '')[:200]})
         LOG['api'] = 'ok'; LOG['routes'] = len(routes); LOG['bike_courses'] = bikes
     except Exception as e:
         LOG['api'] = 'fail'; LOG['err'].append('API: ' + clean(e))
@@ -92,12 +92,7 @@ else:
 print('API', LOG['api'], '걷기 코스', len(courses), LOG['err'][:1], flush=True)
 
 LOG['api_walk'] = len(courses)
-if LOG['api'] != 'ok' or len(courses) < 20:   # 2순위 (API 서비스가 코리아둘레길 284코스만 주는 경우도): 코스 번호 차례로 (코리아둘레길 번호대 4170~4420·5110~5420은 뺌)
-    known = {c['idx'] for c in json.load(open('data/koreatrail_urls.json'))}
-    ids = ['T_CRS_MNG%010d' % n for n in list(range(1, 4170)) + list(range(4420, 5110)) + list(range(5420, 7000))]
-    ids = [i for i in ids if i not in known]
-    have = {c['idx'] for c in courses}
-    courses += [{'idx': i, 'route': '', 'name': '', 'gpx': 'https://www.durunubi.kr/editImgUp.do?filePath=/data/koreamobility/course/summap/' + i + '.gpx'} for i in ids if i not in have]
+# 11/30 확인: 두루누비 누리집이 코리아둘레길 전용으로 바뀌어 다른 걷기길 GPX는 없음(코스 번호 1~7000 확인, walk_site_probe) → 2순위 없앰
 
 out, bad = [], []
 with ThreadPoolExecutor(8) as ex:
@@ -105,10 +100,9 @@ with ThreadPoolExecutor(8) as ex:
         if err:
             if c.get('name'): bad.append((c['name'], err))
             continue
-        if any(w in c.get('name', '') for w in KT_WORDS): continue
         L = sum(dist(pts[i - 1], pts[i]) for i in range(1, len(pts)))
         s = [[round(p[0], 5), round(p[1], 5)] for p in simplify(pts, 8)]
-        json.dump({'p': s, 'src': '두루누비(한국관광공사) 걷기길 GPX'}, open('data/walk/%s.json' % c['idx'], 'w'), separators=(',', ':'))
+        json.dump({'p': s, 'src': '두루누비(한국관광공사) GPX'}, open('data/walk/%s.json' % c['idx'], 'w'), separators=(',', ':'))
         c.update({'len': round(L), 'n': len(s), 'start': s[0], 'end': s[-1], 'gap': round(dist(pts[0], pts[-1]))})
         out.append(c)
         print(c['idx'], c['route'], c['name'], round(L / 1000, 1), 'km', flush=True)
