@@ -11,7 +11,7 @@ import csv, io, json, os, re, sys, datetime, urllib.parse, urllib.request
 
 OUT = 'data/events.json'
 KEY = urllib.parse.quote(os.environ.get('TOUR_KEY', '').strip(), safe='')   # 디코딩 키 → 주소용으로 인코딩 (값은 출력하지 않음)
-TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date()
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
 UA = {'User-Agent': 'bangguseok-runner-events/1.0'}
 
 def get(url, timeout=60):

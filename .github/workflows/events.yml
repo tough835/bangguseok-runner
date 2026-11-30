@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: '30 18 * * *'   # 한국시간 새벽 3시 30분
   push:
+    branches: [main]
     paths: [ 'tools/events_fetch.py', '.github/workflows/events.yml' ]
 permissions:
   contents: write
