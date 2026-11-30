@@ -427,6 +427,10 @@
   .rankBox.rkBig .rkr{padding:5px 0;border-bottom:1px solid rgba(var(--ink),.07)}
   .rkMore{margin-top:6px;width:100%;padding:8px;border-radius:9px;border:1px solid rgba(var(--ink),.15);background:none;color:inherit;font-weight:700;font-size:13px}
   .finRank{margin-top:6px;font-size:14px}
+  .myCmp{margin:6px 0 2px;font-size:14px;line-height:1.5}
+  .rkLine{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-weight:700;padding:0}
+  .rkPio.go{background:var(--vt);color:var(--onv);border:0}
+  .rankBox:has(.rkLine){padding:7px 10px}
   .nickEd{display:flex;gap:6px;margin-top:6px}.nickEd .nickIn{flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid rgba(var(--ink),.2);background:rgba(var(--ink),.04);color:inherit;font-size:15px}.nickEd .nickOk{padding:8px 12px;border-radius:9px;font-weight:700;border:0;background:var(--vt);color:var(--onv)}
   .nickMsg{font-size:12px;min-height:0}
   .finAsk{margin-top:8px;font-size:13px;font-weight:600;line-height:1.5;word-break:keep-all}.finAsk .mbtn{margin-top:6px}
@@ -1483,7 +1487,7 @@
 </div>
 
 <script>
-const BUILD = '202612010130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612010810';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -1598,6 +1602,19 @@ const WORLD = {
             { id: 'sangnim-eoksae',  name: { ko: '억새 정원' },         at: 1970, side:  1, art: 'sign',     photo: 'img/hub/sangnim-eoksae.webp',  desc: { ko: '문화예술회관 앞 억새·꽃밭' } },
             { id: 'hwasujeong',      name: { ko: '파평윤씨 화수정' },   at: 2120, side: -1, art: 'pavilion', photo: 'img/hub/hwasujeong.webp',      desc: { ko: '숲길 남쪽 정자, 한 바퀴 끝이 가까움' }, hub: true },
             { id: 'hamhwaru',        name: { ko: '함화루' },            at: 2340, side:  1, art: 'gate',     photo: 'img/hub/hamhwaru.webp',        desc: { ko: '상림 입구의 누각, 옛 함양읍성 남문' }, hub: true },   // 11/27 보스 폰 '출발하자마자 함화루 도착이 뜸 — 함화루는 도착 지점': 보스가 걸은 순서대로 한 바퀴 끝(2.34km)으로 옮김 (출발점 바로 옆이라 땅 위치는 같음)
+          ]
+        },
+        'sangnim-out': {   // 12/1 보스 '내가 만든 상림 아웃코스를 공식 코스로': 공개 신청 #2(보스 GPS 11/30) 그대로 · 출발·도착 근처 200m는 신청 때 잘려 245m 떨어진 한 방향 길(되짚기 0)
+          id: 'sangnim-out', name: { ko: '상림 아웃코스' }, short: { ko: '상림 아웃' }, kind: '도보', official: 'data/route/sangnim-out-gps.json', by: 'Re:2', pubFrom: 2,
+          mode: 'distance', lengthM: 3460, loop: false,
+          elev: [[0,168],[3460,168]],
+          note: '11/30 보스가 직접 뛴 GPS 길 (공개 신청 → 12/1 승인)', source: '보스 GPS 달리기 기록 2026-11-30',
+          path: [[35.52646,127.72089],[35.52677,127.72023],[35.52744,127.72007],[35.52774,127.72086],[35.52811,127.72131],[35.52878,127.721],[35.52944,127.72072],[35.52928,127.71986],[35.52902,127.71907],[35.52876,127.71826],[35.52938,127.71772],[35.53005,127.71727],[35.53062,127.71673],[35.53114,127.7161],[35.53158,127.71539],[35.53194,127.71461],[35.53233,127.71385],[35.53269,127.71308],[35.53315,127.71237],[35.53285,127.712],[35.53227,127.71253],[35.53168,127.713],[35.53106,127.71348],[35.53063,127.71284],[35.53001,127.71298],[35.52936,127.71338],[35.52869,127.71372],[35.52803,127.71413],[35.52756,127.71483],[35.52729,127.7157],[35.52689,127.71648],[35.52629,127.71705],[35.52559,127.71721],[35.52488,127.71713],[35.52414,127.71676],[35.52348,127.71642],[35.52315,127.71647],[35.52367,127.71688],[35.52385,127.71768],[35.52396,127.71861],[35.52346,127.71921],[35.52404,127.71951],[35.52434,127.7201],[35.52432,127.72024]],
+          segments: [ { from: 0, to: 3460, scene: 'forest' } ],
+          landmarks: [
+            { id: 'sout-s', name: { ko: '출발' }, at: 10, side: 1, art: 'gate', photo: null, desc: { ko: '' } },
+            { id: 'sout-h', name: { ko: '북쪽 반환' }, at: 1476, side: -1, art: 'sign', photo: null, desc: { ko: '절반 왔어요' }, hub: true },
+            { id: 'sout-e', name: { ko: '도착' }, at: 3440, side: 1, art: 'gate', photo: null, desc: { ko: '' }, hub: true }
           ]
         },
         'sangnim-5k': {
@@ -2433,24 +2450,31 @@ Object.assign(TEXT.es, {"o_finSendName": "🏅 Compartir solo rutas completadas 
 Object.assign(TEXT.ko, {"rk_title": "코스 랭킹", "rk_count": "현장 완주 {n}회 · {p}명", "rk_empty": "아직 현장 완주 기록이 없어요. 처음 완주하면 🚩 개척자로 별명이 남아요.", "rk_howOn": "내 기록도 올리려면: 설정 → 🏅 현장 완주 기록 올리기", "rk_pio": "개척", "rk_mine": "내 최고 {t} · {r}위", "rk_more": "더 보기 (10위까지)", "rk_rule": "바깥에서 실제로 완주한 기록만 · 별명마다 가장 빠른 1개 · 1바퀴 시간 · 너무 빠른 기록은 자동 제외", "rk_me": "(나)", "rk_lap": "1바퀴 {t}", "rk_now": "{p}명 중 {r}위", "rk_ask": "완주 기록을 코스 랭킹에 올릴까요? 코스·날짜·1바퀴 시간·별명만 보내요. 위치·기기 정보는 안 보내요. 별명(실명·전화번호 말고):", "rk_yesDone": "✅ '{n}' 별명으로 기록을 올려요 (설정에서 별명 바꾸기·끄기)", "rk_nickName": "내 별명 (랭킹에 보여요)", "rk_nickSave": "저장", "rk_nickDone": "✅ 저장했어요. 다음 기록부터 이 별명으로 보여요", "rk_nickSub": "실명·전화번호·이메일은 쓰지 마세요.", "rk_nickLen": "별명은 2~12글자로 적어 주세요", "rk_nickInfo": "전화번호·이메일·주소 같은 개인정보는 별명에 못 써요", "rk_nickBad": "다른 사람이 불쾌할 수 있는 말은 못 써요", "o_finSendName": "🏅 현장 완주 기록 올리기 (랭킹)", "o_finSendSub": "켜면 코스·완주 날짜·1바퀴 시간·별명만 보내요. 위치·시각·기기 정보는 안 보내요. 코스 랭킹과 지역 방문 통계에 쓰여요."});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.ko, {"rk_best": "최고", "rk_newBest": "🎉 내 최고 기록!"});   // 11/30 내 코스 기록
 Object.assign(TEXT.ko, {"rk_mineRuns": "내가 {n}회", "rk_minePub": "공개 신청이 승인되면 이 기록이 코스 랭킹의 첫 기록(🚩 개척)으로 올라가요."});   // 11/30 내 코스 개척
+Object.assign(TEXT.ko, {"rk_outTop": "바깥 랭킹 1위 {n} {t} · 현장 완주 {c}회", "rk_emptyIn": "아직 바깥 현장 완주 기록이 없어요. 랭킹은 바깥에서 이 코스를 골라 실제로 완주한 기록만 올라가요.", "rk_pioBtn": "🚩 내 첫 기록({t})으로 개척자 등록", "rk_pioSub": "이 길을 만든 내 운동 기록을 랭킹 첫 기록으로 올려요. 코스·날짜·1바퀴 시간·별명만 보내요.", "rk_pioDone": "🚩 개척자로 올렸어요", "rk_faster": "🎉 지난번보다 {t} 빨라졌어요", "rk_slower": "지난번보다 {t} 느렸어요", "rk_same": "지난번과 같은 기록이에요", "rk_vsLast": "지난번", "rk_kmh": "평균 속도", "rk_dist": "거리"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.en, {"rk_title": "Course ranking", "rk_count": "{n} on-site finishes · {p} runners", "rk_empty": "No on-site finishes yet. Finish first and your nickname stays as the 🚩 pioneer.", "rk_howOn": "To add yours: Settings → 🏅 Share on-site finishes", "rk_pio": "Pioneer", "rk_mine": "My best {t} · #{r}", "rk_more": "See more (top 10)", "rk_rule": "Only real outdoor finishes · best one per nickname · time per lap · unusually fast times are removed", "rk_me": "(me)", "rk_lap": "1 lap {t}", "rk_now": "#{r} of {p}", "rk_ask": "Add this finish to the course ranking? Only course, date, lap time and nickname are sent. No location or device info. Nickname (not your real name or phone):", "rk_yesDone": "✅ Sharing as '{n}' (change nickname or turn off in Settings)", "rk_nickName": "My nickname (shown in rankings)", "rk_nickSave": "Save", "rk_nickDone": "✅ Saved. New records will show this nickname", "rk_nickSub": "Don't use your real name, phone number or email.", "rk_nickLen": "Use 2–12 characters", "rk_nickInfo": "Personal info like phone numbers, emails or addresses can't be used", "rk_nickBad": "Words that may offend others can't be used", "o_finSendName": "🏅 Share on-site finishes (ranking)", "o_finSendSub": "When on, only course, finish date, lap time and nickname are sent. No location, time of day or device info. Used for course rankings and local visit statistics."});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.en, {"rk_best": "Best", "rk_newBest": "🎉 New personal best!"});   // 11/30 내 코스 기록
 Object.assign(TEXT.en, {"rk_mineRuns": "{n} runs by me", "rk_minePub": "Once your public request is approved, this becomes the first record (🚩 pioneer) in the course ranking."});   // 11/30 내 코스 개척
+Object.assign(TEXT.en, {"rk_outTop": "Outdoor #1 {n} {t} · {c} on-site finishes", "rk_emptyIn": "No outdoor finishes yet. Rankings only count real finishes after choosing this course outdoors.", "rk_pioBtn": "🚩 Register as pioneer with my first time {t}", "rk_pioSub": "Your run that created this route becomes the first ranking record. Only course, date, lap time and nickname are sent.", "rk_pioDone": "🚩 Registered as pioneer", "rk_faster": "🎉 {t} faster than last time", "rk_slower": "{t} slower than last time", "rk_same": "Same as last time", "rk_vsLast": "Last", "rk_kmh": "Avg speed", "rk_dist": "Distance"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.zh, {"rk_title": "路线排行", "rk_count": "现场完走 {n} 次 · {p} 人", "rk_empty": "还没有现场完走记录。第一个完走的人会以 🚩 开拓者留下昵称。", "rk_howOn": "上传我的记录：设置 → 🏅 上传现场完走记录", "rk_pio": "开拓", "rk_mine": "我的最佳 {t} · 第{r}名", "rk_more": "查看更多（前10名）", "rk_rule": "仅限户外实际完走 · 每个昵称取最快1次 · 一圈时间 · 过快记录自动排除", "rk_me": "（我）", "rk_lap": "一圈 {t}", "rk_now": "{p}人中第{r}名", "rk_ask": "要把完走记录上传到路线排行吗？只发送路线、日期、一圈时间和昵称，不发送位置和设备信息。昵称（请勿用真实姓名或电话）：", "rk_yesDone": "✅ 以“{n}”上传记录（可在设置中修改昵称或关闭）", "rk_nickName": "我的昵称（显示在排行中）", "rk_nickSave": "保存", "rk_nickDone": "✅ 已保存。之后的记录将显示此昵称", "rk_nickSub": "请勿使用真实姓名、电话号码或邮箱。", "rk_nickLen": "昵称请用2~12个字", "rk_nickInfo": "不能使用电话、邮箱、地址等个人信息", "rk_nickBad": "不能使用可能冒犯他人的词语", "o_finSendName": "🏅 上传现场完走记录（排行）", "o_finSendSub": "开启后只发送路线、完走日期、一圈时间和昵称。不发送位置、时刻和设备信息。用于路线排行和地区访问统计。"});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.zh, {"rk_best": "最佳", "rk_newBest": "🎉 个人最佳！"});   // 11/30 내 코스 기록
 Object.assign(TEXT.zh, {"rk_mineRuns": "我跑了{n}次", "rk_minePub": "公开申请获批后，这条记录会成为路线排行的第一条记录（🚩 开拓）。"});   // 11/30 내 코스 개척
+Object.assign(TEXT.zh, {"rk_outTop": "户外第1名 {n} {t} · 现场完走{c}次", "rk_emptyIn": "还没有户外现场完走记录。只有在户外选择此路线并实际完走的记录才会进入排行。", "rk_pioBtn": "🚩 以我的首次记录 {t} 登记为开拓者", "rk_pioSub": "把创建这条路线的运动记录作为排行第一条记录上传。只发送路线、日期、一圈时间和昵称。", "rk_pioDone": "🚩 已登记为开拓者", "rk_faster": "🎉 比上次快了{t}", "rk_slower": "比上次慢了{t}", "rk_same": "和上次一样", "rk_vsLast": "上次", "rk_kmh": "平均速度", "rk_dist": "距离"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.ja, {"rk_title": "コースランキング", "rk_count": "現地完走 {n}回 · {p}人", "rk_empty": "まだ現地完走の記録はありません。最初に完走すると 🚩 開拓者としてニックネームが残ります。", "rk_howOn": "自分の記録も載せるには：設定 → 🏅 現地完走記録を送る", "rk_pio": "開拓", "rk_mine": "自己ベスト {t} · {r}位", "rk_more": "もっと見る（10位まで）", "rk_rule": "屋外で実際に完走した記録のみ · ニックネームごとに最速1件 · 1周タイム · 速すぎる記録は自動除外", "rk_me": "（自分）", "rk_lap": "1周 {t}", "rk_now": "{p}人中 {r}位", "rk_ask": "完走記録をコースランキングに載せますか？コース・日付・1周タイム・ニックネームだけを送ります。位置・端末情報は送りません。ニックネーム（本名・電話番号以外）：", "rk_yesDone": "✅ 「{n}」で記録を送ります（設定でニックネーム変更・オフ）", "rk_nickName": "ニックネーム（ランキングに表示）", "rk_nickSave": "保存", "rk_nickDone": "✅ 保存しました。次の記録からこのニックネームで表示されます", "rk_nickSub": "本名・電話番号・メールは使わないでください。", "rk_nickLen": "2〜12文字で入力してください", "rk_nickInfo": "電話番号・メール・住所などの個人情報は使えません", "rk_nickBad": "他の人が不快に感じる言葉は使えません", "o_finSendName": "🏅 現地完走記録を送る（ランキング）", "o_finSendSub": "オンにするとコース・完走日・1周タイム・ニックネームだけを送ります。位置・時刻・端末情報は送りません。コースランキングと地域訪問統計に使われます。"});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.ja, {"rk_best": "ベスト", "rk_newBest": "🎉 自己ベスト！"});   // 11/30 내 코스 기록
 Object.assign(TEXT.ja, {"rk_mineRuns": "自分 {n}回", "rk_minePub": "公開申請が承認されると、この記録がコースランキングの最初の記録（🚩 開拓）になります。"});   // 11/30 내 코스 개척
+Object.assign(TEXT.ja, {"rk_outTop": "屋外1位 {n} {t} · 現地完走{c}回", "rk_emptyIn": "まだ屋外の現地完走記録はありません。ランキングは屋外でこのコースを選んで実際に完走した記録だけです。", "rk_pioBtn": "🚩 初回記録 {t} で開拓者に登録", "rk_pioSub": "この道を作った運動記録をランキング最初の記録として送ります。コース・日付・1周タイム・ニックネームだけです。", "rk_pioDone": "🚩 開拓者として登録しました", "rk_faster": "🎉 前回より{t}速くなりました", "rk_slower": "前回より{t}遅かったです", "rk_same": "前回と同じ記録です", "rk_vsLast": "前回", "rk_kmh": "平均速度", "rk_dist": "距離"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.vi, {"rk_title": "Bảng xếp hạng", "rk_count": "{n} lượt hoàn thành tại chỗ · {p} người", "rk_empty": "Chưa có lượt hoàn thành tại chỗ. Người hoàn thành đầu tiên sẽ được ghi tên 🚩 người tiên phong.", "rk_howOn": "Để thêm kết quả của bạn: Cài đặt → 🏅 Gửi kết quả tại chỗ", "rk_pio": "Tiên phong", "rk_mine": "Tốt nhất của tôi {t} · hạng {r}", "rk_more": "Xem thêm (top 10)", "rk_rule": "Chỉ kết quả hoàn thành thực tế ngoài trời · mỗi biệt danh 1 kết quả nhanh nhất · thời gian 1 vòng · kết quả quá nhanh bị loại tự động", "rk_me": "(tôi)", "rk_lap": "1 vòng {t}", "rk_now": "hạng {r}/{p}", "rk_ask": "Thêm kết quả này vào bảng xếp hạng? Chỉ gửi cung đường, ngày, thời gian 1 vòng và biệt danh. Không gửi vị trí hay thông tin thiết bị. Biệt danh (không dùng tên thật hay số điện thoại):", "rk_yesDone": "✅ Gửi với biệt danh '{n}' (đổi hoặc tắt trong Cài đặt)", "rk_nickName": "Biệt danh (hiện trong bảng xếp hạng)", "rk_nickSave": "Lưu", "rk_nickDone": "✅ Đã lưu. Kết quả mới sẽ hiện biệt danh này", "rk_nickSub": "Đừng dùng tên thật, số điện thoại hay email.", "rk_nickLen": "Dùng 2–12 ký tự", "rk_nickInfo": "Không dùng thông tin cá nhân như số điện thoại, email, địa chỉ", "rk_nickBad": "Không dùng từ có thể xúc phạm người khác", "o_finSendName": "🏅 Gửi kết quả hoàn thành tại chỗ (xếp hạng)", "o_finSendSub": "Khi bật, chỉ gửi cung đường, ngày hoàn thành, thời gian 1 vòng và biệt danh. Không gửi vị trí, giờ hay thông tin thiết bị. Dùng cho bảng xếp hạng và thống kê lượt ghé thăm."});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.vi, {"rk_best": "Tốt nhất", "rk_newBest": "🎉 Kỷ lục cá nhân mới!"});   // 11/30 내 코스 기록
 Object.assign(TEXT.vi, {"rk_mineRuns": "Tôi {n} lần", "rk_minePub": "Khi yêu cầu công khai được duyệt, kết quả này sẽ là kết quả đầu tiên (🚩 tiên phong) trong bảng xếp hạng."});   // 11/30 내 코스 개척
+Object.assign(TEXT.vi, {"rk_outTop": "Hạng 1 ngoài trời {n} {t} · {c} lượt hoàn thành", "rk_emptyIn": "Chưa có lượt hoàn thành ngoài trời. Bảng xếp hạng chỉ tính kết quả thực tế khi chọn cung đường này ngoài trời.", "rk_pioBtn": "🚩 Đăng ký tiên phong với kết quả đầu {t}", "rk_pioSub": "Buổi chạy tạo ra cung đường này sẽ là kết quả đầu tiên. Chỉ gửi cung đường, ngày, thời gian 1 vòng và biệt danh.", "rk_pioDone": "🚩 Đã đăng ký tiên phong", "rk_faster": "🎉 Nhanh hơn lần trước {t}", "rk_slower": "Chậm hơn lần trước {t}", "rk_same": "Bằng lần trước", "rk_vsLast": "Lần trước", "rk_kmh": "Tốc độ TB", "rk_dist": "Quãng đường"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.fr, {"rk_title": "Classement", "rk_count": "{n} parcours terminés sur place · {p} coureurs", "rk_empty": "Aucun parcours terminé sur place pour le moment. Le premier à finir garde son pseudo comme 🚩 pionnier.", "rk_howOn": "Pour ajouter le vôtre : Réglages → 🏅 Partager les parcours terminés", "rk_pio": "Pionnier", "rk_mine": "Mon record {t} · {r}e", "rk_more": "Voir plus (top 10)", "rk_rule": "Seulement les vrais parcours en extérieur · le meilleur par pseudo · temps par tour · les temps anormalement rapides sont retirés", "rk_me": "(moi)", "rk_lap": "1 tour {t}", "rk_now": "{r}e sur {p}", "rk_ask": "Ajouter ce parcours au classement ? Seuls le parcours, la date, le temps au tour et le pseudo sont envoyés. Ni position ni appareil. Pseudo (pas votre vrai nom ni téléphone) :", "rk_yesDone": "✅ Partagé sous '{n}' (changer le pseudo ou désactiver dans Réglages)", "rk_nickName": "Mon pseudo (visible au classement)", "rk_nickSave": "Enregistrer", "rk_nickDone": "✅ Enregistré. Les nouveaux records afficheront ce pseudo", "rk_nickSub": "N'utilisez pas votre vrai nom, téléphone ou e-mail.", "rk_nickLen": "Entre 2 et 12 caractères", "rk_nickInfo": "Pas de données personnelles (téléphone, e-mail, adresse)", "rk_nickBad": "Pas de mots pouvant offenser les autres", "o_finSendName": "🏅 Partager les parcours terminés sur place (classement)", "o_finSendSub": "Si activé, seuls le parcours, la date, le temps au tour et le pseudo sont envoyés. Ni position, ni heure, ni appareil. Sert au classement et aux statistiques de visite locales."});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.fr, {"rk_best": "Record", "rk_newBest": "🎉 Nouveau record perso !"});   // 11/30 내 코스 기록
 Object.assign(TEXT.fr, {"rk_mineRuns": "{n} fois par moi", "rk_minePub": "Une fois votre demande publique approuvée, ce temps devient le premier record (🚩 pionnier) du classement."});   // 11/30 내 코스 개척
+Object.assign(TEXT.fr, {"rk_outTop": "N°1 en extérieur {n} {t} · {c} parcours sur place", "rk_emptyIn": "Aucun parcours terminé en extérieur. Le classement ne compte que les vrais parcours choisis en extérieur.", "rk_pioBtn": "🚩 Devenir pionnier avec mon premier temps {t}", "rk_pioSub": "La sortie qui a créé ce parcours devient le premier record. Seuls parcours, date, temps au tour et pseudo sont envoyés.", "rk_pioDone": "🚩 Enregistré comme pionnier", "rk_faster": "🎉 {t} plus rapide que la dernière fois", "rk_slower": "{t} plus lent que la dernière fois", "rk_same": "Même temps que la dernière fois", "rk_vsLast": "Dernière fois", "rk_kmh": "Vitesse moy.", "rk_dist": "Distance"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.es, {"rk_title": "Clasificación", "rk_count": "{n} rutas completadas en el lugar · {p} corredores", "rk_empty": "Aún no hay rutas completadas en el lugar. Quien termine primero queda como 🚩 pionero.", "rk_howOn": "Para añadir el tuyo: Ajustes → 🏅 Compartir rutas completadas", "rk_pio": "Pionero", "rk_mine": "Mi mejor {t} · puesto {r}", "rk_more": "Ver más (top 10)", "rk_rule": "Solo rutas reales al aire libre · la mejor por apodo · tiempo por vuelta · los tiempos demasiado rápidos se excluyen", "rk_me": "(yo)", "rk_lap": "1 vuelta {t}", "rk_now": "puesto {r} de {p}", "rk_ask": "¿Añadir esta ruta a la clasificación? Solo se envían ruta, fecha, tiempo por vuelta y apodo. Sin ubicación ni datos del dispositivo. Apodo (no tu nombre real ni teléfono):", "rk_yesDone": "✅ Compartiendo como '{n}' (cambia el apodo o desactívalo en Ajustes)", "rk_nickName": "Mi apodo (se ve en la clasificación)", "rk_nickSave": "Guardar", "rk_nickDone": "✅ Guardado. Los nuevos registros mostrarán este apodo", "rk_nickSub": "No uses tu nombre real, teléfono ni correo.", "rk_nickLen": "Usa de 2 a 12 caracteres", "rk_nickInfo": "No se permiten datos personales como teléfono, correo o dirección", "rk_nickBad": "No se permiten palabras que puedan ofender", "o_finSendName": "🏅 Compartir rutas completadas en el lugar (clasificación)", "o_finSendSub": "Si está activado, solo se envían ruta, fecha, tiempo por vuelta y apodo. Sin ubicación, hora ni dispositivo. Se usa para la clasificación y las estadísticas de visitas locales."});   // 11/30 코스 랭킹·별명
 Object.assign(TEXT.es, {"rk_best": "Mejor", "rk_newBest": "🎉 ¡Nueva mejor marca!"});   // 11/30 내 코스 기록
 Object.assign(TEXT.es, {"rk_mineRuns": "{n} veces yo", "rk_minePub": "Cuando se apruebe tu solicitud pública, este será el primer registro (🚩 pionero) de la clasificación."});   // 11/30 내 코스 개척
+Object.assign(TEXT.es, {"rk_outTop": "N.º 1 al aire libre {n} {t} · {c} rutas completadas", "rk_emptyIn": "Aún no hay rutas completadas al aire libre. La clasificación solo cuenta rutas reales elegidas al aire libre.", "rk_pioBtn": "🚩 Registrarme como pionero con mi primer tiempo {t}", "rk_pioSub": "La salida que creó esta ruta será el primer registro. Solo se envían ruta, fecha, tiempo por vuelta y apodo.", "rk_pioDone": "🚩 Registrado como pionero", "rk_faster": "🎉 {t} más rápido que la última vez", "rk_slower": "{t} más lento que la última vez", "rk_same": "Igual que la última vez", "rk_vsLast": "Última vez", "rk_kmh": "Vel. media", "rk_dist": "Distancia"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
 Object.assign(TEXT.ko, {"g_howTitle": "📤 다른 앱에서 GPX 꺼내는 법", "g_howBody": "램블러: PC 웹 → 내 기록 → 기록 선택 → GPX 받기<br>코모트: 프로필 → 저장한 길·완료한 활동 → 길 선택 → GPX 받기<br>가민 커넥트: 웹에서 활동 열기 → 톱니 → GPX로 내보내기<br>오룩스맵: 트랙 목록 → 트랙 길게 누르기 → 내보내기 → GPX<br>받은 파일을 위 '📂 GPX 파일로 내 코스 추가'로 넣으세요.", "g_export": "⬇ GPX로 내보내기", "g_exportNote": "램블러·코모트·가민 시계 같은 다른 앱에 넣으면, 현장에서 이 길로 길 안내를 받을 수 있어요.", "g_src": "길 자료:", "g_srcOfficial": "공식 노선 파일", "g_srcOsm": "OpenStreetMap 기여자 자료로 이은 길 (ODbL)", "g_warn": "현장 길 상황과 다를 수 있으니 안내판을 함께 확인하세요", "g_saved": "⬇ GPX 파일을 저장했어요"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.en, {"g_howTitle": "📤 How to export GPX from other apps", "g_howBody": "Ramblr: PC web → My Archive → pick a record → Download GPX<br>Komoot: Profile → saved routes / completed tours → pick one → download GPX<br>Garmin Connect: open the activity on the web → gear → Export to GPX<br>OruxMaps: track list → long-press a track → Export → GPX<br>Then add the file with '📂 Add my course from a GPX file' above.", "g_export": "⬇ Export as GPX", "g_exportNote": "Load it into apps like Ramblr, Komoot or a Garmin watch to get on-site navigation along this route.", "g_src": "Route data:", "g_srcOfficial": "official route file", "g_srcOsm": "routed with OpenStreetMap contributors data (ODbL)", "g_warn": "Conditions on site may differ, please also check local signs", "g_saved": "⬇ GPX file saved"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.zh, {"g_howTitle": "📤 如何从其他应用导出GPX", "g_howBody": "Ramblr：电脑网页 → 我的记录 → 选择记录 → 下载GPX<br>Komoot：个人资料 → 已保存路线/已完成活动 → 选择 → 下载GPX<br>Garmin Connect：网页打开活动 → 齿轮 → 导出为GPX<br>OruxMaps：轨迹列表 → 长按轨迹 → 导出 → GPX<br>再用上方“📂 用GPX文件添加我的路线”导入。", "g_export": "⬇ 导出为GPX", "g_exportNote": "导入Ramblr、Komoot或佳明手表等应用，可在现场按此路线导航。", "g_src": "路线资料：", "g_srcOfficial": "官方路线文件", "g_srcOsm": "基于OpenStreetMap贡献者资料的路线 (ODbL)", "g_warn": "现场情况可能不同，请同时留意指示牌", "g_saved": "⬇ 已保存GPX文件"});   // 11/30 GPX 꺼내기 안내·내보내기
@@ -8017,9 +8041,23 @@ function rankGet(c, act, force){
 const medal = i => ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
 const mdTxt = d => { const p = String(d || '').split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : ''; };
 function rankRow(x, i){ const me = DB.nick && x.nick === DB.nick; return '<div class="rkr' + (me ? ' me' : '') + '"><span>' + medal(i) + '</span><b>' + esc(x.nick) + (me ? ' ' + T.rk_me : '') + '</b><i>' + secTxt(x.sec) + '</i></div>'; }
+function mineMatch(c){   // 12/1 공개 승인된 공식 코스 ↔ 내가 만든 내 코스(같은 길): 길이 ±20% · 공식 길 점들이 내 길에서 평균 60m 안
+  if (!c || !c.pubFrom || !c.path || c.path.length < 5) return null;
+  const cp = c.path.filter(p => p && p.length > 1);
+  return MINE.find(m => { if (m.type === 'mtn' || !m.first || !m.path || Math.abs((m.lengthM || 0) - c.lengthM) > c.lengthM * 0.2) return false;
+    const mp = m.path.filter((p, i) => p && p.length > 1 && (m.path.length < 300 || i % 2 === 0)), sm = cp.filter((p, i) => i % 3 === 0);
+    const avg = sm.reduce((a, p) => a + Math.min(...mp.map(q => kmBetween(p, q))), 0) / sm.length; return avg <= 0.06; }) || null;
+}
+function pioBtnHtml(c, j){   // 서버에 아직 기록이 없고, 이 길을 만든 내 첫 기록이 2일 안이면 '🚩 개척 등록' (서버가 2일 넘은 날짜는 안 받음)
+  if (j.n) return ''; const m = mineMatch(c); if (!m) return '';
+  const age = (new Date(localYmd()) - new Date(m.first.day)) / 864e5; if (!(age >= 0 && age <= 2)) return '';
+  return '<button class="rkMore rkPio go" data-pio="' + esc(m.id) + '">' + fillT('rk_pioBtn', { t: secTxt(Math.round(m.first.sec * c.lengthM / (m.lengthM || c.lengthM))) }) + '</button><div class="rkF">' + T.rk_pioSub + '</div>';
+}
 function rankHtml(c, j){
   const act = rankAct(), mine = (DB.rankMine || {})[c.id + '|' + act];
-  if (!j.n) return '<div class="rkH">🏆 ' + T.rk_title + '</div><div class="rkE">' + T.rk_empty + '</div>' + (rankOn() ? '' : '<div class="rkF">' + T.rk_howOn + '</div>');
+  if (DB.zone !== 'out' && j.n){   // 12/1 보스 '랭킹은 바깥에서 그 코스를 골랐을 때': 집 안 카드엔 한 줄만 (누르면 10위)
+    const t = j.top[0]; return '<button class="rkLine rkMore">🏆 ' + fillT('rk_outTop', { n: esc(t.nick), t: secTxt(t.sec), c: j.n }) + ' ›</button>'; }
+  if (!j.n) return '<div class="rkH">🏆 ' + T.rk_title + '</div><div class="rkE">' + (DB.zone === 'out' ? T.rk_empty : T.rk_emptyIn) + '</div>' + pioBtnHtml(c, j) + (rankOn() || pioBtnHtml(c, j) ? '' : '<div class="rkF">' + T.rk_howOn + '</div>');
   return '<div class="rkH">🏆 ' + T.rk_title + (act === 'bike' ? ' · 🚲' : '') + '<span>' + fillT('rk_count', { n: j.n, p: j.runners }) + '</span></div>' +
     j.top.slice(0, 3).map(rankRow).join('') +
     '<div class="rkF">' + (j.pio ? '🚩 ' + T.rk_pio + ' <b>' + esc(j.pio.nick) + '</b> · ' + mdTxt(j.pio.day) : '') +
@@ -8032,7 +8070,15 @@ function rankFill(c){   // 고른 코스 카드의 🏆 칸 채우기 (서버 �
     if (!j){ el.remove(); return; }
     el.innerHTML = rankHtml(c, j); el.classList.add('on');
     el.onclick = e => e.stopPropagation();
-    const mb = el.querySelector('.rkMore'); if (mb) mb.onclick = e => { e.stopPropagation(); rankOpen(c, j); };
+    const mb = el.querySelector('.rkMore:not(.rkPio)'); if (mb) mb.onclick = e => { e.stopPropagation(); rankOpen(c, j); };
+    const pb = el.querySelector('[data-pio]'); if (pb) pb.onclick = e => { e.stopPropagation(); const m = MINE.find(x => x.id === pb.dataset.pio); if (!m) return;
+      DB.finSend = true; DB.finV = 2; if (m.first.nick && !nickBad(m.first.nick)) DB.nick = DB.nick || m.first.nick; saveDB(); try { finSendBtn(); } catch(e2){}
+      pb.disabled = true; pb.textContent = '…';
+      const sec = Math.round(m.first.sec * c.lengthM / (m.lengthM || c.lengthM));   // 1바퀴 = 공식 코스 길이 기준
+      const act0 = /bike/.test(m.act || '') ? 'bike' : 'foot', k = c.id + '|' + act0; DB.rankMine = DB.rankMine || {}; if (!DB.rankMine[k] || sec < DB.rankMine[k]) DB.rankMine[k] = sec; saveDB();
+      let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_rankq') || '[]'); } catch(e2){}
+      q.push({ course: c.id, act: act0, day: m.first.day, sec, nick: nickNow(), build: String(BUILD).slice(0, 20) }); try { localStorage.setItem('bgsj_rankq', JSON.stringify(q)); } catch(e2){}
+      RANK.cache = {}; rankFlush().then(() => { toastMsg(T.rk_pioDone); setTimeout(() => rankFill(c), 600); }); };
   }));
 }
 /* 11/30 이미 저장된 내 코스(이 기능 전)에 🚩 개척 기록 채우기: 그 코스를 만든 운동 기록(credit.target) → 없으면 같은 날·거리 ±15% 바깥 기록 */
@@ -8046,10 +8092,17 @@ function mineFirstFill(){
   if (ch){ try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){} }
 }
 setTimeout(() => { try { mineFirstFill(); } catch(e){} }, 0);
+/* 12/1 보스 '같은 내 코스를 다시 뛰면 지난번보다 빨라졌는지': 지난번 ↔ 이번 (1바퀴 시간 · 평균 시속 · 간 거리) · 폰 안 기록만 */
+function mineCmp(a, b){
+  const dt = b.lap - a.lap, kmh = x => x.d && x.sec ? x.d / 1000 / (x.sec / 3600) : 0, dv = kmh(b) - kmh(a), dd = (b.d || 0) - (a.d || 0);
+  const sgn = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+  return '<b>' + (dt < 0 ? fillT('rk_faster', { t: secTxt(-dt) }) : dt > 0 ? fillT('rk_slower', { t: secTxt(dt) }) : T.rk_same) + '</b>' +
+    '<br><span class="muted">' + T.rk_vsLast + ' ' + secTxt(a.lap) + ' → ' + secTxt(b.lap) + (kmh(a) && kmh(b) ? ' · ' + T.rk_kmh + ' ' + sgn(dv, v => v.toFixed(1)) + 'km/h' : '') + (Math.abs(dd) >= 30 ? ' · ' + T.rk_dist + ' ' + sgn(dd, v => Math.round(v) + 'm') : '') + '</span>';
+}
 function mineSlot(c){   // 11/30 내 코스 카드: 폰 안 기록만 (🚩 개척 = 이 길을 만든 첫 운동 · 최고 · 횟수) · 공개 승인되면 서버 랭킹으로
   try { mineFirstFill(); } catch(e){} const m = MINE.find(x => x.id === c.id); if (!m || !m.first) return '';
   return '<div class="rankBox on" onclick="event.stopPropagation()"><div class="rkH">🏆 ' + T.rk_title + '<span>' + fillT('rk_mineRuns', { n: m.runs || 1 }) + '</span></div>' +
-    '<div class="rkF" style="margin-top:0">🚩 ' + T.rk_pio + ' <b>' + esc(m.first.nick || '') + '</b> · ' + mdTxt(m.first.day) + ' · ' + secTxt(m.first.sec) + (m.best ? '<br>' + T.rk_best + ' ' + secTxt(m.best) : '') + '<br>' + T.rk_minePub + '</div></div>';
+    '<div class="rkF" style="margin-top:0">🚩 ' + T.rk_pio + ' <b>' + esc(m.first.nick || '') + '</b> · ' + mdTxt(m.first.day) + ' · ' + secTxt(m.first.sec) + (m.best ? '<br>' + T.rk_best + ' ' + secTxt(m.best) : '') + (m.hist && m.hist.length > 1 ? '<br>' + mineCmp(m.hist[m.hist.length - 2], m.hist[m.hist.length - 1]).replace(/<br>/, ' ') : '') + '<br>' + T.rk_minePub + '</div></div>';
 }
 function rankSlot(c){ if (!rankable(c)) return ''; setTimeout(() => { try { rankFill(c); } catch(e){} }, 0); return '<div class="rankBox" data-rk="' + esc(c.id) + '"></div>'; }
 function rankOpen(c, j){
@@ -8221,9 +8274,16 @@ function fillMine(){
       fr.path = ix.map(i => t[i]); fr.ts = tt.length === t.length ? ix.map(i => tt[i]) : undefined; fr.lengthM = Math.round(d); fr.real = true; fr.name = fr.name.replace(/\d+(\.\d)?km/, (d / 1000).toFixed(1) + 'km');
       try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); window.MINE_NEW = true; } catch(e){} }
     const L = fr.lengthM || d, lap = d >= L * 0.85 && S.elapsed >= 60 ? Math.round(S.elapsed * L / d) : 0;   // 11/30 내 코스 기록: 1바퀴 시간 · 최고 · 횟수 (폰 안)
+    let cmp = '';
     if (lap){ fr.runs = (fr.runs || 0) + 1; const nb = !fr.best || lap < fr.best; if (nb) fr.best = lap; if (!fr.first) fr.first = { day: localYmd(), sec: lap, nick: nickNow() };
+      fr.hist = fr.hist || (fr.first ? [{ day: fr.first.day, lap: fr.first.sec, d: fr.lengthM, sec: fr.first.sec }] : []);
+      const prev = fr.hist[fr.hist.length - 1]; fr.hist = fr.hist.concat([{ day: localYmd(), lap, d: Math.round(d), sec: Math.round(S.elapsed) }]).slice(-10);
+      if (prev) cmp = mineCmp(prev, fr.hist[fr.hist.length - 1]);
       try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){} }
-    $('myTitle').textContent = fillT('my_onRoute', { n: fr.name }) + (lap ? ' · ⏱ ' + fillT('rk_lap', { t: secTxt(lap) }) + (fr.best === lap && fr.runs > 1 ? ' · ' + T.rk_newBest : '') : ''); myDoneUI(); myAfter(fr.id); return;
+    $('myTitle').textContent = fillT('my_onRoute', { n: fr.name }) + (lap ? ' · ⏱ ' + fillT('rk_lap', { t: secTxt(lap) }) + (fr.best === lap && fr.runs > 1 ? ' · ' + T.rk_newBest : '') : '');
+    const oc = $('myBox').querySelector('.myCmp'); if (oc) oc.remove();
+    if (cmp){ const cd = document.createElement('div'); cd.className = 'myCmp'; cd.innerHTML = cmp; $('myTitle').after(cd); }
+    myDoneUI(); myAfter(fr.id); return;
   }
   $('myTitle').textContent = T.myTitle.replace('{a}', (S.sessionM / 1000).toFixed(2));   // 거리 숫자는 끝 화면과 같은 것 하나
   const pl = placeName(t[0]), loop = dM(t[0], t[t.length - 1]) < 150;
