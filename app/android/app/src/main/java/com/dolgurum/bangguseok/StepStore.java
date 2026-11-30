@@ -49,8 +49,22 @@ public class StepStore {
         }
         long steps = carry + Math.max(0, value - base);
         ed.putString("day", day).putLong("base", base).putLong("carry", carry).putLong("last", value)
-          .putLong("today_" + today, steps).putLong("hist_" + today, steps).putLong("time", System.currentTimeMillis()).apply();
+          .putLong("today_" + today, steps).putLong("hist_" + today, steps).putLong("time", System.currentTimeMillis());
+        /* 11/30 보스 '시간 단위 걸음 미반영': 15분 읽기마다 '그 시각까지의 하루 합계'를 시간 칸에 남김 (앱을 안 열어도)
+           → 웹 일 그래프가 시간마다의 차이로 막대를 그림. 헬스 커넥트 시간대 자료가 없을 때의 예비 */
+        int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        String hk = "hr_" + today + "_" + hr;
+        if (sp.getLong(hk, -1) < steps) ed.putLong(hk, steps);
+        ed.apply();
         return steps;
+    }
+
+    /** 그날 시간 칸별 '그 시각까지의 하루 합계' 24개 (읽은 적 없는 시간은 -1). 하나도 없으면 null */
+    public static long[] hours(Context ctx, String day) {
+        SharedPreferences sp = ctx.getSharedPreferences(P, Context.MODE_PRIVATE);
+        long[] a = new long[24]; boolean any = false;
+        for (int h = 0; h < 24; h++) { a[h] = sp.getLong("hr_" + day + "_" + h, -1); if (a[h] >= 0) any = true; }
+        return any ? a : null;
     }
 
     public static long hist(Context ctx, String day) {

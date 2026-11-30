@@ -134,8 +134,10 @@ class HealthPlugin : Plugin() {
                 r.put("hours", hours)
                 val dbg = JSObject()   // 실험실 화면용: 오늘 합계 · 기록 수 · 앱별 걸음
                 dbg.put("agg", agg[today] ?: 0L); dbg.put("records", recN)
+                dbg.put("hourDays", hours.length()); dbg.put("hourOrigins", (byHour[today]?.keys ?: emptySet<String>()).joinToString(",") { it.substringAfterLast('.') })   // 11/30: 시간대 자료가 며칠치 왔는지
                 val og = JSObject(); (byDay[today] ?: HashMap()).forEach { (k, v) -> og.put(k, v) }; dbg.put("origins", og)
                 r.put("debug", dbg)
+                r.put("apk", StepsPlugin.apkVer(context))
                 r.put("ok", true); r.put("day", key(today)); r.put("steps", now); r.put("history", hist)
             } catch (e: Exception) {
                 r.put("ok", false); r.put("reason", "error"); r.put("msg", e.javaClass.simpleName + ": " + (e.message ?: ""))

@@ -75,6 +75,10 @@ public class StepsPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() { liveStopInner(); }
 
+    static String apkVer(Context ctx) {   // 11/30: 폰에 깔린 APK 판 (실험실에서 확인용)
+        try { return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+    }
+
     @PluginMethod
     public void today(PluginCall call) {
         if (needsPerm()) { JSObject r = new JSObject(); r.put("available", false); r.put("reason", "permission"); call.resolve(r); return; }
@@ -94,6 +98,19 @@ public class StepsPlugin extends Plugin {
                 if (h >= 0) hist.put(k, h);
             }
             r.put("history", hist);
+            JSObject hours = new JSObject();   // 11/30: 오늘+지난 7일 시간 칸별 누적 합계 (-1 = 그 시간엔 못 읽음)
+            Calendar c2 = Calendar.getInstance();
+            for (int i = 0; i <= 7; i++) {
+                if (i > 0) c2.add(Calendar.DAY_OF_MONTH, -1);
+                String k = c2.get(Calendar.YEAR) + "-" + (c2.get(Calendar.MONTH) + 1) + "-" + c2.get(Calendar.DAY_OF_MONTH);
+                long[] a = StepStore.hours(getContext(), k);
+                if (a == null) continue;
+                com.getcapacitor.JSArray ja = new com.getcapacitor.JSArray();
+                for (long x : a) ja.put(x);
+                hours.put(k, ja);
+            }
+            r.put("hours", hours);
+            r.put("apk", apkVer(getContext()));
             call.resolve(r);
         }).start();
     }

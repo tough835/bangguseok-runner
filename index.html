@@ -1424,7 +1424,7 @@
 </div>
 
 <script>
-const BUILD = '202611291530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301140';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6247,6 +6247,11 @@ document.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { REC.sv =
 function hourSteps(k){
   const t = (DB.steps || {})[k] || {}, hs = t.hs || {}, out = new Array(24).fill(0), tot = stepsOn(k).n;
   if (Array.isArray(t.hh) && t.hh.length === 24 && t.fix == null) return { out: t.hh.slice(), has: true, hc: true };   // 11/28 새 APK: 삼성 헬스 시간대 그대로 (날짜 팝업에서 손으로 고친 날은 예전 방식)
+  if (Array.isArray(t.sh) && t.sh.length === 24 && t.sh.some(v => v > 0)){   // 11/30 새 APK: 폰이 15분마다 남긴 '그 시각까지 합계'(앱을 안 열어도) → 시간마다 차이, 하루 합계에 비율 맞춤
+    let p = 0; t.sh.forEach((v, h) => { if (v >= 0){ out[h] = Math.max(0, v - p); p = Math.max(p, v); } });
+    const sum = out.reduce((a, v) => a + v, 0); if (tot > 0 && sum > 0 && t.fix == null) for (let h = 0; h < 24; h++) out[h] = Math.round(out[h] * tot / sum);
+    return { out, has: true, sh: true };
+  }
   let prev = 0; for (let h = 0; h < 24; h++) if (hs[h] != null){ const v = Math.min(hs[h], tot || hs[h]); out[h] = Math.max(0, v - prev); prev = Math.max(prev, v); }
   return { out, has: Object.keys(hs).length > 0 };
 }
@@ -6257,7 +6262,7 @@ function mrDayFill(){
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + mrDate(dt, true) + ' · ' + x.n.toLocaleString() + mrSU() + '</span><button id="wkNext" aria-label="&rsaquo;"' + (td ? ' style="opacity:.25"' : '') + '>›</button></div>' +
     '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + '">' + (runH[h] ? '<span class="r">🏃</span>' : '') + '<span class="v">' + (v && h === top ? v.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px"></div></div>').join('') + '</div>' +
     '<div class="mrDays hrs">' + hsx.out.map((v, h) => '<span>' + (h % 6 === 0 ? h + (ACTIVE.lang === 'ko' ? '시' : 'h') : '') + '</span>').join('') + '</div>' +
-    (x.n > 0 && !hsx.hc ? '<div class="muted" style="font-size:12px;margin:8px 2px 0;line-height:1.4">' + T.mr_hrNote + '</div>' : '') +   // 삼성 헬스 시간대 자료가 있으면 안내 뺌
+    (x.n > 0 && !hsx.hc && !hsx.sh ? '<div class="muted" style="font-size:12px;margin:8px 2px 0;line-height:1.4">' + T.mr_hrNote + '</div>' : '') +   // 삼성 헬스 시간대 자료가 있으면 안내 뺌
 
     '<div class="mrSum"><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div><div><small>' + T.mr_kcSum + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b></div><div><small>' + T.mr_runs + '</small><b>' + x.recs.length + T.cntUnit + '</b></div></div>';
   const go = n => { const a = new Date(y, m - 1, d + n, 12); if (a > new Date()) return; REC.dk = calKey(a); refreshRec(); };
@@ -6287,7 +6292,7 @@ function dayPop(k){
     (x.recs.length ? '<h3>' + T.mr_runs + '</h3>' + x.recs.map(r => { const t = new Date(r.date);
       return '<div class="mrRun"><b>' + (ACTS[r.act] || ACTS.tread).icon + ' ' + esc(recWhere(r)) + '</b>' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ' · ' + recAmt(r) + (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : '') + (kcalOf(r) ? ' · ' + kcalTxt(kcalOf(r)) : '') + '</div>'; }).join('') : '');
   if (k !== dayKey()) $('dbBody').innerHTML += '<a id="dbFixL" class="muted" style="display:block;text-align:right;font-size:12px;text-decoration:underline;padding:8px 0 0">' + T.mr_fix + '</a><div class="dbFix hidden" id="dbFixF"><input id="dbFixN" type="number" inputmode="numeric" min="0" placeholder="' + x.n + '"><button id="dbFixB">' + T.stSet + '</button></div>';
-  if (LAB_ON()){ const t = (DB.steps || {})[k] || {}; $('dbBody').innerHTML += '<div class="muted" style="font-size:12px;margin-top:8px">🧪 삼성 ' + (t.hc != null ? t.hc : '-') + ' · 폰칩 ' + (t.native != null ? t.native : '-') + ' · 흔들림 ' + (t.n || 0) + ' · 운동중 ' + (t.run || 0) + ' · 맞춤 ' + (t.set != null ? t.set : '-') + ' · HC ' + (HC.ok ? 'ok' : 'x') + '</div>'; }   // 11/27 숫자 출처 확인용
+  if (LAB_ON()){ const t = (DB.steps || {})[k] || {}; $('dbBody').innerHTML += '<div class="muted" style="font-size:12px;margin-top:8px">🧪 삼성 ' + (t.hc != null ? t.hc : '-') + ' · 폰칩 ' + (t.native != null ? t.native : '-') + ' · 흔들림 ' + (t.n || 0) + ' · 운동중 ' + (t.run || 0) + ' · 맞춤 ' + (t.set != null ? t.set : '-') + ' · HC ' + (HC.ok ? 'ok' : 'x') + ' · 시간대 ' + (Array.isArray(t.hh) ? '삼성' : Array.isArray(t.sh) ? '폰칸' : t.hs ? '켜둔때 ' + Object.keys(t.hs).length + '칸' : '없음') + (HC.apk ? ' · APK ' + HC.apk : '') + '</div>'; }   // 11/27 숫자 출처 확인용
   if ($('dbFixL')){ $('dbFixL').onclick = () => { $('dbFixL').classList.add('hidden'); $('dbFixF').classList.remove('hidden'); $('dbFixN').focus(); };
     $('dbFixB').onclick = () => { const v = parseInt($('dbFixN').value, 10); if (!(v >= 0)) return; DB.steps = DB.steps || {}; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.fix = v; saveDB(); refreshRec(); dayPop(k); }; }
   $('dbGo').classList.toggle('hidden', !x.recs.length);
@@ -6713,7 +6718,8 @@ function importBackup(){
     // 11/16: 걸음 맞추기(set·setBase)는 나중에 맞춘 쪽을 통째로 씀 (숫자만 큰 쪽을 고르면 기준이 어긋남), 폰 걸음 칩 숫자(native)는 이 폰 것 유지
     const useV = (v.setT || 0) > (t.setT || 0);
     DB.steps[k] = { n: Math.max(t.n || 0, v.n || 0), run: Math.max(t.run || 0, v.run || 0), used: Math.max(t.used || 0, v.used || 0),
-      set: useV ? v.set : t.set, setBase: useV ? v.setBase : t.setBase, setT: useV ? v.setT : t.setT, native: t.native }; });
+      set: useV ? v.set : t.set, setBase: useV ? v.setBase : t.setBase, setT: useV ? v.setT : t.setT, native: t.native };
+    ['hc', 'hh', 'sh', 'hs', 'fix'].forEach(f => { const x = t[f] != null ? t[f] : v[f]; if (x != null) DB.steps[k][f] = x; }); });   // 11/30: 시간대 걸음·삼성 숫자도 옮김 (이 폰 것 우선)
   if (src.site && (!DB.site || new Date(src.site.day) > new Date(DB.site.day))) DB.site = src.site;
   let reload = false;
   if (fresh){
@@ -6797,6 +6803,7 @@ function refreshSteps(){
   const d = stepDay(), si = stepInfo();
   document.querySelectorAll('[data-steps]').forEach(b => b.textContent = T.stBtn.replace('{n}', si.total.toLocaleString()));
   if (!$('recScreen').classList.contains('hidden') && $('mrToday').innerHTML) try { mrTodayFill(); } catch(e){}
+  if (!$('recScreen').classList.contains('hidden') && REC.sv === 'day' && (REC.dk || dayKey()) === dayKey()) try { mrDayFill(); } catch(e){}   // 11/30 보스 '시간 단위 걸음 미반영': 기록 화면을 켜 둔 채여도 오늘 시간 막대가 새 걸음으로 바로 바뀜
   if ($('stepBox').classList.contains('hidden')) return;
   $('stNum').textContent = si.total.toLocaleString(); try { $('stKcal').innerHTML = kcalDayHtml(); } catch(e){}
   const appSteps = HC.ok || NSTEP.ok;   // 11/24 보스: 설명 줄이기 — 문제 있을 때만 한 줄
@@ -6838,7 +6845,9 @@ function nativeSteps(first){
   const got = r => {
     if (!r || !r.available){ NSTEP.ok = false; NSTEP.perm = r && r.reason === 'permission'; refreshSteps(); return; }
     NSTEP.ok = true; NSTEP.perm = false;
-    if (HC.ok) return;   // 헬스 커넥트가 있으면 그 숫자가 우선
+    if (r.apk) HC.apk = r.apk;
+    Object.entries(r.hours || {}).forEach(([k, a]) => { if (!Array.isArray(a) || a.length !== 24) return; DB.steps = DB.steps || {}; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.sh = a.map(v => Math.round(+v)); });   // 11/30 새 APK: 폰이 15분마다 남긴 시간 칸 (헬스 커넥트 시간대가 없을 때 예비)
+    if (HC.ok){ saveDB(); return; }   // 헬스 커넥트가 있으면 그 숫자가 우선
     stepDay().native = r.steps;
     Object.entries(r.history || {}).forEach(([k, v]) => { DB.steps = DB.steps || {}; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.native = Math.max(t.native || 0, v); });
     saveDB(); refreshSteps();
@@ -6856,8 +6865,11 @@ function nativeSteps(first){
       stepDay().native = h.steps; stepDay().hc = h.steps;   // 11/27: 삼성(헬스 커넥트) 숫자는 hc에 따로 → 폰 걸음 칩 기록이 덮어쓰지 못함
       Object.entries(h.history || {}).forEach(([k, v]) => { DB.steps = DB.steps || {}; if (!(v > 0)) return; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.native = v; t.hc = v; });   // 삼성 숫자로 덮어씀 (옛 센서 오차 지움)
       Object.entries(h.hours || {}).forEach(([k, a]) => { if (!Array.isArray(a) || a.length !== 24) return; DB.steps = DB.steps || {}; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.hh = a.map(v => Math.max(0, Math.round(+v || 0))); });   // 11/28 새 APK: 헬스 커넥트 시간대별 걸음 (오늘+지난 7일)
+      if (h.apk) HC.apk = h.apk;
+      HC.dbg += ' · 시간대 ' + ((h.debug || {}).hourDays != null ? (h.debug.hourDays) + '일' + ((h.debug || {}).hourOrigins ? '(' + h.debug.hourOrigins + ')' : '') : '없음(옛 APK)') + ' · APK ' + (HC.apk || '?');   // 11/30 실험실: 시간대 자료가 왔는지 · 폰에 깔린 APK 판
       saveDB(); refreshSteps();
-      if (first && P) P.start().catch(() => {});   // 센서 예약은 예비로 유지
+      if (first && P) P.start().then(got).catch(() => {});   // 센서 예약은 예비로 유지 (11/30: 폰이 남긴 시간 칸도 받아 둠)
+      else if (P && !Array.isArray(stepDay().hh) && !(nativeSteps.st > Date.now() - 600000)){ nativeSteps.st = Date.now(); P.today().then(got).catch(() => {}); }   // 헬스 커넥트 시간대가 없으면 10분마다 폰 시간 칸
       return;
     }
     HC.ok = false;
