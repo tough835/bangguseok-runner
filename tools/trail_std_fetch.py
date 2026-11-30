@@ -33,6 +33,12 @@ try:
             for m in re.finditer(r'fn_popup\s*[:=]\s*function|function\s+fn_popup|fn_down\w*\s*[:=]\s*function|fileDown', t):
                 log['js'].append({'src': u, 'code': t[max(0, m.start() - 100):m.start() + 2500]})
         except Exception as ex: log['js'].append({'src': u, 'err': str(ex)[:100]})
+    log['form_html'] = [page[max(0, m.start() - 200):m.end() + 3000] for m in re.finditer(r'<form[^>]*trailVO|name="trailVO"', page)][:2]
+    log['paging'] = [page[max(0, m.start() - 300):m.end() + 600] for m in re.finditer(r'fn_link_page|linkPage|pageIndex', page)][:3]
+    for fn in ('/mount/mountain.zip', '/mount/488805801.zip'):
+        pu = BASE + '/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&fileNum=' + fn + '&url=' + urllib.parse.quote('/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=')
+        try: log.setdefault('popup', {})[fn] = get(pu, 60, ref=LIST)[0].decode('utf-8', 'ignore')[:30000]
+        except Exception as ex: log.setdefault('popup', {})[fn] = 'ERR ' + str(ex)[:150]
     log['popup_html'] = [page[max(0, m.start() - 300):m.end() + 1500] for m in re.finditer(r'id="popup|class="popup|name="popFrm|fn_popupSubmit|purpose', page)][:6]
 except Exception as ex:
     log['list_err'] = str(ex)[:200]
