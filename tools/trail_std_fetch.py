@@ -130,6 +130,8 @@ def handle(z, label, index, sample):
             att = {k: (v if isinstance(v, (int, float, str)) or v is None else str(v)) for k, v in zip(fields, s.record)}
             pts = [tr.transform(x, y) for x, y in s.shape.points]
             if not pts: continue
+            if kind == 'spots':
+                out[kind].append({'a': att, 'p': [[round(la, 6), round(lo, 6)] for lo, la in pts]}); continue
             parts = list(s.shape.parts) + [len(pts)]
             for i in range(len(parts) - 1):
                 out[kind].append({'a': att, 'p': [[round(la, 6), round(lo, 6)] for lo, la in pts[parts[i]:parts[i + 1]]]})

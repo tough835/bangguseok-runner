@@ -3,7 +3,7 @@ name: trail-std
 on:
   workflow_dispatch:
   push:
-    paths: [ 'tools/trail_std_fetch.py', '.github/workflows/trail-std.yml' ]
+    paths: [ 'tools/trail_std_fetch.py' ]
 permissions:
   contents: write
 jobs:
@@ -18,8 +18,6 @@ jobs:
       - run: timeout 3300 python -u tools/trail_std_fetch.py
         env:
           TOUR_KEY: ${{ secrets.TOURAPI_KEY }}
-          TRAIL_DT: /mount/488805801.zip
-          GDRIVE_ID: 1U-m8mcm-zIEpRhLrMLwYs-EZ3l5zDiSB
         continue-on-error: true
       - if: always()
         uses: actions/upload-artifact@v4

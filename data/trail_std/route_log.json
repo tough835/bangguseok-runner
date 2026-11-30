@@ -1,0 +1,49 @@
+[
+ {
+  "id": "gamtu",
+  "gaps_m": [
+   26,
+   674
+  ],
+  "fail": "출발·정상·거쳐 갈 곳이 산림청 길에서 674m 떨어짐"
+ },
+ {
+  "id": "sambong",
+  "gaps_m": [
+   18,
+   9
+  ],
+  "km": 3.38,
+  "official_km": 3.38,
+  "segs": 1,
+  "names": [
+   "중황리구간"
+  ],
+  "mtns": [
+   "삼봉산"
+  ],
+  "diff": [
+   "쉬움"
+  ],
+  "up_min": 60,
+  "old_km": 3.7,
+  "ele": "예전 노선 높이 빌림(Actions에서 다시 채움)",
+  "file": "data/mtn/sambong-std.json"
+ },
+ {
+  "id": "daebong",
+  "gaps_m": [
+   26,
+   189
+  ],
+  "fail": "출발·정상·거쳐 갈 곳이 산림청 길에서 189m 떨어짐"
+ },
+ {
+  "id": "baegun",
+  "gaps_m": [
+   26,
+   4
+  ],
+  "fail": "산림청 길이 끊겨 이어지지 않음"
+ }
+]
