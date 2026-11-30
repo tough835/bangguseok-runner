@@ -1,0 +1,27 @@
+name: mtn-mapcheck
+# 11/30 산림청 새 산 코스 위성·그림 지도 사진 → 이 작업 가지의 shots/mtn_<시도> 에 올림 (main·앱 변경 없음)
+# data/trail_std/mapcheck_request.json 의 prefix 를 바꿔 푸시하면 돎 (main 에선 안 돎)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-13jyrv' ]   # 산림청 산 작업 가지에서만 (다른 가지가 main 합칠 때 안 돌게)
+    paths: [ 'data/trail_std/mapcheck_request.json' ]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: |
+          P=$(python -c "import json;print(json.load(open('data/trail_std/mapcheck_request.json'))['prefix'])")
+          echo "P=$P" >> $GITHUB_ENV
+          MC_IN=data/trail_std/mapcheck_$P.json MC_OUT=shots/mtn_$P python -u tools/mtn_mapcheck.py
+      - run: |
+          git config user.name "mtn-bot"; git config user.email "mtn-bot@users.noreply.github.com"
+          git add -f shots/mtn_$P && git commit -qm "산림청 새 산 지도 대조 사진 (시도 $P)"
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
