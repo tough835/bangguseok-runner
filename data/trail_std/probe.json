@@ -1,18 +1,19 @@
 {
+ "gdrive": 1252398,
+ "gdrive_head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><script data-id=\"_gd\" nonce=\"ybsC4l2DgLHSODoAIy-hLw\">window.WIZ_global_data = {\"AfY8Hf\":false,\"DndLYb\":\"\",\"Dpim",
  "after": [
-  "s/board.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/common.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/content.css\" />\r\n -->\r\n<title>공공데이터 첨부파일 다운로드 팝업 팝업</title>\r\n<base href=\"#content\" target=\"_self\"/>\r\n</head>\r\n\r\n<body id=\"main\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000",
-  "esheet\" type=\"text/css\" href=\"/kfs/css/common.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/content.css\" />\r\n -->\r\n<title>공공데이터 첨부파일 다운로드 팝업 팝업</title>\r\n<base href=\"#content\" target=\"_self\"/>\r\n</head>\r\n\r\n<body id=\"main\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=",
-  "\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=\";\r\n\t\tself.close();\r\n\t}\r\n//-->\r\n</script>\r\n\r\n<script type=\"text/javascript\" src=\"/js/cm/jquery/jquery-1.9.1.js\"></script>\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\t$(document).ready(function() {\r\n\t\t$('div.api_texta",
-  "id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=\";\r\n\t\tself.close();\r\n\t}\r\n//-->\r\n</script>\r\n\r\n<script type=\"text/javascript\" src=\"/js/cm/jquery/jquery-1.9.1.js\"></script>\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\t$(document).ready(function() {\r\n\t\t$('div.api_textarea').css({ display : 'none' });\r\n\t\t$(\"#crtfcIssuePrps\").on(\"change\", functi",
-  "web/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=\";\r\n\t\tself.close();\r\n\t}\r\n//-->\r\n</script>\r\n\r\n<script type=\"text/javascript\" src=\"/js/cm/jquery/jquery-1.9.1.js\"></script>\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\t$(document).ready(function() {\r\n\t\t$('div.api_textarea').css({ display : 'none' });\r\n\t\t$(\"#crtfcIssuePrps\").on(\"change\", function() {\r\n\t\t\tvar val = $(\"#crtfcIssue",
+  "s/board.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/common.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/content.css\" />\r\n -->\r\n<title>공공데이터 첨부파일 다운로드 팝업 팝업</title>\r\n<base href=\"#content\" target=\"_self\"/>\r\n</head>\r\n\r\n<body id=\"main\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD000",
+  "esheet\" type=\"text/css\" href=\"/kfs/css/common.css\" />\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/kfs/css/content.css\" />\r\n -->\r\n<title>공공데이터 첨부파일 다운로드 팝업 팝업</title>\r\n<base href=\"#content\" target=\"_self\"/>\r\n</head>\r\n\r\n<body id=\"main\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle",
+  "\">\r\n\t<form name=\"wasVO\" method=\"post\" action=\"/\">\r\n    <input type=\"hidden\" id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=\";\r\n\t\tself.close();\r\n\t}\r\n//-->\r\n</script>\r\n\r\n<script type=\"text/javascript\" src=\"/js/cm/jquery/jquery-1.9.1.js\"></script>\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\t$(document).ready(function() {\r\n\t\t$('div.api_text",
+  "id=\"was_start_path\" value=\"/kfsweb/\"/>\r\n    <input type=\"submit\" name=\"popSubmit\" value=\"submit\" style=\"display:none;\"/>\r\n    </form>\r\n    \r\n\r\n    \r\n    \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<link rel=\"stylesheet\" href=\"/kfs/css/css.css\">\r\n\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\tdownExec();\r\n\tfunction downExec() {\r\n\t\topener.location.href = \"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=\";\r\n\t\tself.close();\r\n\t}\r\n//-->\r\n</script>\r\n\r\n<script type=\"text/javascript\" src=\"/js/cm/jquery/jquery-1.9.1.js\"></script>\r\n<script type=\"text/javascript\">\r\n//<!--\r\n\t$(document).ready(function() {\r\n\t\t$('div.api_textarea').css({ display : 'none' });\r\n\t\t$(\"#crtfcIssuePrps\").on(\"change\", funct",
   "rn false;\r\n\t\t}\r\n\t\t\r\n\t\tvar val = $(\"#crtfcIssuePrps option:selected\").val();\r\n\t\tif(val == '5') {\r\n\t\t\tvar textval = $(\"#crtfcIssueDetlPrps\").val();\r\n\t\t\tif(textval == null || textval == '') {\r\n\t\t\t\tvar msg = \"활용목적을 입력 하여 주십시오.\"\r\n\t\t\t\talert(msg);\r\n\t\t\t\t$(\"#crtfcIssueDetlPrps\").focus();\r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t}\r\n\t\t\r\n\t\tdocument.frm.action = \"/kfsweb/opda/dataMng/insertDownHistory.do\";\r\n\t\tdocument.frm.submit;\r\n\t}\r\n\t\r\n\tfunction textareaMaxlength(obj) {\r\n\t\tvar maxLength = parseInt(obj.getAttribute(\"maxlength\"));\r\n\t\t$(\"#maxlen\").html(maxLength);\r\n\t\tif(obj.value.length>maxLength) {\r\n\t\t\talert('글자수가 '+(obj.value.length-1)+'자 이내로 제한됩니다');\r\n\t\t\tobj.value=obj.value.substring(0,maxLength);\r\n\t\t}\r\n\t\t$(\"#nowlen\").html(obj.value.length);\r\n\t}\r\n//-->\r\n</script> \r\n\r\n<div class=\"maillayer\">\r\n\t<div class=\"close_div\">\r\n\t",
   "<b>부 칙</b>\r\n\t\t\t<p>1. (시행일) 본 약관은 2006년 9월 6일부터 시행됩니다</p>\r\n\t\t\t\t<ul>\r\n\t\t\t\t<li>개인정보 수집 · 이용 동의 변경<br />(동의거부 권리 추가) 2012년 7월 9일 </li>\r\n\t\t\t\t</ul>\r\n\t\t</div>\r\n\t\t<div class=\"center mt_20 mb_20\"><input type=\"checkbox\" name=\"useAgree01\" value=\"Y\" id=\"rule_yes02\" /><label for=\"rule_yes02\">위의 약관에 동의합니다.</label></div>\r\n\t\t\r\n\t\t<form name=\"frm\" action =\"/kfsweb/opda/dataMng/insertDownHistory.do\" method=\"post\" onsubmit=\"return fn_check();\">\r\n\t\t<input type=\"hidden\" name=\"dataType\" value=\"\">\r\n\t\t<input type=\"hidden\" name=\"url\" value=\"/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02\">\r\n\t\t<input type=\"hidden\" name=\"pblicDataId\" value=\"PBD0000041\"> \r\n\t\t<input type=\"hidden\" name=\"tabs\" value=\"3\"> \r\n\t\t<input type=\"hidden\" name=\"searchSrvc\" value=\"\"> \r\n\t\t<input type=\"hidden\" name=\"searchWrd\" value=\"\"> \r\n\t\t<inp",
   "=\"api_textarea\" style=\"display:none;\">\r\n\t\t\t\t<textarea id=\"crtfcIssueDetlPrps\" name=\"dnldDetlPrps\" cols=\"30\" rows=\"10\" placeholder=\"활용 목적을 입력하여 주십시오.\" maxlength=\"100\" onkeyup=\"return textareaMaxlength(this);\" ></textarea>\r\n\t\t\t\t<span style=\"float:right\">(<span id=\"nowlen\">0</span> / <span id=\"maxlen\">100</span> 자 )</span>\r\n\t\t\t</div>\r\n\t\t</ul>\r\n\t\t<div class=\"center mt_20\">\r\n\t\t\t<a href=\"javascript:frm.submit()\" class=\"btn\">다운로드</a>\r\n\t\t</div>\r\n\t\t</form>\r\n\t</div>\t\r\n</div>\r\n</body>\r\n</html>"
  ],
  "cands": [
-  "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=",
+  "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=",
   "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do",
-  "https://www.forest.go.kr/mount/mountain.zip",
+  "https://www.forest.go.kr/mount/488805801.zip",
   "http://www.forest.go.kr/mount/mountain.zip",
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=287201304",
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301106104",
@@ -24,7 +25,7 @@
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301103104",
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301103204",
   "http://map.forest.go.kr/forest/?systype=mount&mntnCode=301106204",
-  "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/mountain.zip",
+  "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/488805801.zip",
   "http://www.komount.kr"
  ],
  "fd_page": [
@@ -41,28 +42,12 @@
  ],
  "cand_res": [
   {
-   "c": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=",
+   "c": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd=",
    "ct": "text/html; charset=utf-8",
    "disp": null,
    "len": null,
    "head": "3c21444f",
-   "fin": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/mountain.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd="
-  },
-  {
-   "c": "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do",
-   "ct": "text/html; charset=utf-8",
-   "disp": null,
-   "len": null,
-   "head": "3c21444f",
-   "fin": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDownloadPopup.do?HistoryInsertOK=Y&dataType=&url=&pblicDataId=null&tabs=1&subTitle=&searchSrvc=null&searchWrd=&searchCnd="
-  },
-  {
-   "c": "https://www.forest.go.kr/mount/mountain.zip",
-   "ct": "text/html; charset=utf-8",
-   "disp": null,
-   "len": "1508",
-   "head": "3c21444f",
-   "fin": "https://www.forest.go.kr/error.html"
+   "fin": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&fileDownload=Y&dataType=/mount/488805801.zip&pblicDataId=PBD0000041&tabs=3&searchSrvc=&subTitle=&searchWrd=&searchCnd="
   },
   {
    "c": "http://www.forest.go.kr/mount/mountain.zip",
@@ -153,55 +138,67 @@
    "fin": "https://map.forest.go.kr/forest/?systype=mount&mntnCode=301106204"
   },
   {
-   "c": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/mountain.zip",
+   "c": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/488805801.zip",
    "ct": null,
-   "disp": "attachment;filename=mountain.zip",
-   "len": "265601808",
+   "disp": "attachment;filename=488805801.zip",
+   "len": "70695",
    "head": "504b0304",
-   "fin": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/mountain.zip"
+   "fin": "https://www.forest.go.kr/kfsweb/opda/dataMng/fileDown.do?dataType=/mount/488805801.zip"
   }
  ],
+ "cand_err": [
+  "https://www.forest.go.kr/kfsweb/opda/dataMng/insertDownHistory.do Remote end closed connection without response",
+  "https://www.forest.go.kr/mount/488805801.zip Remote end closed connection without response"
+ ],
  "dl": {
-  "size": 265601808
+  "size": 70695
  },
  "top": {
-  "n": 8802,
+  "n": 13,
   "first": [
-   "mountain/",
-   "mountain/111100101.zip",
-   "mountain/111100101_geojson.zip",
-   "mountain/111100101_gpx.zip",
-   "mountain/112150201.zip",
-   "mountain/112150201_geojson.zip",
-   "mountain/112150201_gpx.zip",
-   "mountain/112300101.zip",
-   "mountain/112300101_geojson.zip",
-   "mountain/112300101_gpx.zip",
-   "mountain/112300204.zip",
-   "mountain/112300204_geojson.zip",
-   "mountain/112300204_gpx.zip",
-   "mountain/112300301.zip",
-   "mountain/112300301_geojson.zip",
-   "mountain/112300301_gpx.zip",
-   "mountain/112300404.zip",
-   "mountain/112300404_geojson.zip",
-   "mountain/112300404_gpx.zip",
-   "mountain/112600301.zip",
-   "mountain/112600301_geojson.zip",
-   "mountain/112600301_gpx.zip",
-   "mountain/112600501.zip",
-   "mountain/112600501_geojson.zip",
-   "mountain/112600501_gpx.zip",
-   "mountain/113050202.zip",
-   "mountain/113050202_geojson.zip",
-   "mountain/113050202_gpx.zip",
-   "mountain/113200102.zip",
-   "mountain/113200102_geojson.zip"
+   "PMNTN_SAFE_SPOT_▒▌┐°╗Ω╟÷╝║╗Ω_488805801.dbf",
+   "PMNTN_SAFE_SPOT_▒▌┐°╗Ω╟÷╝║╗Ω_488805801.prj",
+   "PMNTN_SAFE_SPOT_▒▌┐°╗Ω╟÷╝║╗Ω_488805801.shp",
+   "PMNTN_SAFE_SPOT_▒▌┐°╗Ω╟÷╝║╗Ω_488805801.shx",
+   "PMNTN_SPOT_▒▌┐°╗Ω_488805801.dbf",
+   "PMNTN_SPOT_▒▌┐°╗Ω_488805801.prj",
+   "PMNTN_SPOT_▒▌┐°╗Ω_488805801.shp",
+   "PMNTN_SPOT_▒▌┐°╗Ω_488805801.shx",
+   "PMNTN_▒▌┐°╗Ω_488805801.dbf",
+   "PMNTN_▒▌┐°╗Ω_488805801.prj",
+   "PMNTN_▒▌┐°╗Ω_488805801.shp",
+   "PMNTN_▒▌┐°╗Ω_488805801.shx",
+   "▓└ └╨╛ε║╕╝╝┐Σ.txt"
   ]
  },
  "sample": [
   {
-   "f": "PMNTN_SPOT_║╧╛╟╗Ω_111100101.shp",
+   "f": "PMNTN_SAFE_SPOT_▒▌┐°╗Ω╟÷╝║╗Ω_488805801.shp",
+   "fields": [
+    "SAFE_SPOT1",
+    "SAFE_SPOT2",
+    "SAFE_SPOT3",
+    "MGC",
+    "ETC_MATTER",
+    "MNTN_NM"
+   ],
+   "rec": [
+    "5463.0",
+    "금원산관리사무소 안내도",
+    "",
+    "거창군",
+    "금원산권역현황도",
+    "금원산현성산"
+   ],
+   "bbox": [
+    268862.58070000075,
+    345719.02830000035,
+    272572.4395000003,
+    350509.6537000034
+   ]
+  },
+  {
+   "f": "PMNTN_SPOT_▒▌┐°╗Ω_488805801.shp",
    "fields": [
     "PMNTN_SPOT",
     "MNTN_CODE",
@@ -214,25 +211,25 @@
     "MNTN_ID"
    ],
    "rec": [
-    "43918",
-    "111100101",
+    "13830",
+    "488805801",
     "01",
     "시종점",
     "시종점",
     "",
-    "북악산",
-    "1111001010001",
-    "111100101"
+    "금원산",
+    "28100706000001",
+    "2810070600"
    ],
    "bbox": [
-    196565.3200000003,
-    554734.2014000025,
-    199276.3529000003,
-    556926.384300001
+    267197.4371999996,
+    345811.79959999956,
+    273862.4988000011,
+    350450.51010000147
    ]
   },
   {
-   "f": "PMNTN_║╧╛╟╗Ω_111100101.shp",
+   "f": "PMNTN_▒▌┐°╗Ω_488805801.shp",
    "fields": [
     "PMNTN_SN",
     "MNTN_CODE",
@@ -252,56 +249,31 @@
     "MNTN_ID"
    ],
    "rec": [
-    "26719",
-    "111100101",
-    "북악산",
-    "부암동구간",
+    "7869",
+    "488805801",
+    "금원산",
+    "상천리구간",
     "",
-    "0.01",
+    "0.15",
     "쉬움",
-    "1",
-    "0",
-    "마사토",
+    "3",
+    "2",
     "",
     "",
-    "현통사 입구계곡 다리건너 암반 오를때 주의",
+    "",
+    "",
     "",
     "2016-12-31",
-    "111100101"
+    "2810070600"
    ],
    "bbox": [
-    196565.3200000003,
-    554728.1486000009,
-    199279.80069999956,
-    556932.7562000006
-   ]
-  },
-  {
-   "f": "PMNTN_SAFE_SPOT_┐δ╕╢╛╞┬≈╗Ω_112150201.shp",
-   "fields": [
-    "SAFE_SPOT1",
-    "SAFE_SPOT2",
-    "SAFE_SPOT3",
-    "MGC",
-    "ETC_MATTER",
-    "MNTN_NM"
-   ],
-   "rec": [
-    "2298.0",
-    "고유식별번호판",
-    "2-1",
-    "서울소방본부",
-    "중랑캠핑숲 주차장 전방 120m",
-    "용마아차산"
-   ],
-   "bbox": [
-    208824.87900000066,
-    549848.6432000007,
-    210153.8704000013,
-    555966.1505000014
+    267198.2194000017,
+    345712.8377000019,
+    273862.4988000011,
+    350511.5263
    ]
   }
  ],
- "count": 2932,
- "kept": 374
+ "count": 1,
+ "kept": 1
 }
