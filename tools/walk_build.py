@@ -1,0 +1,117 @@
+"""11/30 걷기길 공공·지도 자료 → 앱 코스 묶음 만들기 (index.html 안 WALK_PUB 칸만 바꿈)
+   입력: data/walk_list.json · walk_audit.json · walk_osm.json (Actions walk-fetch 결과) · data/course_dump.json(기존 코스 겹침 판단)
+   고르기
+     · 오픈스트리트맵 걷기길: 이름이 둘레길·산책길 종류인 것만(등산로·'○○ - ○○봉' 같은 산길은 등산 스레드 몫이라 뺌)
+       기존 앱 코스(장거리 통째·자전거 제외)와 60% 넘게 겹치면 뺌(같은 길 두 번)
+     · DMZ 평화의 길: 두루누비 공식 GPX → 코리아둘레길 구간 옆 'DMZ 평화의 길 구간'
+     · 남파랑길 87코스: 앱에 없던 코리아둘레길 구간 → KT_SEG 에 더함
+   오픈 = 되돌림 점검 '통과' + 그림 지도 길 밖 ≤5% + 찻길 ≤40% (보스 기준 11/27·11/28). 하나라도 아니면 lab:true(실험실)
+   쓰는 법: python3 tools/walk_build.py  → 표 출력 + index.html 의 /* WALK_PUB_START */ ~ /* WALK_PUB_END */ 갱신"""
+import json, re, shutil, sys, math
+
+W = json.load(open('data/walk_list.json', encoding='utf-8'))
+A = json.load(open('data/walk_audit.json', encoding='utf-8'))
+O = json.load(open('data/walk_osm.json', encoding='utf-8'))
+D = json.load(open('data/course_dump.json', encoding='utf-8'))
+dump = {c['id']: c for c in D['roads']}
+INC = re.compile(r'둘레길|올레|Olle|비렁길|자락길|산책|옛길|황톳길|에움길|누리길|서울로|바람길|노송길|달맞이길|바우길|서행길|해안')
+SKIP_NAMES = {'북한산둘레길'}   # 구간들이 따로 있어 통째 이름 하나는 뺌
+SIDO = {'서울특별시': 'seoul-si', '부산광역시': 'busan-si', '대구광역시': 'daegu-si', '대전광역시': 'daejeon-si', '세종특별자치시': 'sejong-si',
+        '인천광역시': 'incheon-si', '광주광역시': 'jeonnam', '울산광역시': 'ulsan-si', '경기도': 'gyeonggi-do', '강원특별자치도': 'gangwon', '충청북도': 'chungbuk',
+        '충청남도': 'chungnam', '전북특별자치도': 'jeonbuk', '전남광주통합특별시': 'jeonnam', '경상북도': 'gyeongbuk', '경상남도': 'gyeongnam', '제주특별자치도': 'jeju-do'}
+SIDO_KO = {v: k for k, v in SIDO.items()}; SIDO_KO['jeonnam'] = '전남광주통합특별시'
+SHORT = {'seoul-si': '서울', 'busan-si': '부산', 'daegu-si': '대구', 'daejeon-si': '대전', 'sejong-si': '세종', 'incheon-si': '인천', 'ulsan-si': '울산', 'gyeonggi-do': '경기',
+         'gangwon': '강원', 'chungbuk': '충북', 'chungnam': '충남', 'jeonbuk': '전북', 'jeonnam': '전남', 'gyeongbuk': '경북', 'gyeongnam': '경남', 'jeju-do': '제주'}
+
+
+def hav(a, b):
+    p = math.pi / 180; x = (b[1] - a[1]) * p * math.cos((a[0] + b[0]) / 2 * p); y = (b[0] - a[0]) * p
+    return 6371000 * math.hypot(x, y)
+
+
+def ok(idx):
+    a, o = A.get(idx, {}), O.get(idx, {})
+    why = []
+    if a.get('grade') != '통과': why.append('되돌림·엉킴 %s(되돌림%s 겹침%s 교차%s U턴%s)' % (a.get('grade'), a.get('rev'), a.get('same'), a.get('cross'), a.get('uturn')))
+    if o.get('off', 99) > 5: why.append('그림 지도 길 밖 %s%%' % o.get('off'))
+    if o.get('car', 99) > 40: why.append('찻길 %s%%' % o.get('car'))
+    return why
+
+
+def five(p):
+    n = len(p); return [[round(p[min(n - 1, int(i * (n - 1) / 4))][0], 4), round(p[min(n - 1, int(i * (n - 1) / 4))][1], 4)] for i in range(5)]
+
+
+def scene(nm):
+    if re.search(r'해안|비렁|올레|Olle|바다', nm): return 'coast'
+    if re.search(r'서울로|하천|천 ', nm): return 'city'
+    return 'forest'
+
+
+rows, table, sido_of = [], [], {}
+for c in W:
+    if not c['idx'].startswith('osm-'): continue
+    nm = c['name'].strip()
+    if not INC.search(nm) or nm in SKIP_NAMES: table.append(('제외', nm, '둘레길·산책길 이름 아님(산길·이름 없음)')); continue
+    dup = [x for x in A[c['idx']].get('over', []) if x[1] >= 60 and x[0] in dump and not dump[x[0]].get('long') and '자전거' not in (dump[x[0]].get('kind') or '')]
+    if dup: table.append(('제외', nm, '이미 있는 코스와 같은 길: %s %d%%' % (dump[dup[0][0]]['name'], dup[0][1]))); continue
+    tok = (c.get('sigun') or '').split()
+    sd = SIDO.get(tok[0]) if tok else None
+    if not sd:   # 시도 이름이 없으면 가까운 다른 코스의 시도
+        near = sorted((hav(c['start'], x['start']), sido_of[x['idx']]) for x in W if x['idx'] in sido_of)
+        sd = near[0][1] if near else 'jeonnam'
+    sido_of[c['idx']] = sd
+    sgg = tok[-1] if len(tok) > 1 else (tok[0] if tok and tok[0] not in SIDO else '')
+    p = json.load(open('data/walk/%s.json' % c['idx']))['p']
+    why = ok(c['idx'])
+    short = re.sub(r'^\[[^\]]+\]\s*', '', nm)
+    rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm), 1 if why else 0, c['idx']])
+    table.append(('실험실' if why else '오픈', nm, (SHORT[sd] + ' ' + sgg + ' · %.1fkm' % (c['len'] / 1000)) + (' · ' + ' / '.join(why) if why else '')))
+
+dmz = []
+for c in W:
+    if c.get('kt') != 'DMZ': continue
+    m = re.search(r'(\d+)(?:-(\d+))?\s*코스', c['name']);
+    if not m: continue
+    no = int(m.group(1)) + (int(m.group(2)) / 10 if m.group(2) else 0)
+    p = json.load(open('data/walk/%s.json' % c['idx']))['p']
+    why = ok(c['idx'])
+    place = (c.get('sigun') or '').split()[-1] if c.get('sigun') else ''
+    nm = re.sub(r'\s+', ' ', c['name']).strip()
+    dmz.append([no, nm, place, c['len'], five(p), 1 if why else 0, c['idx']])
+    table.append(('실험실' if why else '오픈', nm, place + ' · %.1fkm' % (c['len'] / 1000) + (' · ' + ' / '.join(why) if why else '')))
+dmz.sort()
+
+ktadd = []
+for c in W:
+    if c.get('kt') == '남파랑길' and re.search(r'87\s*코스', c['name']):
+        p = json.load(open('data/walk/%s.json' % c['idx']))['p']
+        shutil.copy('data/walk/%s.json' % c['idx'], 'data/kt/seg/np-87.json')
+        why = ok(c['idx'])
+        if not why: ktadd.append(['kt-np', 87, c['len'], (c.get('sigun') or '완도').split()[-1], five(p), [], 0])
+        table.append(('실험실' if why else '오픈', c['name'], '앱에 없던 코리아둘레길 구간' + (' · ' + ' / '.join(why) if why else '')))
+
+js = ('/* WALK_PUB_START — tools/walk_build.py 가 만듦 (손으로 고치지 말 것) · 11/30 보스 "공공자료로 걷기·조깅 코스"\n'
+      '   · WALK_OSM [id, 시도칸, 이름, 짧은이름, 시군구, 길이m, 순환, 위치5점, 장면, 실험실, 원본] · 노선 data/walk/osm-<번호>.json (오픈스트리트맵 길 관계, ODbL)\n'
+      '   · WALK_DMZ [번호, 이름, 지역, 길이m, 위치5점, 실험실, 두루누비 코스번호] · 노선 data/walk/<코스번호>.json (두루누비 공식 GPX)\n'
+      '   · 실험실 = 되돌림 점검·그림 지도 대조 중 하나라도 못 넘은 것 */\n'
+      'KT_SEG.push(...' + json.dumps(ktadd, ensure_ascii=False, separators=(',', ':')) + ');\n'
+      'const WALK_OSM = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n'
+      'const WALK_DMZ = ' + json.dumps(dmz, ensure_ascii=False, separators=(',', ':')) + ';\n'
+      'const WALK_SIDO = ' + json.dumps({k: [SIDO_KO.get(k, k), SHORT[k]] for k in sorted(set(r[1] for r in rows))}, ensure_ascii=False, separators=(',', ':')) + ';\n'
+      '/* WALK_PUB_END */')
+# 그림 지도 대조 결과를 앱 코스 id로도 남김 → 나중에 verify_courses.py 를 돌려도 같은 판정
+P = json.load(open('data/route_osm_probe.json', encoding='utf-8'))
+for r in rows: P[r[0]] = dict(O[r[10]], how='pbf-walk')
+for r in dmz: P['kt-dmz-' + str(r[0]).replace('.', '-')] = dict(O[r[6]], how='pbf-walk')
+for c in W:
+    if c.get('kt') == '남파랑길' and re.search(r'87\s*코스', c['name']): P['kt-np-87'] = dict(O[c['idx']], how='pbf-walk')
+json.dump(P, open('data/route_osm_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+src = open('index.html', encoding='utf-8').read()
+a, b = src.index('/* WALK_PUB_START'), src.index('/* WALK_PUB_END */') + len('/* WALK_PUB_END */')
+src = src[:a] + js + src[b:]
+open('index.html', 'w', encoding='utf-8').write(src)
+with open(sys.argv[1] if len(sys.argv) > 1 else '/dev/stdout', 'w', encoding='utf-8') as f:
+    for t in table: f.write(' | '.join(t) + '\n')
+from collections import Counter
+print(Counter(t[0] for t in table), file=sys.stderr)

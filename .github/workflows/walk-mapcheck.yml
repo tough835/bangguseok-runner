@@ -1,0 +1,19 @@
+name: walk-mapcheck
+# 11/30 걷기길 위성·그림 지도 대조 사진 → 작업 가지(claude/project-thread-au583w)의 shots/walk 에 올림 (main·앱 변경 없음)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: python -u tools/walk_mapcheck.py
+      - run: |
+          git config user.name "walk-bot"; git config user.email "walk-bot@users.noreply.github.com"
+          git checkout -B shots-tmp && git add -f shots/walk && git commit -qm "걷기길 지도 대조 사진" && git push -f origin HEAD:claude/project-thread-au583w

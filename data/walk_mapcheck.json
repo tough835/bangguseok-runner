@@ -1,0 +1,602 @@
+[
+{
+"id": "dw3809942",
+"name": "올레길4 (Ollegil 4)",
+"file": "data/walk/osm-3809942.json",
+"tag": "오픈"
+},
+{
+"id": "dw4208010",
+"name": "구로올레길 하천형 2코스",
+"file": "data/walk/osm-4208010.json",
+"tag": "오픈"
+},
+{
+"id": "dw6083186",
+"name": "인천둘레길 1코스",
+"file": "data/walk/osm-6083186.json",
+"tag": "오픈"
+},
+{
+"id": "dw6089589",
+"name": "올레길3B",
+"file": "data/walk/osm-6089589.json",
+"tag": "오픈"
+},
+{
+"id": "dw7248523",
+"name": "Ollegil 11",
+"file": "data/walk/osm-7248523.json",
+"tag": "오픈"
+},
+{
+"id": "dw8731814",
+"name": "서울로 7017",
+"file": "data/walk/osm-8731814.json",
+"tag": "오픈"
+},
+{
+"id": "dw9149294",
+"name": "올레길 16코스",
+"file": "data/walk/osm-9149294.json",
+"tag": "오픈"
+},
+{
+"id": "dw10267988",
+"name": "평화누리길 11코스(임진적벽길)",
+"file": "data/walk/osm-10267988.json",
+"tag": "오픈"
+},
+{
+"id": "dw11288178",
+"name": "[북한산둘레길] 4구간 솔샘길",
+"file": "data/walk/osm-11288178.json",
+"tag": "오픈"
+},
+{
+"id": "dw11304603",
+"name": "[북한산둘레길] 18구간 도봉옛길",
+"file": "data/walk/osm-11304603.json",
+"tag": "오픈"
+},
+{
+"id": "dw11312769",
+"name": "[북한산둘레길] 3구간 흰구름길",
+"file": "data/walk/osm-11312769.json",
+"tag": "오픈"
+},
+{
+"id": "dw11340574",
+"name": "[북한산둘레길] 2구간 순례길",
+"file": "data/walk/osm-11340574.json",
+"tag": "오픈"
+},
+{
+"id": "dw11340616",
+"name": "[북한산둘레길] 1구간 소나무숲길",
+"file": "data/walk/osm-11340616.json",
+"tag": "오픈"
+},
+{
+"id": "dw11378651",
+"name": "차탄천 에움길",
+"file": "data/walk/osm-11378651.json",
+"tag": "오픈"
+},
+{
+"id": "dw11484964",
+"name": "여수 금오도 비렁길",
+"file": "data/walk/osm-11484964.json",
+"tag": "오픈"
+},
+{
+"id": "dw11484965",
+"name": "여수 금오도 비렁길 1코스",
+"file": "data/walk/osm-11484965.json",
+"tag": "오픈"
+},
+{
+"id": "dw11485443",
+"name": "여수 금오도 비렁길 2코스",
+"file": "data/walk/osm-11485443.json",
+"tag": "오픈"
+},
+{
+"id": "dw11485444",
+"name": "여수 금오도 비렁길 3코스",
+"file": "data/walk/osm-11485444.json",
+"tag": "오픈"
+},
+{
+"id": "dw11485471",
+"name": "여수 금오도 비렁길 5코스",
+"file": "data/walk/osm-11485471.json",
+"tag": "오픈"
+},
+{
+"id": "dw11514826",
+"name": "[북한산둘레길] 14구간 산너미길",
+"file": "data/walk/osm-11514826.json",
+"tag": "오픈"
+},
+{
+"id": "dw11589490",
+"name": "[북한산둘레길] 15구간 송추마을길",
+"file": "data/walk/osm-11589490.json",
+"tag": "오픈"
+},
+{
+"id": "dw11606773",
+"name": "[북한산둘레길] 11구간 효자길",
+"file": "data/walk/osm-11606773.json",
+"tag": "오픈"
+},
+{
+"id": "dw11627660",
+"name": "[북한산둘레길] 21구간 우이령길",
+"file": "data/walk/osm-11627660.json",
+"tag": "오픈"
+},
+{
+"id": "dw11627661",
+"name": "[북한산둘레길] 16구간 보루길",
+"file": "data/walk/osm-11627661.json",
+"tag": "오픈"
+},
+{
+"id": "dw11639674",
+"name": "[북한산둘레길] 7구간 옛성길",
+"file": "data/walk/osm-11639674.json",
+"tag": "오픈"
+},
+{
+"id": "dw11639675",
+"name": "[북한산둘레길] 6구간 평창마을길",
+"file": "data/walk/osm-11639675.json",
+"tag": "오픈"
+},
+{
+"id": "dw11639676",
+"name": "[북한산둘레길] 5구간 명상길",
+"file": "data/walk/osm-11639676.json",
+"tag": "오픈"
+},
+{
+"id": "dw11639794",
+"name": "[북한산둘레길] 8구간 구름정원길",
+"file": "data/walk/osm-11639794.json",
+"tag": "오픈"
+},
+{
+"id": "dw15635353",
+"name": "지리산둘레길 (가탄-송정)",
+"file": "data/walk/osm-15635353.json",
+"tag": "오픈"
+},
+{
+"id": "dw15635568",
+"name": "지리산둘레길 (성심원-어천-운리)",
+"file": "data/walk/osm-15635568.json",
+"tag": "오픈"
+},
+{
+"id": "dw15635696",
+"name": "지리산둘레길 (위태-하동호)",
+"file": "data/walk/osm-15635696.json",
+"tag": "실험실"
+},
+{
+"id": "dw15635698",
+"name": "지리산둘레길 (운리-덕산)",
+"file": "data/walk/osm-15635698.json",
+"tag": "실험실"
+},
+{
+"id": "dw15662861",
+"name": "지리산둘레길 (방광–산동)",
+"file": "data/walk/osm-15662861.json",
+"tag": "오픈"
+},
+{
+"id": "dw15664838",
+"name": "지리산둘레길 (송정-오미)",
+"file": "data/walk/osm-15664838.json",
+"tag": "오픈"
+},
+{
+"id": "dw15688853",
+"name": "지리산둘레길 (오미-방광)",
+"file": "data/walk/osm-15688853.json",
+"tag": "오픈"
+},
+{
+"id": "dw15688970",
+"name": "지리산둘레길 (원부춘-가탄)",
+"file": "data/walk/osm-15688970.json",
+"tag": "오픈"
+},
+{
+"id": "dw15689317",
+"name": "지리산둘레길 (하동읍–서당)",
+"file": "data/walk/osm-15689317.json",
+"tag": "오픈"
+},
+{
+"id": "dw15691452",
+"name": "지리산둘레길 (주천-운봉)",
+"file": "data/walk/osm-15691452.json",
+"tag": "오픈"
+},
+{
+"id": "dw16629620",
+"name": "송정옛길",
+"file": "data/walk/osm-16629620.json",
+"tag": "오픈"
+},
+{
+"id": "dw16630424",
+"name": "송정옛길(산책로 구간)",
+"file": "data/walk/osm-16630424.json",
+"tag": "오픈"
+},
+{
+"id": "dw17412311",
+"name": "계족산 황톳길",
+"file": "data/walk/osm-17412311.json",
+"tag": "오픈"
+},
+{
+"id": "dw17486182",
+"name": "명일산책길",
+"file": "data/walk/osm-17486182.json",
+"tag": "오픈"
+},
+{
+"id": "dw17486304",
+"name": "서울둘레길 일자산코스",
+"file": "data/walk/osm-17486304.json",
+"tag": "오픈"
+},
+{
+"id": "dw17496414",
+"name": "서울둘레길 5-1코스 아차산코스1",
+"file": "data/walk/osm-17496414.json",
+"tag": "오픈"
+},
+{
+"id": "dw17500297",
+"name": "[서울둘레길] 21코스 / 북한산 도봉코스",
+"file": "data/walk/osm-17500297.json",
+"tag": "오픈"
+},
+{
+"id": "dw17500325",
+"name": "[서울둘레길] 20코스",
+"file": "data/walk/osm-17500325.json",
+"tag": "오픈"
+},
+{
+"id": "dw17505902",
+"name": "[서울둘레길] 19코스",
+"file": "data/walk/osm-17505902.json",
+"tag": "오픈"
+},
+{
+"id": "dw17506000",
+"name": "[서울둘레길] 17코스",
+"file": "data/walk/osm-17506000.json",
+"tag": "오픈"
+},
+{
+"id": "dw17506001",
+"name": "[서울둘레길] 18코스",
+"file": "data/walk/osm-17506001.json",
+"tag": "오픈"
+},
+{
+"id": "dw17506050",
+"name": "[서울둘레길] 16코스",
+"file": "data/walk/osm-17506050.json",
+"tag": "오픈"
+},
+{
+"id": "dw17506202",
+"name": "[서울둘레길] 15코스",
+"file": "data/walk/osm-17506202.json",
+"tag": "오픈"
+},
+{
+"id": "dw17506639",
+"name": "서울둘레길 고덕산코스",
+"file": "data/walk/osm-17506639.json",
+"tag": "오픈"
+},
+{
+"id": "dw18078845",
+"name": "국립대전현충원 보훈둘레길",
+"file": "data/walk/osm-18078845.json",
+"tag": "오픈"
+},
+{
+"id": "dw18183899",
+"name": "가마바우길",
+"file": "data/walk/osm-18183899.json",
+"tag": "오픈"
+},
+{
+"id": "dw18183918",
+"name": "700년노송길",
+"file": "data/walk/osm-18183918.json",
+"tag": "오픈"
+},
+{
+"id": "dw18184168",
+"name": "회촌달맞이길",
+"file": "data/walk/osm-18184168.json",
+"tag": "오픈"
+},
+{
+"id": "dw18184377",
+"name": "치악산바람길",
+"file": "data/walk/osm-18184377.json",
+"tag": "오픈"
+},
+{
+"id": "dw19072992",
+"name": "서행길",
+"file": "data/walk/osm-19072992.json",
+"tag": "오픈"
+},
+{
+"id": "dw21622745",
+"name": "안산자락길",
+"file": "data/walk/osm-21622745.json",
+"tag": "실험실"
+},
+{
+"id": "dw21955834",
+"name": "서울둘레길 수락산코스",
+"file": "data/walk/osm-21955834.json",
+"tag": "실험실"
+},
+{
+"id": "dw22020366",
+"name": "서울둘레길 3코스 불암산코스",
+"file": "data/walk/osm-22020366.json",
+"tag": "오픈"
+},
+{
+"id": "dw22069936",
+"name": "서울둘레길 망우.용마산코스",
+"file": "data/walk/osm-22069936.json",
+"tag": "오픈"
+},
+{
+"id": "dw22122702",
+"name": "서울둘레길 아차산코스2",
+"file": "data/walk/osm-22122702.json",
+"tag": "오픈"
+},
+{
+"id": "dw22212862",
+"name": "서울둘레길 장지.탄천코스",
+"file": "data/walk/osm-22212862.json",
+"tag": "실험실"
+},
+{
+"id": "dw22232403",
+"name": "서울둘레길 대모.구룡산코스",
+"file": "data/walk/osm-22232403.json",
+"tag": "오픈"
+},
+{
+"id": "dw22272889",
+"name": "서울둘레길 우면산코스",
+"file": "data/walk/osm-22272889.json",
+"tag": "오픈"
+},
+{
+"id": "dw22329774",
+"name": "서울둘레길 관악산코스",
+"file": "data/walk/osm-22329774.json",
+"tag": "오픈"
+},
+{
+"id": "dw22354828",
+"name": "서울둘레길 호암산코스",
+"file": "data/walk/osm-22354828.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-1",
+"name": "DMZ 평화의 길 1코스",
+"file": "data/walk/T_CRS_MNG0000005624.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-3",
+"name": "DMZ 평화의 길 3코스",
+"file": "data/walk/T_CRS_MNG0000005626.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-3-1",
+"name": "DMZ 평화의 길 3-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005675.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-4",
+"name": "DMZ 평화의 길 4코스",
+"file": "data/walk/T_CRS_MNG0000005627.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-4-1",
+"name": "DMZ 평화의 길 4-1코스(지선코스)",
+"file": "data/walk/T_CRS_MNG0000005671.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-5",
+"name": "DMZ 평화의 길 5코스",
+"file": "data/walk/T_CRS_MNG0000005629.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-7",
+"name": "DMZ 평화의 길 7코스",
+"file": "data/walk/T_CRS_MNG0000005631.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-8",
+"name": "DMZ 평화의 길 8코스 (예약노선)",
+"file": "data/walk/T_CRS_MNG0000005632.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-9",
+"name": "DMZ 평화의 길 9코스",
+"file": "data/walk/T_CRS_MNG0000005633.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-10",
+"name": "DMZ 평화의 길 10코스",
+"file": "data/walk/T_CRS_MNG0000005634.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-11",
+"name": "DMZ 평화의 길 11코스",
+"file": "data/walk/T_CRS_MNG0000005635.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-13",
+"name": "DMZ 평화의 길 13코스",
+"file": "data/walk/T_CRS_MNG0000005637.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-14",
+"name": "DMZ 평화의 길 14코스",
+"file": "data/walk/T_CRS_MNG0000005638.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-16",
+"name": "DMZ 평화의 길 16코스 (예약노선)",
+"file": "data/walk/T_CRS_MNG0000005640.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-18",
+"name": "DMZ 평화의 길 18코스",
+"file": "data/walk/T_CRS_MNG0000005642.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-19",
+"name": "DMZ 평화의 길 19코스",
+"file": "data/walk/T_CRS_MNG0000005643.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-19-1",
+"name": "DMZ 평화의 길 19-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005701.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-20",
+"name": "DMZ 평화의 길 20코스",
+"file": "data/walk/T_CRS_MNG0000005644.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-21",
+"name": "DMZ 평화의 길 21코스",
+"file": "data/walk/T_CRS_MNG0000005645.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-22",
+"name": "DMZ 평화의 길 22코스",
+"file": "data/walk/T_CRS_MNG0000005646.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-23",
+"name": "DMZ 평화의 길 23코스",
+"file": "data/walk/T_CRS_MNG0000005647.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-26-1",
+"name": "DMZ 평화의 길 26-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005673.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-29",
+"name": "DMZ 평화의 길 29코스",
+"file": "data/walk/T_CRS_MNG0000005653.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-30",
+"name": "DMZ 평화의 길 30코스 (예약노선)",
+"file": "data/walk/T_CRS_MNG0000005654.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-31",
+"name": "DMZ 평화의 길 31코스",
+"file": "data/walk/T_CRS_MNG0000005655.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-31-1",
+"name": "DMZ 평화의 길 31-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005702.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-32",
+"name": "DMZ 평화의 길 32코스",
+"file": "data/walk/T_CRS_MNG0000005656.json",
+"tag": "오픈"
+},
+{
+"id": "kt-dmz-32-1",
+"name": "DMZ 평화의 길 32-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005676.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-33",
+"name": "DMZ 평화의 길 33코스",
+"file": "data/walk/T_CRS_MNG0000005657.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-33-1",
+"name": "DMZ 평화의 길 33-1코스(우회로)",
+"file": "data/walk/T_CRS_MNG0000005677.json",
+"tag": "실험실"
+},
+{
+"id": "kt-dmz-34",
+"name": "DMZ 평화의 길 34코스",
+"file": "data/walk/T_CRS_MNG0000005658.json",
+"tag": "실험실"
+},
+{
+"id": "kt-np-87",
+"name": "남파랑길 87코스",
+"file": "data/kt/seg/np-87.json",
+"tag": "오픈"
+}
+]
