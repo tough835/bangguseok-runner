@@ -5,6 +5,8 @@
      · 전국문화축제표준데이터 표준 API (tn_pubr_public_cltur_fstvl_api) — 같은 공공데이터포털 키
   2순위 키가 없으면: 전국문화축제표준데이터(data.go.kr 15013104) 파일을 공개 내려받기로 시도
   둘 다 안 되면 기존 파일을 그대로 둠 (쉼)
+  + 늘: 저장소의 표준데이터 파일(tools/src/festival_std.json, 보스가 data.go.kr에서 받은 JSON/CSV)을 합침
+    분기 갱신 때는 그 파일만 새것으로 바꾸면 됨 · 다른 파일: python tools/events_fetch.py --std-file 경로
 남기는 것: 이름·장소·시작일·종료일·위도·경도·주최·홈페이지·자료 출처. 사진은 안 받음(저작권).
 끝난 행사(종료일 < 오늘)와 좌표 없는 행사는 뺌. 앱이 코스 3km 안 + 오늘 진행 중인 것만 보여 줌."""
 import csv, io, json, os, re, sys, datetime, urllib.parse, urllib.request
@@ -85,20 +87,43 @@ def std_file():   # 키 없이: 표준데이터 화면의 '전체 파일 내려�
                 return std_rows_to_events(list(csv.DictReader(io.StringIO(txt))))
     raise RuntimeError('표준데이터 파일 주소를 못 찾음 (ids=%d)' % len(ids))
 
+STD_FILE = 'tools/src/festival_std.json'
+
+def std_local(path):   # 표준데이터 파일(JSON {fields,records} · 또는 CSV)
+    raw = open(path, 'rb').read()
+    for enc in ('utf-8-sig', 'cp949'):
+        try: txt = raw.decode(enc); break
+        except Exception: txt = None
+    if txt is None: raise RuntimeError('파일 글자 형식을 못 읽음')
+    if txt.lstrip()[:1] in '{[':
+        j = json.loads(txt); rows = j.get('records', j.get('data', [])) if isinstance(j, dict) else j
+    else: rows = list(csv.DictReader(io.StringIO(txt)))
+    return std_rows_to_events(rows)
+
+def km(a, b):
+    import math
+    return math.hypot((a['lat'] - b['lat']) * 111, (a['lon'] - b['lon']) * 111 * math.cos(math.radians(a['lat'])))
+
 def main():
     got, srcs = [], []
-    jobs = [('tour', tour), ('std', std_api)] if KEY else [('stdfile', std_file)]
+    std_path = sys.argv[sys.argv.index('--std-file') + 1] if '--std-file' in sys.argv else STD_FILE
+    if os.path.exists(std_path):
+        try:
+            ev = [e for e in std_local(std_path) if keep(e)]; print('stdlocal', len(ev)); got += ev; srcs.append('std')
+        except Exception as ex: print('::warning:: std file failed:', ex)
+    jobs = [('tour', tour), ('std', std_api)] if KEY else ([] if got else [('stdfile', std_file)])
     for name, fn in jobs:
         try:
             ev = [e for e in fn() if keep(e)]; print(name, len(ev)); got += ev; srcs.append(name)
         except Exception as ex: print('::warning::', name, 'failed:', ex)
     if not got:
         print('새 자료 없음 → 기존 events.json 그대로 (쉼)'); return 0
-    seen, items = set(), []
+    seen, items, kept = set(), [], []
     for e in sorted(got, key=lambda e: (e['src'] != 'std', e['s'])):   # 표준데이터(주최·홈페이지 있음) 먼저, 같은 행사는 하나만
-        k = (re.sub(r'\s|제\d+회', '', e['n'])[:20], e['s'][:7], round(e['lat'], 2), round(e['lon'], 2))
+        k = (re.sub(r'\s|제\d+회|\d{4}', '', e['n'])[:20], e['s'][:7], round(e['lat'], 2), round(e['lon'], 2))
         if k in seen: continue
-        seen.add(k); e['lat'] = round(e['lat'], 5); e['lon'] = round(e['lon'], 5)
+        if e['src'] != 'std' and any(o['s'] == e['s'] and o['e'] == e['e'] and km(o, e) < 1.5 for o in kept): continue   # 이름이 조금 달라도 같은 날·1.5km 안이면 같은 행사
+        seen.add(k); kept.append(e); e['lat'] = round(e['lat'], 5); e['lon'] = round(e['lon'], 5)
         items.append({k2: v for k2, v in e.items() if v not in ('', None)})
     doc = {'updated': TODAY.isoformat(), 'srcs': srcs,
            'credit': {'std': '문화체육관광부 전국문화축제표준데이터 (공공데이터포털)', 'tour': '한국관광공사 국문 관광정보 (공공데이터포털)'},
