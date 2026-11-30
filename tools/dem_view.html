@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>높이 지도 비교</title>
+<link rel="stylesheet" href="../lib/maplibre-gl.css">
+<style>html,body,#m{margin:0;height:100%;background:#20323d}#t{position:absolute;left:10px;top:10px;z-index:2;background:#000a;color:#fff;font:15px sans-serif;padding:6px 10px;border-radius:8px}</style>
+</head><body><div id="t"></div><div id="m"></div>
+<script src="../lib/maplibre-gl.js"></script>
+<script>
+/* 11/30 정밀 높이 지도 시험용 (앱 밖 점검 화면) — 앱 3D와 같은 지도 엔진·같은 땅 높이 배율(1.2)·같은 기울기(60도)
+   ?dem=old  지금 앱(AWS terrarium)   ?dem=new  data/dem/<area> (밖은 terrarium)
+   &area=sangnim &route=data/route/sangnim-gps2.json &lat=&lon=&zoom=&bearing=&pitch=
+   위성 사진은 클라우드에서 막혀 있어 땅 음영(산 그림자)과 코스 선만 그림 */
+const Q = new URLSearchParams(location.search), TERR = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const AREA = Q.get('area') || 'sangnim', NEW = Q.get('dem') === 'new';
+const tileXY = (lat, lon, z) => { const n = 2 ** z, s = Math.sin(lat * Math.PI / 180); return [Math.floor((lon + 180) / 360 * n), Math.floor((0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n)]; };
+(async () => {
+  const meta = await (await fetch(`../data/dem/${AREA}/meta.json`)).json();
+  const DEM_LOCAL = NEW ? [meta] : [];
+  /* ↓ index.html demProto 와 같은 코드 */
+  const inArea = (a, z, x, y) => { const r = a.t && a.t[z]; return !!r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]; };   // 조각이 다 찬 범위만
+  maplibregl.addProtocol('bgdem', async (p, ac) => {
+    const [z, x, y] = p.url.replace('bgdem://', '').split('/').map(Number);
+    const a = DEM_LOCAL.find(a => inArea(a, z, x, y));
+    if (a){ const r = await fetch(`../data/dem/${a.name}/${z}/${x}/${y}.png`, { signal: ac.signal }); if (r.ok) return { data: await r.arrayBuffer() }; }
+    if (z <= 14){ const r = await fetch(TERR.replace('{z}', z).replace('{x}', x).replace('{y}', y), { signal: ac.signal }); return { data: await r.arrayBuffer() }; }
+    const k = 2 ** (z - 14), r = await fetch(TERR.replace('{z}', 14).replace('{x}', x >> (z - 14)).replace('{y}', y >> (z - 14)), { signal: ac.signal });
+    const bm = await createImageBitmap(await r.blob()), cv = new OffscreenCanvas(256, 256), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;   // 색 섞으면 높이가 깨져 가장 가까운 칸으로 확대
+    g.drawImage(bm, (x % k) * 256 / k, (y % k) * 256 / k, 256 / k, 256 / k, 0, 0, 256, 256);
+    return { data: await (await cv.convertToBlob({ type: 'image/png' })).arrayBuffer() };
+  });
+  const rt = await (await fetch('../' + (Q.get('route') || 'data/route/sangnim-gps2.json'))).json();
+  const line = { type: 'Feature', geometry: { type: 'LineString', coordinates: rt.p.map(q => [q[1], q[0]]) } };
+  const la = rt.p.reduce((s, q) => s + q[0], 0) / rt.p.length, lo = rt.p.reduce((s, q) => s + q[1], 0) / rt.p.length;
+  const dem = { type: 'raster-dem', tiles: ['bgdem://{z}/{x}/{y}'], tileSize: 256, maxzoom: NEW ? meta.zmax : 14, encoding: 'terrarium' };
+  const m = new maplibregl.Map({ container: 'm', fadeDuration: 0, preserveDrawingBuffer: true, attributionControl: false,
+    center: [+Q.get('lon') || lo, +Q.get('lat') || la], zoom: +Q.get('zoom') || 15.3, pitch: +Q.get('pitch') || 60, bearing: +Q.get('bearing') || -30,
+    style: { version: 8, sources: { dem, dem2: Object.assign({}, dem), r: { type: 'geojson', data: line } },
+      layers: [ { id: 'bg', type: 'background', paint: { 'background-color': '#c9d6b8' } },
+        { id: 'hs', type: 'hillshade', source: 'dem2', paint: { 'hillshade-exaggeration': 0.9, 'hillshade-shadow-color': '#2f3a2a', 'hillshade-highlight-color': '#ffffff' } },
+        { id: 'rc', type: 'line', source: 'r', paint: { 'line-color': '#fff', 'line-width': 7 } },
+        { id: 'rl', type: 'line', source: 'r', paint: { 'line-color': '#ff3b30', 'line-width': 4 } } ],
+      sky: { 'sky-color': '#6fa8dc', 'horizon-color': '#dfe9f1' } } });
+  m.on('load', () => { m.setTerrain({ source: 'dem', exaggeration: +Q.get('ex') || 1.2 });
+    document.getElementById('t').textContent = NEW ? `새 지도: ${meta.src} (${AREA})` : '지금: AWS terrarium 30~90m';
+    m.once('idle', () => setTimeout(() => { window.READY = 1; }, 1500)); });
+})();
+</script></body></html>

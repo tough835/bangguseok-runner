@@ -1462,7 +1462,7 @@
 </div>
 
 <script>
-const BUILD = '202611301850';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7877,12 +7877,37 @@ function v3dSat(lat, lon){   // 코스 위치에 맞게 위성 사진 출처·�
 const V3D = { map: null, ready: false, loading: false, failed: false, key: '', me: null, tags: [], brg: null, last: 0, mc: null, kr: null, bad: 0, ok: 0 };
 const v3dAble = () => S.running && !S.free && !S.gps && !V3D.failed && !V3D.hot && !LOWP && (isClimb() ? TGT(DB.climb.sel).kind === 'mountain' && !!MTN_GEO[DB.climb.sel] : SAT_OK && !V3D_ROAD_OFF);
 const v3dOn = () => DB.v3d !== false && (!V3D_LAB_ONLY || LAB_ON()) && V3D.ready && !NAV.full && v3dAble();
+/* 11/30 보스 "국토 공공자료로 산 3D 정확하게" — 정밀 높이 지도(국토지리정보원) 시험, 실험실 폰만
+   · tools/dem_tiles.py 가 받은 자료를 data/dem/<이름>/{z}/{x}/{y}.png(terrarium 형식)로 만들고 meta.json의 t(단계별 조각 범위)를 아래에 적음
+   · 그 범위 안 조각만 우리 것, 밖은 기존 AWS terrarium(14단계까지, 15단계는 14단계를 확대) → 범위 밖 3D는 지금과 같음
+   · 비교 화면: tools/dem_view.html?dem=old|new&area=<이름> */
+const DEM_TERR = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const DEM_LOCAL = [];   // 예: { name: 'sangnim', zmax: 15, t: { 13: [x1, y1, x2, y2], 14: [...], 15: [...] } }
+const demUse = () => LAB_ON() && DEM_LOCAL.length > 0;
+const demUrl = () => demUse() ? 'bgdem://{z}/{x}/{y}' : DEM_TERR;
+const demMaxZ = () => demUse() ? Math.max(14, ...DEM_LOCAL.map(a => a.zmax)) : 14;
+function demProto(){
+  if (!demUse() || demProto.on) return; demProto.on = true;
+  const inA = (a, z, x, y) => { const r = a.t && a.t[z]; return !!r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]; };
+  const terr = (z, x, y) => DEM_TERR.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+  maplibregl.addProtocol('bgdem', async (p, ac) => {
+    const [z, x, y] = p.url.replace('bgdem://', '').split('/').map(Number), a = DEM_LOCAL.find(a => inA(a, z, x, y));
+    if (a){ const r = await fetch(`data/dem/${a.name}/${z}/${x}/${y}.png`, { signal: ac.signal }); if (r.ok) return { data: await r.arrayBuffer() }; }
+    if (z <= 14){ const r = await fetch(terr(z, x, y), { signal: ac.signal }); if (!r.ok) throw new Error('dem ' + r.status); return { data: await r.arrayBuffer() }; }
+    const k = 2 ** (z - 14), r = await fetch(terr(14, x >> (z - 14), y >> (z - 14)), { signal: ac.signal });
+    if (!r.ok) throw new Error('dem ' + r.status);
+    const bm = await createImageBitmap(await r.blob()), cv = new OffscreenCanvas(256, 256), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;   // 색을 섞으면 높이가 깨짐 → 가장 가까운 칸으로 확대
+    g.drawImage(bm, (x % k) * 256 / k, (y % k) * 256 / k, 256 / k, 256 / k, 0, 0, 256, 256);
+    return { data: await (await cv.convertToBlob({ type: 'image/png' })).arrayBuffer() };
+  });
+}
 function v3dLoad(){
   if (V3D.map || V3D.loading || V3D.failed) return; V3D.loading = true;
   const bad = () => { V3D.failed = true; V3D.loading = false; };
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/maplibre-gl.css'; document.head.appendChild(css);
   const sc = document.createElement('script'); sc.src = 'lib/maplibre-gl.js'; sc.onerror = bad;
   sc.onload = () => { try {
+    demProto();
     V3D.map = new maplibregl.Map({ container: 'map3d', interactive: false, attributionControl: false, maxPitch: 89, maxZoom: 24, centerClampedToGround: false,   // 11/18 보스 "갑자기 경사로 올라가듯 버벅" — 높이 조각이 바뀔 때 카메라가 튀던 것 → 높이는 v3dDraw가 부드럽게
       /* 11/19 보스 폰 "배터리 소모 많음" 원인 ①: 위 줄 주석이 같은 줄에 있던 설정 두 개를 지워 버렸음(11/18 밤~) — 주석 뒤에 설정을 두지 말 것
          · pixelRatio 상한이 사라져 3D를 폰 최대 해상도(3배)로 그림 → 1.5배 상한 되살림 (그릴 점 4분의 1)
@@ -7892,7 +7917,7 @@ function v3dLoad(){
       /* 원인 ②: 지나온 길 색을 고칠 때마다(0.4초) 지도가 0.3초짜리 '부드러운 바뀜'을 시작해 그동안 1초 60번씩 스스로 다시 그림 → 바뀜 시간 0 (보이는 차이 없음) */
       style: { version: 8, transition: { duration: 0, delay: 0 },
         sources: { sat: { type: 'raster', tiles: [v3dKR(lat0, lon0) ? V3D_SAT.kr : V3D_SAT.en], tileSize: 256, maxzoom: 18 },
-                   dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 14, encoding: 'terrarium' } },
+                   dem: { type: 'raster-dem', tiles: [demUrl()], tileSize: 256, maxzoom: demMaxZ(), encoding: 'terrarium' } },
         layers: [ { id: 'bg', type: 'background', paint: { 'background-color': '#20323d' } }, { id: 'sat', type: 'raster', source: 'sat' } ],
         sky: { 'sky-color': '#6fa8dc', 'horizon-color': '#dfe9f1', 'fog-color': '#c7d3dc', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.55, 'atmosphere-blend': 0.6 } } });
     V3D.kr = v3dKR(lat0, lon0); v3dSat(lat0, lon0);
@@ -7913,7 +7938,7 @@ const TOON_L = ['t-bg', 't-landuse', 't-landcover', 't-park', 't-hill', 't-water
 function v3dToonAdd(){
   const m = V3D.map; if (m.getSource('ofm')) return;
   m.addSource('ofm', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' });
-  m.addSource('dem2', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 14, encoding: 'terrarium' });
+  m.addSource('dem2', { type: 'raster-dem', tiles: [demUrl()], tileSize: 256, maxzoom: demMaxZ(), encoding: 'terrarium' });
   const before = m.getLayer('route-case') ? 'route-case' : undefined, noRail = ['!', ['in', ['get', 'class'], ['literal', ['rail', 'transit', 'ferry', 'aerialway']]]];
   const rw = k => ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1.2 * k, 18, ['*', k, ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], 24, ['secondary', 'tertiary'], 18, ['path', 'track'], 5, 11]]];
   [ { id: 't-bg', type: 'background', paint: { 'background-color': '#ece6d6' } },
