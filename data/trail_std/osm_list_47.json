@@ -1,0 +1,548 @@
+[
+{
+"id": "std-471100801",
+"name": "내연산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471100801.json"
+},
+{
+"id": "std-471102001",
+"name": "비학산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471102001.json"
+},
+{
+"id": "std-471105201",
+"name": "묘봉산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471105201.json"
+},
+{
+"id": "std-471304001",
+"name": "어림산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471304001.json"
+},
+{
+"id": "std-471304601",
+"name": "인내산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471304601.json"
+},
+{
+"id": "std-471304801",
+"name": "장륙산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471304801.json"
+},
+{
+"id": "std-471700201",
+"name": "건지산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471700201.json"
+},
+{
+"id": "std-471700501",
+"name": "국망봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471700501.json"
+},
+{
+"id": "std-471702401",
+"name": "아기산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471702401.json"
+},
+{
+"id": "std-471704201",
+"name": "임봉산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471704201.json"
+},
+{
+"id": "std-471704301",
+"name": "자암산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471704301.json"
+},
+{
+"id": "std-471704401",
+"name": "조운산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471704401.json"
+},
+{
+"id": "std-471704601",
+"name": "천등산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471704601.json"
+},
+{
+"id": "std-471705501",
+"name": "화산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471705501.json"
+},
+{
+"id": "std-471705701",
+"name": "갈미봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471705701.json"
+},
+{
+"id": "std-471901101",
+"name": "베틀산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471901101.json"
+},
+{
+"id": "std-471903101",
+"name": "접성산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471903101.json"
+},
+{
+"id": "std-471903601",
+"name": "천생산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471903601.json"
+},
+{
+"id": "std-471904401",
+"name": "북봉산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471904401.json"
+},
+{
+"id": "std-471905301",
+"name": "백운봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-471905301.json"
+},
+{
+"id": "std-472100701",
+"name": "봉수산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472100701.json"
+},
+{
+"id": "std-472500201",
+"name": "갑장산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472500201.json"
+},
+{
+"id": "std-472500501",
+"name": "기양산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472500501.json"
+},
+{
+"id": "std-472500901",
+"name": "노악산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472500901.json"
+},
+{
+"id": "std-472502001",
+"name": "봉황산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472502001.json"
+},
+{
+"id": "std-472503701",
+"name": "지장산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472503701.json"
+},
+{
+"id": "std-472504601",
+"name": "포성봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472504601.json"
+},
+{
+"id": "std-472505401",
+"name": "형제봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472505401.json"
+},
+{
+"id": "std-472800201",
+"name": "공덕산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472800201.json"
+},
+{
+"id": "std-472801001",
+"name": "도장산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472801001.json"
+},
+{
+"id": "std-472802401",
+"name": "어룡산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472802401.json"
+},
+{
+"id": "std-472802701",
+"name": "오정산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472802701.json"
+},
+{
+"id": "std-472803301",
+"name": "월방산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472803301.json"
+},
+{
+"id": "std-472804501",
+"name": "천주산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472804501.json"
+},
+{
+"id": "std-472804801",
+"name": "돈달산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472804801.json"
+},
+{
+"id": "std-472804901",
+"name": "조항산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472804901.json"
+},
+{
+"id": "std-472805001",
+"name": "주지봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472805001.json"
+},
+{
+"id": "std-472900201",
+"name": "금박산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472900201.json"
+},
+{
+"id": "std-472900701",
+"name": "무학산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472900701.json"
+},
+{
+"id": "std-472901001",
+"name": "삼락산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472901001.json"
+},
+{
+"id": "std-472901101",
+"name": "삼성산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-472901101.json"
+},
+{
+"id": "std-477300301",
+"name": "곤지산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477300301.json"
+},
+{
+"id": "std-477300601",
+"name": "금성산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477300601.json"
+},
+{
+"id": "std-477301101",
+"name": "만경산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477301101.json"
+},
+{
+"id": "std-477302701",
+"name": "청화산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477302701.json"
+},
+{
+"id": "std-477303501",
+"name": "원당산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477303501.json"
+},
+{
+"id": "std-477303801",
+"name": "토봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477303801.json"
+},
+{
+"id": "std-477501601",
+"name": "방광산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477501601.json"
+},
+{
+"id": "std-477501701",
+"name": "보현산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477501701.json"
+},
+{
+"id": "std-477502101",
+"name": "연점산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477502101.json"
+},
+{
+"id": "std-477503104",
+"name": "청송자연휴양림",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477503104.json"
+},
+{
+"id": "std-477600101",
+"name": "검마산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477600101.json"
+},
+{
+"id": "std-477601201",
+"name": "울련산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477601201.json"
+},
+{
+"id": "std-477601301",
+"name": "일월산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477601301.json"
+},
+{
+"id": "std-477703701",
+"name": "팔각산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-477703701.json"
+},
+{
+"id": "std-478200104",
+"name": "남북종주",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478200104.json"
+},
+{
+"id": "std-478201201",
+"name": "문복산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478201201.json"
+},
+{
+"id": "std-478201801",
+"name": "선의산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478201801.json"
+},
+{
+"id": "std-478300601",
+"name": "미숭산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478300601.json"
+},
+{
+"id": "std-478400701",
+"name": "독용산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478400701.json"
+},
+{
+"id": "std-478401901",
+"name": "영취산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478401901.json"
+},
+{
+"id": "std-478502401",
+"name": "시묘산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478502401.json"
+},
+{
+"id": "std-478502801",
+"name": "유학산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478502801.json"
+},
+{
+"id": "std-478503701",
+"name": "관호산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478503701.json"
+},
+{
+"id": "std-478504104",
+"name": "어로리등산로",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-478504104.json"
+},
+{
+"id": "std-479200201",
+"name": "갈방산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479200201.json"
+},
+{
+"id": "std-479200701",
+"name": "덕산봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479200701.json"
+},
+{
+"id": "std-479200801",
+"name": "만리산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479200801.json"
+},
+{
+"id": "std-479201401",
+"name": "미림산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479201401.json"
+},
+{
+"id": "std-479202801",
+"name": "월암산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479202801.json"
+},
+{
+"id": "std-479203101",
+"name": "조산봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479203101.json"
+},
+{
+"id": "std-479203801",
+"name": "풍락산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479203801.json"
+},
+{
+"id": "std-479204601",
+"name": "장군봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479204601.json"
+},
+{
+"id": "std-479205401",
+"name": "시루봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479205401.json"
+},
+{
+"id": "std-479205701",
+"name": "달바위봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479205701.json"
+},
+{
+"id": "std-479205804",
+"name": "물야면사무소뒷산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479205804.json"
+},
+{
+"id": "std-479206001",
+"name": "조록바위봉",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479206001.json"
+},
+{
+"id": "std-479301101",
+"name": "백암산",
+"kind": "산",
+"lab": false,
+"file": "data/mtn/std-479301101.json"
+}
+]
