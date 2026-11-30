@@ -1,0 +1,32 @@
+name: mtn-std-build
+# 11/30 산림청 등산로 → 새 산 코스(시도 단위). data/trail_std/build_request.json 의 prefix(48=경남…)를 바꿔 푸시하면 돎
+# ① 산림청 전체 파일 받아 그 시도 산 저장 ② 노선·높이(Copernicus) ③ 오픈스트리트맵 대조(길 밖 %) → 결과 커밋(앱 화면은 안 바꿈)
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [ main ]   # main에 올려도 다시 돌지 않게 (작업 가지에서만)
+    paths: [ 'data/trail_std/build_request.json' ]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyshp pyproj rasterio numpy osmium
+      - run: |
+          P=$(python -c "import json;print(json.load(open('data/trail_std/build_request.json'))['prefix'])")
+          echo "P=$P" >> $GITHUB_ENV
+      - run: KEEP_PREFIX=$P timeout 3000 python -u tools/trail_std_fetch.py
+      - run: timeout 2400 python -u tools/mtn_std_build.py $P
+      - run: OSM_LIST=data/trail_std/osm_list_$P.json OSM_OUT=data/trail_std/osm_$P.json timeout 3000 python -u tools/route_osm_local.py
+        continue-on-error: true
+      - if: always()
+        run: |
+          git config user.name "trail-bot"; git config user.email "trail-bot@users.noreply.github.com"
+          git add data/trail_std data/mtn
+          git commit -m "산림청 등산로 새 산 코스 후보 (시도 $P) · 노선·높이·지도 대조" || echo "no change"
+          B="${GITHUB_REF_NAME}"; git pull --rebase origin "$B" && git push origin HEAD:"$B"
