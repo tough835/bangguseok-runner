@@ -293,7 +293,13 @@ def compare(a):
     pts = densify([tuple(p) for p in rt['p']], 10.0)
     d = [q[3] for q in pts]
     eo = [sample(ho, G, q[0], q[1]) for q in pts]; en = [sample(hn, G, q[0], q[1]) for q in pts]
-    mo, mn = metrics(eo, d), metrics(en, d)
+    mtn = a.mtn or '/mtn/' in a.route
+    mo, mn = metrics(eo, d, mtn), metrics(en, d, mtn)
+    if mtn:   # 산: 노선 파일 높이 ↔ 지도 높이 차이 (3D 점검 기준 40m)
+        for m_, e_ in ((mo, eo), (mn, en)):
+            dz = [abs(q[2] - v) for q, v in zip(pts, e_) if q[2] is not None and v == v]
+            m_['dz'] = round(max(dz), 1) if dz else None
+            if m_['dz'] is not None and m_['dz'] > 40: m_['ok'] = False
     os.makedirs(a.out, exist_ok=True)
     cell = (G['r'] - G['l']) / G['W'] * math.cos(math.radians(meta['bbox'][0]))
     # 코스 둘레로 자르기
@@ -311,8 +317,8 @@ def compare(a):
         ax.plot(px, py, color='#ff3b30', lw=2)
         ax.set_title(ttl, fontsize=12); ax.axis('off')
     ax = fig.add_subplot(2, 1, 2)
-    ax.plot([v / 1000 for v in d], eo, color='#8e8e93', lw=1.6, label=f'지금: 솟음·꺼짐 {mo["bump"]}m, 최대 경사 {mo["grade"]}%, 오른 높이 {mo["gain"]}m')
-    ax.plot([v / 1000 for v in d], en, color='#ff3b30', lw=1.8, label=f'새 지도: 솟음·꺼짐 {mn["bump"]}m, 최대 경사 {mn["grade"]}%, 오른 높이 {mn["gain"]}m')
+    ax.plot([v / 1000 for v in d], eo, color='#8e8e93', lw=1.6, label=f'지금: 솟음·꺼짐 {mo["bump"]}m, 최대 경사 {mo["grade"]}%, 오른 높이 {mo["gain"]}m' + (f', 기록 높이와 차이 {mo["dz"]}m' if mo.get('dz') is not None else ''))
+    ax.plot([v / 1000 for v in d], en, color='#ff3b30', lw=1.8, label=f'새 지도: 솟음·꺼짐 {mn["bump"]}m, 최대 경사 {mn["grade"]}%, 오른 높이 {mn["gain"]}m' + (f', 기록 높이와 차이 {mn["dz"]}m' if mn.get('dz') is not None else ''))
     ax.set_xlabel('거리 (km)'); ax.set_ylabel('높이 (m)'); ax.legend(fontsize=9); ax.grid(alpha=0.3)
     ax.set_title(f'코스 높이 그래프: {os.path.basename(a.route)}', fontsize=11)
     fig.tight_layout(); p = os.path.join(a.out, f'{a.name}_비교.png'); fig.savefig(p); print('그림 →', p)
@@ -326,6 +332,6 @@ if __name__ == '__main__':
     b = sp.add_parser('build'); b.add_argument('--name', required=True); b.add_argument('--bbox', required=True)
     b.add_argument('--src', nargs='+', required=True); b.add_argument('--zmin', type=int, default=12); b.add_argument('--zmax', type=int, default=15)
     b.add_argument('--epsg', type=int, default=5186); b.add_argument('--label', default='')
-    c = sp.add_parser('compare'); c.add_argument('--name', required=True); c.add_argument('--route', required=True); c.add_argument('--out', default='/tmp/dem_compare')
+    c = sp.add_parser('compare'); c.add_argument('--name', required=True); c.add_argument('--route', required=True); c.add_argument('--out', default='/tmp/dem_compare'); c.add_argument('--mtn', action='store_true')
     a = ap.parse_args()
     build(a) if a.cmd == 'build' else compare(a)
