@@ -1,206 +1,623 @@
 {
- "tried": [
+ "search": {
+  "감투산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "삼봉산": "none(cnd=1)",
+  "대봉산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "백운산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "계관봉": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "기백산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "황석산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "월봉산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "거망산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "영취산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "도숭산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "금원산": [
+   [
+    "488805801",
+    "금원산"
+   ]
+  ],
+  "와불산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ],
+  "삼정산": [
+   [
+    "287201304",
+    "100고지"
+   ],
+   [
+    "301106104",
+    "116고지"
+   ],
+   [
+    "301105704",
+    "133고지"
+   ],
+   [
+    "301102904",
+    "136고지금성마을"
+   ],
+   [
+    "301103004",
+    "138고지"
+   ],
+   [
+    "301105804",
+    "157고지우송대뒷산"
+   ],
+   [
+    "301105904",
+    "159고지"
+   ],
+   [
+    "301103104",
+    "162고지가는골뒷산"
+   ],
+   [
+    "301103204",
+    "168고지"
+   ],
+   [
+    "301106204",
+    "175고지"
+   ]
+  ]
+ },
+ "js": [
   {
-   "url": "https://www.data.go.kr/data/3034022/fileData.do",
-   "ct": "text/html;charset=UTF-8",
-   "len": 169514,
-   "head": "0a0a0a0a0a0a0a20"
+   "src": "https://www.forest.go.kr/js/kfs/AnyMagLoader.js",
+   "err": "Remote end closed connection without response"
   },
   {
-   "url": "https://www.data.go.kr/data/3034022/fileData.do?format=md",
-   "ct": "text/markdown;charset=UTF-8",
-   "len": 1646,
-   "head": "2320ec82b0eba6bc"
+   "src": "https://www.forest.go.kr/kfs/js/jquery-ui.min.js",
+   "err": "Remote end closed connection without response"
   },
   {
-   "url": "https://www.data.go.kr/catalog/3034022/fileData.json",
-   "ct": "text/html;charset=UTF-8",
-   "len": 2062,
-   "head": "7b2240636f6e7465"
+   "src": "https://www.forest.go.kr/kfs/js/html5shiv.min.js",
+   "err": "Remote end closed connection without response"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/clipreport.js",
+   "err": "Remote end closed connection without response"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/kfs/ssbs/jquery.sharer.css",
+   "err": "Remote end closed connection without response"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "e : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\t\r\n\t\t//var msg = \"로그인 후 이용 할 수 있습니다.\\n로그인 화면으로 이동 하시겠습니까?\";\r\n\t\t/*\r\n\t\tif(loginChk) {\r\n\t\t\tif(confirm(msg)) {\r\n\t\t\t\tlocation.href = \"/newkfsweb/kfi/kfs/mem/memberLoginForm.do?mn=KFS_05_12_01&redirectUrl=\"+url;\r\n\t\t\t}\r\n\t\t} else {\r\n\t\t\twWidth = 482;\r\n\t\t\twHight = 650;\r\n\t\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\t\twY = (window.screen.height - wHight) / 2;\r\n\t\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t\t}*/\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "wWidth) / 2;\r\n\t\t\twY = (window.screen.height - wHight) / 2;\r\n\t\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t\t}*/\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "Id=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t\t}*/\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "taId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t\t}*/\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "th - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "DataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url;\r\n\t\tvar ww = window.open(\"/kfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "taId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};\r\n\r\nvar cm_new = {\r\n\tsystemValue : {\r\n\t\tcontextPath : \"\",\r\n\t\toriStatus : \"\",\r\n\t\tlastFocusObj : null,\r\n\t\topenFocusObj : null\r\n\t},\r\n\tfn_popup_new : function(pblicDataId, loginChk, url, fileNum, tabs, searchSrvc, subTitle, searchWrd, flag) {\r\n\t\tif ((typeof loginChk == \"undefined\") || (loginChk == null)) {\r\n\t\t\tloginChk = true;\r\n\t\t}\r\n\t\twWidth = 482;\r\n\t\twHight = 650;\r\n\t\twX = (window.screen.width - wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "- wWidth) / 2;\r\n\t\twY = (window.screen.height - wHight) / 2;\r\n\t\tvar url_a = \"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&fileNum=\"+fileNum+\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "\"&url=\"+url+\",searchWrd=\"+searchWrd+\",flag=\"+flag;\r\n\t\tvar ww = window.open(\"/newkfsweb/opda/dataMng/fileDownloadPopup.do?pblicDataId=\"+pblicDataId+\"&tabs=\"+tabs+\"&searchSrvc=\"+searchSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
+  },
+  {
+   "src": "https://www.forest.go.kr/kfs/js/comfn.js",
+   "code": "chSrvc+\"&subTitle=\"+subTitle+\"&fileNum=\"+fileNum+\"&url=\"+url+\"&searchWrd=\"+searchWrd+\"&flag=\"+flag,\"fileDown\", \"directories=no,toolbar=no,left=\"+wX+\",top=\"+wY+\",width=\"+wWidth+\",height=\"+wHight);\r\n\t}\r\n};"
   }
  ],
- "pages": {
-  "https://www.data.go.kr/data/15029184/standard.do": {
-   "status": "ok",
-   "final": "https://www.data.go.kr/data/15029184/standard.do",
-   "len": 174904,
-   "title": "전국등산로표준데이터 | 공공데이터포털",
-   "links": [],
-   "snips": [
-    "4/standard.do\">\n\t\t<meta property=\"og:url\" content=\"https://www.data.go.kr/data/15029184/standard.do\">\n\t\t\n\t\t\n\t\t\n\t\t<link rel=\"alternate\" type=\"text/markdown\" href=\"https://www.data.go.kr/data/15029184/standard.do?format=md\">\n\t\t\n\t\t<meta property=\"og:type\" content=\"website\">\n\t\t<meta property=\"og:site_name\" content=\"공공데이터포털\">\n\t\t<meta property=\"og:locale\" content=\"ko_KR\">\n\t\t<meta property=\"og:image\" content",
-    "StreamingResponse(dataPk, dType) {\n        const $qickSummary = $('#quickSummary');\n\n        $qickSummary.addClass('krds-spinner')\n        const $markdownBody = $('#quickSummary');\n        marked.setOptions({breaks: true})\n\n        try {\n            const response = await fetch('/tcs/dss/getOrCreateQuickSummary.do', {\n                method: 'POST',\n                headers: { 'Content-Type': 'applicat",
-    "        })\n            });\n\n            if (!response.ok) throw new Error(`HTTP `);\n\n            const data = await response.json();\n            $markdownBody.html(marked.parse(data.result));\n            $qickSummary.removeClass('krds-spinner');\n        } catch (error) {\n            console.error(\"Streaming Error:\", error);\n            $qickSummary.removeClass('krds-spinner');\n            $markdownBod",
-    "       } catch (error) {\n            console.error(\"Streaming Error:\", error);\n            $qickSummary.removeClass('krds-spinner');\n            $markdownBody.append(\"<p>AI가 활용사례 정보를 알려주는 퀵서머리 서비스에 오류가 발생하였습니다.<br>재시도에도 같은 메시지가 발생한다면, 서비스 운영자에게 문의 부탁드립니다.</p>\");\n        }\n    }\n    // ===============================================================\n</script>\n\t\t\t<!-- //summary -->\n\n\t\t\t<div class=\"data-i",
-    "iz/cmm/cmm/iconv-lite.js\"></script>\n<script src=\"https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js\"></script>\n<script src=\"/js/biz/mvc/std/std-download-manager.js\"></script>\n<script src=\"/js/biz/mvc/std/std-detail-view.js\"></script>\n<script src=\"/js/biz/datset/script_fileDetail.js\"></script>\n<script type=\"text/javascript\">\n\tlet stdDetailView = new StdDetailView();\n\twindow.fn_page = function(pag",
-    "\n\t\t$target.addClass(finalClass);\n\t\tif(finalClass === 'bg-light-gray') {\n\t\t\t$target.text('JSON');\n\t\t}\n\n\t\tconst pk = $('#publicDataPk').val();\n\t\tlet stdDownloadManager = new StdDownloadManager();\n\n\t\t// favorObj.addCookie(pk, dType, subject);\n\n        console.log(\"pk: \", pk)\n\n\t\tfileDetailObj.fn_personalRecommendData(pk);\n\t\tfileDetailObj.fn_recommendData(pk);\n\t\t// 퀵서머리\n\t\texecuteSearch(pk);\n\n\t\t// 그리드 탭에서 조",
-    "Class);\n\t\tif(finalClass === 'bg-light-gray') {\n\t\t\t$target.text('JSON');\n\t\t}\n\n\t\tconst pk = $('#publicDataPk').val();\n\t\tlet stdDownloadManager = new StdDownloadManager();\n\n\t\t// favorObj.addCookie(pk, dType, subject);\n\n        console.log(\"pk: \", pk)\n\n\t\tfileDetailObj.fn_personalRecommendData(pk);\n\t\tfileDetailObj.fn_recommendData(pk);\n\t\t// 퀵서머리\n\t\texecuteSearch(pk);\n\n\t\t// 그리드 탭에서 조건 선택한 후 조회시 셀렉트박스와 텍스트박스 ",
-    "irectDevAcountRequestForm.do?publicDataPk=\" + publicDataPk , '_blank');\n\t\t});\n\t}\n\n\tconst stdObj = {\n\t\t\n\t\tsvcData\t\t: [],\n\t\tsvcJsonData\t: [],\n\n\t\tfn_fileDown\t\t: function(type) {\n\t\t\tvar publicDataPk = $(\"#publicDataPk\").val();\n\t\t\tvar publicDataSj = '산림청_등산로(산림문화·휴양정보)';\n\t\t\tvar url = \"\";\n\t\t\tvar $frm = $(\"#downFrm\");\n\t\t\t\n\t\t\t$(\"#frmPublicDataPk\").val(publicDataPk);\n\t\t\t$(\"#publicDataSj\").val(publicDataSj);\n\t\t",
-    "wn\t\t: function(type) {\n\t\t\tvar publicDataPk = $(\"#publicDataPk\").val();\n\t\t\tvar publicDataSj = '산림청_등산로(산림문화·휴양정보)';\n\t\t\tvar url = \"\";\n\t\t\tvar $frm = $(\"#downFrm\");\n\t\t\t\n\t\t\t$(\"#frmPublicDataPk\").val(publicDataPk);\n\t\t\t$(\"#publicDataSj\").val(publicDataSj);\n\t\t\t\n\t\t\tif (\"xls\" === type) {\n\t\t\t\turl = \"/tcs/dss/stdExcelDown.do\";\n\t\t\t} else {\n\t\t\t\turl = \"/tcs/dss/stdFileDown.do\";\n\t\t\t\t$(\"#file\").val(type);\n\t\t\t}\n\t\t\t\n\t\t\t",
-    "\");\n\t\t\t\n\t\t\t$(\"#frmPublicDataPk\").val(publicDataPk);\n\t\t\t$(\"#publicDataSj\").val(publicDataSj);\n\t\t\t\n\t\t\tif (\"xls\" === type) {\n\t\t\t\turl = \"/tcs/dss/stdExcelDown.do\";\n\t\t\t} else {\n\t\t\t\turl = \"/tcs/dss/stdFileDown.do\";\n\t\t\t\t$(\"#file\").val(type);\n\t\t\t}\n\t\t\t\n\t\t\t$frm.attr(\"action\", url).submit();\n\t\t},\n\n\t\tfn_cmmnAjax\t\t\t: function(data, fn_successCallback) {\n\t\t\t\n\t\t\t$.ajax({\n\t\t\t\t\"url\"\t\t: data.url,\n\t\t\t\t\"data\"\t\t: data,\n\t\t",
-    ");\n\t\t\t$(\"#publicDataSj\").val(publicDataSj);\n\t\t\t\n\t\t\tif (\"xls\" === type) {\n\t\t\t\turl = \"/tcs/dss/stdExcelDown.do\";\n\t\t\t} else {\n\t\t\t\turl = \"/tcs/dss/stdFileDown.do\";\n\t\t\t\t$(\"#file\").val(type);\n\t\t\t}\n\t\t\t\n\t\t\t$frm.attr(\"action\", url).submit();\n\t\t},\n\n\t\tfn_cmmnAjax\t\t\t: function(data, fn_successCallback) {\n\t\t\t\n\t\t\t$.ajax({\n\t\t\t\t\"url\"\t\t: data.url,\n\t\t\t\t\"data\"\t\t: data,\n\t\t\t\t\"success\"\t: fn_successCallback\n\t\t\t})\n\t\t},\n\t\t\n\t\t",
-    "rc=\"/captcha\">\n                                        <div class=\"btn-group\">\n                                        \t<input type=\"hidden\" id=\"limitAtchFileId\" name=\"limitAtchFileId\">\n                                        \t<input type=\"hidden\" id=\"limitFileDetailSn\" name=\"limitFileDetailSn\">\n                                            <button type=\"button\" onclick=\"fn_captchaImgRefresh('captchaImg');\"",
-    "                                <div class=\"btn-group\">\n                                        \t<input type=\"hidden\" id=\"limitAtchFileId\" name=\"limitAtchFileId\">\n                                        \t<input type=\"hidden\" id=\"limitFileDetailSn\" name=\"limitFileDetailSn\">\n                                            <button type=\"button\" onclick=\"fn_captchaImgRefresh('captchaImg');\" class=\"krds-btn text s",
-    "CaptCha('captchaCmm')) {\n    \t\t$.ajax({\n    \t\t\turl: '/cmm/cmm/check-reset.json',\n    \t\t\ttype: 'POST',\n    \t\t\tdataType: 'json',\n    \t\t\tdata: {\n    \t\t\t\tatchFileId: $('#limitAtchFileId').val(),\n    \t\t\t\tfileDetailSn: $('#limitFileDetailSn').val()\n    \t\t\t},\n    \t\t\tsuccess: function(res) {\n    \t\t\t\tif (res.success) {\n    \t\t\t\t\talert(\"인증이 완료되었습니다. 다시 다운로드 시도해주세요.\");\t\t\n    \t\t\t\t} else {\n    \t\t\t\t\talert('처리 중 오류가 발생했습",
-    ") {\n    \t\t$.ajax({\n    \t\t\turl: '/cmm/cmm/check-reset.json',\n    \t\t\ttype: 'POST',\n    \t\t\tdataType: 'json',\n    \t\t\tdata: {\n    \t\t\t\tatchFileId: $('#limitAtchFileId').val(),\n    \t\t\t\tfileDetailSn: $('#limitFileDetailSn').val()\n    \t\t\t},\n    \t\t\tsuccess: function(res) {\n    \t\t\t\tif (res.success) {\n    \t\t\t\t\talert(\"인증이 완료되었습니다. 다시 다운로드 시도해주세요.\");\t\t\n    \t\t\t\t} else {\n    \t\t\t\t\talert('처리 중 오류가 발생했습니다. 다시 시도해 주십시오.');\n "
-   ]
+ "tried": [
+  {
+   "url": "https://www.forest.go.kr/mount/488805801.zip",
+   "err": "Remote end closed connection without response"
   },
-  "https://www.data.go.kr/data/3034022/fileData.do": {
-   "status": "ok",
-   "final": "https://www.data.go.kr/data/3034022/fileData.do",
-   "len": 169514,
-   "title": "산림청_등산로(산림문화·휴양정보)_20200914 | 공공데이터포털",
-   "links": [
-    "https://www.data.go.kr/data/3034022/fileData.do",
-    "https://www.data.go.kr/data/3034022/fileData.do?format=md",
-    "https://www.data.go.kr/catalog/3034022/fileData.json"
-   ],
-   "snips": [
-    "22/fileData.do\">\n\t\t<meta property=\"og:url\" content=\"https://www.data.go.kr/data/3034022/fileData.do\">\n\t\t\n\t\t\n\t\t\n\t\t<link rel=\"alternate\" type=\"text/markdown\" href=\"https://www.data.go.kr/data/3034022/fileData.do?format=md\">\n\t\t\n\t\t<meta property=\"og:type\" content=\"website\">\n\t\t<meta property=\"og:site_name\" content=\"공공데이터포털\">\n\t\t<meta property=\"og:locale\" content=\"ko_KR\">\n\t\t<meta property=\"og:image\" content=",
-    "StreamingResponse(dataPk, dType) {\n        const $qickSummary = $('#quickSummary');\n\n        $qickSummary.addClass('krds-spinner')\n        const $markdownBody = $('#quickSummary');\n        marked.setOptions({breaks: true})\n\n        try {\n            const response = await fetch('/tcs/dss/getOrCreateQuickSummary.do', {\n                method: 'POST',\n                headers: { 'Content-Type': 'applicat",
-    "        })\n            });\n\n            if (!response.ok) throw new Error(`HTTP `);\n\n            const data = await response.json();\n            $markdownBody.html(marked.parse(data.result));\n            $qickSummary.removeClass('krds-spinner');\n        } catch (error) {\n            console.error(\"Streaming Error:\", error);\n            $qickSummary.removeClass('krds-spinner');\n            $markdownBod",
-    "       } catch (error) {\n            console.error(\"Streaming Error:\", error);\n            $qickSummary.removeClass('krds-spinner');\n            $markdownBody.append(\"<p>AI가 활용사례 정보를 알려주는 퀵서머리 서비스에 오류가 발생하였습니다.<br>재시도에도 같은 메시지가 발생한다면, 서비스 운영자에게 문의 부탁드립니다.</p>\");\n        }\n    }\n    // ===============================================================\n</script>\n      <!-- //summary -->\n\n      \n      <div ",
-    "=\"button\" onclick=\"fn_fileDataGoLink('3034022')\" class=\"krds-btn medium primary wide-btn\"><span class=\"sr-only\">새창열림</span>바로가기<i class=\"svg-icon ico-down\"></i></button>\n          \n          \n          \n        \n        <div class=\"btn-group btn-rank-group\">\n          <button id=\"likeBtn\" type=\"button\" class=\"krds-btn medium tertiary like-btn like krds-tooltip tooltip-vertical \" data-tooltip=\"좋아요\">1</",
-    "능합니다.\");\n      location.href = \"/uim/login/loginView.do\";\n      \n      \n    });\n\n    $(\"#data-url-btn\").click(function () {\n      $(\".recommend-after-download\").slideDown();\n    })\n    $(\"#data-type-recommendData\").click();\n  }\n\n  // 유사한 데이터\n  function fn_list() {\n    const recmYn = \"\";\n    if(window.location.search.includes(\"dataMap\")){\n      window.close();\n    }\n    if (recmYn === \"Y\") {\n      $(\"#",
-    "ocation.href = \"/uim/login/loginView.do\";\n      \n      \n    });\n\n    $(\"#data-url-btn\").click(function () {\n      $(\".recommend-after-download\").slideDown();\n    })\n    $(\"#data-type-recommendData\").click();\n  }\n\n  // 유사한 데이터\n  function fn_list() {\n    const recmYn = \"\";\n    if(window.location.search.includes(\"dataMap\")){\n      window.close();\n    }\n    if (recmYn === \"Y\") {\n      $(\"#listFrm\").attr(\"",
-    "rc=\"/captcha\">\n                                        <div class=\"btn-group\">\n                                        \t<input type=\"hidden\" id=\"limitAtchFileId\" name=\"limitAtchFileId\">\n                                        \t<input type=\"hidden\" id=\"limitFileDetailSn\" name=\"limitFileDetailSn\">\n                                            <button type=\"button\" onclick=\"fn_captchaImgRefresh('captchaImg');\"",
-    "                                <div class=\"btn-group\">\n                                        \t<input type=\"hidden\" id=\"limitAtchFileId\" name=\"limitAtchFileId\">\n                                        \t<input type=\"hidden\" id=\"limitFileDetailSn\" name=\"limitFileDetailSn\">\n                                            <button type=\"button\" onclick=\"fn_captchaImgRefresh('captchaImg');\" class=\"krds-btn text s",
-    "CaptCha('captchaCmm')) {\n    \t\t$.ajax({\n    \t\t\turl: '/cmm/cmm/check-reset.json',\n    \t\t\ttype: 'POST',\n    \t\t\tdataType: 'json',\n    \t\t\tdata: {\n    \t\t\t\tatchFileId: $('#limitAtchFileId').val(),\n    \t\t\t\tfileDetailSn: $('#limitFileDetailSn').val()\n    \t\t\t},\n    \t\t\tsuccess: function(res) {\n    \t\t\t\tif (res.success) {\n    \t\t\t\t\talert(\"인증이 완료되었습니다. 다시 다운로드 시도해주세요.\");\t\t\n    \t\t\t\t} else {\n    \t\t\t\t\talert('처리 중 오류가 발생했습",
-    ") {\n    \t\t$.ajax({\n    \t\t\turl: '/cmm/cmm/check-reset.json',\n    \t\t\ttype: 'POST',\n    \t\t\tdataType: 'json',\n    \t\t\tdata: {\n    \t\t\t\tatchFileId: $('#limitAtchFileId').val(),\n    \t\t\t\tfileDetailSn: $('#limitFileDetailSn').val()\n    \t\t\t},\n    \t\t\tsuccess: function(res) {\n    \t\t\t\tif (res.success) {\n    \t\t\t\t\talert(\"인증이 완료되었습니다. 다시 다운로드 시도해주세요.\");\t\t\n    \t\t\t\t} else {\n    \t\t\t\t\talert('처리 중 오류가 발생했습니다. 다시 시도해 주십시오.');\n "
-   ]
+  {
+   "url": "http://www.forest.go.kr/mount/488805801.zip",
+   "ct": "text/html; charset=utf-8",
+   "len": 1508,
+   "head": "3c21444f"
   },
-  "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02": {
-   "status": "ok",
-   "final": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02",
-   "len": 225028,
-   "title": "산림청 - 정보공개 &gt; 공공데이터 개방 &gt;  공공데이터 개방목록",
-   "links": [],
-   "snips": [
-    "me=\"searchCnd\">\r\n                        <input type=\"search\" autocomplete=\"off\" name=\"kwd\" value=\"\" title=\"검색어를 입력하세요\" placeholder=\"무엇이 궁금하세요?\" onkeydown=\"if(event.keyCode==13) {fn_intro_search(); return false;}\">\r\n        \t\t\t\t<button type=\"button\" onclick=\"fn_intro_search();\" ><img src=\"/kfs/images/main/srch_ico.png\" alt=\"검색\"></button>  \r\n\t\t\t\t\t\t</form>\r\n                    </div>\r\n\t\t\t\t\t<div class=\"u",
-    "=\"search_keyword\">\r\n                    <input type=\"search\" autocomplete=\"off\" name=\"kwd\" id=\"kwd\" title=\"검색어를 입력하세요\" placeholder=\"검색어를 입력하세요.\" onkeydown=\"if(event.keyCode==13) {fn_intro_search2(); return false;}\">\r\n                    <button type=\"button\" onclick=\"fn_intro_search2();\"><img src=\"/kfs/images/layout/general_search_submit.png\" alt=\"검색\"></button>\r\n                    \r\n                 ",
-    "b_50\"><img src=\"/images/content/open/img03_trail.gif\" alt=\"숲에On 등산안내서비스 사진\" /></div>\r\n\t\t\t\t\r\n\t\t\t\t<div class=\"right\">\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/mountain.zip','3','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs",
-    "_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/mountain.zip','3','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/MNT_CODE.zip','3','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div clas",
-    "e,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/mountain.zip','3','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/MNT_CODE.zip','3','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div class=\"fam_sch type03 mt_20\">\r\n\t\t\t\t\t<form name=\"trailVO\" action ",
-    "_end\" class=\"btn down\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=', '/mount/MNT_CODE.zip','3','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div class=\"fam_sch type03 mt_20\">\r\n\t\t\t\t\t<form name=\"trailVO\" action =\"/kfsweb/kfi/kfs/trail/trailInformation.do;jsessionid=YMCuEKRY7h7b4fCHhxG5svgzdn0tSg5uZLsUn49a03DbVKo1jzw4BqfQ1nlLflXa.frswas02_serv",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/287201304_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"100고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/28",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/287201304.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"100고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/28",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/287201304_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"100고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=287201304\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106104_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"116고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106104.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"116고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106104_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"116고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301106104\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105704_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"133고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105704.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"133고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105704_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"133고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105704\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301102904_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"136고지금성마을 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/moun",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301102904.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"136고지금성마을 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/moun",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301102904_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"136고지금성마을 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301102904\" title=\"새창\" target=\"_blank\">",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103004_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"138고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103004.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"138고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103004_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"138고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103004\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105804_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"157고지우송대뒷산 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mou",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105804.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"157고지우송대뒷산 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mou",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105804_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"157고지우송대뒷산 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105804\" title=\"새창\" target=\"_blank\"",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105904_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"159고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105904.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"159고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301105904_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"159고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105904\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103104_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"162고지가는골뒷산 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mou",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103104.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"162고지가는골뒷산 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mou",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103104_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"162고지가는골뒷산 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103104\" title=\"새창\" target=\"_blank\"",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103204_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"168고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103204.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"168고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301103204_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"168고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103204\" title=\"새창\" target=\"_blank\"><img",
-    "ick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106204_gpx.zip','3','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"175고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106204.zip','3','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"175고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/30",
-    "\"cm.fn_popup('PBD0000041',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_06_08_02&subTitle=&searchWrd=&searchCnd=', '/mount/301106204_geojson.zip','3','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"175고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301106204\" title=\"새창\" target=\"_blank\"><img"
-   ]
+  {
+   "url": "https://www.forest.go.kr/kfsweb/mount/488805801.zip",
+   "err": "HTTP Error 404: Not Found"
   },
-  "https://forest.go.kr/kfsweb/opda/dataMng/pblicDataPrusContView.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02": {
-   "status": "ok",
-   "final": "https://forest.go.kr/kfsweb/opda/dataMng/pblicDataPrusContView.do?pblicDataId=PBD0000041&tabs=3&mn=NKFS_06_08_02",
-   "len": 208784,
-   "title": "산림청 - 정보공개 &gt; 공공데이터 개방 &gt;  공공데이터 개방목록",
-   "links": [],
-   "snips": [
-    "me=\"searchCnd\">\r\n                        <input type=\"search\" autocomplete=\"off\" name=\"kwd\" value=\"\" title=\"검색어를 입력하세요\" placeholder=\"무엇이 궁금하세요?\" onkeydown=\"if(event.keyCode==13) {fn_intro_search(); return false;}\">\r\n        \t\t\t\t<button type=\"button\" onclick=\"fn_intro_search();\" ><img src=\"/kfs/images/main/srch_ico.png\" alt=\"검색\"></button>  \r\n\t\t\t\t\t\t</form>\r\n                    </div>\r\n\t\t\t\t\t<div class=\"u",
-    "=\"search_keyword\">\r\n                    <input type=\"search\" autocomplete=\"off\" name=\"kwd\" id=\"kwd\" title=\"검색어를 입력하세요\" placeholder=\"검색어를 입력하세요.\" onkeydown=\"if(event.keyCode==13) {fn_intro_search2(); return false;}\">\r\n                    <button type=\"button\" onclick=\"fn_intro_search2();\"><img src=\"/kfs/images/layout/general_search_submit.png\" alt=\"검색\"></button>\r\n                    \r\n                 ",
-    "rc=\"/images/content/open/img03_ex02.gif\" alt=\"등산로지도\" width=\"360\" height=\"247\" /></p><h5>공간정보 현황</h5><ul class=\"txt_list\"><li>파일 형식 : PMNTN_SPOT_산명_산코드.shp(shp,shx,dbf), PMNTN_산명_산코드.shp(shp,shx,dbf),MNTN_SAFE_SPOT_산명_산코드.shp(shp,shx,dbf)</li><li>제공 파일 형식 : 산명_산코드.zip</li><li>파일 타입 : Point, Polyline</li><li>최종수정일 : 2016년 12월 31일</li><li>좌표계<ul><li>GRS80타원체의 TM 중부(20,60)</li></ul></li><li>단위정보<ul><li>구간",
-    "ex02.gif\" alt=\"등산로지도\" width=\"360\" height=\"247\" /></p><h5>공간정보 현황</h5><ul class=\"txt_list\"><li>파일 형식 : PMNTN_SPOT_산명_산코드.shp(shp,shx,dbf), PMNTN_산명_산코드.shp(shp,shx,dbf),MNTN_SAFE_SPOT_산명_산코드.shp(shp,shx,dbf)</li><li>제공 파일 형식 : 산명_산코드.zip</li><li>파일 타입 : Point, Polyline</li><li>최종수정일 : 2016년 12월 31일</li><li>좌표계<ul><li>GRS80타원체의 TM 중부(20,60)</li></ul></li><li>단위정보<ul><li>구간별거리:km</li><li>시간단위:분</li><li>난",
-    "t=\"247\" /></p><h5>공간정보 현황</h5><ul class=\"txt_list\"><li>파일 형식 : PMNTN_SPOT_산명_산코드.shp(shp,shx,dbf), PMNTN_산명_산코드.shp(shp,shx,dbf),MNTN_SAFE_SPOT_산명_산코드.shp(shp,shx,dbf)</li><li>제공 파일 형식 : 산명_산코드.zip</li><li>파일 타입 : Point, Polyline</li><li>최종수정일 : 2016년 12월 31일</li><li>좌표계<ul><li>GRS80타원체의 TM 중부(20,60)</li></ul></li><li>단위정보<ul><li>구간별거리:km</li><li>시간단위:분</li><li>난이도 정보:어려움,중간,쉬움</li></ul></li><li>속성정보<",
-    "t_list\"><li>파일 형식 : PMNTN_SPOT_산명_산코드.shp(shp,shx,dbf), PMNTN_산명_산코드.shp(shp,shx,dbf),MNTN_SAFE_SPOT_산명_산코드.shp(shp,shx,dbf)</li><li>제공 파일 형식 : 산명_산코드.zip</li><li>파일 타입 : Point, Polyline</li><li>최종수정일 : 2016년 12월 31일</li><li>좌표계<ul><li>GRS80타원체의 TM 중부(20,60)</li></ul></li><li>단위정보<ul><li>구간별거리:km</li><li>시간단위:분</li><li>난이도 정보:어려움,중간,쉬움</li></ul></li><li>속성정보<ul><li>PMNTN_SPOT_산명_산코드.shp</li></ul></li>",
-    ">GRS80타원체의 TM 중부(20,60)</li></ul></li><li>단위정보<ul><li>구간별거리:km</li><li>시간단위:분</li><li>난이도 정보:어려움,중간,쉬움</li></ul></li><li>속성정보<ul><li>PMNTN_SPOT_산명_산코드.shp</li></ul></li></ul><table class=\"tbl mce-item-table\"><caption>PMNTN_SPOT_산명_산코드.shp</caption><thead><tr><th>컬럼명</th><th>컬럼설명</th><th>타입</th><th>길이</th></tr></thead><tbody><tr><td>PMNTN_SPOT</td><td>등산로지점순번</td><td>NUMBER</td><td>10</td></tr><tr><td>",
-    "i>난이도 정보:어려움,중간,쉬움</li></ul></li><li>속성정보<ul><li>PMNTN_SPOT_산명_산코드.shp</li></ul></li></ul><table class=\"tbl mce-item-table\"><caption>PMNTN_SPOT_산명_산코드.shp</caption><thead><tr><th>컬럼명</th><th>컬럼설명</th><th>타입</th><th>길이</th></tr></thead><tbody><tr><td>PMNTN_SPOT</td><td>등산로지점순번</td><td>NUMBER</td><td>10</td></tr><tr><td>MNTN_CODE</td><td>산코드</td><td>VARCHAR2</td><td>9</td></tr><tr><td>MANAGE_SP1</td><td",
-    "</td><td>14</td></tr><tr><td>MNTN_ID</td><td>산ID</td><td>VARCHAR2</td><td>10</td></tr></tbody></table><ul class=\"txt_list top_mar_25\"><li>PMNTN_산명_산코드.shp</li></ul><table class=\"tbl mce-item-table\"><caption>PMNTN_산명_산코드.shp</caption><thead><tr><th>컬럼명</th><th>컬럼설명</th><th>타입</th><th class=\"t_end\">길이</th></tr></thead><tbody><tr><td>PMNTN_SN</td><td>등산로순번</td><td>NUMBER</td><td>10</td></tr><tr><td>MNTN_",
-    "><td>10</td></tr></tbody></table><ul class=\"txt_list top_mar_25\"><li>PMNTN_산명_산코드.shp</li></ul><table class=\"tbl mce-item-table\"><caption>PMNTN_산명_산코드.shp</caption><thead><tr><th>컬럼명</th><th>컬럼설명</th><th>타입</th><th class=\"t_end\">길이</th></tr></thead><tbody><tr><td>PMNTN_SN</td><td>등산로순번</td><td>NUMBER</td><td>10</td></tr><tr><td>MNTN_CODE</td><td>산코드</td><td>VARCHAR2</td><td>9</td></tr><tr><td>MNTN_NM<",
-    "0</td></tr><tr><td>MNTN_ID</td><td>산ID</td><td>VARCHAR2</td><td>10</td></tr></tbody></table><ul class=\"txt_list top_mar_25\"><li>PMNTN_SAFE_SPOT_산명_산코드.shp(산악안전지점정보)</li></ul><table class=\"tbl mce-item-table\"><caption>컬럼명과 설명 타입 길이에 대한 안내표입니다</caption><thead><tr><th>컬럼명</th><th>컬럼설명</th><th>타입</th><th>길이</th></tr></thead><tbody><tr><td>SAFE_SPOT1</td><td>안전지점순번</td><td>NUMBER</td><td>10</td></tr><tr><t"
-   ]
+  {
+   "url": "https://map.forest.go.kr/mount/488805801.zip",
+   "ct": "text/html",
+   "len": 2323,
+   "head": "3c21444f"
   },
-  "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01": {
-   "status": "ok",
-   "final": "https://www.forest.go.kr/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01",
-   "len": 396065,
-   "title": "산림청 - 산림청소개 &gt;  기관 안내",
-   "links": [],
-   "snips": [
-    "me=\"searchCnd\">\r\n                        <input type=\"search\" autocomplete=\"off\" name=\"kwd\" value=\"\" title=\"검색어를 입력하세요\" placeholder=\"무엇이 궁금하세요?\" onkeydown=\"if(event.keyCode==13) {fn_intro_search(); return false;}\">\r\n        \t\t\t\t<button type=\"button\" onclick=\"fn_intro_search();\" ><img src=\"/kfs/images/main/srch_ico.png\" alt=\"검색\"></button>  \r\n\t\t\t\t\t\t</form>\r\n                    </div>\r\n\t\t\t\t\t<div class=\"u",
-    "=\"search_keyword\">\r\n                    <input type=\"search\" autocomplete=\"off\" name=\"kwd\" id=\"kwd\" title=\"검색어를 입력하세요\" placeholder=\"검색어를 입력하세요.\" onkeydown=\"if(event.keyCode==13) {fn_intro_search2(); return false;}\">\r\n                    <button type=\"button\" onclick=\"fn_intro_search2();\"><img src=\"/kfs/images/layout/general_search_submit.png\" alt=\"검색\"></button>\r\n                    \r\n                 ",
-    "b_50\"><img src=\"/images/content/open/img03_trail.gif\" alt=\"숲에On 등산안내서비스 사진\" /></div>\r\n\t\t\t\t\r\n\t\t\t\t<div class=\"right\">\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/mountain.zip','','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.",
-    "\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/mountain.zip','','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/MNT_CODE.zip','','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div class=\"fam_sch type",
-    ",true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/mountain.zip','','','');\">전체</a>\r\n\t\t\t\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/MNT_CODE.zip','','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div class=\"fam_sch type03 mt_20\">\r\n\t\t\t\t\t<form name=\"trailVO\" action =\"/kfsweb/kfi/",
-    "\t\t<a href=\"#t_end\" class=\"btn down\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=', '/mount/MNT_CODE.zip','','','');\">산코드 다운</a>\r\n\t\t\t\t</div>\r\n\r\n\t\t\t\t<!--div class=\"fam_sch type03 mt_20\">\r\n\t\t\t\t\t<form name=\"trailVO\" action =\"/kfsweb/kfi/kfs/trail/trailInformation.do;jsessionid=kriVsB31Oh8brBRqhiaYMI8iyCFuvmx7Z6a71aQ3zP3OFseKjSD0XyVZRpySrR1o.frswas02_servl",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/287201304_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"100고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/287201304.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/287201304.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"100고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/287201304_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/287201304_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"100고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=287201304\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106104_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"116고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106104.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106104.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"116고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106104_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106104_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"116고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301106104\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105704_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"133고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105704.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105704.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"133고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105704_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105704_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"133고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105704\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301102904_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"136고지금성마을 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301102904.zi",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301102904.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"136고지금성마을 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301102904_ge",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301102904_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"136고지금성마을 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301102904\" title=\"새창\" target=\"_blank\"><",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103004_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"138고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103004.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103004.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"138고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103004_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103004_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"138고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103004\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105804_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"157고지우송대뒷산 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105804.z",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105804.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"157고지우송대뒷산 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105804_g",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105804_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"157고지우송대뒷산 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105804\" title=\"새창\" target=\"_blank\">",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105904_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"159고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105904.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105904.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"159고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105904_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301105904_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"159고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301105904\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103104_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"162고지가는골뒷산 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103104.z",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103104.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"162고지가는골뒷산 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103104_g",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103104_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"162고지가는골뒷산 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103104\" title=\"새창\" target=\"_blank\">",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103204_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"168고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103204.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103204.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"168고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103204_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301103204_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"168고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301103204\" title=\"새창\" target=\"_blank\"><img ",
-    "\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106204_gpx.zip','','','');\"><img src=\"/images/content/open/btn_data01.gif\" alt=\"175고지 GPX\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106204.zip','",
-    "ref=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106204.zip','','','');\"><img src=\"/images/content/open/btn_data02.gif\" alt=\"175고지 SHP\" /></a>\r\n\t\t\t\t<a href=\"#t_end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106204_geojso",
-    "end\" onclick=\"cm.fn_popup('',true,'/kfsweb/kfi/kfs/trail/trailInformation.do?mn=NKFS_01_01&subTitle=&searchWrd=&searchCnd=', '/mount/301106204_geojson.zip','','','');\"><img src=\"/images/content/open/btn_data03.gif\" alt=\"175고지 JSON\" /></a>\r\n\t\t\t\t</td>\r\n                <td>\r\n                    <a href=\"http://map.forest.go.kr/forest/?systype=mount&amp;mntnCode=301106204\" title=\"새창\" target=\"_blank\"><img ",
-    "me=\"searchCnd\">\r\n                        <input type=\"search\" autocomplete=\"off\" name=\"kwd\" value=\"\" title=\"검색어를 입력하세요\" placeholder=\"무엇이 궁금하세요?\" onkeydown=\"if(event.keyCode==13) {fn_intro_search(); return false;}\">\r\n        \t\t\t\t<button type=\"button\" onclick=\"fn_intro_search();\" ><img src=\"/kfs/images/main/srch_ico.png\" alt=\"검색\"></button>  \r\n\t\t\t\t\t\t</form>\r\n                    </div>\r\n\t\t\t\t\t<div class=\"u",
-    "=\"search_keyword\">\r\n                    <input type=\"search\" autocomplete=\"off\" name=\"kwd\" id=\"kwd\" title=\"검색어를 입력하세요\" placeholder=\"검색어를 입력하세요.\" onkeydown=\"if(event.keyCode==13) {fn_intro_search2(); return false;}\">\r\n                    <button type=\"button\" onclick=\"fn_intro_search2();\"><img src=\"/kfs/images/layout/general_search_submit.png\" alt=\"검색\"></button>\r\n                    \r\n                 "
-   ]
+  {
+   "url": "http://forest.go.kr/mount/488805801.zip",
+   "ct": "text/html; charset=utf-8",
+   "len": 1508,
+   "head": "3c21444f"
+  },
+  {
+   "url": "https://www.forest.go.kr/images/mount/488805801.zip",
+   "ct": "text/html; charset=utf-8",
+   "len": 1508,
+   "head": "3c21444f"
   }
- },
- "zips": [],
- "shp": [],
+ ],
  "api": {
-  "15158970": {
-   "title": "산림청_산림공간정보_등산로정보_GW | 공공데이터포털",
-   "ops": [],
-   "swagger": "{\"swagger\":\"2.0\",\"info\":{\"description\":\"등산로 정보 서비스는 이용자가 안전하고 편리하게 산행을 즐길 수 있도록 다양한 기능을 제공합니다. 먼저 등산로 파일 다운로드 기능을 통해 각 산별 코스의 상세 지도를 확보할 수 있으며, 이를 통해 경로, 거리, 소요 시간 등을 사전에 확인할 수 있습니다. 또한 등산안내서비스와 연결되어 실시간 등산 정보, 주의 구간, 난이도, 주변 편의시설 등을 함께 제공받을 수 있습니다. 이러한 자료는 산행 초보자부터 숙련자까지 모두 활용 가능하며, 효율적인 산행 계획과 안전 확보에 기여합니다. 나아가 산림청의 안내 체계와 연계되어 국민의 여가활동 증진과 산림자원의 지속 가능한 활용에도 중요한 역할을 합니다.\",\"version\":\"1.0.0\",\"title\":\"산림청_산림공간정보_등산로정보_GW\"},\"host\":\"apis.data.go.kr/1400000/trailInfoService\",\"basePath\":\"\",\"schemes\":[\"https\",\"http\"],\"paths\":{\"/getforestspatialdataservice\":{\"get\":{\"responses\":{\"200\":{\"description\":\"성공\",\"schema\":{\"type\":\"object\",\"properties\":{\"header\":{\"type\":\"object\",\"description\":\"header\",\"properties\":{\"resultCode\":{\"type\":\"string\",\"description\":\"결과코드\",\"properties\":{}},\"resultMsg\":{\"type\":\"string\",\"description\":\"결과메시지\",\"properties\":{}}}},\"body\":{\"type\":\"object\",\"description\":\"body\",\"properties\":{\"totalCount\":{\"type\":\"string\",\"description\":\"전체 결과 수\",\"properties\":{}},\"pageNo\":{\"type\":\"string\",\"description\":\"페이지번호\",\"properties\":{}},\"numOfRows\":{\"type\":\"string\",\"description\":\"한 페이지 결과 수\",\"properties\":{}},\"items\":{\"type\":\"object\",\"description\":\"items\",\"properties\":{\"item\":{\"type\":\"object\",\"description\":\"item\",\"properties\":{\"mntnnm\":{\"type\":\"string\",\"description\":\"산명\",\"properties\":{}},\"mntninfourl\":{\"type\":\"string\",\"description\":\"등산로 URL\",\"properties\":{}},\"mntnfile\":{\"type\":\"string\",\"description\":\"등산로 파일 다운\",\"properties\":{}},\"mntnimg\":{\"type\":\"string\",\"description\":\"등산로 이미지\",\"properties\":{}}}}}}}}},\"xml\":{\"name\":\"response\"}}},\"\":{\"description\":\"\"}},\"tags\":[\"API 목록\"],\"summary\":\"등산로 위치 정보\",\"description\":\"등산로 위치 정보\",\"operationId\":\"getforestspatialdataservice\",\"consumes\":[\"application/json\"],\"produces\":[\"application/xml\"]},\"parameters\":[{\"name\":\"serviceKey\",\"description\":\"공공데이터포털에서 받은 인증키\",\"type\":\"string\",\"required\":true,\"in\":\"query\"},{\"name\":\"pageNo\",\"description\":\"페이지번호\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"numOfRows\",\"description\":\"한 페이지 결과 수\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"mntnNm\",\"description\":\"산이름\",\"type\":\"string\",\"required\":false,\"in\":\"query\"}]}},\"definitions\":{\"getforestspatialdataservice_response\":{\"type\":\"object\",\"properties\":{\"header\":{\"type\":\"object\",\"description\":\"header\",\"properties\":{\"resultCode\":{\"type\":\"string\",\"description\":\"결과코드\"},\"resultMsg\":{\"type\":\"string\",\"description\":\"결과메시지\"}}},\"body\":{\"type\":\"object\",\"description\":\"body\",\"properties\":{\"totalCount\":{\"type\":\"string\",\"description\":\"전체 결과 수\"},\"pageNo\":{\"type\":\"string\",\"description\":\"페이지번호\"},\"numOfRows\":{\"type\":\"string\",\"description\":\"한 페이지 결과 수\"},\"items\":{\"type\":\"object\",\"description\":\"items\",\"properties\":{\"item\":{\"type\":\"object\",\"description\":\"item\",\"properties\":{\"mntnnm\":{\"type\":\"string\",\"description\":\"산명\"},\"mntninfourl\":{\"type\":\"string\",\"description\":\"등산로 URL\"},\"mntnfile\":{\"type\":\"string\",\"description\":\"등산로 파일 다운\"},\"mntnimg\":{\"type\":\"string\",\"description\":\"등산로 이미지\"}}}}}}}}}}}",
-   "snips": [
-    "<ul role=\"tablist\">\n                    <li id=\"openTab01\" role=\"tab\" aria-selected=\"true\" aria-controls=\"openTabpanel01\" class=\"active\">\n                        <button type=\"button\" class=\"btn-tab\">상세기능<i class=\"sr-only created\">선택됨</i></button>\n                    </li>\n                    <li id=\"openTab02\" role=\"tab\" aria-selected=\"false\" aria-controls=\"openTabpanel02\">\n                        <button type=\"button\" class=\"btn-tab\">활용사례</button>\n                    </li>\n                    <li id=\"openTab03\" role=\"tab\" aria-selected=\"false\" aria-controls=\"openTabpanel03\">\n                    ",
-    "s\":{}},\"mntnimg\":{\"type\":\"string\",\"description\":\"등산로 이미지\",\"properties\":{}}}}}}}}},\"xml\":{\"name\":\"response\"}}},\"\":{\"description\":\"\"}},\"tags\":[\"API 목록\"],\"summary\":\"등산로 위치 정보\",\"description\":\"등산로 위치 정보\",\"operationId\":\"getforestspatialdataservice\",\"consumes\":[\"application/json\"],\"produces\":[\"application/xml\"]},\"parameters\":[{\"name\":\"serviceKey\",\"description\":\"공공데이터포털에서 받은 인증키\",\"type\":\"string\",\"required\":true,\"in\":\"query\"},{\"name\":\"pageNo\",\"description\":\"페이지번호\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"numOfRows\",\"description\":\"한 페이지 결과 수\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":"
-   ]
-  },
-  "15158969": {
-   "title": "산림청_백두대간_등산로정보_GW | 공공데이터포털",
-   "ops": [],
-   "swagger": "{\"swagger\":\"2.0\",\"info\":{\"description\":\"백두대간 등산로 정보 제공 서비스는 백두대간을 따라 이어지는 주요 탐방로에 대한 다양한 세부 내용을 담고 있습니다. 백두 구간별 구분과 함께 시작점과 도착점, 그리고 중간 경유지를 명확히 안내하여 탐방 동선을 쉽게 파악할 수 있습니다. 또한 지도상 거리와 주요 볼거리 정보가 함께 제공되어 이용객이 보다 체계적으로 산행 계획을 수립할 수 있도록 돕습니다. 이러한 자료는 단순한 길 안내를 넘어 탐방로 주변의 자연 경관, 역사·문화 자원까지 포함하고 있어 탐방객에게 풍부한 경험을 제공합니다. 아울러 구체적인 구간 정보는 안전한 산행과 효율적 시간 관리에 기여하며, 백두대간 보전과 친환경적 이용을 위한 기반 자료로 활용됩니다.\",\"version\":\"1.0.0\",\"title\":\"산림청_백두대간_등산로정보_GW\"},\"host\":\"apis.data.go.kr/1400000/trailInfoService\",\"basePath\":\"\",\"schemes\":[\"https\",\"http\"],\"paths\":{\"/gettrailservice\":{\"get\":{\"responses\":{\"200\":{\"description\":\"성공\",\"schema\":{\"type\":\"object\",\"properties\":{\"header\":{\"type\":\"object\",\"description\":\"header\",\"properties\":{\"resultCode\":{\"type\":\"string\",\"description\":\"결과코드\",\"properties\":{}},\"resultMsg\":{\"type\":\"string\",\"description\":\"결과메시지\",\"properties\":{}}}},\"body\":{\"type\":\"object\",\"description\":\"body\",\"properties\":{\"totalCount\":{\"type\":\"string\",\"description\":\"전체 결과 수\",\"properties\":{}},\"pageNo\":{\"type\":\"string\",\"description\":\"페이지번호\",\"properties\":{}},\"numOfRows\":{\"type\":\"string\",\"description\":\"한 페이지 결과 수\",\"properties\":{}},\"items\":{\"type\":\"object\",\"description\":\"items\",\"properties\":{\"item\":{\"type\":\"object\",\"description\":\"item\",\"properties\":{\"baekduId\":{\"type\":\"string\",\"description\":\"백두 ID\",\"properties\":{}},\"baekdugbn\":{\"type\":\"string\",\"description\":\"백두 구분\",\"properties\":{}},\"baekdugbnname\":{\"type\":\"string\",\"description\":\"백두 구분 명칭\",\"properties\":{}},\"baekdusections\":{\"type\":\"string\",\"description\":\"백두 구간 시작\",\"properties\":{}},\"baekdusectione\":{\"type\":\"string\",\"description\":\"백두 구간 도착\",\"properties\":{}},\"baekduvia\":{\"type\":\"string\",\"description\":\"백두 경유지\",\"properties\":{}},\"baekdudistance\":{\"type\":\"string\",\"description\":\"백두 지도상거리\",\"properties\":{}},\"baekdurealdistance\":{\"type\":\"string\",\"description\":\"백두 실제거리\",\"properties\":{}},\"baekduspect\":{\"type\":\"string\",\"description\":\"백두 주요 볼거리\",\"properties\":{}},\"mntloca\":{\"type\":\"string\",\"description\":\"위치\",\"properties\":{}},\"mntname\":{\"type\":\"string\",\"description\":\"파일 산이름\",\"properties\":{}},\"mntnnm\":{\"type\":\"string\",\"description\":\"산이름\",\"properties\":{}},\"mntnfile\":{\"type\":\"string\",\"description\":\"파일 다운로드\",\"properties\":{}}}}}}}}},\"xml\":{\"name\":\"response\"}}}},\"tags\":[\"API 목록\"],\"summary\":\"백두대간 등산로 정보 조회\",\"description\":\"백두대간 등산로 정보 조회\",\"operationId\":\"gettrailservice\",\"consumes\":[\"application/json\"],\"produces\":[\"application/xml\"]},\"parameters\":[{\"name\":\"serviceKey\",\"description\":\"공공데이터포털에서 받은 인증키\",\"type\":\"string\",\"required\":true,\"in\":\"query\"},{\"name\":\"pageNo\",\"description\":\"페이지번호\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"numOfRows\",\"description\":\"한 페이지 결과 수\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"searchWrd\",\"description\":\"산이름 검색\",\"type\":\"string\",\"required\":false,\"in\":\"query\"}]}},\"definitions\":{\"gettrailservice_response\":{\"type\":\"object\",\"properties\":{\"header\":{\"type\":\"object\",\"description\":\"header\",\"properties\":{\"resultCode\":{\"type\":\"string\",\"description\":\"결과코드\"},\"resultMsg\":{\"type\":\"string\",\"description\":\"결과메시지\"}}},\"body\":{\"type\":\"object\",\"description\":\"body\",\"properties\":{\"totalCount\":{\"type\":\"string\",\"description\":\"전체 결과 수\"},\"pageNo\":{\"type\":\"string\",\"description\":\"페이지번호\"},\"numOfRows\":{\"type\":\"string\",\"description\":\"한 페이지 결과 수\"},\"items\":{\"type\":\"object\",\"description\":\"items\",\"properties\":{\"item\":{\"type\":\"object\",\"description\":\"item\",\"properties\":{\"baekduId\":{\"type\":\"string\",\"description\":\"백두 ID\"},\"baekdugbn\":{\"type\":\"string\",\"description\":\"백두 구분\"},\"baekdugbnname\":{\"type\":\"string\",\"description\":\"백두 구분 명칭\"},\"baekdusections\":{\"type\":\"string\",\"description\":\"백두 구간 시작\"},\"baekdusectione\":{\"type\":\"string\",\"description\":\"백두 구간 도착\"},\"baekduvia\":{\"type\":\"string\",\"description\":\"백두 경유지\"},\"baekdudistance\":{\"type\":\"string\",\"description\":\"백두 지도상거리\"},\"baekdurealdistance\":{\"type\":\"string\",\"description\":\"백두 실제거리\"},\"baekduspect\":{\"type\":\"string\",\"description\":\"백두 주요 볼거리\"},\"mntloca\":{\"type\":\"string\",\"description\":\"위치\"},\"mntname\":{\"type\":\"string\",\"description\":\"파일 산이름\"},\"mntnnm\":{\"type\":\"string\",\"description\":\"산이름\"},\"mntnfile\":{\"type\":\"string\",\"description\":\"파일 다운로드\"}}}}}}}}}}}",
-   "snips": [
-    "<ul role=\"tablist\">\n                    <li id=\"openTab01\" role=\"tab\" aria-selected=\"true\" aria-controls=\"openTabpanel01\" class=\"active\">\n                        <button type=\"button\" class=\"btn-tab\">상세기능<i class=\"sr-only created\">선택됨</i></button>\n                    </li>\n                    <li id=\"openTab02\" role=\"tab\" aria-selected=\"false\" aria-controls=\"openTabpanel02\">\n                        <button type=\"button\" class=\"btn-tab\">활용사례</button>\n                    </li>\n                    <li id=\"openTab03\" role=\"tab\" aria-selected=\"false\" aria-controls=\"openTabpanel03\">\n                    ",
-    ",\"properties\":{}},\"mntnfile\":{\"type\":\"string\",\"description\":\"파일 다운로드\",\"properties\":{}}}}}}}}},\"xml\":{\"name\":\"response\"}}}},\"tags\":[\"API 목록\"],\"summary\":\"백두대간 등산로 정보 조회\",\"description\":\"백두대간 등산로 정보 조회\",\"operationId\":\"gettrailservice\",\"consumes\":[\"application/json\"],\"produces\":[\"application/xml\"]},\"parameters\":[{\"name\":\"serviceKey\",\"description\":\"공공데이터포털에서 받은 인증키\",\"type\":\"string\",\"required\":true,\"in\":\"query\"},{\"name\":\"pageNo\",\"description\":\"페이지번호\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"numOfRows\",\"description\":\"한 페이지 결과 수\",\"type\":\"string\",\"required\":false,\"in\":\"query\"},{\"name\":\"searchWrd\","
-   ]
-  }
+  "대봉산": "ERR HTTP Error 403: Forbidden",
+  "감투산": "ERR HTTP Error 403: Forbidden",
+  "삼봉산": "ERR HTTP Error 403: Forbidden",
+  "백운산": "ERR HTTP Error 403: Forbidden",
+  "지리산": "ERR HTTP Error 403: Forbidden"
+ },
+ "shp": [],
+ "popup_html": [],
+ "codes": {
+  "488805801": "금원산"
  }
 }
