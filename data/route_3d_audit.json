@@ -21,7 +21,7 @@
 ],
 "id": "sangnim-3k",
 "kind": "road",
-"name": "Sangnim Loop",
+"name": "상림 한 바퀴",
 "city": "hamyang",
 "lab": false,
 "file": "data/route/sangnim-gps2.json"
@@ -49,7 +49,7 @@
 ],
 "id": "dulle-gd-11k",
 "kind": "road",
-"name": "Jirisan Dulle-gil Geumgye→Donggang",
+"name": "지리산둘레길 금계→동강",
 "city": "hamyang",
 "lab": false,
 "file": "data/jiri/c4.json"
@@ -77,7 +77,7 @@
 ],
 "id": "dulle-ds-12k",
 "kind": "road",
-"name": "Jirisan Dulle-gil Donggang→Sucheol",
+"name": "지리산둘레길 동강→수철",
 "city": "hamyang",
 "lab": false,
 "file": "data/jiri/c5.json"
@@ -105,7 +105,7 @@
 ],
 "id": "dulle-ig-20k",
 "kind": "road",
-"name": "Jirisan Dulle-gil Inwol→Geumgye",
+"name": "지리산둘레길 인월→금계",
 "city": "hamyang",
 "lab": false,
 "file": "data/jiri/c3.json"
@@ -133,10 +133,39 @@
 ],
 "id": "dulle-all-44k",
 "kind": "road",
-"name": "Jirisan Dulle-gil, all Hamyang sections (Inwol→Geumgye→Donggang→Sucheol)",
+"name": "지리산둘레길 함양 전 구간 (인월→금계→동강→수철)",
 "city": "hamyang",
 "lab": false,
 "file": "data/jiri/c345.json"
+},
+{
+"km": 234.64,
+"minE": -868.5,
+"sea": 180,
+"bump": 871.5,
+"bumpAt": [
+33.46647,
+126.32194,
+28771
+],
+"grade": 16.875,
+"gradeAt": [
+33.46647,
+126.32194,
+28771
+],
+"ok": false,
+"why": [
+"물속 꺼짐 180점(최저 -868.5m)",
+"솟음·꺼짐 871.5m @28771m",
+"경사 1688% @28771m"
+],
+"id": "jeju-ring-234k",
+"kind": "road",
+"name": "제주 환상 자전거길 (한 바퀴)",
+"city": "longkr",
+"lab": false,
+"file": "data/bike/jeju-ring-gov.json"
 },
 {
 "km": 709.79,
@@ -162,7 +191,7 @@
 ],
 "id": "haeparang-750k",
 "kind": "road",
-"name": "Haeparang Trail (Busan Oryukdo → Gangwon Goseong Tongil Observatory)",
+"name": "해파랑길 (부산 오륙도 → 강원 고성 통일전망대)",
 "city": "longwalk",
 "lab": false,
 "file": "data/kt/haeparang2.json"
@@ -191,7 +220,7 @@
 ],
 "id": "nampa-1470k",
 "kind": "road",
-"name": "Namparang Trail (Busan Oryukdo → Haenam Ttangkkeut)",
+"name": "남파랑길 (부산 오륙도 → 해남 땅끝)",
 "city": "longwalk",
 "lab": false,
 "file": "data/kt/nampa2.json"
@@ -220,7 +249,7 @@
 ],
 "id": "seohae-1800k",
 "kind": "road",
-"name": "Seohaerang Trail (Haenam Ttangkkeut → Incheon Ganghwa)",
+"name": "서해랑길 (해남 땅끝 → 인천 강화)",
 "city": "longwalk",
 "lab": false,
 "file": "data/kt/seohae2.json"
@@ -249,7 +278,7 @@
 ],
 "id": "jirisan-dulle-274k",
 "kind": "road",
-"name": "Jirisan Dulle-gil (Han Bakwi · Namwon Jucheon Start)",
+"name": "지리산둘레길 (한 바퀴 · 남원 주천 출발)",
 "city": "longwalk",
 "lab": false,
 "file": "data/jiri/loop2.json"
@@ -277,7 +306,7 @@
 ],
 "id": "namsan-7k",
 "kind": "road",
-"name": "Namsan Loop (Bukcheuksunhwallo → Namsangongwon Trail)",
+"name": "남산 한 바퀴 (북측순환로 → 남산공원길)",
 "city": "seoul",
 "lab": true,
 "file": "data/route/namsan-7k-v2.json"
@@ -305,7 +334,7 @@
 ],
 "id": "hangang-bike-11k",
 "kind": "road",
-"name": "Hangang Bike Path south (Banpo → Jamsil)",
+"name": "한강 자전거길 남쪽 (반포 → 잠실)",
 "city": "seoul",
 "lab": false,
 "file": "data/route/hangang-bike-11k.json"
@@ -333,7 +362,7 @@
 ],
 "id": "yeouido-10k",
 "kind": "road",
-"name": "Yeouido Hangang Bridge Loop (Wonhyodaegyo Bridge·Mapodaegyo Bridge)",
+"name": "여의도 한강 다리 한 바퀴 (원효대교·마포대교)",
 "city": "seoul",
 "lab": true,
 "file": "data/route/yeouido-10k.json"
@@ -360,7 +389,7 @@
 ],
 "id": "gyeongbok-3k",
 "kind": "road",
-"name": "Gyeongbokgung Doldam Trail Loop",
+"name": "경복궁 돌담길 한 바퀴",
 "city": "seoul",
 "lab": false,
 "file": "data/route/gyeongbok-3k-v2.json"
@@ -388,7 +417,7 @@
 ],
 "id": "jongmyo-5k",
 "kind": "road",
-"name": "Gwanghwamun Gate→Jongmyo→Cheonggyecheon Stream Loop",
+"name": "광화문→종묘→청계천 한 바퀴",
 "city": "seoul",
 "lab": false,
 "file": "data/route/jongmyo-5k-v3.json"
@@ -415,7 +444,7 @@
 ],
 "id": "seokchon-3k",
 "kind": "road",
-"name": "Seokchonhosu Lake Loop (near Lotte Tower)",
+"name": "석촌호수 한 바퀴 (롯데타워 옆)",
 "city": "seoul",
 "lab": false,
 "file": "data/route/seokchon-3k-v3.json"
@@ -443,7 +472,7 @@
 ],
 "id": "greenrail-5k",
 "kind": "road",
-"name": "Haeundae Green Railway (Mipo→Cheongsapo→Songjeong)",
+"name": "해운대 그린레일웨이 (미포→청사포→송정)",
 "city": "busan",
 "lab": true,
 "file": "data/route/greenrail-5k-v2.json"
@@ -471,7 +500,7 @@
 ],
 "id": "moontan-3k",
 "kind": "road",
-"name": "Dalmaji Moontan Road (Han Bakwi)",
+"name": "달맞이 문탠로드 (한 바퀴)",
 "city": "busan",
 "lab": true,
 "file": "data/route/moontan-3k-v3.json"
@@ -500,7 +529,7 @@
 ],
 "id": "nakdong-bike-18k",
 "kind": "road",
-"name": "Nakdonggang River Bike Path (Hagutduk → Hwamyeongsaengtae Park)",
+"name": "낙동강 자전거길 (하굿둑 → 화명생태공원)",
 "city": "busan",
 "lab": false,
 "file": "data/route/nakdong-bike-18k.json"
@@ -527,7 +556,7 @@
 ],
 "id": "suyeong-bike-7k",
 "kind": "road",
-"name": "Suyeonggang River Bike Path (Millak → Wondong)",
+"name": "수영강 자전거길 (민락 → 원동)",
 "city": "busan",
 "lab": false,
 "file": "data/route/suyeong-bike-7k.json"
@@ -554,7 +583,7 @@
 ],
 "id": "oncheon-bike-8k",
 "kind": "road",
-"name": "Oncheoncheon Stream Bike Path (Suyeonggang River Junction → Oncheonjang)",
+"name": "온천천 자전거길 (수영강 합류 → 온천장)",
 "city": "busan",
 "lab": true,
 "file": "data/route/oncheon-bike-8k.json"
@@ -583,7 +612,7 @@
 ],
 "id": "oncheon-loop-14k",
 "kind": "road",
-"name": "Oncheoncheon Stream Yangjjok Duk Trail Loop (Gyodae Start · Suyeonggang River Junction~Busandae)",
+"name": "온천천 양쪽 둑길 순환 (교대 출발 · 수영강 합류~부산대)",
 "city": "busan",
 "lab": true,
 "file": "data/route/oncheon-loop-14k.json"
@@ -608,7 +637,7 @@
 "why": [],
 "id": "oncheon-loop-3k",
 "kind": "road",
-"name": "Oncheoncheon Stream Short Loop (Gyodae~Yeonsan-dong)",
+"name": "온천천 짧은 순환 (교대~연산동)",
 "city": "busan",
 "lab": false,
 "file": "data/route/oncheon-loop-3k.json"
@@ -633,7 +662,7 @@
 "why": [],
 "id": "oncheon-loop-4k",
 "kind": "road",
-"name": "Oncheoncheon Stream Loop (Gyodae~Suyeonggang River Junction)",
+"name": "온천천 순환 (교대~수영강 합류)",
 "city": "busan",
 "lab": false,
 "file": "data/route/oncheon-loop-4k.json"
@@ -661,7 +690,7 @@
 ],
 "id": "dongbaek-1k",
 "kind": "road",
-"name": "Dongbaekseom Island Loop",
+"name": "동백섬 한 바퀴",
 "city": "busan",
 "lab": false,
 "file": "data/route/dongbaek-1k-v2.json"
@@ -689,7 +718,7 @@
 ],
 "id": "haeundae-dongbaek",
 "kind": "road",
-"name": "Haeundae Beach → Dongbaekseom Island Loop",
+"name": "해운대 해변 → 동백섬 한 바퀴",
 "city": "busan",
 "lab": false,
 "file": "data/route/haeundae-dongbaek-v2.json"
@@ -717,7 +746,7 @@
 ],
 "id": "igidae-5k",
 "kind": "road",
-"name": "Igidae Haean Promenade (Dongsaengmal→Oryukdo)",
+"name": "이기대 해안산책로 (동생말→오륙도)",
 "city": "busan",
 "lab": false,
 "file": "data/route/igidae-5k-v2.json"
@@ -744,7 +773,7 @@
 ],
 "id": "gwangalli-3k",
 "kind": "road",
-"name": "Gwangan-ri Beach round trip",
+"name": "광안리 해변 왕복",
 "city": "busan",
 "lab": true,
 "file": "data/route/gwangalli-3k.json"
@@ -772,7 +801,7 @@
 ],
 "id": "hwaseong-gil",
 "kind": "road",
-"name": "Suwon Hwaseong Seonggwak Trail Loop",
+"name": "수원 화성 성곽길 한 바퀴",
 "city": "suwon",
 "lab": false,
 "file": "data/route/hwaseong-gil-v2.json"
@@ -800,7 +829,7 @@
 ],
 "id": "woncheon-gil",
 "kind": "road",
-"name": "Gwanggyohosu Park Woncheonhosu Lake Loop",
+"name": "광교호수공원 원천호수 한 바퀴",
 "city": "suwon",
 "lab": false,
 "file": "data/route/woncheon-gil.json"
@@ -829,7 +858,7 @@
 ],
 "id": "baegun-gil",
 "kind": "road",
-"name": "Baegunhosu Lake Loop",
+"name": "백운호수 한 바퀴",
 "city": "uiwang",
 "lab": false,
 "file": "data/route/baegun-gil.json"
@@ -857,7 +886,7 @@
 ],
 "id": "giheung-gil",
 "kind": "road",
-"name": "Giheunghosu Lake Loop",
+"name": "기흥호수 한 바퀴",
 "city": "yongin",
 "lab": true,
 "file": "data/route/giheung-gil.json"
@@ -886,7 +915,7 @@
 ],
 "id": "sanjeong-gil",
 "kind": "road",
-"name": "Sanjeonghosu Lake Dulle-gil",
+"name": "산정호수 둘레길",
 "city": "pocheon",
 "lab": false,
 "file": "data/route/sanjeong-gil.json"
@@ -915,7 +944,7 @@
 ],
 "id": "sinjeong-gil",
 "kind": "road",
-"name": "Sinjeongho Lake Loop",
+"name": "신정호 한 바퀴",
 "city": "asan",
 "lab": true,
 "file": "data/route/sinjeong-gil-v2.json"
@@ -943,7 +972,7 @@
 ],
 "id": "upo-gil",
 "kind": "road",
-"name": "Uponeup Saengmyeong Trail",
+"name": "우포늪 생명길",
 "city": "changnyeong",
 "lab": true,
 "file": "data/route/upo-gil.json"
@@ -971,7 +1000,7 @@
 ],
 "id": "jeonjuhanok-gil",
 "kind": "road",
-"name": "Jeonju Hanok Village Loop",
+"name": "전주 한옥마을 한 바퀴",
 "city": "jeonju",
 "lab": false,
 "file": "data/route/jeonjuhanok-gil-v3.json"
@@ -1000,7 +1029,7 @@
 ],
 "id": "woryeong-gil",
 "kind": "road",
-"name": "Andong Woryeonggyo Bridge·Nakdong Riverside round trip",
+"name": "안동 월영교·낙동강변 왕복",
 "city": "andong",
 "lab": true,
 "file": "data/route/woryeong-gil.json"
@@ -1027,7 +1056,7 @@
 ],
 "id": "gwanghallu-gil",
 "kind": "road",
-"name": "Namwon Gwanghalluwon↔Chunhyang Theme Park round trip",
+"name": "남원 광한루원↔춘향테마파크 왕복",
 "city": "namwon",
 "lab": true,
 "file": "data/route/gwanghallu-gil.json"
@@ -1055,7 +1084,7 @@
 ],
 "id": "jinjuseong-gil",
 "kind": "road",
-"name": "Jinjuseong Fortress·Namgang Loop",
+"name": "진주성·남강 한 바퀴",
 "city": "jinju",
 "lab": true,
 "file": "data/route/jinjuseong-gil-v2.json"
@@ -1084,7 +1113,7 @@
 ],
 "id": "daecheong-bike",
 "kind": "road",
-"name": "Daejeon Gapcheon·Geumgang Bike Path (Expo Bridge→Daecheongdaem)",
+"name": "대전 갑천·금강 자전거길 (엑스포다리→대청댐)",
 "city": "daejeon",
 "lab": true,
 "file": "data/route/daecheong-bike.json"
@@ -1112,7 +1141,7 @@
 ],
 "id": "expo-gil",
 "kind": "road",
-"name": "Daejeon Hanbat Arboretum·Expo Loop",
+"name": "대전 한밭수목원·엑스포 한 바퀴",
 "city": "daejeon",
 "lab": true,
 "file": "data/route/expo-gil-v2.json"
@@ -1140,7 +1169,7 @@
 ],
 "id": "musimcheon-gil",
 "kind": "road",
-"name": "Cheongju Musimcheon Stream (Kkot Bridge→Songcheongyo Bridge)",
+"name": "청주 무심천 (꽃다리→송천교)",
 "city": "cheongju",
 "lab": true,
 "file": "data/route/musimcheon-gil-v2.json"
@@ -1168,7 +1197,7 @@
 ],
 "id": "gongjicheon-gil",
 "kind": "road",
-"name": "Chuncheon Soyanggang River Seukaiwokeu→Gongjicheon Stream→Uiam Park",
+"name": "춘천 소양강 스카이워크→공지천→의암공원",
 "city": "chuncheon",
 "lab": false,
 "file": "data/route/gongjicheon-gil.json"
@@ -1196,7 +1225,7 @@
 ],
 "id": "juknokwon-gil",
 "kind": "road",
-"name": "Damyang Jungnogwon→Gwanbangjerim→Meta Provence",
+"name": "담양 죽녹원→관방제림→메타프로방스",
 "city": "damyang",
 "lab": false,
 "file": "data/route/juknokwon-gil.json"
@@ -1224,7 +1253,7 @@
 ],
 "id": "woljeongsa-gil",
 "kind": "road",
-"name": "Odaesan Woljeongsa Temple→Sangwonsa Temple",
+"name": "오대산 월정사→상원사",
 "city": "pyeongchang",
 "lab": false,
 "file": "data/route/woljeongsa-gil.json"
@@ -1252,7 +1281,7 @@
 ],
 "id": "sorigil-gil",
 "kind": "road",
-"name": "Gayasan Sori Trail (Daejanggyeong Theme Park→Haeinsa Temple)",
+"name": "가야산 소리길 (대장경테마파크→해인사)",
 "city": "hapcheon",
 "lab": true,
 "file": "data/route/sorigil-gil.json"
@@ -1281,7 +1310,7 @@
 ],
 "id": "jando-gil",
 "kind": "road",
-"name": "Danyang Gugyeong Market→Danyanggang River Jando→Mancheonha Skywalk",
+"name": "단양 구경시장→단양강 잔도→만천하스카이워크",
 "city": "danyang",
 "lab": false,
 "file": "data/route/jando-gil.json"
@@ -1309,7 +1338,7 @@
 ],
 "id": "gongsanseong-gil",
 "kind": "road",
-"name": "Gongju Gongsanseong Fortress→Muryeongwangneung→Hanok Village Danyeoogi",
+"name": "공주 공산성→무령왕릉→한옥마을 다녀오기",
 "city": "gongju",
 "lab": true,
 "file": "data/route/gongsanseong-gil.json"
@@ -1337,7 +1366,7 @@
 ],
 "id": "buyeo-gil",
 "kind": "road",
-"name": "Buyeo Gungnamji→Jeongnimsaji→Nakhwaam",
+"name": "부여 궁남지→정림사지→낙화암",
 "city": "buyeo",
 "lab": false,
 "file": "data/route/buyeo-gil-v2.json"
@@ -1362,7 +1391,7 @@
 "why": [],
 "id": "sejonglake-gil",
 "kind": "road",
-"name": "Sejonghosu Park Loop",
+"name": "세종호수공원 한 바퀴",
 "city": "sejong",
 "lab": false,
 "file": "data/route/sejonglake-gil.json"
@@ -1391,7 +1420,7 @@
 ],
 "id": "geumgang-bike",
 "kind": "road",
-"name": "Geumgang Bike Path (Sejongbo→Gongjubo)",
+"name": "금강 자전거길 (세종보→공주보)",
 "city": "sejong",
 "lab": false,
 "file": "data/route/geumgang-bike-v2.json"
@@ -1416,7 +1445,7 @@
 "why": [],
 "id": "dumulmeori-gil",
 "kind": "road",
-"name": "Yangpyeong Yangsu Station↔Semiwon↔Dumulmeo-ri round trip",
+"name": "양평 양수역↔세미원↔두물머리 왕복",
 "city": "yangpyeong",
 "lab": true,
 "file": "data/route/dumulmeori-gil.json"
@@ -1444,7 +1473,7 @@
 ],
 "id": "namhangang-bike",
 "kind": "road",
-"name": "Namhangang River Bike Path (Paldang Station→Yangpyeong Station)",
+"name": "남한강 자전거길 (팔당역→양평역)",
 "city": "yangpyeong",
 "lab": false,
 "file": "data/route/namhangang-bike.json"
@@ -1472,7 +1501,7 @@
 ],
 "id": "seomjin-bike",
 "kind": "road",
-"name": "Seomjingang River Bike Path (Seomjingangdaem→Janggunmok→Hyangga Resort)",
+"name": "섬진강 자전거길 (섬진강댐→장군목→향가유원지)",
 "city": "imsil",
 "lab": true,
 "file": "data/route/seomjin-bike.json"
@@ -1500,7 +1529,7 @@
 ],
 "id": "ilsanlake-gil",
 "kind": "road",
-"name": "Ilsanhosu Park Loop",
+"name": "일산호수공원 한 바퀴",
 "city": "goyang",
 "lab": false,
 "file": "data/route/ilsanlake-gil.json"
@@ -1528,7 +1557,7 @@
 ],
 "id": "pungam-gil",
 "kind": "road",
-"name": "Pungamhosu Lake Loop",
+"name": "풍암호수 한 바퀴",
 "city": "gwangju",
 "lab": false,
 "file": "data/route/pungam-gil.json"
@@ -1555,7 +1584,7 @@
 ],
 "id": "pureungil-gil",
 "kind": "road",
-"name": "Gwangju Pureun Trail (Gwangju Station→Namgwangju Station→Baegun Plaza)",
+"name": "광주 푸른길 (광주역→남광주역→백운광장)",
 "city": "gwangju",
 "lab": false,
 "file": "data/route/pureungil-gil.json"
@@ -1580,7 +1609,7 @@
 "why": [],
 "id": "hoamji-gil",
 "kind": "road",
-"name": "Hoamji Loop",
+"name": "호암지 한 바퀴",
 "city": "chungju",
 "lab": false,
 "file": "data/route/hoamji-gil.json"
@@ -1609,7 +1638,7 @@
 ],
 "id": "tangeum-bike",
 "kind": "road",
-"name": "Chungju Tangeumho Lake Bike Path (Chungjudaem→Tangeumdae→Jungangtap)",
+"name": "충주 탄금호 자전거길 (충주댐→탄금대→중앙탑)",
 "city": "chungju",
 "lab": true,
 "file": "data/route/tangeum-bike.json"
@@ -1638,7 +1667,7 @@
 ],
 "id": "geumoji-gil",
 "kind": "road",
-"name": "Geumosan Olle Trail (Geumoji Loop)",
+"name": "금오산 올레길 (금오지 한 바퀴)",
 "city": "gumi",
 "lab": false,
 "file": "data/route/geumoji-gil.json"
@@ -1665,7 +1694,7 @@
 ],
 "id": "cheonhoji-gil",
 "kind": "road",
-"name": "Cheonhoji Loop (Dandaehosu Lake)",
+"name": "천호지 한 바퀴 (단대호수)",
 "city": "cheonan",
 "lab": true,
 "file": "data/route/cheonhoji-gil.json"
@@ -1694,7 +1723,7 @@
 ],
 "id": "tapjeong-gil",
 "kind": "road",
-"name": "Tapjeongho Lake Loop",
+"name": "탑정호 한 바퀴",
 "city": "nonsan",
 "lab": false,
 "file": "data/route/tapjeong-gil.json"
@@ -1722,7 +1751,7 @@
 ],
 "id": "tapjeong-road",
 "kind": "road",
-"name": "Tapjeongho Lake Chat Trail Loop",
+"name": "탑정호 찻길 한 바퀴",
 "city": "nonsan",
 "lab": false,
 "file": "data/route/tapjeong-road.json"
@@ -1750,7 +1779,7 @@
 ],
 "id": "saejae-gil",
 "kind": "road",
-"name": "Mungyeongsaejae Pass Gwageo Trail (1 Gwanmun→2 Gwanmun→3 Gwanmun)",
+"name": "문경새재 과거길 (1관문→2관문→3관문)",
 "city": "mungyeong",
 "lab": false,
 "file": "data/route/saejae-gil.json"
@@ -1777,7 +1806,7 @@
 ],
 "id": "naejang-gil",
 "kind": "road",
-"name": "Naejangsan Danpung Trail (Teomineol→Uhwajeong Pavilion→Naejangsa Temple)",
+"name": "내장산 단풍길 (터미널→우화정→내장사)",
 "city": "jeongeup",
 "lab": false,
 "file": "data/route/naejang-gil.json"
@@ -1804,9 +1833,9 @@
 ],
 "id": "yeongsan-bike",
 "kind": "road",
-"name": "Yeongsangang River Bike Path (Seungchonbo→Juksanbo)",
+"name": "영산강 자전거길 (승촌보→죽산보)",
 "city": "naju",
-"lab": false,
+"lab": true,
 "file": "data/route/yeongsan-bike.json"
 },
 {
@@ -1831,7 +1860,7 @@
 ],
 "id": "suseongmot-gil",
 "kind": "road",
-"name": "Suseongmot Pond Loop",
+"name": "수성못 한 바퀴",
 "city": "daegu",
 "lab": false,
 "file": "data/route/suseongmot-gil.json"
@@ -1859,7 +1888,7 @@
 ],
 "id": "sincheon-gil",
 "kind": "road",
-"name": "Daegu Sincheon (Sangdonggyo Bridge→Chimsangyo Bridge)",
+"name": "대구 신천 (상동교→침산교)",
 "city": "daegu",
 "lab": false,
 "file": "data/route/sincheon-gil-v2.json"
@@ -1887,7 +1916,7 @@
 ],
 "id": "dalseong-bike",
 "kind": "road",
-"name": "Nakdonggang River Bike Path (Gangjeonggoryeongbo→Dalseongbo)",
+"name": "낙동강 자전거길 (강정고령보→달성보)",
 "city": "daegu",
 "lab": false,
 "file": "data/route/dalseong-bike.json"
@@ -1912,7 +1941,7 @@
 "why": [],
 "id": "bomun-gil",
 "kind": "road",
-"name": "Bomunho Lake Loop (Bomunhoban Trail)",
+"name": "보문호 한 바퀴 (보문호반길)",
 "city": "gyeongju",
 "lab": false,
 "file": "data/route/bomun-gil-v2.json"
@@ -1940,7 +1969,7 @@
 ],
 "id": "gyeongjuhist-gil",
 "kind": "road",
-"name": "Gyeongju Daereungwon→Cheomseongdae→Woljeonggyo Bridge→Donggunggwa Wolji return",
+"name": "경주 대릉원→첨성대→월정교→동궁과 월지 돌아오기",
 "city": "gyeongju",
 "lab": true,
 "file": "data/route/gyeongjuhist-gil.json"
@@ -1969,7 +1998,7 @@
 ],
 "id": "gyeongchun-bike-24k",
 "kind": "road",
-"name": "Gyeongchunseon Bike Path (Maseok → Daeseong-ri → Cheongpyeong → Gapyeong)",
+"name": "경춘선 자전거길 (마석 → 대성리 → 청평 → 가평)",
 "city": "gapyeong",
 "lab": false,
 "file": "data/route/gyeongchun-bike-24k.json"
@@ -1998,7 +2027,7 @@
 ],
 "id": "olle7-18k",
 "kind": "road",
-"name": "Jeju Olle Course 7 (Yeohaengja Center→Oedolgae→Wolpyeong)",
+"name": "제주올레 7코스 (여행자센터→외돌개→월평)",
 "city": "jeju",
 "lab": true,
 "file": "data/route/olle7-18k.json"
@@ -2027,7 +2056,7 @@
 ],
 "id": "olle1-15k",
 "kind": "road",
-"name": "Jeju Olle Course 1 (Siheung→Malmi Oreum→Seongsan→Gwangchigi)",
+"name": "제주올레 1코스 (시흥→말미오름→성산→광치기)",
 "city": "jeju",
 "lab": true,
 "file": "data/route/olle1-15k.json"
@@ -2054,7 +2083,7 @@
 ],
 "id": "olle6-11k",
 "kind": "road",
-"name": "Jeju Olle Course 6 (Soesokkak→Jeongbang Falls→Seogwipo)",
+"name": "제주올레 6코스 (쇠소깍→정방폭포→서귀포)",
 "city": "jeju",
 "lab": true,
 "file": "data/route/olle6-11k.json"
@@ -2079,7 +2108,7 @@
 "why": [],
 "id": "zurich-lake",
 "kind": "road",
-"name": "Zurich Lakeside (Bürkliplatz → Tiefenbrunnen)",
+"name": "취리히 호숫가 (뷔르클리 광장 → 티펜브루넨)",
 "city": "zurich",
 "lab": true,
 "file": "data/route/zurich-lake.json"
@@ -2107,7 +2136,7 @@
 ],
 "id": "luzern-lake",
 "kind": "road",
-"name": "Lucerne Lakeside (Chapel Bridge → Transport Museum)",
+"name": "루체른 호숫가 (카펠교 → 교통박물관)",
 "city": "luzern",
 "lab": true,
 "file": "data/route/luzern-lake.json"
@@ -2134,7 +2163,7 @@
 ],
 "id": "geneva-lake",
 "kind": "road",
-"name": "Geneva Lakeside (Pâquis → Parc La Grange)",
+"name": "제네바 호숫가 (파키 → 라 그랑주 공원)",
 "city": "geneva",
 "lab": true,
 "file": "data/route/geneva-lake.json"
@@ -2162,7 +2191,7 @@
 ],
 "id": "lavaux-bike",
 "kind": "road",
-"name": "Lavaux Vineyard Lake Trail (Lausanne Ouchy → Vevey)",
+"name": "라보 포도밭 호숫길 (로잔 우시 → 브베)",
 "city": "lausanne",
 "lab": true,
 "file": "data/route/lavaux-bike.json"
@@ -2187,7 +2216,7 @@
 "why": [],
 "id": "retiro-loop",
 "kind": "road",
-"name": "Madrid Retiro Park Loop",
+"name": "마드리드 레티로 공원 한 바퀴",
 "city": "madrid",
 "lab": true,
 "file": "data/route/retiro-loop.json"
@@ -2214,7 +2243,7 @@
 ],
 "id": "madrid-rio",
 "kind": "road",
-"name": "Madrid Río (Puente del Rey → Matadero)",
+"name": "마드리드 리오 강변 (레이 다리 → 마타데로)",
 "city": "madrid",
 "lab": true,
 "file": "data/route/madrid-rio.json"
@@ -2241,7 +2270,7 @@
 ],
 "id": "barcelona-beach",
 "kind": "road",
-"name": "Barcelona Beaches (Barceloneta → Mar Bella)",
+"name": "바르셀로나 해변 (바르셀로네타 → 마르 베야)",
 "city": "barcelona",
 "lab": true,
 "file": "data/route/barcelona-beach.json"
@@ -2270,7 +2299,7 @@
 ],
 "id": "formentor-bike",
 "kind": "road",
-"name": "Mallorca Cap de Formentor (Port de Pollença → Lighthouse)",
+"name": "마요르카 포르멘토르 곶 (폴렌사 항 → 등대)",
 "city": "mallorca",
 "lab": true,
 "file": "data/route/formentor-bike.json"
@@ -2295,7 +2324,7 @@
 "why": [],
 "id": "copenhagen-lakes",
 "kind": "road",
-"name": "Copenhagen Lakes Loop",
+"name": "코펜하겐 호수 한 바퀴",
 "city": "copenhagen",
 "lab": true,
 "file": "data/route/copenhagen-lakes.json"
@@ -2320,7 +2349,7 @@
 "why": [],
 "id": "djurgarden-loop",
 "kind": "road",
-"name": "Stockholm Djurgården Loop",
+"name": "스톡홀름 유르고르덴 섬 한 바퀴",
 "city": "stockholm",
 "lab": true,
 "file": "data/route/djurgarden-loop.json"
@@ -2348,7 +2377,7 @@
 ],
 "id": "akerselva",
 "kind": "road",
-"name": "Oslo Akerselva River Walk (Maridalsvannet → Vaterland)",
+"name": "오슬로 아케르 강 산책로 (마리달 호수 → 바테를란)",
 "city": "oslo",
 "lab": true,
 "file": "data/route/akerselva.json"
@@ -2376,7 +2405,7 @@
 ],
 "id": "atlantic-road",
 "kind": "road",
-"name": "Atlantic Ocean Road, Norway (Vevang → Kårvåg)",
+"name": "노르웨이 대서양 도로 (베방 → 코르보그)",
 "city": "atlantic",
 "lab": true,
 "file": "data/route/atlantic-road.json"
@@ -2401,7 +2430,7 @@
 "why": [],
 "id": "centralpark-10k",
 "kind": "road",
-"name": "Central Park Loop, New York (Park Drive)",
+"name": "뉴욕 센트럴파크 한 바퀴 (Park Drive)",
 "city": "newyork",
 "lab": true,
 "file": "data/route/centralpark-10k.json"
@@ -2430,7 +2459,7 @@
 ],
 "id": "kokyo-5k",
 "kind": "road",
-"name": "Tokyo Imperial Palace Loop (Kokyo Run)",
+"name": "도쿄 황거 한 바퀴 (고쿄 런)",
 "city": "tokyo",
 "lab": true,
 "file": "data/route/kokyo-5k.json"
@@ -2458,7 +2487,7 @@
 ],
 "id": "dragonsback-9k",
 "kind": "road",
-"name": "Hong Kong Dragon's Back (To Tei Wan → Big Wave Bay)",
+"name": "홍콩 드래곤스 백 (토테이완→빅웨이브베이)",
 "city": "hongkong",
 "lab": true,
 "file": "data/route/dragonsback-9k.json"
@@ -2487,7 +2516,7 @@
 ],
 "id": "kt-hp-01",
 "kind": "road",
-"name": "Haeparang Trail Course 1",
+"name": "해파랑길 1코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-01.json"
@@ -2515,7 +2544,7 @@
 ],
 "id": "kt-hp-02",
 "kind": "road",
-"name": "Haeparang Trail Course 2",
+"name": "해파랑길 2코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-02.json"
@@ -2544,7 +2573,7 @@
 ],
 "id": "kt-hp-03",
 "kind": "road",
-"name": "Haeparang Trail Course 3",
+"name": "해파랑길 3코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-03.json"
@@ -2573,7 +2602,7 @@
 ],
 "id": "kt-hp-04",
 "kind": "road",
-"name": "Haeparang Trail Course 4",
+"name": "해파랑길 4코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-04.json"
@@ -2602,7 +2631,7 @@
 ],
 "id": "kt-hp-05",
 "kind": "road",
-"name": "Haeparang Trail Course 5",
+"name": "해파랑길 5코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-05.json"
@@ -2631,7 +2660,7 @@
 ],
 "id": "kt-hp-06",
 "kind": "road",
-"name": "Haeparang Trail Course 6",
+"name": "해파랑길 6코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-06.json"
@@ -2660,7 +2689,7 @@
 ],
 "id": "kt-hp-07",
 "kind": "road",
-"name": "Haeparang Trail Course 7",
+"name": "해파랑길 7코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-07.json"
@@ -2689,7 +2718,7 @@
 ],
 "id": "kt-hp-08",
 "kind": "road",
-"name": "Haeparang Trail Course 8",
+"name": "해파랑길 8코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-08.json"
@@ -2718,7 +2747,7 @@
 ],
 "id": "kt-hp-09",
 "kind": "road",
-"name": "Haeparang Trail Course 9",
+"name": "해파랑길 9코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-09.json"
@@ -2747,7 +2776,7 @@
 ],
 "id": "kt-hp-10",
 "kind": "road",
-"name": "Haeparang Trail Course 10",
+"name": "해파랑길 10코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-10.json"
@@ -2776,7 +2805,7 @@
 ],
 "id": "kt-hp-11",
 "kind": "road",
-"name": "Haeparang Trail Course 11",
+"name": "해파랑길 11코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-11.json"
@@ -2805,7 +2834,7 @@
 ],
 "id": "kt-hp-12",
 "kind": "road",
-"name": "Haeparang Trail Course 12",
+"name": "해파랑길 12코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-12-v2.json"
@@ -2834,7 +2863,7 @@
 ],
 "id": "kt-hp-13",
 "kind": "road",
-"name": "Haeparang Trail Course 13",
+"name": "해파랑길 13코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-13.json"
@@ -2859,7 +2888,7 @@
 "why": [],
 "id": "kt-hp-14",
 "kind": "road",
-"name": "Haeparang Trail Course 14",
+"name": "해파랑길 14코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-14.json"
@@ -2888,7 +2917,7 @@
 ],
 "id": "kt-hp-15",
 "kind": "road",
-"name": "Haeparang Trail Course 15",
+"name": "해파랑길 15코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-15.json"
@@ -2917,7 +2946,7 @@
 ],
 "id": "kt-hp-16",
 "kind": "road",
-"name": "Haeparang Trail Course 16",
+"name": "해파랑길 16코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-16.json"
@@ -2945,7 +2974,7 @@
 ],
 "id": "kt-hp-17",
 "kind": "road",
-"name": "Haeparang Trail Course 17",
+"name": "해파랑길 17코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-17.json"
@@ -2974,7 +3003,7 @@
 ],
 "id": "kt-hp-18",
 "kind": "road",
-"name": "Haeparang Trail Course 18",
+"name": "해파랑길 18코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-18-v2.json"
@@ -3003,7 +3032,7 @@
 ],
 "id": "kt-hp-19",
 "kind": "road",
-"name": "Haeparang Trail Course 19",
+"name": "해파랑길 19코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-19.json"
@@ -3031,7 +3060,7 @@
 ],
 "id": "kt-hp-20",
 "kind": "road",
-"name": "Haeparang Trail Course 20",
+"name": "해파랑길 20코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-20.json"
@@ -3059,7 +3088,7 @@
 ],
 "id": "kt-hp-21",
 "kind": "road",
-"name": "Haeparang Trail Course 21",
+"name": "해파랑길 21코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-21.json"
@@ -3088,7 +3117,7 @@
 ],
 "id": "kt-hp-22",
 "kind": "road",
-"name": "Haeparang Trail Course 22",
+"name": "해파랑길 22코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-22.json"
@@ -3117,7 +3146,7 @@
 ],
 "id": "kt-hp-23",
 "kind": "road",
-"name": "Haeparang Trail Course 23",
+"name": "해파랑길 23코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-23.json"
@@ -3146,7 +3175,7 @@
 ],
 "id": "kt-hp-24",
 "kind": "road",
-"name": "Haeparang Trail Course 24",
+"name": "해파랑길 24코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-24.json"
@@ -3175,7 +3204,7 @@
 ],
 "id": "kt-hp-25",
 "kind": "road",
-"name": "Haeparang Trail Course 25",
+"name": "해파랑길 25코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-25.json"
@@ -3203,7 +3232,7 @@
 ],
 "id": "kt-hp-26",
 "kind": "road",
-"name": "Haeparang Trail Course 26",
+"name": "해파랑길 26코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-26.json"
@@ -3232,7 +3261,7 @@
 ],
 "id": "kt-hp-27",
 "kind": "road",
-"name": "Haeparang Trail Course 27",
+"name": "해파랑길 27코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-27.json"
@@ -3261,7 +3290,7 @@
 ],
 "id": "kt-hp-28",
 "kind": "road",
-"name": "Haeparang Trail Course 28",
+"name": "해파랑길 28코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-28.json"
@@ -3289,7 +3318,7 @@
 ],
 "id": "kt-hp-29",
 "kind": "road",
-"name": "Haeparang Trail Course 29",
+"name": "해파랑길 29코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-29.json"
@@ -3317,7 +3346,7 @@
 ],
 "id": "kt-hp-30",
 "kind": "road",
-"name": "Haeparang Trail Course 30",
+"name": "해파랑길 30코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-30.json"
@@ -3342,7 +3371,7 @@
 "why": [],
 "id": "kt-hp-31",
 "kind": "road",
-"name": "Haeparang Trail Course 31",
+"name": "해파랑길 31코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-31.json"
@@ -3371,7 +3400,7 @@
 ],
 "id": "kt-hp-32",
 "kind": "road",
-"name": "Haeparang Trail Course 32",
+"name": "해파랑길 32코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-32.json"
@@ -3400,7 +3429,7 @@
 ],
 "id": "kt-hp-33",
 "kind": "road",
-"name": "Haeparang Trail Course 33",
+"name": "해파랑길 33코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-33.json"
@@ -3429,7 +3458,7 @@
 ],
 "id": "kt-hp-34",
 "kind": "road",
-"name": "Haeparang Trail Course 34",
+"name": "해파랑길 34코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-34.json"
@@ -3457,7 +3486,7 @@
 ],
 "id": "kt-hp-35",
 "kind": "road",
-"name": "Haeparang Trail Course 35",
+"name": "해파랑길 35코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-35.json"
@@ -3485,7 +3514,7 @@
 ],
 "id": "kt-hp-36",
 "kind": "road",
-"name": "Haeparang Trail Course 36",
+"name": "해파랑길 36코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-36.json"
@@ -3513,7 +3542,7 @@
 ],
 "id": "kt-hp-37",
 "kind": "road",
-"name": "Haeparang Trail Course 37",
+"name": "해파랑길 37코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-37.json"
@@ -3541,7 +3570,7 @@
 ],
 "id": "kt-hp-38",
 "kind": "road",
-"name": "Haeparang Trail Course 38",
+"name": "해파랑길 38코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-38.json"
@@ -3570,7 +3599,7 @@
 ],
 "id": "kt-hp-39",
 "kind": "road",
-"name": "Haeparang Trail Course 39",
+"name": "해파랑길 39코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-39.json"
@@ -3598,7 +3627,7 @@
 ],
 "id": "kt-hp-40",
 "kind": "road",
-"name": "Haeparang Trail Course 40",
+"name": "해파랑길 40코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-40.json"
@@ -3626,7 +3655,7 @@
 ],
 "id": "kt-hp-41",
 "kind": "road",
-"name": "Haeparang Trail Course 41",
+"name": "해파랑길 41코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-41.json"
@@ -3655,7 +3684,7 @@
 ],
 "id": "kt-hp-42",
 "kind": "road",
-"name": "Haeparang Trail Course 42",
+"name": "해파랑길 42코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-42.json"
@@ -3684,7 +3713,7 @@
 ],
 "id": "kt-hp-43",
 "kind": "road",
-"name": "Haeparang Trail Course 43",
+"name": "해파랑길 43코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-43.json"
@@ -3711,7 +3740,7 @@
 ],
 "id": "kt-hp-44",
 "kind": "road",
-"name": "Haeparang Trail Course 44",
+"name": "해파랑길 44코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-44.json"
@@ -3740,7 +3769,7 @@
 ],
 "id": "kt-hp-45",
 "kind": "road",
-"name": "Haeparang Trail Course 45",
+"name": "해파랑길 45코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-45.json"
@@ -3767,7 +3796,7 @@
 ],
 "id": "kt-hp-46",
 "kind": "road",
-"name": "Haeparang Trail Course 46",
+"name": "해파랑길 46코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-46.json"
@@ -3796,7 +3825,7 @@
 ],
 "id": "kt-hp-47",
 "kind": "road",
-"name": "Haeparang Trail Course 47",
+"name": "해파랑길 47코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-47.json"
@@ -3825,7 +3854,7 @@
 ],
 "id": "kt-hp-48",
 "kind": "road",
-"name": "Haeparang Trail Course 48",
+"name": "해파랑길 48코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-48.json"
@@ -3854,7 +3883,7 @@
 ],
 "id": "kt-hp-49",
 "kind": "road",
-"name": "Haeparang Trail Course 49",
+"name": "해파랑길 49코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-49.json"
@@ -3882,7 +3911,7 @@
 ],
 "id": "kt-hp-50",
 "kind": "road",
-"name": "Haeparang Trail Course 50",
+"name": "해파랑길 50코스",
 "city": "kt-hp",
 "lab": false,
 "file": "data/kt/seg/hp-50.json"
@@ -3910,7 +3939,7 @@
 ],
 "id": "kt-np-01",
 "kind": "road",
-"name": "Namparang Trail Course 1",
+"name": "남파랑길 1코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-01.json"
@@ -3939,7 +3968,7 @@
 ],
 "id": "kt-np-02",
 "kind": "road",
-"name": "Namparang Trail Course 2",
+"name": "남파랑길 2코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-02.json"
@@ -3968,7 +3997,7 @@
 ],
 "id": "kt-np-03",
 "kind": "road",
-"name": "Namparang Trail Course 3",
+"name": "남파랑길 3코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-03.json"
@@ -3997,7 +4026,7 @@
 ],
 "id": "kt-np-04",
 "kind": "road",
-"name": "Namparang Trail Course 4",
+"name": "남파랑길 4코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-04.json"
@@ -4026,7 +4055,7 @@
 ],
 "id": "kt-np-05",
 "kind": "road",
-"name": "Namparang Trail Course 5",
+"name": "남파랑길 5코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-05.json"
@@ -4055,7 +4084,7 @@
 ],
 "id": "kt-np-06",
 "kind": "road",
-"name": "Namparang Trail Course 6",
+"name": "남파랑길 6코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-06.json"
@@ -4083,7 +4112,7 @@
 ],
 "id": "kt-np-07",
 "kind": "road",
-"name": "Namparang Trail Course 7",
+"name": "남파랑길 7코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-07.json"
@@ -4111,7 +4140,7 @@
 ],
 "id": "kt-np-08",
 "kind": "road",
-"name": "Namparang Trail Course 8",
+"name": "남파랑길 8코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-08.json"
@@ -4140,7 +4169,7 @@
 ],
 "id": "kt-np-09",
 "kind": "road",
-"name": "Namparang Trail Course 9",
+"name": "남파랑길 9코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-09.json"
@@ -4168,7 +4197,7 @@
 ],
 "id": "kt-np-10",
 "kind": "road",
-"name": "Namparang Trail Course 10",
+"name": "남파랑길 10코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-10.json"
@@ -4197,7 +4226,7 @@
 ],
 "id": "kt-np-11",
 "kind": "road",
-"name": "Namparang Trail Course 11",
+"name": "남파랑길 11코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-11.json"
@@ -4226,7 +4255,7 @@
 ],
 "id": "kt-np-12",
 "kind": "road",
-"name": "Namparang Trail Course 12",
+"name": "남파랑길 12코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-12.json"
@@ -4255,7 +4284,7 @@
 ],
 "id": "kt-np-13",
 "kind": "road",
-"name": "Namparang Trail Course 13",
+"name": "남파랑길 13코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-13.json"
@@ -4284,7 +4313,7 @@
 ],
 "id": "kt-np-14",
 "kind": "road",
-"name": "Namparang Trail Course 14",
+"name": "남파랑길 14코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-14.json"
@@ -4313,7 +4342,7 @@
 ],
 "id": "kt-np-15",
 "kind": "road",
-"name": "Namparang Trail Course 15",
+"name": "남파랑길 15코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-15.json"
@@ -4342,7 +4371,7 @@
 ],
 "id": "kt-np-16",
 "kind": "road",
-"name": "Namparang Trail Course 16",
+"name": "남파랑길 16코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-16.json"
@@ -4371,7 +4400,7 @@
 ],
 "id": "kt-np-17",
 "kind": "road",
-"name": "Namparang Trail Course 17",
+"name": "남파랑길 17코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-17.json"
@@ -4400,7 +4429,7 @@
 ],
 "id": "kt-np-18",
 "kind": "road",
-"name": "Namparang Trail Course 18",
+"name": "남파랑길 18코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-18.json"
@@ -4429,7 +4458,7 @@
 ],
 "id": "kt-np-19",
 "kind": "road",
-"name": "Namparang Trail Course 19",
+"name": "남파랑길 19코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-19.json"
@@ -4458,7 +4487,7 @@
 ],
 "id": "kt-np-20",
 "kind": "road",
-"name": "Namparang Trail Course 20",
+"name": "남파랑길 20코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-20.json"
@@ -4487,7 +4516,7 @@
 ],
 "id": "kt-np-21",
 "kind": "road",
-"name": "Namparang Trail Course 21",
+"name": "남파랑길 21코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-21.json"
@@ -4516,7 +4545,7 @@
 ],
 "id": "kt-np-22",
 "kind": "road",
-"name": "Namparang Trail Course 22",
+"name": "남파랑길 22코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-22.json"
@@ -4544,7 +4573,7 @@
 ],
 "id": "kt-np-23",
 "kind": "road",
-"name": "Namparang Trail Course 23",
+"name": "남파랑길 23코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-23.json"
@@ -4573,7 +4602,7 @@
 ],
 "id": "kt-np-24",
 "kind": "road",
-"name": "Namparang Trail Course 24",
+"name": "남파랑길 24코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-24.json"
@@ -4602,7 +4631,7 @@
 ],
 "id": "kt-np-25",
 "kind": "road",
-"name": "Namparang Trail Course 25",
+"name": "남파랑길 25코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-25.json"
@@ -4630,7 +4659,7 @@
 ],
 "id": "kt-np-26",
 "kind": "road",
-"name": "Namparang Trail Course 26",
+"name": "남파랑길 26코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-26.json"
@@ -4658,7 +4687,7 @@
 ],
 "id": "kt-np-27",
 "kind": "road",
-"name": "Namparang Trail Course 27",
+"name": "남파랑길 27코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-27.json"
@@ -4687,7 +4716,7 @@
 ],
 "id": "kt-np-28",
 "kind": "road",
-"name": "Namparang Trail Course 28",
+"name": "남파랑길 28코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-28.json"
@@ -4716,7 +4745,7 @@
 ],
 "id": "kt-np-29",
 "kind": "road",
-"name": "Namparang Trail Course 29",
+"name": "남파랑길 29코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-29.json"
@@ -4745,7 +4774,7 @@
 ],
 "id": "kt-np-30",
 "kind": "road",
-"name": "Namparang Trail Course 30",
+"name": "남파랑길 30코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-30.json"
@@ -4774,7 +4803,7 @@
 ],
 "id": "kt-np-31",
 "kind": "road",
-"name": "Namparang Trail Course 31",
+"name": "남파랑길 31코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-31.json"
@@ -4802,7 +4831,7 @@
 ],
 "id": "kt-np-32",
 "kind": "road",
-"name": "Namparang Trail Course 32",
+"name": "남파랑길 32코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-32.json"
@@ -4831,7 +4860,7 @@
 ],
 "id": "kt-np-33",
 "kind": "road",
-"name": "Namparang Trail Course 33",
+"name": "남파랑길 33코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-33.json"
@@ -4860,7 +4889,7 @@
 ],
 "id": "kt-np-34",
 "kind": "road",
-"name": "Namparang Trail Course 34",
+"name": "남파랑길 34코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-34.json"
@@ -4889,7 +4918,7 @@
 ],
 "id": "kt-np-35",
 "kind": "road",
-"name": "Namparang Trail Course 35",
+"name": "남파랑길 35코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-35.json"
@@ -4918,7 +4947,7 @@
 ],
 "id": "kt-np-36",
 "kind": "road",
-"name": "Namparang Trail Course 36",
+"name": "남파랑길 36코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-36.json"
@@ -4947,7 +4976,7 @@
 ],
 "id": "kt-np-37",
 "kind": "road",
-"name": "Namparang Trail Course 37",
+"name": "남파랑길 37코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-37.json"
@@ -4976,7 +5005,7 @@
 ],
 "id": "kt-np-38",
 "kind": "road",
-"name": "Namparang Trail Course 38",
+"name": "남파랑길 38코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-38.json"
@@ -5005,7 +5034,7 @@
 ],
 "id": "kt-np-39",
 "kind": "road",
-"name": "Namparang Trail Course 39",
+"name": "남파랑길 39코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-39.json"
@@ -5033,7 +5062,7 @@
 ],
 "id": "kt-np-40",
 "kind": "road",
-"name": "Namparang Trail Course 40",
+"name": "남파랑길 40코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-40.json"
@@ -5062,7 +5091,7 @@
 ],
 "id": "kt-np-41",
 "kind": "road",
-"name": "Namparang Trail Course 41",
+"name": "남파랑길 41코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-41.json"
@@ -5091,7 +5120,7 @@
 ],
 "id": "kt-np-42",
 "kind": "road",
-"name": "Namparang Trail Course 42",
+"name": "남파랑길 42코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-42.json"
@@ -5120,7 +5149,7 @@
 ],
 "id": "kt-np-43",
 "kind": "road",
-"name": "Namparang Trail Course 43",
+"name": "남파랑길 43코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-43.json"
@@ -5148,7 +5177,7 @@
 ],
 "id": "kt-np-44",
 "kind": "road",
-"name": "Namparang Trail Course 44",
+"name": "남파랑길 44코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-44.json"
@@ -5177,7 +5206,7 @@
 ],
 "id": "kt-np-46",
 "kind": "road",
-"name": "Namparang Trail Course 46",
+"name": "남파랑길 46코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-46.json"
@@ -5206,7 +5235,7 @@
 ],
 "id": "kt-np-48",
 "kind": "road",
-"name": "Namparang Trail Course 48",
+"name": "남파랑길 48코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-48.json"
@@ -5235,7 +5264,7 @@
 ],
 "id": "kt-np-49",
 "kind": "road",
-"name": "Namparang Trail Course 49",
+"name": "남파랑길 49코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-49.json"
@@ -5264,7 +5293,7 @@
 ],
 "id": "kt-np-51",
 "kind": "road",
-"name": "Namparang Trail Course 51",
+"name": "남파랑길 51코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-51.json"
@@ -5292,7 +5321,7 @@
 ],
 "id": "kt-np-54",
 "kind": "road",
-"name": "Namparang Trail Course 54",
+"name": "남파랑길 54코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-54.json"
@@ -5321,7 +5350,7 @@
 ],
 "id": "kt-np-55",
 "kind": "road",
-"name": "Namparang Trail Course 55",
+"name": "남파랑길 55코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-55.json"
@@ -5350,7 +5379,7 @@
 ],
 "id": "kt-np-56",
 "kind": "road",
-"name": "Namparang Trail Course 56",
+"name": "남파랑길 56코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-56.json"
@@ -5379,7 +5408,7 @@
 ],
 "id": "kt-np-57",
 "kind": "road",
-"name": "Namparang Trail Course 57",
+"name": "남파랑길 57코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-57.json"
@@ -5408,7 +5437,7 @@
 ],
 "id": "kt-np-58",
 "kind": "road",
-"name": "Namparang Trail Course 58",
+"name": "남파랑길 58코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-58.json"
@@ -5437,7 +5466,7 @@
 ],
 "id": "kt-np-59",
 "kind": "road",
-"name": "Namparang Trail Course 59",
+"name": "남파랑길 59코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-59.json"
@@ -5466,7 +5495,7 @@
 ],
 "id": "kt-np-60",
 "kind": "road",
-"name": "Namparang Trail Course 60",
+"name": "남파랑길 60코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-60.json"
@@ -5495,7 +5524,7 @@
 ],
 "id": "kt-np-61",
 "kind": "road",
-"name": "Namparang Trail Course 61",
+"name": "남파랑길 61코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-61.json"
@@ -5524,7 +5553,7 @@
 ],
 "id": "kt-np-62",
 "kind": "road",
-"name": "Namparang Trail Course 62",
+"name": "남파랑길 62코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-62.json"
@@ -5553,7 +5582,7 @@
 ],
 "id": "kt-np-63",
 "kind": "road",
-"name": "Namparang Trail Course 63",
+"name": "남파랑길 63코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-63.json"
@@ -5582,7 +5611,7 @@
 ],
 "id": "kt-np-64",
 "kind": "road",
-"name": "Namparang Trail Course 64",
+"name": "남파랑길 64코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-64.json"
@@ -5611,7 +5640,7 @@
 ],
 "id": "kt-np-65",
 "kind": "road",
-"name": "Namparang Trail Course 65",
+"name": "남파랑길 65코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-65.json"
@@ -5639,7 +5668,7 @@
 ],
 "id": "kt-np-66",
 "kind": "road",
-"name": "Namparang Trail Course 66",
+"name": "남파랑길 66코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-66.json"
@@ -5668,7 +5697,7 @@
 ],
 "id": "kt-np-67",
 "kind": "road",
-"name": "Namparang Trail Course 67",
+"name": "남파랑길 67코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-67.json"
@@ -5697,7 +5726,7 @@
 ],
 "id": "kt-np-68",
 "kind": "road",
-"name": "Namparang Trail Course 68",
+"name": "남파랑길 68코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-68.json"
@@ -5725,7 +5754,7 @@
 ],
 "id": "kt-np-69",
 "kind": "road",
-"name": "Namparang Trail Course 69",
+"name": "남파랑길 69코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-69.json"
@@ -5754,7 +5783,7 @@
 ],
 "id": "kt-np-70",
 "kind": "road",
-"name": "Namparang Trail Course 70",
+"name": "남파랑길 70코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-70.json"
@@ -5783,7 +5812,7 @@
 ],
 "id": "kt-np-71",
 "kind": "road",
-"name": "Namparang Trail Course 71",
+"name": "남파랑길 71코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-71.json"
@@ -5812,7 +5841,7 @@
 ],
 "id": "kt-np-72",
 "kind": "road",
-"name": "Namparang Trail Course 72",
+"name": "남파랑길 72코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-72.json"
@@ -5841,7 +5870,7 @@
 ],
 "id": "kt-np-73",
 "kind": "road",
-"name": "Namparang Trail Course 73",
+"name": "남파랑길 73코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-73.json"
@@ -5868,7 +5897,7 @@
 ],
 "id": "kt-np-74",
 "kind": "road",
-"name": "Namparang Trail Course 74",
+"name": "남파랑길 74코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-74.json"
@@ -5895,7 +5924,7 @@
 ],
 "id": "kt-np-75",
 "kind": "road",
-"name": "Namparang Trail Course 75",
+"name": "남파랑길 75코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-75.json"
@@ -5924,7 +5953,7 @@
 ],
 "id": "kt-np-76",
 "kind": "road",
-"name": "Namparang Trail Course 76",
+"name": "남파랑길 76코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-76.json"
@@ -5953,7 +5982,7 @@
 ],
 "id": "kt-np-77",
 "kind": "road",
-"name": "Namparang Trail Course 77",
+"name": "남파랑길 77코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-77.json"
@@ -5982,7 +6011,7 @@
 ],
 "id": "kt-np-78",
 "kind": "road",
-"name": "Namparang Trail Course 78",
+"name": "남파랑길 78코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-78.json"
@@ -6011,7 +6040,7 @@
 ],
 "id": "kt-np-79",
 "kind": "road",
-"name": "Namparang Trail Course 79",
+"name": "남파랑길 79코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-79.json"
@@ -6040,7 +6069,7 @@
 ],
 "id": "kt-np-80",
 "kind": "road",
-"name": "Namparang Trail Course 80",
+"name": "남파랑길 80코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-80.json"
@@ -6069,7 +6098,7 @@
 ],
 "id": "kt-np-81",
 "kind": "road",
-"name": "Namparang Trail Course 81",
+"name": "남파랑길 81코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-81.json"
@@ -6098,7 +6127,7 @@
 ],
 "id": "kt-np-82",
 "kind": "road",
-"name": "Namparang Trail Course 82",
+"name": "남파랑길 82코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-82.json"
@@ -6127,7 +6156,7 @@
 ],
 "id": "kt-np-83",
 "kind": "road",
-"name": "Namparang Trail Course 83",
+"name": "남파랑길 83코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-83.json"
@@ -6156,7 +6185,7 @@
 ],
 "id": "kt-np-84",
 "kind": "road",
-"name": "Namparang Trail Course 84",
+"name": "남파랑길 84코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-84.json"
@@ -6185,7 +6214,7 @@
 ],
 "id": "kt-np-85",
 "kind": "road",
-"name": "Namparang Trail Course 85",
+"name": "남파랑길 85코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-85.json"
@@ -6214,7 +6243,7 @@
 ],
 "id": "kt-np-86",
 "kind": "road",
-"name": "Namparang Trail Course 86",
+"name": "남파랑길 86코스",
 "city": "kt-np",
 "lab": false,
 "file": "data/kt/seg/np-86-v2.json"
@@ -6243,7 +6272,7 @@
 ],
 "id": "kt-sh-01",
 "kind": "road",
-"name": "Seohaerang Trail Course 1",
+"name": "서해랑길 1코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-01.json"
@@ -6272,7 +6301,7 @@
 ],
 "id": "kt-sh-02",
 "kind": "road",
-"name": "Seohaerang Trail Course 2",
+"name": "서해랑길 2코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-02.json"
@@ -6301,7 +6330,7 @@
 ],
 "id": "kt-sh-03",
 "kind": "road",
-"name": "Seohaerang Trail Course 3",
+"name": "서해랑길 3코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-03.json"
@@ -6328,7 +6357,7 @@
 ],
 "id": "kt-sh-04",
 "kind": "road",
-"name": "Seohaerang Trail Course 4",
+"name": "서해랑길 4코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-04.json"
@@ -6357,7 +6386,7 @@
 ],
 "id": "kt-sh-05",
 "kind": "road",
-"name": "Seohaerang Trail Course 5",
+"name": "서해랑길 5코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-05.json"
@@ -6386,7 +6415,7 @@
 ],
 "id": "kt-sh-06",
 "kind": "road",
-"name": "Seohaerang Trail Course 6",
+"name": "서해랑길 6코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-06.json"
@@ -6414,7 +6443,7 @@
 ],
 "id": "kt-sh-07",
 "kind": "road",
-"name": "Seohaerang Trail Course 7",
+"name": "서해랑길 7코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-07.json"
@@ -6443,7 +6472,7 @@
 ],
 "id": "kt-sh-08",
 "kind": "road",
-"name": "Seohaerang Trail Course 8",
+"name": "서해랑길 8코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-08.json"
@@ -6471,7 +6500,7 @@
 ],
 "id": "kt-sh-09",
 "kind": "road",
-"name": "Seohaerang Trail Course 9",
+"name": "서해랑길 9코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-09.json"
@@ -6500,7 +6529,7 @@
 ],
 "id": "kt-sh-10",
 "kind": "road",
-"name": "Seohaerang Trail Course 10",
+"name": "서해랑길 10코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-10.json"
@@ -6529,7 +6558,7 @@
 ],
 "id": "kt-sh-11",
 "kind": "road",
-"name": "Seohaerang Trail Course 11",
+"name": "서해랑길 11코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-11.json"
@@ -6558,7 +6587,7 @@
 ],
 "id": "kt-sh-12",
 "kind": "road",
-"name": "Seohaerang Trail Course 12",
+"name": "서해랑길 12코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-12.json"
@@ -6587,7 +6616,7 @@
 ],
 "id": "kt-sh-13",
 "kind": "road",
-"name": "Seohaerang Trail Course 13",
+"name": "서해랑길 13코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-13.json"
@@ -6616,7 +6645,7 @@
 ],
 "id": "kt-sh-14",
 "kind": "road",
-"name": "Seohaerang Trail Course 14",
+"name": "서해랑길 14코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-14.json"
@@ -6645,7 +6674,7 @@
 ],
 "id": "kt-sh-15",
 "kind": "road",
-"name": "Seohaerang Trail Course 15",
+"name": "서해랑길 15코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-15.json"
@@ -6673,7 +6702,7 @@
 ],
 "id": "kt-sh-16",
 "kind": "road",
-"name": "Seohaerang Trail Course 16",
+"name": "서해랑길 16코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-16-v2.json"
@@ -6700,7 +6729,7 @@
 ],
 "id": "kt-sh-17",
 "kind": "road",
-"name": "Seohaerang Trail Course 17",
+"name": "서해랑길 17코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-17.json"
@@ -6729,7 +6758,7 @@
 ],
 "id": "kt-sh-18",
 "kind": "road",
-"name": "Seohaerang Trail Course 18",
+"name": "서해랑길 18코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-18.json"
@@ -6758,7 +6787,7 @@
 ],
 "id": "kt-sh-19",
 "kind": "road",
-"name": "Seohaerang Trail Course 19",
+"name": "서해랑길 19코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-19.json"
@@ -6786,7 +6815,7 @@
 ],
 "id": "kt-sh-20",
 "kind": "road",
-"name": "Seohaerang Trail Course 20",
+"name": "서해랑길 20코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-20.json"
@@ -6811,7 +6840,7 @@
 "why": [],
 "id": "kt-sh-21",
 "kind": "road",
-"name": "Seohaerang Trail Course 21",
+"name": "서해랑길 21코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-21.json"
@@ -6838,7 +6867,7 @@
 ],
 "id": "kt-sh-22",
 "kind": "road",
-"name": "Seohaerang Trail Course 22",
+"name": "서해랑길 22코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-22.json"
@@ -6865,7 +6894,7 @@
 ],
 "id": "kt-sh-23",
 "kind": "road",
-"name": "Seohaerang Trail Course 23",
+"name": "서해랑길 23코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-23.json"
@@ -6893,7 +6922,7 @@
 ],
 "id": "kt-sh-24",
 "kind": "road",
-"name": "Seohaerang Trail Course 24",
+"name": "서해랑길 24코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-24-v2.json"
@@ -6922,7 +6951,7 @@
 ],
 "id": "kt-sh-25",
 "kind": "road",
-"name": "Seohaerang Trail Course 25",
+"name": "서해랑길 25코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-25.json"
@@ -6951,7 +6980,7 @@
 ],
 "id": "kt-sh-26",
 "kind": "road",
-"name": "Seohaerang Trail Course 26",
+"name": "서해랑길 26코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-26.json"
@@ -6979,7 +7008,7 @@
 ],
 "id": "kt-sh-27",
 "kind": "road",
-"name": "Seohaerang Trail Course 27",
+"name": "서해랑길 27코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-27.json"
@@ -7008,7 +7037,7 @@
 ],
 "id": "kt-sh-28",
 "kind": "road",
-"name": "Seohaerang Trail Course 28",
+"name": "서해랑길 28코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-28.json"
@@ -7037,7 +7066,7 @@
 ],
 "id": "kt-sh-29",
 "kind": "road",
-"name": "Seohaerang Trail Course 29",
+"name": "서해랑길 29코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-29.json"
@@ -7064,7 +7093,7 @@
 ],
 "id": "kt-sh-34",
 "kind": "road",
-"name": "Seohaerang Trail Course 34",
+"name": "서해랑길 34코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-34-v2.json"
@@ -7093,7 +7122,7 @@
 ],
 "id": "kt-sh-36",
 "kind": "road",
-"name": "Seohaerang Trail Course 36",
+"name": "서해랑길 36코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-36.json"
@@ -7122,7 +7151,7 @@
 ],
 "id": "kt-sh-37",
 "kind": "road",
-"name": "Seohaerang Trail Course 37",
+"name": "서해랑길 37코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-37.json"
@@ -7150,7 +7179,7 @@
 ],
 "id": "kt-sh-38",
 "kind": "road",
-"name": "Seohaerang Trail Course 38",
+"name": "서해랑길 38코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-38.json"
@@ -7179,7 +7208,7 @@
 ],
 "id": "kt-sh-39",
 "kind": "road",
-"name": "Seohaerang Trail Course 39",
+"name": "서해랑길 39코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-39.json"
@@ -7208,7 +7237,7 @@
 ],
 "id": "kt-sh-40",
 "kind": "road",
-"name": "Seohaerang Trail Course 40",
+"name": "서해랑길 40코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-40.json"
@@ -7235,7 +7264,7 @@
 ],
 "id": "kt-sh-41",
 "kind": "road",
-"name": "Seohaerang Trail Course 41",
+"name": "서해랑길 41코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-41.json"
@@ -7263,7 +7292,7 @@
 ],
 "id": "kt-sh-42",
 "kind": "road",
-"name": "Seohaerang Trail Course 42",
+"name": "서해랑길 42코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-42.json"
@@ -7292,7 +7321,7 @@
 ],
 "id": "kt-sh-43",
 "kind": "road",
-"name": "Seohaerang Trail Course 43",
+"name": "서해랑길 43코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-43.json"
@@ -7320,7 +7349,7 @@
 ],
 "id": "kt-sh-44",
 "kind": "road",
-"name": "Seohaerang Trail Course 44",
+"name": "서해랑길 44코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-44.json"
@@ -7349,7 +7378,7 @@
 ],
 "id": "kt-sh-45",
 "kind": "road",
-"name": "Seohaerang Trail Course 45",
+"name": "서해랑길 45코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-45.json"
@@ -7377,7 +7406,7 @@
 ],
 "id": "kt-sh-46",
 "kind": "road",
-"name": "Seohaerang Trail Course 46",
+"name": "서해랑길 46코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-46-v2.json"
@@ -7406,7 +7435,7 @@
 ],
 "id": "kt-sh-47",
 "kind": "road",
-"name": "Seohaerang Trail Course 47",
+"name": "서해랑길 47코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-47.json"
@@ -7435,7 +7464,7 @@
 ],
 "id": "kt-sh-48",
 "kind": "road",
-"name": "Seohaerang Trail Course 48",
+"name": "서해랑길 48코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-48.json"
@@ -7463,7 +7492,7 @@
 ],
 "id": "kt-sh-49",
 "kind": "road",
-"name": "Seohaerang Trail Course 49",
+"name": "서해랑길 49코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-49.json"
@@ -7492,7 +7521,7 @@
 ],
 "id": "kt-sh-50",
 "kind": "road",
-"name": "Seohaerang Trail Course 50",
+"name": "서해랑길 50코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-50.json"
@@ -7520,7 +7549,7 @@
 ],
 "id": "kt-sh-51",
 "kind": "road",
-"name": "Seohaerang Trail Course 51",
+"name": "서해랑길 51코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-51.json"
@@ -7548,7 +7577,7 @@
 ],
 "id": "kt-sh-52",
 "kind": "road",
-"name": "Seohaerang Trail Course 52",
+"name": "서해랑길 52코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-52.json"
@@ -7576,7 +7605,7 @@
 ],
 "id": "kt-sh-53",
 "kind": "road",
-"name": "Seohaerang Trail Course 53",
+"name": "서해랑길 53코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-53.json"
@@ -7604,7 +7633,7 @@
 ],
 "id": "kt-sh-54",
 "kind": "road",
-"name": "Seohaerang Trail Course 54",
+"name": "서해랑길 54코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-54.json"
@@ -7632,7 +7661,7 @@
 ],
 "id": "kt-sh-55",
 "kind": "road",
-"name": "Seohaerang Trail Course 55",
+"name": "서해랑길 55코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-55.json"
@@ -7659,7 +7688,7 @@
 ],
 "id": "kt-sh-56",
 "kind": "road",
-"name": "Seohaerang Trail Course 56",
+"name": "서해랑길 56코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-56-v2.json"
@@ -7687,7 +7716,7 @@
 ],
 "id": "kt-sh-57",
 "kind": "road",
-"name": "Seohaerang Trail Course 57",
+"name": "서해랑길 57코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-57.json"
@@ -7715,7 +7744,7 @@
 ],
 "id": "kt-sh-58",
 "kind": "road",
-"name": "Seohaerang Trail Course 58",
+"name": "서해랑길 58코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-58-v2.json"
@@ -7744,7 +7773,7 @@
 ],
 "id": "kt-sh-60",
 "kind": "road",
-"name": "Seohaerang Trail Course 60",
+"name": "서해랑길 60코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-60-v2.json"
@@ -7773,7 +7802,7 @@
 ],
 "id": "kt-sh-61",
 "kind": "road",
-"name": "Seohaerang Trail Course 61",
+"name": "서해랑길 61코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-61.json"
@@ -7802,7 +7831,7 @@
 ],
 "id": "kt-sh-62",
 "kind": "road",
-"name": "Seohaerang Trail Course 62",
+"name": "서해랑길 62코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-62-v2.json"
@@ -7830,7 +7859,7 @@
 ],
 "id": "kt-sh-64",
 "kind": "road",
-"name": "Seohaerang Trail Course 64",
+"name": "서해랑길 64코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-64.json"
@@ -7859,7 +7888,7 @@
 ],
 "id": "kt-sh-66",
 "kind": "road",
-"name": "Seohaerang Trail Course 66",
+"name": "서해랑길 66코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-66.json"
@@ -7888,7 +7917,7 @@
 ],
 "id": "kt-sh-67",
 "kind": "road",
-"name": "Seohaerang Trail Course 67",
+"name": "서해랑길 67코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-67-v2.json"
@@ -7917,7 +7946,7 @@
 ],
 "id": "kt-sh-69",
 "kind": "road",
-"name": "Seohaerang Trail Course 69",
+"name": "서해랑길 69코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-69-v2.json"
@@ -7946,7 +7975,7 @@
 ],
 "id": "kt-sh-70",
 "kind": "road",
-"name": "Seohaerang Trail Course 70",
+"name": "서해랑길 70코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-70.json"
@@ -7975,7 +8004,7 @@
 ],
 "id": "kt-sh-71",
 "kind": "road",
-"name": "Seohaerang Trail Course 71",
+"name": "서해랑길 71코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-71-v2.json"
@@ -8003,7 +8032,7 @@
 ],
 "id": "kt-sh-72",
 "kind": "road",
-"name": "Seohaerang Trail Course 72",
+"name": "서해랑길 72코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-72.json"
@@ -8032,7 +8061,7 @@
 ],
 "id": "kt-sh-73",
 "kind": "road",
-"name": "Seohaerang Trail Course 73",
+"name": "서해랑길 73코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-73-v2.json"
@@ -8061,7 +8090,7 @@
 ],
 "id": "kt-sh-74",
 "kind": "road",
-"name": "Seohaerang Trail Course 74",
+"name": "서해랑길 74코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-74.json"
@@ -8090,7 +8119,7 @@
 ],
 "id": "kt-sh-76",
 "kind": "road",
-"name": "Seohaerang Trail Course 76",
+"name": "서해랑길 76코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-76.json"
@@ -8119,7 +8148,7 @@
 ],
 "id": "kt-sh-81",
 "kind": "road",
-"name": "Seohaerang Trail Course 81",
+"name": "서해랑길 81코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-81.json"
@@ -8147,7 +8176,7 @@
 ],
 "id": "kt-sh-82",
 "kind": "road",
-"name": "Seohaerang Trail Course 82",
+"name": "서해랑길 82코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-82-v2.json"
@@ -8176,7 +8205,7 @@
 ],
 "id": "kt-sh-84",
 "kind": "road",
-"name": "Seohaerang Trail Course 84",
+"name": "서해랑길 84코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-84-v2.json"
@@ -8205,7 +8234,7 @@
 ],
 "id": "kt-sh-85",
 "kind": "road",
-"name": "Seohaerang Trail Course 85",
+"name": "서해랑길 85코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-85-v2.json"
@@ -8234,7 +8263,7 @@
 ],
 "id": "kt-sh-86",
 "kind": "road",
-"name": "Seohaerang Trail Course 86",
+"name": "서해랑길 86코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-86.json"
@@ -8261,7 +8290,7 @@
 ],
 "id": "kt-sh-87",
 "kind": "road",
-"name": "Seohaerang Trail Course 87",
+"name": "서해랑길 87코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-87.json"
@@ -8290,7 +8319,7 @@
 ],
 "id": "kt-sh-89",
 "kind": "road",
-"name": "Seohaerang Trail Course 89",
+"name": "서해랑길 89코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-89.json"
@@ -8318,7 +8347,7 @@
 ],
 "id": "kt-sh-90",
 "kind": "road",
-"name": "Seohaerang Trail Course 90",
+"name": "서해랑길 90코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-90.json"
@@ -8346,7 +8375,7 @@
 ],
 "id": "kt-sh-91",
 "kind": "road",
-"name": "Seohaerang Trail Course 91",
+"name": "서해랑길 91코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-91.json"
@@ -8375,7 +8404,7 @@
 ],
 "id": "kt-sh-92",
 "kind": "road",
-"name": "Seohaerang Trail Course 92",
+"name": "서해랑길 92코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-92.json"
@@ -8400,7 +8429,7 @@
 "why": [],
 "id": "kt-sh-93",
 "kind": "road",
-"name": "Seohaerang Trail Course 93",
+"name": "서해랑길 93코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-93.json"
@@ -8428,7 +8457,7 @@
 ],
 "id": "kt-sh-94",
 "kind": "road",
-"name": "Seohaerang Trail Course 94",
+"name": "서해랑길 94코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-94.json"
@@ -8457,7 +8486,7 @@
 ],
 "id": "kt-sh-95",
 "kind": "road",
-"name": "Seohaerang Trail Course 95",
+"name": "서해랑길 95코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-95.json"
@@ -8485,7 +8514,7 @@
 ],
 "id": "kt-sh-96",
 "kind": "road",
-"name": "Seohaerang Trail Course 96",
+"name": "서해랑길 96코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-96.json"
@@ -8513,7 +8542,7 @@
 ],
 "id": "kt-sh-97",
 "kind": "road",
-"name": "Seohaerang Trail Course 97",
+"name": "서해랑길 97코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-97.json"
@@ -8541,7 +8570,7 @@
 ],
 "id": "kt-sh-98",
 "kind": "road",
-"name": "Seohaerang Trail Course 98",
+"name": "서해랑길 98코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-98.json"
@@ -8569,154 +8598,2440 @@
 ],
 "id": "kt-sh-101",
 "kind": "road",
-"name": "Seohaerang Trail Course 101",
+"name": "서해랑길 101코스",
 "city": "kt-sh",
 "lab": false,
 "file": "data/kt/seg/sh-101.json"
 },
 {
-"km": 1.01,
-"minE": 807.2,
+"km": 27.39,
+"minE": 65.3,
 "sea": 0,
-"bump": 14.6,
+"bump": 19.1,
 "bumpAt": [
-35.59739,
-127.66406,
-109
+36.93192,
+127.93138,
+10373
 ],
-"grade": 0.506,
+"grade": 0.469,
 "gradeAt": [
-35.59221,
-127.66814,
-887
+36.93211,
+127.93132,
+10352
 ],
-"dz": 42.4,
 "ok": false,
 "why": [
-"높이 차 42.4m"
+"솟음·꺼짐 19.1m @10373m",
+"경사 47% @10352m"
+],
+"id": "bk-sj-01",
+"kind": "road",
+"name": "새재 자전거길 (충주탄금대 → 수안보온천)",
+"city": "bk-sj",
+"lab": false,
+"file": "data/bike/bk-sj-01.json"
+},
+{
+"km": 13.86,
+"minE": 189.3,
+"sea": 0,
+"bump": 9.0,
+"bumpAt": [
+36.81783,
+128.01931,
+5736
+],
+"grade": 0.221,
+"gradeAt": [
+36.81574,
+128.02247,
+6106
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 9.0m @5736m",
+"경사 22% @6106m"
+],
+"id": "bk-sj-02",
+"kind": "road",
+"name": "새재 자전거길 (수안보온천 → 행촌교차로)",
+"city": "bk-sj",
+"lab": false,
+"file": "data/bike/bk-sj-02.json"
+},
+{
+"km": 25.41,
+"minE": 96.8,
+"sea": 0,
+"bump": 11.0,
+"bumpAt": [
+36.74965,
+128.03488,
+4091
+],
+"grade": 0.291,
+"gradeAt": [
+36.74755,
+128.0368,
+4398
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 11.0m @4091m",
+"경사 29% @4398m"
+],
+"id": "bk-sj-03",
+"kind": "road",
+"name": "새재 자전거길 (행촌교차로 → 문경불정역)",
+"city": "bk-sj",
+"lab": false,
+"file": "data/bike/bk-sj-03.json"
+},
+{
+"km": 31.87,
+"minE": 50.9,
+"sea": 0,
+"bump": 9.1,
+"bumpAt": [
+36.61229,
+128.19177,
+8556
+],
+"grade": 0.273,
+"gradeAt": [
+36.61289,
+128.19215,
+8632
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 9.1m @8556m",
+"경사 27% @8632m"
+],
+"id": "bk-sj-04",
+"kind": "road",
+"name": "새재 자전거길 (문경불정역 → 상주상풍교)",
+"city": "bk-sj",
+"lab": false,
+"file": "data/bike/bk-sj-04.json"
+},
+{
+"km": 64.64,
+"minE": -2207.5,
+"sea": 11,
+"bump": 1701.6,
+"bumpAt": [
+36.5574,
+128.58077,
+20615
+],
+"grade": 27.075,
+"gradeAt": [
+36.55767,
+128.58031,
+20666
+],
+"ok": false,
+"why": [
+"물속 꺼짐 11점(최저 -2207.5m)",
+"솟음·꺼짐 1701.6m @20615m",
+"경사 2708% @20666m"
+],
+"id": "bk-nd-01",
+"kind": "road",
+"name": "낙동강 자전거길 (안동댐 → 상주상풍교)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-01.json"
+},
+{
+"km": 27.52,
+"minE": -2038.6,
+"sea": 13,
+"bump": 1770.7,
+"bumpAt": [
+36.45177,
+128.2571,
+7779
+],
+"grade": 40.143,
+"gradeAt": [
+36.45177,
+128.2571,
+7779
+],
+"ok": false,
+"why": [
+"물속 꺼짐 13점(최저 -2038.6m)",
+"솟음·꺼짐 1770.7m @7779m",
+"경사 4014% @7779m"
+],
+"id": "bk-nd-02",
+"kind": "road",
+"name": "낙동강 자전거길 (상주상풍교 → 낙단보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-02.json"
+},
+{
+"km": 17.7,
+"minE": -665.8,
+"sea": 8,
+"bump": 702.8,
+"bumpAt": [
+36.27853,
+128.34591,
+12725
+],
+"grade": 14.005,
+"gradeAt": [
+36.27853,
+128.34591,
+12725
+],
+"ok": false,
+"why": [
+"물속 꺼짐 8점(최저 -665.8m)",
+"솟음·꺼짐 702.8m @12725m",
+"경사 1400% @12725m"
+],
+"id": "bk-nd-03",
+"kind": "road",
+"name": "낙동강 자전거길 (낙단보 → 구미보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-03.json"
+},
+{
+"km": 31.17,
+"minE": -956.7,
+"sea": 5,
+"bump": 987.0,
+"bumpAt": [
+36.12846,
+128.38765,
+14563
+],
+"grade": 19.588,
+"gradeAt": [
+36.12846,
+128.38765,
+14563
+],
+"ok": false,
+"why": [
+"물속 꺼짐 5점(최저 -956.7m)",
+"솟음·꺼짐 987.0m @14563m",
+"경사 1959% @14563m"
+],
+"id": "bk-nd-04",
+"kind": "road",
+"name": "낙동강 자전거길 (구미보 → 칠곡보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-04.json"
+},
+{
+"km": 26.24,
+"minE": -1448.6,
+"sea": 8,
+"bump": 1185.5,
+"bumpAt": [
+36.00477,
+128.39741,
+1241
+],
+"grade": 29.16,
+"gradeAt": [
+36.00477,
+128.39741,
+1241
+],
+"ok": false,
+"why": [
+"물속 꺼짐 8점(최저 -1448.6m)",
+"솟음·꺼짐 1185.5m @1241m",
+"경사 2916% @1241m"
+],
+"id": "bk-nd-05",
+"kind": "road",
+"name": "낙동강 자전거길 (칠곡보 → 강정고령보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-05.json"
+},
+{
+"km": 20.69,
+"minE": 10.5,
+"sea": 0,
+"bump": 5.9,
+"bumpAt": [
+35.76388,
+128.3923,
+16385
+],
+"grade": 0.135,
+"gradeAt": [
+35.81043,
+128.4769,
+4929
+],
+"ok": true,
+"why": [],
+"id": "bk-nd-06",
+"kind": "road",
+"name": "낙동강 자전거길 (강정고령보 → 달성보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-06.json"
+},
+{
+"km": 34.19,
+"minE": 6.1,
+"sea": 0,
+"bump": 24.1,
+"bumpAt": [
+35.73222,
+128.41499,
+647
+],
+"grade": 0.544,
+"gradeAt": [
+35.73222,
+128.41499,
+647
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 24.1m @647m",
+"경사 54% @647m"
+],
+"id": "bk-nd-07",
+"kind": "road",
+"name": "낙동강 자전거길 (달성보 → 합천창녕보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-07.json"
+},
+{
+"km": 54.37,
+"minE": -951.3,
+"sea": 5,
+"bump": 960.6,
+"bumpAt": [
+35.43984,
+128.37817,
+28460
+],
+"grade": 19.063,
+"gradeAt": [
+35.43987,
+128.37873,
+28510
+],
+"ok": false,
+"why": [
+"물속 꺼짐 5점(최저 -951.3m)",
+"솟음·꺼짐 960.6m @28460m",
+"경사 1906% @28510m"
+],
+"id": "bk-nd-08",
+"kind": "road",
+"name": "낙동강 자전거길 (합천창녕보 → 창녕함안보)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-08.json"
+},
+{
+"km": 60.77,
+"minE": -4117.8,
+"sea": 33,
+"bump": 3719.0,
+"bumpAt": [
+35.38239,
+128.87403,
+47810
+],
+"grade": 79.517,
+"gradeAt": [
+35.3818,
+128.87425,
+47882
+],
+"ok": false,
+"why": [
+"물속 꺼짐 33점(최저 -4117.8m)",
+"솟음·꺼짐 3719.0m @47810m",
+"경사 7952% @47882m"
+],
+"id": "bk-nd-09",
+"kind": "road",
+"name": "낙동강 자전거길 (창녕함안보 → 양산물문화관)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-09.json"
+},
+{
+"km": 27.86,
+"minE": -1285.1,
+"sea": 167,
+"bump": 1288.4,
+"bumpAt": [
+35.12561,
+128.96238,
+24868
+],
+"grade": 25.753,
+"gradeAt": [
+35.12561,
+128.96238,
+24868
+],
+"ok": false,
+"why": [
+"물속 꺼짐 167점(최저 -1285.1m)",
+"솟음·꺼짐 1288.4m @24868m",
+"경사 2575% @24868m"
+],
+"id": "bk-nd-10",
+"kind": "road",
+"name": "낙동강 자전거길 (양산물문화관 → 낙동강하구둑)",
+"city": "bk-nd",
+"lab": false,
+"file": "data/bike/bk-nd-10.json"
+},
+{
+"km": 27.09,
+"minE": -2010.9,
+"sea": 46,
+"bump": 2034.0,
+"bumpAt": [
+36.49187,
+127.37115,
+17927
+],
+"grade": 40.204,
+"gradeAt": [
+36.49167,
+127.37065,
+17978
+],
+"ok": false,
+"why": [
+"물속 꺼짐 46점(최저 -2010.9m)",
+"솟음·꺼짐 2034.0m @17927m",
+"경사 4020% @17978m"
+],
+"id": "bk-gg-01",
+"kind": "road",
+"name": "금강 자전거길 (대청댐 → 합강공원)",
+"city": "bk-gg",
+"lab": false,
+"file": "data/bike/bk-gg-01.json"
+},
+{
+"km": 29.6,
+"minE": -2205.0,
+"sea": 17,
+"bump": 2217.7,
+"bumpAt": [
+36.456,
+127.1551,
+22761
+],
+"grade": 43.36,
+"gradeAt": [
+36.456,
+127.1551,
+22761
+],
+"ok": false,
+"why": [
+"물속 꺼짐 17점(최저 -2205.0m)",
+"솟음·꺼짐 2217.7m @22761m",
+"경사 4336% @22761m"
+],
+"id": "bk-gg-02",
+"kind": "road",
+"name": "금강 자전거길 (합강공원 → 공주보)",
+"city": "bk-gg",
+"lab": false,
+"file": "data/bike/bk-gg-02.json"
+},
+{
+"km": 23.57,
+"minE": -790.4,
+"sea": 19,
+"bump": 764.4,
+"bumpAt": [
+36.45261,
+127.0921,
+1199
+],
+"grade": 15.815,
+"gradeAt": [
+36.4524,
+127.0916,
+1250
+],
+"ok": false,
+"why": [
+"물속 꺼짐 19점(최저 -790.4m)",
+"솟음·꺼짐 764.4m @1199m",
+"경사 1582% @1250m"
+],
+"id": "bk-gg-03",
+"kind": "road",
+"name": "금강 자전거길 (공주보 → 백제보)",
+"city": "bk-gg",
+"lab": false,
+"file": "data/bike/bk-gg-03.json"
+},
+{
+"km": 38.94,
+"minE": -1685.7,
+"sea": 2,
+"bump": 1705.2,
+"bumpAt": [
+36.24014,
+126.96663,
+17618
+],
+"grade": 29.98,
+"gradeAt": [
+36.23967,
+126.96687,
+17675
+],
+"ok": false,
+"why": [
+"물속 꺼짐 2점(최저 -1685.7m)",
+"솟음·꺼짐 1705.2m @17618m",
+"경사 2998% @17675m"
+],
+"id": "bk-gg-04",
+"kind": "road",
+"name": "금강 자전거길 (백제보 → 익산성당포구)",
+"city": "bk-gg",
+"lab": false,
+"file": "data/bike/bk-gg-04.json"
+},
+{
+"km": 23.76,
+"minE": -503.3,
+"sea": 7,
+"bump": 466.0,
+"bumpAt": [
+36.06377,
+126.8733,
+11828
+],
+"grade": 9.65,
+"gradeAt": [
+36.06377,
+126.8733,
+11828
+],
+"ok": false,
+"why": [
+"물속 꺼짐 7점(최저 -503.3m)",
+"솟음·꺼짐 466.0m @11828m",
+"경사 965% @11828m"
+],
+"id": "bk-gg-05",
+"kind": "road",
+"name": "금강 자전거길 (익산성당포구 → 금강하구둑)",
+"city": "bk-gg",
+"lab": false,
+"file": "data/bike/bk-gg-05.json"
+},
+{
+"km": 26.27,
+"minE": 25.0,
+"sea": 0,
+"bump": 8.8,
+"bumpAt": [
+35.33185,
+127.01714,
+5414
+],
+"grade": 0.158,
+"gradeAt": [
+35.33185,
+127.01714,
+5414
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 8.8m @5414m"
+],
+"id": "bk-ys-01",
+"kind": "road",
+"name": "영산강 자전거길 (담양댐 → 담양대나무숲)",
+"city": "bk-ys",
+"lab": false,
+"file": "data/bike/bk-ys-01.json"
+},
+{
+"km": 27.95,
+"minE": 1.9,
+"sea": 0,
+"bump": 8.6,
+"bumpAt": [
+35.16966,
+126.83419,
+12029
+],
+"grade": 0.176,
+"gradeAt": [
+35.16961,
+126.83355,
+12089
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 8.6m @12029m"
+],
+"id": "bk-ys-02",
+"kind": "road",
+"name": "영산강 자전거길 (담양대나무숲 → 승촌보)",
+"city": "bk-ys",
+"lab": false,
+"file": "data/bike/bk-ys-02.json"
+},
+{
+"km": 21.48,
+"minE": -2.8,
+"sea": 13,
+"bump": 8.4,
+"bumpAt": [
+35.00801,
+126.7155,
+9235
+],
+"grade": 0.218,
+"gradeAt": [
+34.99631,
+126.69015,
+13671
+],
+"ok": false,
+"why": [
+"물속 꺼짐 13점(최저 -2.8m)",
+"솟음·꺼짐 8.4m @9235m",
+"경사 22% @13671m"
+],
+"id": "bk-ys-03",
+"kind": "road",
+"name": "영산강 자전거길 (승촌보 → 죽산보)",
+"city": "bk-ys",
+"lab": false,
+"file": "data/bike/bk-ys-03.json"
+},
+{
+"km": 19.57,
+"minE": 0.1,
+"sea": 0,
+"bump": 13.1,
+"bumpAt": [
+34.988,
+126.59518,
+3843
+],
+"grade": 0.278,
+"gradeAt": [
+34.98783,
+126.59527,
+3823
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 13.1m @3843m",
+"경사 28% @3823m"
+],
+"id": "bk-ys-04",
+"kind": "road",
+"name": "영산강 자전거길 (죽산보 → 느러지전망관람대)",
+"city": "bk-ys",
+"lab": false,
+"file": "data/bike/bk-ys-04.json"
+},
+{
+"km": 33.08,
+"minE": -1536.1,
+"sea": 210,
+"bump": 1546.7,
+"bumpAt": [
+34.80522,
+126.52795,
+19837
+],
+"grade": 28.685,
+"gradeAt": [
+34.80522,
+126.52795,
+19837
+],
+"ok": false,
+"why": [
+"물속 꺼짐 210점(최저 -1536.1m)",
+"솟음·꺼짐 1546.7m @19837m",
+"경사 2868% @19837m"
+],
+"id": "bk-ys-05",
+"kind": "road",
+"name": "영산강 자전거길 (느러지전망관람대 → 영산하구둑)",
+"city": "bk-ys",
+"lab": false,
+"file": "data/bike/bk-ys-05.json"
+},
+{
+"km": 21.98,
+"minE": 89.4,
+"sea": 0,
+"bump": 15.4,
+"bumpAt": [
+35.4696,
+127.18753,
+20258
+],
+"grade": 0.379,
+"gradeAt": [
+35.5054,
+127.15417,
+3781
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 15.4m @20258m",
+"경사 38% @3781m"
+],
+"id": "bk-sm-01",
+"kind": "road",
+"name": "섬진강 자전거길 (섬진강댐 → 장군목)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-01.json"
+},
+{
+"km": 22.2,
+"minE": 70.9,
+"sea": 0,
+"bump": 14.1,
+"bumpAt": [
+35.34175,
+127.18435,
+21681
+],
+"grade": 0.603,
+"gradeAt": [
+35.34119,
+127.18567,
+21817
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 14.1m @21681m",
+"경사 60% @21817m"
+],
+"id": "bk-sm-02",
+"kind": "road",
+"name": "섬진강 자전거길 (장군목 → 향가유원지)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-02.json"
+},
+{
+"km": 24.17,
+"minE": 48.2,
+"sea": 0,
+"bump": 15.4,
+"bumpAt": [
+35.31902,
+127.25065,
+10953
+],
+"grade": 0.364,
+"gradeAt": [
+35.31902,
+127.25065,
+10953
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 15.4m @10953m",
+"경사 36% @10953m"
+],
+"id": "bk-sm-03",
+"kind": "road",
+"name": "섬진강 자전거길 (향가유원지 → 횡탄정)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-03.json"
+},
+{
+"km": 28.62,
+"minE": -1768.3,
+"sea": 5,
+"bump": 1798.0,
+"bumpAt": [
+35.1617,
+127.45698,
+24966
+],
+"grade": 34.623,
+"gradeAt": [
+35.1615,
+127.45749,
+25018
+],
+"ok": false,
+"why": [
+"물속 꺼짐 5점(최저 -1768.3m)",
+"솟음·꺼짐 1798.0m @24966m",
+"경사 3462% @25018m"
+],
+"id": "bk-sm-04",
+"kind": "road",
+"name": "섬진강 자전거길 (횡탄정 → 사성암)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-04.json"
+},
+{
+"km": 18.32,
+"minE": 17.7,
+"sea": 0,
+"bump": 12.0,
+"bumpAt": [
+35.18489,
+127.52263,
+7145
+],
+"grade": 0.287,
+"gradeAt": [
+35.1912,
+127.50538,
+5415
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 12.0m @7145m",
+"경사 29% @5415m"
+],
+"id": "bk-sm-05",
+"kind": "road",
+"name": "섬진강 자전거길 (사성암 → 남도대교)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-05.json"
+},
+{
+"km": 16.09,
+"minE": -5688.9,
+"sea": 43,
+"bump": 5699.8,
+"bumpAt": [
+35.17129,
+127.63791,
+2377
+],
+"grade": 113.967,
+"gradeAt": [
+35.17129,
+127.63791,
+2377
+],
+"ok": false,
+"why": [
+"물속 꺼짐 43점(최저 -5688.9m)",
+"솟음·꺼짐 5699.8m @2377m",
+"경사 11397% @2377m"
+],
+"id": "bk-sm-06",
+"kind": "road",
+"name": "섬진강 자전거길 (남도대교 → 매화마을)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-06.json"
+},
+{
+"km": 19.68,
+"minE": -6735.2,
+"sea": 106,
+"bump": 5861.0,
+"bumpAt": [
+35.07899,
+127.71945,
+224
+],
+"grade": 106.721,
+"gradeAt": [
+35.07891,
+127.72006,
+281
+],
+"ok": false,
+"why": [
+"물속 꺼짐 106점(최저 -6735.2m)",
+"솟음·꺼짐 5861.0m @224m",
+"경사 10672% @281m"
+],
+"id": "bk-sm-07",
+"kind": "road",
+"name": "섬진강 자전거길 (매화마을 → 배알도수변공원)",
+"city": "bk-sm",
+"lab": false,
+"file": "data/bike/bk-sm-07.json"
+},
+{
+"km": 22.04,
+"minE": -1118.2,
+"sea": 10,
+"bump": 1127.5,
+"bumpAt": [
+36.382,
+129.40587,
+15659
+],
+"grade": 21.834,
+"gradeAt": [
+36.38246,
+129.4059,
+15711
+],
+"ok": false,
+"why": [
+"물속 꺼짐 10점(최저 -1118.2m)",
+"솟음·꺼짐 1127.5m @15659m",
+"경사 2183% @15711m"
+],
+"id": "bk-eb-01",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (영덕 남정면 → 해맞이공원)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-01.json"
+},
+{
+"km": 22.92,
+"minE": -0.6,
+"sea": 3,
+"bump": 17.7,
+"bumpAt": [
+36.43423,
+129.43365,
+738
+],
+"grade": 0.389,
+"gradeAt": [
+36.43482,
+129.4336,
+804
+],
+"ok": false,
+"why": [
+"물속 꺼짐 3점(최저 -0.6m)",
+"솟음·꺼짐 17.7m @738m",
+"경사 39% @804m"
+],
+"id": "bk-eb-02",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (해맞이공원 → 고래불해변)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-02.json"
+},
+{
+"km": 21.23,
+"minE": -1534.9,
+"sea": 3,
+"bump": 1544.1,
+"bumpAt": [
+36.66679,
+129.43505,
+8619
+],
+"grade": 30.667,
+"gradeAt": [
+36.6672,
+129.4353,
+8669
+],
+"ok": false,
+"why": [
+"물속 꺼짐 3점(최저 -1534.9m)",
+"솟음·꺼짐 1544.1m @8619m",
+"경사 3067% @8669m"
+],
+"id": "bk-eb-03",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (고래불해변 → 월송정)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-03.json"
+},
+{
+"km": 18.46,
+"minE": -942.9,
+"sea": 11,
+"bump": 948.9,
+"bumpAt": [
+36.83991,
+129.43709,
+14378
+],
+"grade": 18.215,
+"gradeAt": [
+36.83991,
+129.43709,
+14378
+],
+"ok": false,
+"why": [
+"물속 꺼짐 11점(최저 -942.9m)",
+"솟음·꺼짐 948.9m @14378m",
+"경사 1822% @14378m"
+],
+"id": "bk-eb-04",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (월송정 → 망양휴계소)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-04.json"
+},
+{
+"km": 15.39,
+"minE": -876.6,
+"sea": 16,
+"bump": 880.3,
+"bumpAt": [
+36.88909,
+129.41512,
+2034
+],
+"grade": 17.544,
+"gradeAt": [
+36.88954,
+129.41509,
+2084
+],
+"ok": false,
+"why": [
+"물속 꺼짐 16점(최저 -876.6m)",
+"솟음·꺼짐 880.3m @2034m",
+"경사 1754% @2084m"
+],
+"id": "bk-eb-05",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (망양휴계소 → 울진은어다리)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-05.json"
+},
+{
+"km": 22.73,
+"minE": -50.8,
+"sea": 2,
+"bump": 58.1,
+"bumpAt": [
+37.05574,
+129.41608,
+10543
+],
+"grade": 1.093,
+"gradeAt": [
+37.05618,
+129.41635,
+10597
+],
+"ok": false,
+"why": [
+"물속 꺼짐 2점(최저 -50.8m)",
+"솟음·꺼짐 58.1m @10543m",
+"경사 109% @10597m"
+],
+"id": "bk-eb-06",
+"kind": "road",
+"name": "동해안(경북) 자전거길 (울진은어다리 → 울진 북면)",
+"city": "bk-eb",
+"lab": false,
+"file": "data/bike/bk-eb-06.json"
+},
+{
+"km": 26.71,
+"minE": -142.2,
+"sea": 4,
+"bump": 145.6,
+"bumpAt": [
+33.50177,
+126.45589,
+12858
+],
+"grade": 2.81,
+"gradeAt": [
+33.50177,
+126.45589,
+12858
+],
+"ok": false,
+"why": [
+"물속 꺼짐 4점(최저 -142.2m)",
+"솟음·꺼짐 145.6m @12858m",
+"경사 281% @12858m"
+],
+"id": "bk-jj-01",
+"kind": "road",
+"name": "제주 환상 자전거길 (용두암 → 다락쉼터)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-01.json"
+},
+{
+"km": 20.75,
+"minE": -868.5,
+"sea": 10,
+"bump": 871.5,
+"bumpAt": [
+33.46647,
+126.32194,
+2059
+],
+"grade": 16.875,
+"gradeAt": [
+33.46647,
+126.32194,
+2059
+],
+"ok": false,
+"why": [
+"물속 꺼짐 10점(최저 -868.5m)",
+"솟음·꺼짐 871.5m @2059m",
+"경사 1688% @2059m"
+],
+"id": "bk-jj-02",
+"kind": "road",
+"name": "제주 환상 자전거길 (다락쉼터 → 해거름마을공원)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-02.json"
+},
+{
+"km": 33.97,
+"minE": -3.1,
+"sea": 63,
+"bump": 4.2,
+"bumpAt": [
+33.28725,
+126.16289,
+15235
+],
+"grade": 0.115,
+"gradeAt": [
+33.30898,
+126.16526,
+12419
+],
+"ok": false,
+"why": [
+"물속 꺼짐 63점(최저 -3.1m)"
+],
+"id": "bk-jj-03",
+"kind": "road",
+"name": "제주 환상 자전거길 (해거름마을공원 → 송악산)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-03.json"
+},
+{
+"km": 28.92,
+"minE": 1.1,
+"sea": 0,
+"bump": 7.9,
+"bumpAt": [
+33.23838,
+126.43443,
+19827
+],
+"grade": 0.212,
+"gradeAt": [
+33.24568,
+126.41767,
+17925
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 7.9m @19827m",
+"경사 21% @17925m"
+],
+"id": "bk-jj-04",
+"kind": "road",
+"name": "제주 환상 자전거길 (송악산 → 법환바당)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-04.json"
+},
+{
+"km": 13.24,
+"minE": 2.0,
+"sea": 0,
+"bump": 9.3,
+"bumpAt": [
+33.24779,
+126.55472,
+4529
+],
+"grade": 0.176,
+"gradeAt": [
+33.24544,
+126.56082,
+5160
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 9.3m @4529m"
+],
+"id": "bk-jj-05",
+"kind": "road",
+"name": "제주 환상 자전거길 (법환바당 → 쇠소깍)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-05.json"
+},
+{
+"km": 28.08,
+"minE": -0.3,
+"sea": 0,
+"bump": 4.9,
+"bumpAt": [
+33.25838,
+126.62409,
+733
+],
+"grade": 0.172,
+"gradeAt": [
+33.27461,
+126.70948,
+10507
+],
+"ok": true,
+"why": [],
+"id": "bk-jj-06",
+"kind": "road",
+"name": "제주 환상 자전거길 (쇠소깍 → 표선해변)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-06.json"
+},
+{
+"km": 21.52,
+"minE": -1.7,
+"sea": 19,
+"bump": 4.5,
+"bumpAt": [
+33.43324,
+126.91577,
+16373
+],
+"grade": 0.093,
+"gradeAt": [
+33.36562,
+126.86653,
+5786
+],
+"ok": false,
+"why": [
+"물속 꺼짐 19점(최저 -1.7m)"
+],
+"id": "bk-jj-07",
+"kind": "road",
+"name": "제주 환상 자전거길 (표선해변 → 성산일출봉)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-07.json"
+},
+{
+"km": 27.98,
+"minE": -1.9,
+"sea": 58,
+"bump": 5.3,
+"bumpAt": [
+33.54078,
+126.83098,
+17812
+],
+"grade": 0.131,
+"gradeAt": [
+33.54078,
+126.83098,
+17812
+],
+"ok": false,
+"why": [
+"물속 꺼짐 58점(최저 -1.9m)"
+],
+"id": "bk-jj-08",
+"kind": "road",
+"name": "제주 환상 자전거길 (성산일출봉 → 김녕성세기해변)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-08.json"
+},
+{
+"km": 33.48,
+"minE": -1.7,
+"sea": 26,
+"bump": 7.2,
+"bumpAt": [
+33.51684,
+126.53189,
+30941
+],
+"grade": 0.231,
+"gradeAt": [
+33.51931,
+126.54194,
+29333
+],
+"ok": false,
+"why": [
+"물속 꺼짐 26점(최저 -1.7m)",
+"솟음·꺼짐 7.2m @30941m",
+"경사 23% @29333m"
+],
+"id": "bk-jj-09",
+"kind": "road",
+"name": "제주 환상 자전거길 (김녕성세기해변 → 용두암)",
+"city": "bk-jj",
+"lab": false,
+"file": "data/bike/bk-jj-09.json"
+},
+{
+"km": 20.56,
+"minE": -2.6,
+"sea": 5,
+"bump": 10.4,
+"bumpAt": [
+37.5737,
+126.75418,
+14880
+],
+"grade": 0.211,
+"gradeAt": [
+37.57384,
+126.75494,
+14951
+],
+"ok": false,
+"why": [
+"물속 꺼짐 5점(최저 -2.6m)",
+"솟음·꺼짐 10.4m @14880m",
+"경사 21% @14951m"
+],
+"id": "bk-ara-01",
+"kind": "road",
+"name": "아라 자전거길 (아라서해갑문 → 아라한강갑문)",
+"city": "bk-ara",
+"lab": false,
+"file": "data/bike/bk-ara-01.json"
+},
+{
+"km": 16.84,
+"minE": -7.7,
+"sea": 17,
+"bump": 38.6,
+"bumpAt": [
+37.52888,
+126.93164,
+14950
+],
+"grade": 0.746,
+"gradeAt": [
+37.52888,
+126.93164,
+14950
+],
+"ok": false,
+"why": [
+"물속 꺼짐 17점(최저 -7.7m)",
+"솟음·꺼짐 38.6m @14950m",
+"경사 75% @14950m"
+],
+"id": "bk-hg-01",
+"kind": "road",
+"name": "한강 자전거길 (아라한강갑문 → 여의도서울마리나)",
+"city": "bk-hg",
+"lab": false,
+"file": "data/bike/bk-hg-01.json"
+},
+{
+"km": 19.61,
+"minE": -1.4,
+"sea": 3,
+"bump": 27.4,
+"bumpAt": [
+37.51752,
+126.94806,
+264
+],
+"grade": 0.574,
+"gradeAt": [
+37.51752,
+126.94806,
+264
+],
+"ok": false,
+"why": [
+"물속 꺼짐 3점(최저 -1.4m)",
+"솟음·꺼짐 27.4m @264m",
+"경사 57% @264m"
+],
+"id": "bk-hg-02",
+"kind": "road",
+"name": "한강 자전거길 (여의도서울마리나 → 광나루자전거공원)",
+"city": "bk-hg",
+"lab": false,
+"file": "data/bike/bk-hg-02.json"
+},
+{
+"km": 28.88,
+"minE": 15.8,
+"sea": 0,
+"bump": 16.6,
+"bumpAt": [
+37.52913,
+127.28184,
+4166
+],
+"grade": 0.423,
+"gradeAt": [
+37.54189,
+127.33702,
+12249
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 16.6m @4166m",
+"경사 42% @12249m"
+],
+"id": "bk-nh-01",
+"kind": "road",
+"name": "남한강 자전거길 (팔당 → 양평군립미술관)",
+"city": "bk-nh",
+"lab": false,
+"file": "data/bike/bk-nh-01.json"
+},
+{
+"km": 13.64,
+"minE": -240.0,
+"sea": 1,
+"bump": 274.0,
+"bumpAt": [
+37.49328,
+127.48533,
+808
+],
+"grade": 5.424,
+"gradeAt": [
+37.49328,
+127.48533,
+808
+],
+"ok": false,
+"why": [
+"물속 꺼짐 1점(최저 -240.0m)",
+"솟음·꺼짐 274.0m @808m",
+"경사 542% @808m"
+],
+"id": "bk-nh-02",
+"kind": "road",
+"name": "남한강 자전거길 (양평군립미술관 → 이포보)",
+"city": "bk-nh",
+"lab": false,
+"file": "data/bike/bk-nh-02.json"
+},
+{
+"km": 13.5,
+"minE": 28.7,
+"sea": 0,
+"bump": 8.4,
+"bumpAt": [
+37.34749,
+127.60009,
+9960
+],
+"grade": 0.172,
+"gradeAt": [
+37.34701,
+127.60067,
+10041
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 8.4m @9960m"
+],
+"id": "bk-nh-03",
+"kind": "road",
+"name": "남한강 자전거길 (이포보 → 여주보)",
+"city": "bk-nh",
+"lab": false,
+"file": "data/bike/bk-nh-03.json"
+},
+{
+"km": 40.54,
+"minE": -322.0,
+"sea": 1,
+"bump": 376.7,
+"bumpAt": [
+37.27706,
+127.68663,
+11192
+],
+"grade": 6.794,
+"gradeAt": [
+37.27706,
+127.68663,
+11192
+],
+"ok": false,
+"why": [
+"물속 꺼짐 1점(최저 -322.0m)",
+"솟음·꺼짐 376.7m @11192m",
+"경사 679% @11192m"
+],
+"id": "bk-nh-04",
+"kind": "road",
+"name": "남한강 자전거길 (여주보 → 비내섬)",
+"city": "bk-nh",
+"lab": false,
+"file": "data/bike/bk-nh-04.json"
+},
+{
+"km": 33.95,
+"minE": 55.6,
+"sea": 0,
+"bump": 9.8,
+"bumpAt": [
+37.01492,
+127.97209,
+33139
+],
+"grade": 0.272,
+"gradeAt": [
+37.01276,
+127.9754,
+33518
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 9.8m @33139m",
+"경사 27% @33518m"
+],
+"id": "bk-nh-05",
+"kind": "road",
+"name": "남한강 자전거길 (비내섬 → 충주댐)",
+"city": "bk-nh",
+"lab": false,
+"file": "data/bike/bk-nh-05.json"
+},
+{
+"km": 15.66,
+"minE": -3354.7,
+"sea": 17,
+"bump": 3398.1,
+"bumpAt": [
+37.624,
+127.34779,
+9375
+],
+"grade": 67.113,
+"gradeAt": [
+37.624,
+127.34779,
+9375
+],
+"ok": false,
+"why": [
+"물속 꺼짐 17점(최저 -3354.7m)",
+"솟음·꺼짐 3398.1m @9375m",
+"경사 6711% @9375m"
+],
+"id": "bk-bh-01",
+"kind": "road",
+"name": "북한강 자전거길 (밝은광장 → 샛터삼거리)",
+"city": "bk-bh",
+"lab": false,
+"file": "data/bike/bk-bh-01.json"
+},
+{
+"km": 26.13,
+"minE": -5478.2,
+"sea": 43,
+"bump": 5413.6,
+"bumpAt": [
+37.71552,
+127.39955,
+7005
+],
+"grade": 104.216,
+"gradeAt": [
+37.71578,
+127.40005,
+7058
+],
+"ok": false,
+"why": [
+"물속 꺼짐 43점(최저 -5478.2m)",
+"솟음·꺼짐 5413.6m @7005m",
+"경사 10422% @7058m"
+],
+"id": "bk-bh-02",
+"kind": "road",
+"name": "북한강 자전거길 (샛터삼거리 → 경강교)",
+"city": "bk-bh",
+"lab": false,
+"file": "data/bike/bk-bh-02.json"
+},
+{
+"km": 30.94,
+"minE": -6963.0,
+"sea": 107,
+"bump": 5845.3,
+"bumpAt": [
+37.81735,
+127.63096,
+13076
+],
+"grade": 132.139,
+"gradeAt": [
+37.81792,
+127.62918,
+12904
+],
+"ok": false,
+"why": [
+"물속 꺼짐 107점(최저 -6963.0m)",
+"솟음·꺼짐 5845.3m @13076m",
+"경사 13214% @12904m"
+],
+"id": "bk-bh-03",
+"kind": "road",
+"name": "북한강 자전거길 (경강교 → 신매대교)",
+"city": "bk-bh",
+"lab": false,
+"file": "data/bike/bk-bh-03.json"
+},
+{
+"km": 22.96,
+"minE": 106.4,
+"sea": 0,
+"bump": 7.2,
+"bumpAt": [
+36.76881,
+127.99413,
+749
+],
+"grade": 0.204,
+"gradeAt": [
+36.78307,
+127.90224,
+12382
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 7.2m @749m",
+"경사 20% @12382m"
+],
+"id": "bk-oc-01",
+"kind": "road",
+"name": "오천 자전거길 (행촌교차로 → 괴강교)",
+"city": "bk-oc",
+"lab": false,
+"file": "data/bike/bk-oc-01.json"
+},
+{
+"km": 29.65,
+"minE": 52.9,
+"sea": 0,
+"bump": 13.6,
+"bumpAt": [
+36.80348,
+127.82103,
+135
+],
+"grade": 0.341,
+"gradeAt": [
+36.80344,
+127.82022,
+212
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 13.6m @135m",
+"경사 34% @212m"
+],
+"id": "bk-oc-02",
+"kind": "road",
+"name": "오천 자전거길 (괴강교 → 백로공원)",
+"city": "bk-oc",
+"lab": false,
+"file": "data/bike/bk-oc-02.json"
+},
+{
+"km": 20.44,
+"minE": 32.9,
+"sea": 0,
+"bump": 5.5,
+"bumpAt": [
+36.7671,
+127.50394,
+8447
+],
+"grade": 0.116,
+"gradeAt": [
+36.78635,
+127.57966,
+368
+],
+"ok": true,
+"why": [],
+"id": "bk-oc-03",
+"kind": "road",
+"name": "오천 자전거길 (백로공원 → 무심천교)",
+"city": "bk-oc",
+"lab": false,
+"file": "data/bike/bk-oc-03.json"
+},
+{
+"km": 28.79,
+"minE": 15.8,
+"sea": 0,
+"bump": 8.8,
+"bumpAt": [
+36.58649,
+127.32277,
+17865
+],
+"grade": 0.186,
+"gradeAt": [
+36.57489,
+127.30124,
+20896
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 8.8m @17865m"
+],
+"id": "bk-oc-04",
+"kind": "road",
+"name": "오천 자전거길 (무심천교 → 합강공원)",
+"city": "bk-oc",
+"lab": false,
+"file": "data/bike/bk-oc-04.json"
+},
+{
+"km": 28.42,
+"minE": -1753.8,
+"sea": 21,
+"bump": 1535.7,
+"bumpAt": [
+38.41765,
+128.46515,
+25770
+],
+"grade": 34.158,
+"gradeAt": [
+38.41726,
+128.46548,
+25821
+],
+"ok": false,
+"why": [
+"물속 꺼짐 21점(최저 -1753.8m)",
+"솟음·꺼짐 1535.7m @25770m",
+"경사 3416% @25821m"
+],
+"id": "bk-ea-01",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (고성 통일전망대 → 북천철교)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-01.json"
+},
+{
+"km": 26.34,
+"minE": -127.9,
+"sea": 1,
+"bump": 132.3,
+"bumpAt": [
+38.35611,
+128.51059,
+8671
+],
+"grade": 2.622,
+"gradeAt": [
+38.35587,
+128.51108,
+8722
+],
+"ok": false,
+"why": [
+"물속 꺼짐 1점(최저 -127.9m)",
+"솟음·꺼짐 132.3m @8671m",
+"경사 262% @8722m"
+],
+"id": "bk-ea-02",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (북천철교 → 봉포해변)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-02.json"
+},
+{
+"km": 25.75,
+"minE": -160.7,
+"sea": 47,
+"bump": 165.7,
+"bumpAt": [
+38.17351,
+128.60596,
+10175
+],
+"grade": 2.954,
+"gradeAt": [
+38.1731,
+128.60626,
+10231
+],
+"ok": false,
+"why": [
+"물속 꺼짐 47점(최저 -160.7m)",
+"솟음·꺼짐 165.7m @10175m",
+"경사 295% @10231m"
+],
+"id": "bk-ea-03",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (봉포해변 → 동호해변)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-03.json"
+},
+{
+"km": 22.57,
+"minE": -247.4,
+"sea": 2,
+"bump": 254.8,
+"bumpAt": [
+38.05873,
+128.68223,
+410
+],
+"grade": 4.935,
+"gradeAt": [
+38.05828,
+128.68221,
+461
+],
+"ok": false,
+"why": [
+"물속 꺼짐 2점(최저 -247.4m)",
+"솟음·꺼짐 254.8m @410m",
+"경사 493% @461m"
+],
+"id": "bk-ea-04",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (동호해변 → 지경공원)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-04.json"
+},
+{
+"km": 17.33,
+"minE": -0.3,
+"sea": 0,
+"bump": 7.7,
+"bumpAt": [
+37.8135,
+128.89717,
+15861
+],
+"grade": 0.168,
+"gradeAt": [
+37.81356,
+128.89709,
+15851
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 7.7m @15861m"
+],
+"id": "bk-ea-05",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (지경공원 → 경포해변)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-05.json"
+},
+{
+"km": 24.15,
+"minE": 1.1,
+"sea": 0,
+"bump": 9.2,
+"bumpAt": [
+37.69764,
+129.02397,
+22415
+],
+"grade": 0.223,
+"gradeAt": [
+37.69781,
+129.02388,
+22395
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 9.2m @22415m",
+"경사 22% @22395m"
+],
+"id": "bk-ea-06",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (경포해변 → 정동진)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-06.json"
+},
+{
+"km": 15.02,
+"minE": 1.0,
+"sea": 0,
+"bump": 14.2,
+"bumpAt": [
+37.65068,
+129.04807,
+5655
+],
+"grade": 0.268,
+"gradeAt": [
+37.65529,
+129.05548,
+4734
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 14.2m @5655m",
+"경사 27% @4734m"
+],
+"id": "bk-ea-07",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (정동진 → 망상해변)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-07.json"
+},
+{
+"km": 19.05,
+"minE": 0.2,
+"sea": 0,
+"bump": 6.3,
+"bumpAt": [
+37.48841,
+129.13798,
+16146
+],
+"grade": 0.181,
+"gradeAt": [
+37.49079,
+129.14274,
+16661
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 6.3m @16146m"
+],
+"id": "bk-ea-08",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (망상해변 → 추암촛대바위)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-08.json"
+},
+{
+"km": 42.8,
+"minE": 2.3,
+"sea": 0,
+"bump": 12.5,
+"bumpAt": [
+37.45504,
+129.18668,
+3798
+],
+"grade": 0.362,
+"gradeAt": [
+37.4546,
+129.18697,
+3855
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 12.5m @3798m",
+"경사 36% @3855m"
+],
+"id": "bk-ea-09",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (추암촛대바위 → 임원)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-09.json"
+},
+{
+"km": 11.02,
+"minE": 0.7,
+"sea": 0,
+"bump": 10.5,
+"bumpAt": [
+37.20875,
+129.34029,
+1714
+],
+"grade": 0.317,
+"gradeAt": [
+37.21976,
+129.3381,
+270
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 10.5m @1714m",
+"경사 32% @270m"
+],
+"id": "bk-ea-10",
+"kind": "road",
+"name": "동해안(강원) 자전거길 (임원 → 강원·경북 경계)",
+"city": "bk-ea",
+"lab": false,
+"file": "data/bike/bk-ea-10.json"
+},
+{
+"km": 48.87,
+"minE": -5815.5,
+"sea": 31,
+"bump": 5908.0,
+"bumpAt": [
+36.31682,
+127.6866,
+35384
+],
+"grade": 108.093,
+"gradeAt": [
+36.31733,
+127.68506,
+35536
+],
+"ok": false,
+"why": [
+"물속 꺼짐 31점(최저 -5815.5m)",
+"솟음·꺼짐 5908.0m @35384m",
+"경사 10809% @35536m"
+],
+"id": "bk-okcheon",
+"kind": "road",
+"name": "옥천 향수 100리 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-okcheon.json"
+},
+{
+"km": 26.65,
+"minE": 3.9,
+"sea": 0,
+"bump": 7.4,
+"bumpAt": [
+35.50508,
+126.91161,
+25691
+],
+"grade": 0.188,
+"gradeAt": [
+35.50525,
+126.91152,
+25670
+],
+"ok": false,
+"why": [
+"솟음·꺼짐 7.4m @25691m"
+],
+"id": "bk-jeongeup",
+"kind": "road",
+"name": "정읍 정읍천 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-jeongeup.json"
+},
+{
+"km": 31.15,
+"minE": -1096.6,
+"sea": 4,
+"bump": 1097.5,
+"bumpAt": [
+35.01872,
+126.12633,
+15267
+],
+"grade": 21.765,
+"gradeAt": [
+35.01843,
+126.1259,
+15317
+],
+"ok": false,
+"why": [
+"물속 꺼짐 4점(최저 -1096.6m)",
+"솟음·꺼짐 1097.5m @15267m",
+"경사 2176% @15317m"
+],
+"id": "bk-jeungdo",
+"kind": "road",
+"name": "신안 증도 자전거섬",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-jeungdo.json"
+},
+{
+"km": 27.63,
+"minE": -2.0,
+"sea": 52,
+"bump": 5.3,
+"bumpAt": [
+33.54079,
+126.83104,
+10095
+],
+"grade": 0.114,
+"gradeAt": [
+33.54037,
+126.83112,
+10150
+],
+"ok": false,
+"why": [
+"물속 꺼짐 52점(최저 -2.0m)"
+],
+"id": "bk-jeju-sunrise",
+"kind": "road",
+"name": "제주 해맞이 해안로 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-jeju-sunrise.json"
+},
+{
+"km": 19.52,
+"minE": -1424.7,
+"sea": 19,
+"bump": 1429.2,
+"bumpAt": [
+34.50891,
+127.76786,
+11760
+],
+"grade": 28.346,
+"gradeAt": [
+34.50891,
+127.76786,
+11760
+],
+"ok": false,
+"why": [
+"물속 꺼짐 19점(최저 -1424.7m)",
+"솟음·꺼짐 1429.2m @11760m",
+"경사 2835% @11760m"
+],
+"id": "bk-geumodo",
+"kind": "road",
+"name": "여수 금오도 해안도로 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-geumodo.json"
+},
+{
+"km": 11.92,
+"minE": -6159.4,
+"sea": 23,
+"bump": 3922.5,
+"bumpAt": [
+34.33509,
+126.99579,
+6612
+],
+"grade": 120.322,
+"gradeAt": [
+34.31286,
+126.96267,
+72
+],
+"ok": false,
+"why": [
+"물속 꺼짐 23점(최저 -6159.4m)",
+"솟음·꺼짐 3922.5m @6612m",
+"경사 12032% @72m"
+],
+"id": "bk-saengil",
+"kind": "road",
+"name": "완도 생일도 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-saengil.json"
+},
+{
+"km": 23.49,
+"minE": -1235.5,
+"sea": 16,
+"bump": 1230.8,
+"bumpAt": [
+34.64468,
+125.41211,
+13468
+],
+"grade": 24.134,
+"gradeAt": [
+34.64441,
+125.41256,
+13519
+],
+"ok": false,
+"why": [
+"물속 꺼짐 16점(최저 -1235.5m)",
+"솟음·꺼짐 1230.8m @13468m",
+"경사 2413% @13519m"
+],
+"id": "bk-heuksan",
+"kind": "road",
+"name": "신안 흑산도 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-heuksan.json"
+},
+{
+"km": 3.83,
+"minE": -0.8,
+"sea": 5,
+"bump": 10.0,
+"bumpAt": [
+34.8959,
+128.07326,
+1317
+],
+"grade": 0.331,
+"gradeAt": [
+34.89531,
+128.07603,
+1960
+],
+"ok": false,
+"why": [
+"물속 꺼짐 5점(최저 -0.8m)",
+"솟음·꺼짐 10.0m @1317m",
+"경사 33% @1960m"
+],
+"id": "bk-sinsudo",
+"kind": "road",
+"name": "사천 신수도 바다 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-sinsudo.json"
+},
+{
+"km": 21.28,
+"minE": -3904.2,
+"sea": 63,
+"bump": 3910.6,
+"bumpAt": [
+34.90404,
+127.9239,
+11763
+],
+"grade": 76.32,
+"gradeAt": [
+34.90404,
+127.9239,
+11763
+],
+"ok": false,
+"why": [
+"물속 꺼짐 63점(최저 -3904.2m)",
+"솟음·꺼짐 3910.6m @11763m",
+"경사 7632% @11763m"
+],
+"id": "bk-namhae",
+"kind": "road",
+"name": "남해 자전거길 (남해대교 → 남해읍 선소)",
+"city": "bk-etc",
+"lab": true,
+"file": "data/bike/bk-namhae.json"
+},
+{
+"km": 10.02,
+"minE": -1.9,
+"sea": 49,
+"bump": 4.2,
+"bumpAt": [
+33.55749,
+126.81115,
+6206
+],
+"grade": 0.122,
+"gradeAt": [
+33.54033,
+126.83108,
+10022
+],
+"ok": false,
+"why": [
+"물속 꺼짐 49점(최저 -1.9m)"
+],
+"id": "bk-gujwa",
+"kind": "road",
+"name": "제주 구좌읍 해맞이 해안로 자전거길",
+"city": "bk-etc",
+"lab": false,
+"file": "data/bike/bk-gujwa.json"
+},
+{
+"km": 0.96,
+"minE": 809.6,
+"sea": 0,
+"bump": 18.0,
+"bumpAt": [
+35.59728,
+127.66413,
+85
+],
+"grade": 0.488,
+"gradeAt": [
+35.59215,
+127.66825,
+850
+],
+"dz": 13.4,
+"ok": false,
+"why": [
+"솟음·꺼짐 18.0m @85m"
 ],
 "id": "gamtu",
 "kind": "mtn",
-"name": "Gamtusan",
+"name": "감투산",
 "city": "hamyang",
 "lab": false,
-"file": "data/mtn/gamtu.json"
+"file": "data/mtn/gamtu-std.json"
 },
 {
-"km": 3.7,
-"minE": 754.4,
+"km": 3.37,
+"minE": 754.2,
 "sea": 0,
-"bump": 16.4,
+"bump": 14.1,
 "bumpAt": [
-35.44768,
-127.68891,
-1371
+35.44762,
+127.68897,
+1178
 ],
-"grade": 0.431,
+"grade": 0.454,
 "gradeAt": [
-35.4475,
-127.68909,
-1346
+35.451,
+127.6737,
+2778
 ],
-"dz": 48.3,
-"ok": false,
-"why": [
-"솟음·꺼짐 16.4m @1371m",
-"높이 차 48.3m"
-],
+"dz": 18.7,
+"ok": true,
+"why": [],
 "id": "sambong",
 "kind": "mtn",
-"name": "Sambongsan",
+"name": "삼봉산",
 "city": "hamyang",
 "lab": false,
-"file": "data/mtn/sambong.json"
+"file": "data/mtn/sambong-std.json"
 },
 {
-"km": 4.62,
-"minE": 807.2,
+"km": 4.56,
+"minE": 809.6,
 "sea": 0,
-"bump": 17.9,
+"bump": 24.8,
 "bumpAt": [
-35.59207,
-127.66932,
-1009
+35.59215,
+127.66938,
+967
 ],
-"grade": 0.506,
+"grade": 0.488,
 "gradeAt": [
-35.59221,
-127.66814,
-887
+35.59215,
+127.66825,
+850
 ],
-"dz": 42.4,
+"dz": 19.8,
 "ok": false,
 "why": [
-"솟음·꺼짐 17.9m @1009m",
-"높이 차 42.4m"
+"솟음·꺼짐 24.8m @967m"
 ],
 "id": "daebong",
 "kind": "mtn",
-"name": "Daebongsan (Gyegwanbong)",
+"name": "대봉산(계관봉)",
 "city": "hamyang",
 "lab": false,
-"file": "data/mtn/daebong.json"
+"file": "data/mtn/daebong-std.json"
 },
 {
-"km": 4.95,
-"minE": 818.7,
+"km": 4.86,
+"minE": 816.7,
 "sea": 0,
-"bump": 20.1,
+"bump": 20.0,
 "bumpAt": [
-35.62124,
-127.65041,
-3458
+35.62118,
+127.65047,
+3370
 ],
-"grade": 0.595,
+"grade": 0.565,
 "gradeAt": [
-35.61877,
-127.63668,
-4823
+35.6187,
+127.63656,
+4749
 ],
-"dz": 57.1,
+"dz": 13.9,
 "ok": false,
 "why": [
-"솟음·꺼짐 20.1m @3458m",
-"높이 차 57.1m"
+"솟음·꺼짐 20.0m @3370m"
 ],
 "id": "baegun",
 "kind": "mtn",
-"name": "Baegunsan",
+"name": "백운산",
 "city": "hamyang",
 "lab": false,
-"file": "data/mtn/baegun.json"
+"file": "data/mtn/baegun-std.json"
 },
 {
-"km": 3.84,
-"minE": 640.2,
+"km": 3.76,
+"minE": 649.5,
 "sea": 0,
-"bump": 20.3,
+"bump": 20.4,
 "bumpAt": [
-35.72098,
-127.72925,
-2685
+35.72097,
+127.7293,
+2604
 ],
-"grade": 0.476,
+"grade": 0.462,
 "gradeAt": [
 35.72448,
-127.72397,
-3337
+127.72398,
+3257
 ],
-"dz": 64.0,
+"dz": 14.5,
 "ok": false,
 "why": [
-"솟음·꺼짐 20.3m @2685m",
-"높이 차 64.0m"
+"솟음·꺼짐 20.4m @2604m"
 ],
 "id": "wolbong",
 "kind": "mtn",
-"name": "Wolbongsan",
+"name": "월봉산",
 "city": "hamyang",
 "lab": false,
-"file": "data/mtn/wolbong.json"
+"file": "data/mtn/wolbong-std.json"
 },
 {
 "km": 4.85,
@@ -8734,15 +11049,14 @@
 127.73553,
 3504
 ],
-"dz": 66.2,
+"dz": 21.8,
 "ok": false,
 "why": [
-"솟음·꺼짐 26.3m @3441m",
-"높이 차 66.2m"
+"솟음·꺼짐 26.3m @3441m"
 ],
 "id": "wabul",
 "kind": "mtn",
-"name": "Wabulsan (Sangnaebong)",
+"name": "와불산(상내봉)",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/wabul.json"
@@ -8763,15 +11077,14 @@
 127.74586,
 2831
 ],
-"dz": 63.2,
+"dz": 13.5,
 "ok": false,
 "why": [
-"솟음·꺼짐 16.1m @2356m",
-"높이 차 63.2m"
+"솟음·꺼짐 16.1m @2356m"
 ],
 "id": "geomang",
 "kind": "mtn",
-"name": "Geomangsan",
+"name": "거망산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/geomang.json"
@@ -8800,7 +11113,7 @@
 ],
 "id": "namdeogyu",
 "kind": "mtn",
-"name": "Namdeogyusan",
+"name": "남덕유산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/namdeogyu.json"
@@ -8821,15 +11134,14 @@
 127.62648,
 4541
 ],
-"dz": 66.4,
+"dz": 19.2,
 "ok": false,
 "why": [
-"솟음·꺼짐 26.0m @2885m",
-"높이 차 66.4m"
+"솟음·꺼짐 26.0m @2885m"
 ],
 "id": "samjeong",
 "kind": "mtn",
-"name": "Samjeongsan",
+"name": "삼정산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/samjeong.json"
@@ -8858,7 +11170,7 @@
 ],
 "id": "geumwon",
 "kind": "mtn",
-"name": "Geumwonsan",
+"name": "금원산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/geumwon.json"
@@ -8886,7 +11198,7 @@
 ],
 "id": "gibaek",
 "kind": "mtn",
-"name": "Gibaeksan",
+"name": "기백산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/gibaek.json"
@@ -8915,7 +11227,7 @@
 ],
 "id": "hwangseok",
 "kind": "mtn",
-"name": "Hwangseoksan",
+"name": "황석산",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/hwangseok.json"
@@ -8944,7 +11256,7 @@
 ],
 "id": "cheonwang",
 "kind": "mtn",
-"name": "Jirisan Cheonwangbong",
+"name": "지리산 천왕봉",
 "city": "hamyang",
 "lab": false,
 "file": "data/mtn/cheonwang.json"
@@ -8973,7 +11285,7 @@
 ],
 "id": "cheonwang-jungsan",
 "kind": "mtn",
-"name": "Jirisan Cheonwangbong",
+"name": "지리산 천왕봉",
 "city": "sancheong",
 "lab": false,
 "file": "data/mtn/cheonwang-jungsan.json"
@@ -9002,7 +11314,7 @@
 ],
 "id": "cheonwang-hwaeom",
 "kind": "mtn",
-"name": "Jirisan Cheonwangbong",
+"name": "지리산 천왕봉",
 "city": "gurye",
 "lab": false,
 "file": "data/mtn/cheonwang-hwaeom.json"
@@ -9023,12 +11335,12 @@
 126.78006,
 951
 ],
-"dz": 22.0,
+"dz": 12.6,
 "ok": true,
 "why": [],
 "id": "abu",
 "kind": "mtn",
-"name": "Abu Oreum",
+"name": "아부오름",
 "city": "jeju",
 "lab": false,
 "file": "data/mtn/abu.json"
@@ -9049,12 +11361,12 @@
 126.30522,
 522
 ],
-"dz": 38.4,
+"dz": 8.5,
 "ok": true,
 "why": [],
 "id": "geumoreum",
 "kind": "mtn",
-"name": "Geum Oreum",
+"name": "금오름",
 "city": "jeju",
 "lab": false,
 "file": "data/mtn/geumoreum.json"
@@ -9075,14 +11387,12 @@
 126.8234,
 502
 ],
-"dz": 53.6,
-"ok": false,
-"why": [
-"높이 차 53.6m"
-],
+"dz": 19.7,
+"ok": true,
+"why": [],
 "id": "darangswi",
 "kind": "mtn",
-"name": "Darangswi Oreum",
+"name": "다랑쉬오름",
 "city": "jeju",
 "lab": false,
 "file": "data/mtn/darangswi.json"
@@ -9108,7 +11418,7 @@
 "why": [],
 "id": "halla",
 "kind": "mtn",
-"name": "Hallasan Baengnokdam",
+"name": "한라산 백록담",
 "city": "jeju",
 "lab": false,
 "file": "data/mtn/halla.json"
@@ -9134,7 +11444,7 @@
 "why": [],
 "id": "m100-005",
 "kind": "mtn",
-"name": "Gamaksan",
+"name": "감악산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-005.json"
@@ -9162,7 +11472,7 @@
 ],
 "id": "m100-010",
 "kind": "mtn",
-"name": "Gwanaksan",
+"name": "관악산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-010.json"
@@ -9191,7 +11501,7 @@
 ],
 "id": "m100-027",
 "kind": "mtn",
-"name": "Dobongsan",
+"name": "도봉산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-027.json"
@@ -9217,7 +11527,7 @@
 "why": [],
 "id": "m100-030",
 "kind": "mtn",
-"name": "Manisan",
+"name": "마니산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-030.json"
@@ -9245,7 +11555,7 @@
 ],
 "id": "m100-032",
 "kind": "mtn",
-"name": "Myeongseongsan",
+"name": "명성산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-032.json"
@@ -9274,7 +11584,7 @@
 ],
 "id": "m100-033",
 "kind": "mtn",
-"name": "Myeongjisan",
+"name": "명지산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-033.json"
@@ -9303,7 +11613,7 @@
 ],
 "id": "m100-045",
 "kind": "mtn",
-"name": "Baegunsan (Pocheon)",
+"name": "백운산(포천)",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-045.json"
@@ -9332,7 +11642,7 @@
 ],
 "id": "m100-047",
 "kind": "mtn",
-"name": "Bukhansan",
+"name": "북한산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-047.json"
@@ -9360,7 +11670,7 @@
 ],
 "id": "m100-055",
 "kind": "mtn",
-"name": "Soyosan",
+"name": "소요산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-055.json"
@@ -9389,7 +11699,7 @@
 ],
 "id": "m100-061",
 "kind": "mtn",
-"name": "Yongmunsan",
+"name": "용문산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-061.json"
@@ -9418,7 +11728,7 @@
 ],
 "id": "m100-064",
 "kind": "mtn",
-"name": "Unaksan",
+"name": "운악산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-064.json"
@@ -9446,7 +11756,7 @@
 ],
 "id": "m100-068",
 "kind": "mtn",
-"name": "Yumyeongsan",
+"name": "유명산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-068.json"
@@ -9475,7 +11785,7 @@
 ],
 "id": "m100-080",
 "kind": "mtn",
-"name": "Cheonmasan",
+"name": "천마산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-080.json"
@@ -9503,7 +11813,7 @@
 ],
 "id": "m100-085",
 "kind": "mtn",
-"name": "Chungnyeongsan",
+"name": "축령산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-085.json"
@@ -9532,7 +11842,7 @@
 ],
 "id": "m100-094",
 "kind": "mtn",
-"name": "Hwaaksan",
+"name": "화악산",
 "city": "m100-sudo",
 "lab": false,
 "file": "data/mtn/m100-094.json"
@@ -9558,7 +11868,7 @@
 "why": [],
 "id": "m100-001",
 "kind": "mtn",
-"name": "Garisan",
+"name": "가리산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-001.json"
@@ -9586,7 +11896,7 @@
 ],
 "id": "m100-002",
 "kind": "mtn",
-"name": "Gariwangsan",
+"name": "가리왕산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-002.json"
@@ -9614,7 +11924,7 @@
 ],
 "id": "m100-008",
 "kind": "mtn",
-"name": "Gyebangsan",
+"name": "계방산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-008.json"
@@ -9643,7 +11953,7 @@
 ],
 "id": "m100-009",
 "kind": "mtn",
-"name": "Gongjaksan",
+"name": "공작산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-009.json"
@@ -9671,7 +11981,7 @@
 ],
 "id": "m100-025",
 "kind": "mtn",
-"name": "Deokhangsan",
+"name": "덕항산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-025.json"
@@ -9701,7 +12011,7 @@
 ],
 "id": "m100-029",
 "kind": "mtn",
-"name": "Dutasan",
+"name": "두타산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-029.json"
@@ -9727,7 +12037,7 @@
 "why": [],
 "id": "m100-040",
 "kind": "mtn",
-"name": "Bangtaesan",
+"name": "방태산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-040.json"
@@ -9756,7 +12066,7 @@
 ],
 "id": "m100-041",
 "kind": "mtn",
-"name": "Baekdeoksan",
+"name": "백덕산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-041.json"
@@ -9785,7 +12095,7 @@
 ],
 "id": "m100-044",
 "kind": "mtn",
-"name": "Baegunsan (Jeongseon)",
+"name": "백운산(정선)",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-044.json"
@@ -9814,7 +12124,7 @@
 ],
 "id": "m100-049",
 "kind": "mtn",
-"name": "Samaksan",
+"name": "삼악산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-049.json"
@@ -9842,7 +12152,7 @@
 ],
 "id": "m100-052",
 "kind": "mtn",
-"name": "Seoraksan",
+"name": "설악산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-052.json"
@@ -9871,7 +12181,7 @@
 ],
 "id": "m100-059",
 "kind": "mtn",
-"name": "Odaesan",
+"name": "오대산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-059.json"
@@ -9900,7 +12210,7 @@
 ],
 "id": "m100-060",
 "kind": "mtn",
-"name": "Obongsan",
+"name": "오봉산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-060.json"
@@ -9928,7 +12238,7 @@
 ],
 "id": "m100-062",
 "kind": "mtn",
-"name": "Yonghwasan",
+"name": "용화산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-062.json"
@@ -9954,7 +12264,7 @@
 "why": [],
 "id": "m100-073",
 "kind": "mtn",
-"name": "Jeombongsan",
+"name": "점봉산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-073.json"
@@ -9983,7 +12293,7 @@
 ],
 "id": "m100-086",
 "kind": "mtn",
-"name": "Chiaksan",
+"name": "치악산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-086.json"
@@ -10009,7 +12319,7 @@
 "why": [],
 "id": "m100-088",
 "kind": "mtn",
-"name": "Taebaeksan",
+"name": "태백산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-088.json"
@@ -10037,7 +12347,7 @@
 ],
 "id": "m100-091",
 "kind": "mtn",
-"name": "Palbongsan",
+"name": "팔봉산",
 "city": "m100-gangwon",
 "lab": false,
 "file": "data/mtn/m100-091.json"
@@ -10066,7 +12376,7 @@
 ],
 "id": "m100-007",
 "kind": "mtn",
-"name": "Gyeryongsan",
+"name": "계룡산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-007.json"
@@ -10095,7 +12405,7 @@
 ],
 "id": "m100-011",
 "kind": "mtn",
-"name": "Gubyeongsan",
+"name": "구병산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-011.json"
@@ -10123,7 +12433,7 @@
 ],
 "id": "m100-013",
 "kind": "mtn",
-"name": "Geumsusan",
+"name": "금수산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-013.json"
@@ -10149,7 +12459,7 @@
 "why": [],
 "id": "m100-020",
 "kind": "mtn",
-"name": "Daedunsan",
+"name": "대둔산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-020.json"
@@ -10178,7 +12488,7 @@
 ],
 "id": "m100-023",
 "kind": "mtn",
-"name": "Deoksungsan",
+"name": "덕숭산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-023.json"
@@ -10207,7 +12517,7 @@
 ],
 "id": "m100-026",
 "kind": "mtn",
-"name": "Doraksan",
+"name": "도락산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-026.json"
@@ -10236,7 +12546,7 @@
 ],
 "id": "m100-038",
 "kind": "mtn",
-"name": "Minjujisan",
+"name": "민주지산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-038.json"
@@ -10265,7 +12575,7 @@
 ],
 "id": "m100-050",
 "kind": "mtn",
-"name": "Seodaesan",
+"name": "서대산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-050.json"
@@ -10293,7 +12603,7 @@
 ],
 "id": "m100-056",
 "kind": "mtn",
-"name": "Songnisan",
+"name": "속리산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-056.json"
@@ -10322,7 +12632,7 @@
 ],
 "id": "m100-066",
 "kind": "mtn",
-"name": "Woraksan",
+"name": "월악산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-066.json"
@@ -10351,7 +12661,7 @@
 ],
 "id": "m100-082",
 "kind": "mtn",
-"name": "Cheontaesan",
+"name": "천태산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-082.json"
@@ -10381,7 +12691,7 @@
 ],
 "id": "m100-087",
 "kind": "mtn",
-"name": "Chilgapsan",
+"name": "칠갑산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-087.json"
@@ -10410,7 +12720,7 @@
 ],
 "id": "m100-089",
 "kind": "mtn",
-"name": "Taehwasan",
+"name": "태화산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-089.json"
@@ -10440,7 +12750,7 @@
 ],
 "id": "m100-100",
 "kind": "mtn",
-"name": "Huiyangsan",
+"name": "희양산",
 "city": "m100-chung",
 "lab": false,
 "file": "data/mtn/m100-100.json"
@@ -10468,7 +12778,7 @@
 ],
 "id": "m100-006",
 "kind": "mtn",
-"name": "Gangcheonsan",
+"name": "강천산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-006.json"
@@ -10498,7 +12808,7 @@
 ],
 "id": "m100-016",
 "kind": "mtn",
-"name": "Gitdaebong",
+"name": "깃대봉",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-016.json"
@@ -10527,7 +12837,7 @@
 ],
 "id": "m100-019",
 "kind": "mtn",
-"name": "Naejangsan",
+"name": "내장산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-019.json"
@@ -10556,7 +12866,7 @@
 ],
 "id": "m100-024",
 "kind": "mtn",
-"name": "Deogyusan",
+"name": "덕유산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-024.json"
@@ -10584,7 +12894,7 @@
 ],
 "id": "m100-028",
 "kind": "mtn",
-"name": "Duryunsan",
+"name": "두륜산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-028.json"
@@ -10613,7 +12923,7 @@
 ],
 "id": "m100-031",
 "kind": "mtn",
-"name": "Maisan",
+"name": "마이산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-031.json"
@@ -10641,7 +12951,7 @@
 ],
 "id": "m100-034",
 "kind": "mtn",
-"name": "Moaksan",
+"name": "모악산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-034.json"
@@ -10671,7 +12981,7 @@
 ],
 "id": "m100-035",
 "kind": "mtn",
-"name": "Mudeungsan",
+"name": "무등산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-035.json"
@@ -10699,7 +13009,7 @@
 ],
 "id": "m100-039",
 "kind": "mtn",
-"name": "Bangjangsan",
+"name": "방장산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-039.json"
@@ -10728,7 +13038,7 @@
 ],
 "id": "m100-042",
 "kind": "mtn",
-"name": "Baegamsan",
+"name": "백암산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-042.json"
@@ -10757,7 +13067,7 @@
 ],
 "id": "m100-043",
 "kind": "mtn",
-"name": "Baegunsan (Gwangyang)",
+"name": "백운산(광양)",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-043.json"
@@ -10786,7 +13096,7 @@
 ],
 "id": "m100-046",
 "kind": "mtn",
-"name": "Byeonsan",
+"name": "변산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-046.json"
@@ -10816,7 +13126,7 @@
 ],
 "id": "m100-051",
 "kind": "mtn",
-"name": "Seonunsan",
+"name": "선운산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-051.json"
@@ -10845,7 +13155,7 @@
 ],
 "id": "m100-065",
 "kind": "mtn",
-"name": "Unjangsan",
+"name": "운장산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-065.json"
@@ -10874,7 +13184,7 @@
 ],
 "id": "m100-067",
 "kind": "mtn",
-"name": "Wolchulsan",
+"name": "월출산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-067.json"
@@ -10903,7 +13213,7 @@
 ],
 "id": "m100-070",
 "kind": "mtn",
-"name": "Jangansan",
+"name": "장안산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-070.json"
@@ -10931,7 +13241,7 @@
 ],
 "id": "m100-072",
 "kind": "mtn",
-"name": "Jeoksangsan",
+"name": "적상산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-072.json"
@@ -10961,7 +13271,7 @@
 ],
 "id": "m100-074",
 "kind": "mtn",
-"name": "Jogyesan",
+"name": "조계산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-074.json"
@@ -10989,7 +13299,7 @@
 ],
 "id": "m100-079",
 "kind": "mtn",
-"name": "Cheongwansan",
+"name": "천관산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-079.json"
@@ -11018,7 +13328,7 @@
 ],
 "id": "m100-084",
 "kind": "mtn",
-"name": "Chuwolsan",
+"name": "추월산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-084.json"
@@ -11047,7 +13357,7 @@
 ],
 "id": "m100-092",
 "kind": "mtn",
-"name": "Paryeongsan",
+"name": "팔영산",
 "city": "m100-jeolla",
 "lab": false,
 "file": "data/mtn/m100-092.json"
@@ -11073,7 +13383,7 @@
 "why": [],
 "id": "m100-003",
 "kind": "mtn",
-"name": "Gayasan",
+"name": "가야산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-003.json"
@@ -11101,7 +13411,7 @@
 ],
 "id": "m100-004",
 "kind": "mtn",
-"name": "Gajisan",
+"name": "가지산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-004.json"
@@ -11130,7 +13440,7 @@
 ],
 "id": "m100-012",
 "kind": "mtn",
-"name": "Geumsan",
+"name": "금산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-012.json"
@@ -11159,7 +13469,7 @@
 ],
 "id": "m100-014",
 "kind": "mtn",
-"name": "Geumosan",
+"name": "금오산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-014.json"
@@ -11187,7 +13497,7 @@
 ],
 "id": "m100-015",
 "kind": "mtn",
-"name": "Geumjeongsan",
+"name": "금정산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-015.json"
@@ -11215,7 +13525,7 @@
 ],
 "id": "m100-017",
 "kind": "mtn",
-"name": "Namsan",
+"name": "남산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-017.json"
@@ -11244,7 +13554,7 @@
 ],
 "id": "m100-018",
 "kind": "mtn",
-"name": "Naeyeonsan",
+"name": "내연산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-018.json"
@@ -11272,7 +13582,7 @@
 ],
 "id": "m100-022",
 "kind": "mtn",
-"name": "Daeyasan",
+"name": "대야산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-022.json"
@@ -11301,7 +13611,7 @@
 ],
 "id": "m100-036",
 "kind": "mtn",
-"name": "Muhaksan",
+"name": "무학산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-036.json"
@@ -11330,7 +13640,7 @@
 ],
 "id": "m100-037",
 "kind": "mtn",
-"name": "Mireuksan",
+"name": "미륵산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-037.json"
@@ -11359,7 +13669,7 @@
 ],
 "id": "m100-048",
 "kind": "mtn",
-"name": "Biseulsan",
+"name": "비슬산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-048.json"
@@ -11388,7 +13698,7 @@
 ],
 "id": "m100-053",
 "kind": "mtn",
-"name": "Seonginbong",
+"name": "성인봉",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-053.json"
@@ -11414,7 +13724,7 @@
 "why": [],
 "id": "m100-054",
 "kind": "mtn",
-"name": "Sobaeksan",
+"name": "소백산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-054.json"
@@ -11443,7 +13753,7 @@
 ],
 "id": "m100-057",
 "kind": "mtn",
-"name": "Sinbulsan",
+"name": "신불산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-057.json"
@@ -11471,7 +13781,7 @@
 ],
 "id": "m100-058",
 "kind": "mtn",
-"name": "Yeonhwasan",
+"name": "연화산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-058.json"
@@ -11500,7 +13810,7 @@
 ],
 "id": "m100-063",
 "kind": "mtn",
-"name": "Unmunsan",
+"name": "운문산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-063.json"
@@ -11529,7 +13839,7 @@
 ],
 "id": "m100-069",
 "kind": "mtn",
-"name": "Eungbongsan",
+"name": "응봉산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-069.json"
@@ -11557,7 +13867,7 @@
 ],
 "id": "m100-071",
 "kind": "mtn",
-"name": "Jaeyaksan",
+"name": "재약산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-071.json"
@@ -11586,7 +13896,7 @@
 ],
 "id": "m100-075",
 "kind": "mtn",
-"name": "Juwangsan",
+"name": "주왕산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-075.json"
@@ -11615,7 +13925,7 @@
 ],
 "id": "m100-076",
 "kind": "mtn",
-"name": "Juheulsan",
+"name": "주흘산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-076.json"
@@ -11644,7 +13954,7 @@
 ],
 "id": "m100-078",
 "kind": "mtn",
-"name": "Jirisan (Tongyeong)",
+"name": "지리산(통영)",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-078.json"
@@ -11673,7 +13983,7 @@
 ],
 "id": "m100-081",
 "kind": "mtn",
-"name": "Cheonseongsan",
+"name": "천성산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-081.json"
@@ -11702,7 +14012,7 @@
 ],
 "id": "m100-083",
 "kind": "mtn",
-"name": "Cheongnyangsan",
+"name": "청량산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-083.json"
@@ -11732,7 +14042,7 @@
 ],
 "id": "m100-090",
 "kind": "mtn",
-"name": "Palgongsan",
+"name": "팔공산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-090.json"
@@ -11760,7 +14070,7 @@
 ],
 "id": "m100-095",
 "kind": "mtn",
-"name": "Hwawangsan",
+"name": "화왕산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-095.json"
@@ -11789,7 +14099,7 @@
 ],
 "id": "m100-096",
 "kind": "mtn",
-"name": "Hwangmaesan",
+"name": "황매산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-096.json"
@@ -11817,7 +14127,7 @@
 ],
 "id": "m100-098",
 "kind": "mtn",
-"name": "Hwangaksan",
+"name": "황악산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-098.json"
@@ -11843,7 +14153,7 @@
 "why": [],
 "id": "m100-099",
 "kind": "mtn",
-"name": "Hwangjangsan",
+"name": "황장산",
 "city": "m100-gyeong",
 "lab": false,
 "file": "data/mtn/m100-099.json"
@@ -11872,7 +14182,7 @@
 ],
 "id": "m100-093",
 "kind": "mtn",
-"name": "Hallasan Baengnokdam",
+"name": "한라산 백록담",
 "city": "m100-jeju",
 "lab": false,
 "file": "data/mtn/m100-093.json"

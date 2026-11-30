@@ -1467,7 +1467,7 @@
 </div>
 
 <script>
-const BUILD = '202611301910';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202611301920';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6607,7 +6607,7 @@ function drawGeoProfile(g, x0, x1, top, bot, st, mini){
     (m.waypoints || []).filter(w => w.gi != null).sort((a, b) => b.gi - a.gi).forEach(w => flag(G.d[w.gi], E[w.gi], tr(w.name) + ' ' + Math.round(E[w.gi]).toLocaleString() + 'm', false, w.gi <= ci));
     g.fillStyle = '#24332a'; g.font = '700 ' + Math.round(12 * DPR) + 'px sans-serif'; g.fillText('▶ ' + baseNm(m) + ' ' + m.base + 'm', x0, bot + 22 * DPR);
     g.textAlign = 'right'; g.fillText((G.D / 1000).toFixed(1) + 'km', x1, bot + 22 * DPR); g.textAlign = 'left';
-    g.font = (10 * DPR) + 'px sans-serif'; g.fillStyle = 'rgba(36,51,42,.6)'; g.fillText('등산로·높이: ' + (/오픈스트리트맵/.test(G.src || '') ? '오픈스트리트맵 · Open-Meteo' : '산림청 100대명산 GPX') + (G.gap ? ' · ' + G.gap : ''), x0, bot + 40 * DPR);
+    g.font = (10 * DPR) + 'px sans-serif'; g.fillStyle = 'rgba(36,51,42,.6)'; g.fillText('등산로·높이: ' + (/오픈스트리트맵/.test(G.src || '') ? '오픈스트리트맵' : /표준데이터/.test(G.src || '') ? '산림청 등산로' : '산림청 100대명산 GPX') + (/Copernicus/.test(G.src || '') ? ' · Copernicus 30m' : /Open-Meteo/.test(G.src || '') ? ' · Open-Meteo' : '') + (G.gap ? ' · ' + G.gap : ''), x0, bot + 40 * DPR);
   }
   const px = X(q.dist), py = Y(q.ele), pulse = 1 + 0.25 * Math.sin(performance.now() / 300);
   g.fillStyle = 'rgba(232,87,74,.25)'; g.beginPath(); g.arc(px, py, (mini ? 8 : 16) * DPR * pulse, 0, 7); g.fill();
