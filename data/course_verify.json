@@ -3588,6 +3588,21 @@
 },
 {
 "kind": "길",
+"id": "kt-np-87",
+"name": "남파랑길 87코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.5,
+"trail": 28.1,
+"car": 12.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
 "id": "kt-sh-01",
 "name": "서해랑길 1코스",
 "basis": "두루누비(한국관광공사) 코리아둘레길 GPX",
@@ -6210,10 +6225,1547 @@
 "routeLab": false
 },
 {
+"kind": "길",
+"id": "dw3809942",
+"name": "올레길4 (Ollegil 4)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #3809942 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 1.7,
+"car": 9.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw6089589",
+"name": "올레길3B",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #6089589 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.0,
+"car": 9.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw7248523",
+"name": "Ollegil 11",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #7248523 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.0,
+"car": 9.9
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw9149294",
+"name": "올레길 16코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #9149294 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.0,
+"car": 22.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw4208010",
+"name": "구로올레길 하천형 2코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #4208010 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw8731814",
+"name": "서울로 7017",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #8731814 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 2.3,
+"car": 9.3
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11288178",
+"name": "[북한산둘레길] 4구간 솔샘길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11288178 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 31.7,
+"car": 26.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11312769",
+"name": "[북한산둘레길] 3구간 흰구름길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11312769 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 94.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11340574",
+"name": "[북한산둘레길] 2구간 순례길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11340574 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 87.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11340616",
+"name": "[북한산둘레길] 1구간 소나무숲길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11340616 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 76.3,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11627660",
+"name": "[북한산둘레길] 21구간 우이령길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11627660 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 66.5,
+"car": 0.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11639674",
+"name": "[북한산둘레길] 7구간 옛성길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11639674 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 78.6,
+"car": 1.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11639675",
+"name": "[북한산둘레길] 6구간 평창마을길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11639675 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 2.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11639676",
+"name": "[북한산둘레길] 5구간 명상길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11639676 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11639794",
+"name": "[북한산둘레길] 8구간 구름정원길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11639794 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 84.1,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17486182",
+"name": "명일산책길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17486182 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 97.3,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17486304",
+"name": "서울둘레길 일자산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17486304 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 73.1,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17496414",
+"name": "서울둘레길 5-1코스 아차산코스1",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17496414 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 81.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17500297",
+"name": "[서울둘레길] 21코스 / 북한산 도봉코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17500297 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 53.3,
+"car": 1.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17500325",
+"name": "[서울둘레길] 20코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17500325 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 82.8,
+"car": 0.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17505902",
+"name": "[서울둘레길] 19코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17505902 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 79.8,
+"car": 7.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17506000",
+"name": "[서울둘레길] 17코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17506000 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 54.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17506001",
+"name": "[서울둘레길] 18코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17506001 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 34.8,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17506050",
+"name": "[서울둘레길] 16코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17506050 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 87.2,
+"car": 0.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17506202",
+"name": "[서울둘레길] 15코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17506202 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 13.5,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17506639",
+"name": "서울둘레길 고덕산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17506639 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 37.9,
+"car": 0.9
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw19072992",
+"name": "서행길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #19072992 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 5.5,
+"car": 3.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw21622745",
+"name": "안산자락길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #21622745 (ODbL)",
+"audit": "불량",
+"probe": {
+"off": 0.0,
+"trail": 90.8,
+"car": 1.2
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 불량"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "dw21955834",
+"name": "서울둘레길 수락산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #21955834 (ODbL)",
+"audit": "경계",
+"probe": {
+"off": 0.0,
+"trail": 87.2,
+"car": 0.0
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "dw22020366",
+"name": "서울둘레길 3코스 불암산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22020366 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 84.1,
+"car": 0.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22069936",
+"name": "서울둘레길 망우.용마산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22069936 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 45.7,
+"car": 2.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22122702",
+"name": "서울둘레길 아차산코스2",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22122702 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 3.1,
+"car": 1.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22212862",
+"name": "서울둘레길 장지.탄천코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22212862 (ODbL)",
+"audit": "경계",
+"probe": {
+"off": 0.0,
+"trail": 3.0,
+"car": 1.6
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "dw22232403",
+"name": "서울둘레길 대모.구룡산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22232403 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 78.1,
+"car": 0.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22272889",
+"name": "서울둘레길 우면산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22272889 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 79.5,
+"car": 2.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22329774",
+"name": "서울둘레길 관악산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22329774 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 74.1,
+"car": 3.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw22354828",
+"name": "서울둘레길 호암산코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #22354828 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 86.3,
+"car": 0.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw6083186",
+"name": "인천둘레길 1코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #6083186 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 76.6,
+"car": 14.1
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw10267988",
+"name": "평화누리길 11코스(임진적벽길)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #10267988 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 49.4,
+"car": 0.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11304603",
+"name": "[북한산둘레길] 18구간 도봉옛길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11304603 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 48.5,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11378651",
+"name": "차탄천 에움길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11378651 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 98.2,
+"car": 1.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11514826",
+"name": "[북한산둘레길] 14구간 산너미길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11514826 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 99.1,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11589490",
+"name": "[북한산둘레길] 15구간 송추마을길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11589490 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 57.7,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11606773",
+"name": "[북한산둘레길] 11구간 효자길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11606773 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 77.9,
+"car": 21.3
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11627661",
+"name": "[북한산둘레길] 16구간 보루길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11627661 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 78.3,
+"car": 0.9
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11484964",
+"name": "여수 금오도 비렁길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11484964 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 82.2,
+"car": 0.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11484965",
+"name": "여수 금오도 비렁길 1코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11484965 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 89.4,
+"car": 0.4
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11485443",
+"name": "여수 금오도 비렁길 2코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11485443 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 74.7,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11485444",
+"name": "여수 금오도 비렁길 3코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11485444 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 95.2,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw11485471",
+"name": "여수 금오도 비렁길 5코스",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #11485471 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 68.2,
+"car": 2.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15635353",
+"name": "지리산둘레길 (가탄-송정)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15635353 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 80.8,
+"car": 6.1
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15662861",
+"name": "지리산둘레길 (방광–산동)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15662861 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 38.1,
+"car": 14.1
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15664838",
+"name": "지리산둘레길 (송정-오미)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15664838 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 68.6,
+"car": 0.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15688853",
+"name": "지리산둘레길 (오미-방광)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15688853 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 39.7,
+"car": 19.1
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15635568",
+"name": "지리산둘레길 (성심원-어천-운리)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15635568 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 40.6,
+"car": 13.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15635696",
+"name": "지리산둘레길 (위태-하동호)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15635696 (ODbL)",
+"audit": "경계",
+"probe": {
+"off": 0.0,
+"trail": 43.1,
+"car": 1.2
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "dw15635698",
+"name": "지리산둘레길 (운리-덕산)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15635698 (ODbL)",
+"audit": "경계",
+"probe": {
+"off": 0.0,
+"trail": 49.4,
+"car": 0.8
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "dw15688970",
+"name": "지리산둘레길 (원부춘-가탄)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15688970 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 27.7,
+"car": 0.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15689317",
+"name": "지리산둘레길 (하동읍–서당)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15689317 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 42.4,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw15691452",
+"name": "지리산둘레길 (주천-운봉)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #15691452 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 40.7,
+"car": 18.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw16629620",
+"name": "송정옛길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #16629620 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 97.6,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw16630424",
+"name": "송정옛길(산책로 구간)",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #16630424 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 93.9,
+"car": 4.5
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw17412311",
+"name": "계족산 황톳길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #17412311 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw18078845",
+"name": "국립대전현충원 보훈둘레길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #18078845 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.7,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw18183899",
+"name": "가마바우길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #18183899 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 30.9,
+"car": 9.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw18183918",
+"name": "700년노송길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #18183918 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 57.0,
+"car": 4.2
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw18184168",
+"name": "회촌달맞이길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #18184168 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 62.3,
+"car": 1.5
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "dw18184377",
+"name": "치악산바람길",
+"basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 관계 #18184377 (ODbL)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 6.1,
+"car": 1.3
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-1",
+"name": "DMZ 평화의 길 1코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 5.5,
+"car": 76.0
+},
+"ok": false,
+"why": [
+"찻길 76.0%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-3",
+"name": "DMZ 평화의 길 3코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.2,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-3-1",
+"name": "DMZ 평화의 길 3-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.3,
+"car": 9.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-4",
+"name": "DMZ 평화의 길 4코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 2.0,
+"trail": 0.0,
+"car": 15.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-4-1",
+"name": "DMZ 평화의 길 4-1코스(지선코스)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.6,
+"trail": 17.5,
+"car": 9.5
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-5",
+"name": "DMZ 평화의 길 5코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "불량",
+"probe": {
+"off": 11.5,
+"trail": 22.6,
+"car": 11.2
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 불량",
+"길 밖 11.5%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-7",
+"name": "DMZ 평화의 길 7코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 25.9,
+"car": 20.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-8",
+"name": "DMZ 평화의 길 8코스 (예약노선)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 23.8,
+"trail": 29.9,
+"car": 4.3
+},
+"ok": false,
+"why": [
+"길 밖 23.8%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-9",
+"name": "DMZ 평화의 길 9코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 38.8,
+"car": 15.9
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-10",
+"name": "DMZ 평화의 길 10코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 4.5,
+"car": 20.3
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-11",
+"name": "DMZ 평화의 길 11코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "경계",
+"probe": {
+"off": 5.0,
+"trail": 24.1,
+"car": 21.3
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-13",
+"name": "DMZ 평화의 길 13코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.3,
+"trail": 43.3,
+"car": 5.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-14",
+"name": "DMZ 평화의 길 14코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 4.4,
+"car": 1.0
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-16",
+"name": "DMZ 평화의 길 16코스 (예약노선)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 18.8,
+"trail": 10.2,
+"car": 11.9
+},
+"ok": false,
+"why": [
+"길 밖 18.8%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-18",
+"name": "DMZ 평화의 길 18코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 9.6,
+"trail": 6.1,
+"car": 17.0
+},
+"ok": false,
+"why": [
+"길 밖 9.6%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-19",
+"name": "DMZ 평화의 길 19코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 5.8,
+"trail": 61.6,
+"car": 18.2
+},
+"ok": false,
+"why": [
+"길 밖 5.8%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-19-1",
+"name": "DMZ 평화의 길 19-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 9.7,
+"trail": 6.7,
+"car": 68.2
+},
+"ok": false,
+"why": [
+"길 밖 9.7%",
+"찻길 68.2%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-20",
+"name": "DMZ 평화의 길 20코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 0.0,
+"car": 3.7
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-21",
+"name": "DMZ 평화의 길 21코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 30.2,
+"trail": 4.9,
+"car": 15.1
+},
+"ok": false,
+"why": [
+"길 밖 30.2%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-22",
+"name": "DMZ 평화의 길 22코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 16.4,
+"trail": 0.0,
+"car": 11.5
+},
+"ok": false,
+"why": [
+"길 밖 16.4%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-23",
+"name": "DMZ 평화의 길 23코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "불량",
+"probe": {
+"off": 22.5,
+"trail": 0.7,
+"car": 71.3
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 불량",
+"길 밖 22.5%",
+"찻길 71.3%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-26-1",
+"name": "DMZ 평화의 길 26-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 7.9,
+"trail": 0.6,
+"car": 60.2
+},
+"ok": false,
+"why": [
+"길 밖 7.9%",
+"찻길 60.2%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-29",
+"name": "DMZ 평화의 길 29코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.2,
+"trail": 35.9,
+"car": 1.9
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-30",
+"name": "DMZ 평화의 길 30코스 (예약노선)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 3.3,
+"trail": 78.1,
+"car": 1.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-31",
+"name": "DMZ 평화의 길 31코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 55.3,
+"car": 29.8
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-31-1",
+"name": "DMZ 평화의 길 31-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.9,
+"trail": 33.4,
+"car": 63.1
+},
+"ok": false,
+"why": [
+"찻길 63.1%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-32",
+"name": "DMZ 평화의 길 32코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 32.6,
+"car": 14.6
+},
+"ok": true,
+"why": [],
+"routeLab": false
+},
+{
+"kind": "길",
+"id": "kt-dmz-32-1",
+"name": "DMZ 평화의 길 32-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "경계",
+"probe": {
+"off": 5.4,
+"trail": 2.9,
+"car": 7.3
+},
+"ok": false,
+"why": [
+"되돌림·엉킴 경계",
+"길 밖 5.4%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-33",
+"name": "DMZ 평화의 길 33코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 8.7,
+"trail": 1.6,
+"car": 43.9
+},
+"ok": false,
+"why": [
+"길 밖 8.7%",
+"찻길 43.9%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-33-1",
+"name": "DMZ 평화의 길 33-1코스(우회로)",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 12.0,
+"trail": 25.3,
+"car": 23.5
+},
+"ok": false,
+"why": [
+"길 밖 12.0%"
+],
+"routeLab": true
+},
+{
+"kind": "길",
+"id": "kt-dmz-34",
+"name": "DMZ 평화의 길 34코스",
+"basis": "두루누비(한국관광공사) GPX",
+"audit": "통과",
+"probe": {
+"off": 8.3,
+"trail": 0.2,
+"car": 65.5
+},
+"ok": false,
+"why": [
+"길 밖 8.3%",
+"찻길 65.5%"
+],
+"routeLab": true
+},
+{
 "kind": "산",
 "id": "gamtu",
 "name": "감투산",
-"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6228,7 +7780,7 @@
 "kind": "산",
 "id": "sambong",
 "name": "삼봉산",
-"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6243,7 +7795,7 @@
 "kind": "산",
 "id": "daebong",
 "name": "대봉산(계관봉)",
-"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6258,7 +7810,7 @@
 "kind": "산",
 "id": "baegun",
 "name": "백운산",
-"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6273,7 +7825,7 @@
 "kind": "산",
 "id": "wolbong",
 "name": "월봉산",
-"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Open-Meteo",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6288,7 +7840,7 @@
 "kind": "산",
 "id": "wabul",
 "name": "와불산(상내봉)",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6305,7 +7857,7 @@
 "kind": "산",
 "id": "geomang",
 "name": "거망산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6337,7 +7889,7 @@
 "kind": "산",
 "id": "samjeong",
 "name": "삼정산",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6446,7 +7998,7 @@
 "kind": "산",
 "id": "abu",
 "name": "아부오름",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6463,7 +8015,7 @@
 "kind": "산",
 "id": "geumoreum",
 "name": "금오름",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
@@ -6480,7 +8032,7 @@
 "kind": "산",
 "id": "darangswi",
 "name": "다랑쉬오름",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 높이 Open-Meteo · 11/23 자동 생성",
+"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
