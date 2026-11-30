@@ -15,7 +15,7 @@
   python3 tools/dem_tiles.py compare --name sangnim --route data/route/sangnim-gps2.json --out 비교폴더
       → 지금 30m 지도 vs 새 지도: 같은 범위 음영 그림 2장 + 높이 그래프 + 3D 점검 기준(솟음·꺼짐·경사) 비교
 """
-import argparse, io, json, math, os, sys, zipfile, tempfile, glob
+import argparse, io, json, math, os, re, sys, zipfile, tempfile, glob
 import numpy as np
 from PIL import Image
 
@@ -133,6 +133,9 @@ def read_vectors(files, G, epsg):
     for f in files:
         if not f.lower().endswith('.shp'):
             continue
+        bn = os.path.basename(f).upper()
+        if re.match(r'N3[ALP]_', bn) and not any(k in bn for k in ('F0010000', 'F0020000', 'H0059153')):
+            continue   # 수치지도 V2.0: 등고선(F0010000)·표고점(F0020000)·산 정상(H0059153)만. 담장·옹벽의 '높이'(구조물 높이)는 땅 높이가 아님
         try:
             sf = None
             for encd in ('cp949', 'utf-8'):
@@ -166,8 +169,7 @@ def read_vectors(files, G, epsg):
     gy = np.linspace(G['t'], G['b'], G['H'], endpoint=False) - (G['t'] - G['b']) / G['H'] / 2
     X, Y = np.meshgrid(gx, gy)
     out = griddata(P, V, (X, Y), method='linear')
-    near = griddata(P, V, (X, Y), method='nearest')
-    out[np.isnan(out)] = near[np.isnan(out)]
+    # 등고선 범위(도엽) 밖은 비워 둠 → build 에서 기존 지도로 메움 (가장 가까운 값으로 늘이면 도엽 밖이 평평한 벽이 됨)
     return out, used
 
 
