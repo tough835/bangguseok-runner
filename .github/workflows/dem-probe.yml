@@ -1,0 +1,24 @@
+name: dem-probe
+# 정밀 높이 자료(브이월드 3D 지형 등) 받을 길 점검 → data/dem_src. 작업 서버는 국내 사이트가 막혀 여기서 받음
+on:
+  workflow_dispatch:
+  push:
+    paths: [ 'tools/dem_probe.py' ]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: timeout 1500 python -u tools/dem_probe.py
+        continue-on-error: true
+      - if: always()
+        run: |
+          git config user.name "dem-bot"; git config user.email "dem-bot@users.noreply.github.com"
+          git add data/dem_src
+          git commit -m "정밀 높이 자료 점검 결과 (앱 화면 변화 없음)" || echo "no change"
+          B="${GITHUB_REF_NAME}"; git pull --rebase origin "$B" && git push origin HEAD:"$B"
