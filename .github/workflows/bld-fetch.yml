@@ -2,6 +2,8 @@ name: bld-fetch
 # 빌딩 3D(실험실) 창밖 건물: 오픈스트리트맵 건물 → data/bld. 작업 서버는 Overpass가 막혀 여기서 받음
 on:
   workflow_dispatch:
+    inputs:
+      only: { description: '빌딩 id들(빈칸 = 전부)', required: false, default: '' }
   push:
     paths: [ 'tools/bld_fetch.py' ]
 permissions:
@@ -9,12 +11,12 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: timeout 1500 python -u tools/bld_fetch.py
+      - run: timeout 2700 python -u tools/bld_fetch.py ${{ inputs.only }}
         continue-on-error: true
       - if: always()
         run: |
