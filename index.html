@@ -1492,7 +1492,7 @@
 </div>
 
 <script>
-const BUILD = '202612011530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612011620';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4931,17 +4931,20 @@ function actNote(){   // 11/17 보스 "자전거 코스인데 산길을 알려 �
 /* 11/19 보스 "바깥 일반에서 주변 유명 길 추천" — 앱에 등록된 길 중 가장 가까운 것 하나 (내 코스·장거리 통째·위치 못 받은 코스 제외, 20km 안)
    누르면 테마 → 내 주변 탭에서 그 코스가 골라진 채로 열림. 위치를 못 받았거나 20km 안에 없으면 줄째 숨김 */
 const NEAR_FAM_KM = 20;
+const MTN_PT = {"gamtu":[[35.59702,127.66333],[35.59204,127.66927]],"sambong":[[35.44385,127.70041],[35.44737,127.6694]],"daebong":[[35.59702,127.66333],[35.60337,127.69711]],"baegun":[[35.59652,127.66296],[35.61849,127.63539]],"geumwon":[[35.72764,127.78817],[35.73081,127.76115]],"wolbong":[[35.70512,127.7169],[35.72768,127.72073]],"wabul":[[35.39347,127.70352],[35.39582,127.74832]],"geomang":[[35.68323,127.76667],[35.68308,127.73698]],"samjeong":[[35.3991,127.65045],[35.37715,127.62577]],"hwangseok":[[35.6647,127.78454],[35.65508,127.75553]],"gibaek":[[35.68378,127.76608],[35.70695,127.78158]],"namdeogyu":[[35.74048,127.67992],[35.76736,127.67969]],"cheonwang-jungsan":[[35.30402,127.74911],[35.33697,127.73047]],"cheonwang":[[35.36263,127.68031],[35.33695,127.73064]],"cheonwang-hwaeom":[[35.2431,127.48855],[35.33695,127.73064]]};   // 정상 좌표 칸이 없는 산 = 등산로 파일의 [들머리, 가장 높은 점] (tools 없이 한 번 뽑음)
+const NEAR_KM = { foot: 50, bike: 60, up: 50 };   // 12/1 보스 '함양이면 산은 지리산·덕유산, 걷기는 지리산둘레길까지': 반경 안 전부(가까운 순, 처음 5개 + 더 보기)
 function nearFams(n){   // 12/1 보스 '등산 고르면 빈 화면': 고른 종목에 맞는 가까운 공식 코스 n개 (걷기·조깅 = 길·걷기길 / 자전거 = 자전거길 / 등산 = 산) · 실험실 코스는 실험실 켰을 때만
   // 위치가 없으면 마지막 한국 지역(없으면 함양) 기준 · 20km 안이 모자라면 거리를 넓혀 가까운 순으로 채움 · 같은 길(80%↑ 겹침)은 한 장만
   const g = actGrp(S.act), base = HERE || cityCenter(nearBaseCity()) || cityCenter('hamyang'); if (!base) return [];
   const lab = LAB_ON(), out = [];
   if (g === 'up'){
     for (const m of MOUNTAINS){
-      if (m.kind !== 'mountain' || m.cityId === 'mine' || (!lab && mtnLab(m)) || !(Array.isArray(m.peak) && m.peak.length === 2)) continue;
-      out.push({ m, d: kmBetween(base, m.peak) });
+      if (m.kind !== 'mountain' || m.cityId === 'mine' || (!lab && mtnLab(m))) continue;
+      const pp = Array.isArray(m.peak) && m.peak.length === 2 ? [m.peak] : MTN_PT[m.id]; if (!pp) continue;
+      out.push({ m, d: Math.min(...pp.map(p => kmBetween(base, p))), pk: pp[pp.length - 1] });
     }
     out.sort((a, b) => a.d - b.d);
-    const keep = []; for (const x of out){ if (keep.length >= n) break; if (keep.some(k => tr(k.m.name) === tr(x.m.name) && kmBetween(k.m.peak, x.m.peak) < 0.3)) continue; keep.push(x); }   // 같은 산 같은 정상은 한 장
+    const keep = []; for (const x of out){ if (keep.length >= n || (keep.length >= 3 && x.d > NEAR_KM.up)) break; if (keep.some(k => tr(k.m.name) === tr(x.m.name) && kmBetween(k.pk, x.pk) < 0.5)) continue; keep.push(x); }   // 같은 산 같은 정상은 한 장
     return keep;
   }
   for (const c of Object.values(ALL_ROADS)){
@@ -4951,7 +4954,7 @@ function nearFams(n){   // 12/1 보스 '등산 고르면 빈 화면': 고른 종
     out.push({ c, d: Math.min(...pts.filter((p, i) => pts.length < 400 || i % 4 === 0).map(p => kmBetween(base, p))) });
   }
   out.sort((a, b) => a.d - b.d);
-  const keep = []; for (const x of out){ if (keep.length >= n) break; if (keep.some(k => sameRoute(k.c, x.c))) continue; keep.push(x); }
+  const keep = []; for (const x of out){ if (keep.length >= n || (keep.length >= 3 && x.d > NEAR_KM[g])) break; if (keep.some(k => sameRoute(k.c, x.c))) continue; keep.push(x); }
   return keep;
 }
 function nearFam(){
@@ -4991,12 +4994,15 @@ function pioLine(c){   // 공식 코스 = 내가 만든 길 → '🚩 내가 개
   const pio = !!mineMatch(c), L = myRunsOf(c), b = L.length ? Math.min(...L.map(x => x.lap)) : 0; if (!pio && !b) return '';
   return '<span class="pio">' + (pio ? '🚩 ' + T.rk_myPio + (b ? ' · ' : '') : '') + (b ? T.rk_myBest + ' ' + secTxt(b) + (L.length > 1 ? ' · ' + fillT('rk_nRuns', { n: L.length }) : '') : '') + '</span>';
 }
+let nfMore = false, nfMoreG = '';
 function nearFamLine(){
   const el = $('bNearFam'); if (!el) return;
   const on = DB.zone === 'out' && isFree(), g = actGrp(S.act);   // 12/1: 등산도 (전엔 등산이면 줄째 숨겨 빈 화면)
   if (on && !HERE) askHere();
   if (on) evLoad();
-  const L3 = on ? nearFams(3) : [], M = on && g !== 'up' ? nearMine(2) : [];
+  const L3 = on ? nearFams(60) : [], M = on && g !== 'up' ? nearMine(2) : [];
+  if (nfMoreG !== g){ nfMoreG = g; nfMore = false; }
+  const shown = nfMore ? L3 : L3.slice(0, 5);
   if (!L3.length && !M.length){ const msg = on && !HERE && HERE_ERR ? T.o_nearOff : ''; el.classList.toggle('hidden', !msg); el.innerHTML = msg ? '<div class="muted" style="font-size:13px;line-height:1.5">' + msg + '</div>' : ''; return; }
   el.classList.remove('hidden');
   const km = m => m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km';
@@ -5006,7 +5012,8 @@ function nearFamLine(){
   const card = (b, i) => b.m
     ? '<button class="nfc" data-nf="' + i + '"><span><b>⛰ ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(b.m.area) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small></span><i>›</i></button>'
     : '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (g === 'bike' ? '🚴 ' : '') + km(b.c.lengthM || 0) + from(b.d) + '</small>' + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>';
-  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + note + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + L3.map(card).join('') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
+  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + note + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + shown.map(card).join('') + (shown.length < L3.length ? '<button class="morebtn" id="nfMore">' + T.j_moreNear.replace('{n}', L3.length - shown.length) + '</button>' : '') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
+  if ($('nfMore')) $('nfMore').onclick = () => { nfMore = true; nearFamLine(); };
   el.querySelectorAll('[data-nm]').forEach(btn => btn.onclick = () => { const m = M[+btn.dataset.nm].m; if (DB.free && DB.free.route === m.id) return; mineRunOut(m.id); });
   el.querySelectorAll('[data-nmx]').forEach(btn => btn.onclick = e => { e.stopPropagation(); delete DB.free.route; saveDB(); refreshStart(); });
   el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => { const b = L3[+btn.dataset.nf];   // 고르면 그 코스 길 안내 (현장 코스)
