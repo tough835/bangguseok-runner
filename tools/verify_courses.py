@@ -27,10 +27,16 @@ for f in _g.glob('data/trail_std/osm_[0-9]*.json') + _g.glob('data/trail_std/osm
     for k, v in json.load(open(f, encoding='utf-8')).items(): P.setdefault(k, v)
 try: MAPOK = json.load(open('data/trail_std/mapok.json', encoding='utf-8'))
 except FileNotFoundError: MAPOK = {}
+# 12/1 실험실 승격: 숫자로 아깝게 걸린 코스(길 밖 5~10%·되돌림 '경계'·자전거 산길 3~10%)를 위성·그림 지도 확대 사진으로 눈 확인한 결과
+#   data/lab_mapok.json {id: '맞음' | 안 맞는 이유} — '맞음'이면 그 세 가지 숫자 기준만 면제 (되돌림 '불량'·찻길·공식 근거는 그대로)
+try: LABOK = json.load(open('data/lab_mapok.json', encoding='utf-8'))
+except FileNotFoundError: LABOK = {}
+WAIVE = ('길 밖', '되돌림·엉킴 경계', '자전거 코스에 산길')
 
 
 def basis(src):
     if '보스 GPS' in src: return 'gps', '보스 현장 GPS'
+    if src.startswith('bgr_course_sub#'): return 'gps', '보스 현장 GPS (내 코스 공개 신청 승인 ' + src + ')'   # 12/1 상림 아웃코스: 보스 GPS 공개 신청을 보스가 공식으로 승인
     for k in ('두루누비', '지리산둘레길 공식', '산림청 100대명산', '행정안전부 국토종주 자전거길', '산림청 등산로'):
         if k in src: return 'official', src
     return None, src
@@ -58,6 +64,7 @@ for kind, lst, fk in (('길', d['roads'], 'official'), ('산', d['mtns'], 'geo')
                 # 11/30 보스 승인: 제주 환상 자전거길 구간(bk-jj-*)은 찻길 가장자리 공식 자전거길 → 찻길 기준 제외 (다른 기준은 그대로)
                 gov_lane = gov_lane or c['id'].startswith('bk-jj-')
                 if kind == '길' and p['car'] > 40 and c['id'] != 'tapjeong-road' and not gov_lane: why.append(f"찻길 {p['car']}%")
+        if LABOK.get(c['id']) == '맞음': why = [w for w in why if not w.startswith(WAIVE)]
         # 11/30 보스 승인 '열어': 두루누비 공식 노선(코리아둘레길 등)이 찻길 40% 기준 하나만 걸리면 '🚗 찻길 많음' 표시 달고 오픈
         car_heavy = bool(why) and b == 'official' and '두루누비' in src and all(w.startswith('찻길') for w in why)
         if car_heavy: why = []
