@@ -1492,7 +1492,7 @@
 </div>
 
 <script>
-const BUILD = '202612011030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612011530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2445,6 +2445,13 @@ Object.assign(TEXT.ja, {"o_promoOn": "🎁 {c} イベント開催中", "o_trkCap
 Object.assign(TEXT.vi, {"o_promoOn": "🎁 Sự kiện tại {c}", "o_trkCap": "🟢 Xuất phát · 🔴 Kết thúc · Đường hôm nay {d}km", "o_cmpFast": "Nhanh hơn lần trước ({md}) {t} trên cùng đường 🎉", "o_cmpSlow": "Chậm hơn lần trước ({md}) {t} trên cùng đường", "o_cmpSame": "Gần bằng lần trước ({md}) trên cùng đường", "o_recMine": "⭐ Lưu cung đường", "o_recMineDone": "⭐ Đã lưu \"{n}\" vào cung đường của tôi", "o_nearTitle": "📍 Cung đường gần tôi", "o_nearFrom": "cách đây {d}", "o_nearOff": "📍 Bật vị trí để xem cung đường gần bạn", "o_finDone": "🏅 Hoàn thành tại chỗ · {c}", "o_finCount": "Dấu tại chỗ của tôi: {n}", "o_finShort": "Hoàn thành tại chỗ"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.fr, {"o_promoOn": "🎁 Événement à {c}", "o_trkCap": "🟢 Départ · 🔴 Arrivée · Trajet du jour {d} km", "o_cmpFast": "{t} plus rapide que la dernière fois ({md}) sur ce trajet 🎉", "o_cmpSlow": "{t} plus lent que la dernière fois ({md}) sur ce trajet", "o_cmpSame": "Presque pareil que la dernière fois ({md}) sur ce trajet", "o_recMine": "⭐ Mon parcours", "o_recMineDone": "⭐ « {n} » ajouté à mes parcours", "o_nearTitle": "📍 Parcours près de moi", "o_nearFrom": "à {d} d'ici", "o_nearOff": "📍 Activez la localisation pour voir les parcours proches", "o_finDone": "🏅 Terminé sur place · {c}", "o_finCount": "Mes tampons sur place : {n}", "o_finShort": "Terminé sur place"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.es, {"o_promoOn": "🎁 Evento en {c}", "o_trkCap": "🟢 Salida · 🔴 Llegada · Recorrido de hoy {d} km", "o_cmpFast": "{t} más rápido que la última vez ({md}) en esta ruta 🎉", "o_cmpSlow": "{t} más lento que la última vez ({md}) en esta ruta", "o_cmpSame": "Casi igual que la última vez ({md}) en esta ruta", "o_recMine": "⭐ Mi ruta", "o_recMineDone": "⭐ «{n}» guardada en mis rutas", "o_nearTitle": "📍 Rutas cerca de mí", "o_nearFrom": "a {d} de aquí", "o_nearOff": "📍 Activa la ubicación para ver rutas cercanas", "o_finDone": "🏅 Completada en el lugar · {c}", "o_finCount": "Mis sellos en el lugar: {n}", "o_finShort": "Completada en el lugar"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
+Object.assign(TEXT.ko, {"o_nearBase": "📍 위치를 못 잡아 {s} 기준 대표 코스예요"});
+Object.assign(TEXT.en, {"o_nearBase": "📍 No location yet · popular courses around {s}"});
+Object.assign(TEXT.zh, {"o_nearBase": "📍 未获取到位置 · 显示{s}一带的代表路线"});
+Object.assign(TEXT.ja, {"o_nearBase": "📍 位置が取れないため{s}周辺の代表コースです"});
+Object.assign(TEXT.vi, {"o_nearBase": "📍 Chưa có vị trí · cung đường tiêu biểu quanh {s}"});
+Object.assign(TEXT.fr, {"o_nearBase": "📍 Position indisponible · parcours phares autour de {s}"});
+Object.assign(TEXT.es, {"o_nearBase": "📍 Sin ubicación · rutas destacadas cerca de {s}"});
 Object.assign(TEXT.ko, {"o_finSendName": "🏅 현장 완주 1건만 보내기", "o_finSendSub": "켜면 '어느 코스를 어느 날 완주했는지'만 보내요. 위치·시각·기기 정보는 안 보내요. 지역 방문 통계에 쓰여요.", "o_finAsk": "지역 방문 통계에 '이 코스 완주 1건'만 보낼까요? 위치·시각·기기 정보는 안 보내요.", "o_finYes": "보내기", "o_finNo": "안 보내기", "o_finYesDone": "✅ 완주 1건만 보내요 (설정에서 끌 수 있어요)", "o_finNoDone": "보내지 않아요 (설정에서 켤 수 있어요)", "o_evLine": "📅 근처 행사 · {n} ({p})", "o_evTitle": "📅 근처 행사", "o_evBy": "주최", "o_evCheck": "일정·내용은 주최 측에서 꼭 확인하세요.", "o_evLink": "주최 측 누리집 ›", "o_evSrc": "자료:"});   // 11/30 완주 보내기·근처 행사
 Object.assign(TEXT.en, {"o_finSendName": "🏅 Share on-site finishes only", "o_finSendSub": "When on, only which course you finished and on which day is sent. No location, time or device info. Used for local visit statistics.", "o_finAsk": "Share just '1 finish of this course' for local visit statistics? No location, time or device info is sent.", "o_finYes": "Share", "o_finNo": "Don't share", "o_finYesDone": "✅ Sharing finishes only (you can turn it off in Settings)", "o_finNoDone": "Not sharing (you can turn it on in Settings)", "o_evLine": "📅 Nearby event · {n} ({p})", "o_evTitle": "📅 Nearby event", "o_evBy": "Host", "o_evCheck": "Please check dates and details with the host.", "o_evLink": "Host website ›", "o_evSrc": "Data:"});   // 11/30 완주 보내기·근처 행사
 Object.assign(TEXT.zh, {"o_finSendName": "🏅 仅发送现场完走记录", "o_finSendSub": "开启后只发送“哪天完走了哪条路线”。不发送位置、时间、设备信息。用于地区到访统计。", "o_finAsk": "要为地区到访统计只发送“本路线完走1次”吗？不发送位置、时间、设备信息。", "o_finYes": "发送", "o_finNo": "不发送", "o_finYesDone": "✅ 只发送完走记录（可在设置中关闭）", "o_finNoDone": "不发送（可在设置中开启）", "o_evLine": "📅 附近活动 · {n} ({p})", "o_evTitle": "📅 附近活动", "o_evBy": "主办", "o_evCheck": "日程和内容请向主办方确认。", "o_evLink": "主办方网站 ›", "o_evSrc": "资料："});   // 11/30 완주 보내기·근처 행사
@@ -4924,17 +4931,28 @@ function actNote(){   // 11/17 보스 "자전거 코스인데 산길을 알려 �
 /* 11/19 보스 "바깥 일반에서 주변 유명 길 추천" — 앱에 등록된 길 중 가장 가까운 것 하나 (내 코스·장거리 통째·위치 못 받은 코스 제외, 20km 안)
    누르면 테마 → 내 주변 탭에서 그 코스가 골라진 채로 열림. 위치를 못 받았거나 20km 안에 없으면 줄째 숨김 */
 const NEAR_FAM_KM = 20;
-function nearFams(n){   // 11/30: 가까운 진짜 코스 n개 (실험실·장거리·내 코스 빼고)
-  if (!HERE) return [];
-  const out = [];
-  for (const c of Object.values(ALL_ROADS)){
-    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || roadLab(c)) continue;
-    const pts = c.nearPts || (c.path && c.path.length ? c.path.filter(p => p && p.length > 1) : c.nearPt ? [c.nearPt] : null); if (!pts || !pts.length) continue;
-    const d = Math.min(...pts.map(p => kmBetween(HERE, p)));
-    if (d <= NEAR_FAM_KM) out.push({ c, d });
+function nearFams(n){   // 12/1 보스 '등산 고르면 빈 화면': 고른 종목에 맞는 가까운 공식 코스 n개 (걷기·조깅 = 길·걷기길 / 자전거 = 자전거길 / 등산 = 산) · 실험실 코스는 실험실 켰을 때만
+  // 위치가 없으면 마지막 한국 지역(없으면 함양) 기준 · 20km 안이 모자라면 거리를 넓혀 가까운 순으로 채움 · 같은 길(80%↑ 겹침)은 한 장만
+  const g = actGrp(S.act), base = HERE || cityCenter(nearBaseCity()) || cityCenter('hamyang'); if (!base) return [];
+  const lab = LAB_ON(), out = [];
+  if (g === 'up'){
+    for (const m of MOUNTAINS){
+      if (m.kind !== 'mountain' || m.cityId === 'mine' || (!lab && mtnLab(m)) || !(Array.isArray(m.peak) && m.peak.length === 2)) continue;
+      out.push({ m, d: kmBetween(base, m.peak) });
+    }
+    out.sort((a, b) => a.d - b.d);
+    const keep = []; for (const x of out){ if (keep.length >= n) break; if (keep.some(k => tr(k.m.name) === tr(x.m.name) && kmBetween(k.m.peak, x.m.peak) < 0.3)) continue; keep.push(x); }   // 같은 산 같은 정상은 한 장
+    return keep;
   }
-  const bk = actGrp(S.act) === 'bike';   // 자전거면 자전거로 달릴 수 있는 길 먼저
-  return out.sort((a, b) => (bk ? (bikeList(b.c) ? 1 : 0) - (bikeList(a.c) ? 1 : 0) : 0) || a.d - b.d).slice(0, n);
+  for (const c of Object.values(ALL_ROADS)){
+    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || (!lab && roadLab(c))) continue;
+    if (g === 'bike' ? !bikeOK(c) : (String(c.cityId || '').indexOf('bk-') === 0 || bikeOnly(c))) continue;
+    const pts = c.nearPts || (c.path && c.path.length ? c.path.filter(p => p && p.length > 1) : c.nearPt ? [c.nearPt] : null); if (!pts || !pts.length) continue;
+    out.push({ c, d: Math.min(...pts.filter((p, i) => pts.length < 400 || i % 4 === 0).map(p => kmBetween(base, p))) });
+  }
+  out.sort((a, b) => a.d - b.d);
+  const keep = []; for (const x of out){ if (keep.length >= n) break; if (keep.some(k => sameRoute(k.c, x.c))) continue; keep.push(x); }
+  return keep;
 }
 function nearFam(){
   if (!HERE) return null;
@@ -4975,19 +4993,26 @@ function pioLine(c){   // 공식 코스 = 내가 만든 길 → '🚩 내가 개
 }
 function nearFamLine(){
   const el = $('bNearFam'); if (!el) return;
-  const on = DB.zone === 'out' && isFree() && !isClimb() && S.act !== 'hike';
+  const on = DB.zone === 'out' && isFree(), g = actGrp(S.act);   // 12/1: 등산도 (전엔 등산이면 줄째 숨겨 빈 화면)
   if (on && !HERE) askHere();
   if (on) evLoad();
-  const L3 = on ? nearFams(3) : [], M = on ? nearMine(2) : [];
+  const L3 = on ? nearFams(3) : [], M = on && g !== 'up' ? nearMine(2) : [];
   if (!L3.length && !M.length){ const msg = on && !HERE && HERE_ERR ? T.o_nearOff : ''; el.classList.toggle('hidden', !msg); el.innerHTML = msg ? '<div class="muted" style="font-size:13px;line-height:1.5">' + msg + '</div>' : ''; return; }
   el.classList.remove('hidden');
   const km = m => m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km';
+  const from = d => HERE ? ' · ' + fillT('o_nearFrom', { d: km(d * 1000) }) : '';   // 위치를 못 받았으면 '여기서 N km'는 뜻이 없어 뺌
+  const note = HERE ? '' : '<div class="muted" style="font-size:12.5px;line-height:1.5;margin:-2px 2px 2px">' + (HERE_ERR ? T.o_nearBase.replace('{s}', regionName(nearBaseCity()) || '함양') : T.nearWait) + '</div>';
   const selM = M.filter(x => DB.free && DB.free.route === x.m.id), restM = M.filter(x => !selM.includes(x));
-  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + L3.map((b, i) => '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (actGrp(S.act) === 'bike' && !bikeList(b.c) ? '🚶 ' : actGrp(S.act) === 'bike' ? '🚴 ' : '') + km(b.c.lengthM || 0) + ' · ' + fillT('o_nearFrom', { d: km(b.d * 1000) }) + '</small>' + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>').join('') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
+  const card = (b, i) => b.m
+    ? '<button class="nfc" data-nf="' + i + '"><span><b>⛰ ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(b.m.area) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small></span><i>›</i></button>'
+    : '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (g === 'bike' ? '🚴 ' : '') + km(b.c.lengthM || 0) + from(b.d) + '</small>' + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>';
+  el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + note + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + L3.map(card).join('') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
   el.querySelectorAll('[data-nm]').forEach(btn => btn.onclick = () => { const m = M[+btn.dataset.nm].m; if (DB.free && DB.free.route === m.id) return; mineRunOut(m.id); });
   el.querySelectorAll('[data-nmx]').forEach(btn => btn.onclick = e => { e.stopPropagation(); delete DB.free.route; saveDB(); refreshStart(); });
   el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => { const b = L3[+btn.dataset.nf];   // 고르면 그 코스 길 안내 (현장 코스)
-    if (actGrp(S.act) === 'bike' && !bikeList(b.c)){ S.act = DB.act = DB.roadAct = 'walk'; }   // 11/30 보스 폰: 자전거로 걷기 코스를 고르면 코스 목록이 열리던 것 → 걷기로 바꿔 바로 그 길
+    if (b.m){   // 산 = 그 산 등산로 따라 실시간 오르기 (정상 인증)
+      DB.pick = { type: 'climb', id: b.m.id }; DB.climb.sel = b.m.id; DB.tab = 'mountain'; DB.grp = 'up'; listOpen = false;
+      DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.m.cityId); if (r) DB.region = r; saveDB(); setAct('hike'); return; }
     DB.grp = actGrp(S.act); DB.tab = 'road'; listOpen = false;
     DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id); });
 }
