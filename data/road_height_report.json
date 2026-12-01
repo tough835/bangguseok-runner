@@ -5510,5 +5510,44 @@
 "gmin": -12.5,
 "tunnel_fix": 0,
 "missing": 0
+},
+"geumgang-bike": {
+"file": "data/route/geumgang-bike-v2.json",
+"kind": "자전거",
+"km": 20.7,
+"min": 6,
+"max": 57,
+"up": 127,
+"down": 138,
+"gmax": 10.0,
+"gmin": -8.5,
+"tunnel_fix": 0,
+"missing": 0
+},
+"namhangang-bike": {
+"file": "data/route/namhangang-bike.json",
+"kind": "자전거",
+"km": 29.53,
+"min": 24,
+"max": 75,
+"up": 242,
+"down": 233,
+"gmax": 12.5,
+"gmin": -10.5,
+"tunnel_fix": 3,
+"missing": 0
+},
+"tapjeong-road": {
+"file": "data/route/tapjeong-road.json",
+"kind": "자전거",
+"km": 18.91,
+"min": 18,
+"max": 84,
+"up": 147,
+"down": 147,
+"gmax": 11.5,
+"gmin": -11.0,
+"tunnel_fix": 0,
+"missing": 0
 }
 }

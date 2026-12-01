@@ -1503,7 +1503,7 @@
 </div>
 
 <script>
-const BUILD = '202612012000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612012030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2664,6 +2664,7 @@ if (ACTIVE.lang !== 'ko') BIKE_SEG.forEach(([cid, id, name]) => { const c = WORL
 
 const CITY = WORLD.cities[ACTIVE.city];
 const COURSE = CITY.courses[ACTIVE.course];
+if (COURSE && ['geumgang-bike', 'namhangang-bike', 'tapjeong-road'].includes(COURSE.id)) COURSE.noElev = true;   // 12/1 옛 높이(점 30여 개) 대신 노선 파일 높이(Copernicus 30m)를 씀
 const THEME = CITY.theme || WORLD.cities.hamyang.theme;   // 도시별 배경 묶음 (없으면 함양 것)
 const SCENES = THEME.scenes;
 const TREES = THEME.trees;
@@ -4631,7 +4632,7 @@ function renderCourseRows(lists, onlySel){
    */
 /* 11/25 보스 "온천천은 하천 양쪽 길 수영~부산대 순환, 교대·연산동에서 출발": 하류 양안 순환 2개(교대~연산동 3km · 교대~수영강 4km)는 되돌림 0 · 찻길 0%라 일반 목록.
    oncheon-loop-14k(수영강~부산대 13km)는 교대 위쪽(동래·부산대 부근)에서 같은 길을 되짚는 곳이 합쳐 1.7km(13%)라 실험실 */
-const ROUTE_LAB = new Set(["yeongsan-bike", "bk-namhae", "oncheon-loop-14k", "gwangalli-3k", "woryeong-gil", "gwanghallu-gil", "dumulmeori-gil", "gongsanseong-gil", "yeouido-10k", "gyeongjuhist-gil", "giheung-gil", "banpo-6k", "saryeoni-10k", "kukto-633k", "jeju-olle-437k", "olle1-15k", "olle6-11k", "olle7-18k", "greenrail-5k", "moontan-3k", "namsan-7k", "oncheon-bike-8k", "musimcheon-gil", "sorigil-gil", "sinjeong-gil", "daecheong-bike", "tangeum-bike", "seomjin-bike", "upo-gil", "jinjuseong-gil", "expo-gil", "cheonhoji-gil"]);   // 11/30 자전거 공공자료: yeongsan-bike = 공식 노선 bk-ys-03(승촌보→죽산보)과 같은 구간인데 공식 길에서 최대 1.5km 벗어남 → 공식 코스로 대체 · bk-namhae = 원본 점 간격 약 280m로 성겨 길 밖 4.7%(기준 5% 턱밑) → 애매해서 실험실
+const ROUTE_LAB = new Set([/* 12/1 높이 자료로 300m 경사 15% 넘음 · 위성 지도로 확인 못 함 → 실험실 (확인되면 빼기) */ "bk-nd-02", "bk-nd-08", "bk-eb-04", "bk-eb-02", "yeongsan-bike", "bk-namhae", "oncheon-loop-14k", "gwangalli-3k", "woryeong-gil", "gwanghallu-gil", "dumulmeori-gil", "gongsanseong-gil", "yeouido-10k", "gyeongjuhist-gil", "giheung-gil", "banpo-6k", "saryeoni-10k", "kukto-633k", "jeju-olle-437k", "olle1-15k", "olle6-11k", "olle7-18k", "greenrail-5k", "moontan-3k", "namsan-7k", "oncheon-bike-8k", "musimcheon-gil", "sorigil-gil", "sinjeong-gil", "daecheong-bike", "tangeum-bike", "seomjin-bike", "upo-gil", "jinjuseong-gil", "expo-gil", "cheonhoji-gil"]);   // 11/30 자전거 공공자료: yeongsan-bike = 공식 노선 bk-ys-03(승촌보→죽산보)과 같은 구간인데 공식 길에서 최대 1.5km 벗어남 → 공식 코스로 대체 · bk-namhae = 원본 점 간격 약 280m로 성겨 길 밖 4.7%(기준 5% 턱밑) → 애매해서 실험실
 Object.values(ALL_ROADS).forEach(c => { if (ROUTE_LAB.has(c.id)) c.lab = true; });
 /* 11/28 보스 '전주는 속도도 안 맞고, 속도 게이지와 안 맞는 영상 코스는 의미 없음': 남이 찍은 걷기·라이딩 영상(sync·clips 없음)은 배속만 바꿀 뿐
    코스 거리 위치에 못 맞추고 최대 2배라 달리기에선 계속 뒤처짐 → 같은 날 보스 '영상을 빼고 길만 살려줘': 코스는 일반 그대로, 영상만 실험실(video.lab)
