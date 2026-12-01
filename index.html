@@ -1492,7 +1492,7 @@
 </div>
 
 <script>
-const BUILD = '202612010850';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612010910';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4303,10 +4303,14 @@ function conqLine(){
   el.innerHTML = (all ? '🏴 <b>' + nm + ' 완전 정복!</b>' : '🏴 ' + nm + ' 정복 <b>' + d + ' / ' + l.length + '</b> 코스') + '<div class="bar"><b style="width:' + Math.round(d / l.length * 100) + '%"></b></div>';
   el.classList.remove('hidden');
 }
-function checkConquest(){   // 새로 정복한 코스가 있으면 축하 창
-  DB.conq = DB.conq || {}; const now = localYmd(), fresh = [];
+function checkConquest(only){   // 새로 정복한 코스가 있으면 축하 창
+  /* 12/1 보스 폰 '산 7초 하고 나왔는데 상림 내 코스 정복!': 다른 코스(예전 기록으로 이미 다 찬 내 코스 등)까지 끝 화면에 띄우던 것
+     → 끝 화면에서는 이번 운동의 그 코스(only)만 축하 · 나머지는 조용히 표시만 · 짧아서 안 남은 운동(only = '')이면 아무것도 */
+  DB.conq = DB.conq || {}; const now = localYmd(); let fresh = [];
   Object.keys(WORLD.cities).forEach(cid => conqList(cid).forEach(x => { if (x.done && !DB.conq[x.key]){ DB.conq[x.key] = now; fresh.push({ cid, ...x }); } }));
-  if (!fresh.length) return; saveDB();
+  if (fresh.length) saveDB();
+  if (typeof only === 'string') fresh = fresh.filter(x => x.key === only);
+  if (!fresh.length) return;
   try { fresh.forEach(x => tel('conquer', { course: x.name })); } catch(e){}
   const f = fresh[0], l = conqList(f.cid), allDone = l.every(x => x.done), cityNm = tr(WORLD.cities[f.cid].name);
   const cnt = allDone ? '🏆 ' + cityNm + ' 모든 코스 정복!' : cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length;
@@ -5158,11 +5162,12 @@ function fillEnd(){
   if (S.gps && !isClimb()) setTimeout(() => { endFinCard().catch(() => {}); }, 0);
   if (S.gps && !isClimb()) setTimeout(() => { try { endAnaCard(); } catch(e){} }, 0);   // 11/30 바깥 운동 분석   // 11/30 현장 완주 인증 (그냥 시작 · 현장 코스 둘 다)
   $('fixLabel').classList.remove('hidden'); $('fixIn').parentElement.classList.remove('hidden');
-  $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps); $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
+  $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps || S.endRes === 'short' || (isClimb() && !S.free && TGT(DB.climb.sel).kind !== 'tower'));   // 12/1 보스: 층수 고치기는 빌딩만 · 짧아서 안 남은 운동엔 없음 $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
   $('myBox').querySelector('.muted').textContent = T.myBoxSub; $('myYes').textContent = T.h_mySave || '⭐ 내 코스로 저장';
   ['myName', 'myNo'].forEach(id => $(id).classList.remove('hidden')); $('myBox').querySelector('.mbtn').classList.remove('hidden'); $('myBox').querySelector('.muted').classList.remove('hidden');
-  const a = ACTS[S.act]; fillTrack(); setTimeout(checkConquest, 600); setTimeout(() => { const el = $('endSummary'); if (el && el.innerHTML.indexOf('🔥') < 0) el.innerHTML += endKcal(); }, 0);
+  const a = ACTS[S.act]; fillTrack(); setTimeout(() => checkConquest(S.endRes === 'short' || S.free ? '' : isClimb() ? 'c:' + DB.climb.sel : 'r:' + COURSE.id), 600); setTimeout(() => { const el = $('endSummary'); if (el && el.innerHTML.indexOf('🔥') < 0) el.innerHTML += endKcal(); }, 0);
   $('applyBox').classList.toggle('hidden', !S.free || !!S.gps);   // 11/30 보스: 바깥 기록은 테마에 반영 안 함 (기록 → 원하면 내 코스) $('passedWrap').classList.toggle('hidden', !!S.free || !S.passed.length);   // 11/18 A16: 지나온 곳이 없으면 칸째 숨김
+  $('passedWrap').classList.toggle('hidden', !!S.free || !S.passed.length);   // 12/1 보스 '지나온 길 -': 실제로 지난 거점이 있을 때만
   if (S.free){
     const up = isClimb(), amt = up ? Math.round(S.sessionM) + ' m (' + Math.floor(S.sessionM / FLOOR_M) + T.floorUnit + ')' : (S.sessionM / 1000).toFixed(2) + ' km';
     $('endSummary').innerHTML = T.freeSum.replace('{g}', freeGoalText(S.freeGoal, up)) + (S.gps && !up ? '' : '<br>' + a.icon + ' ' + T[a.key] + ' <b>' + amt + '</b> · ' + fmtTime(S.elapsed) + (up ? '' : paceTxt())) +   // 11/30: 바깥은 거리·시간을 아래 큰 숫자 칸에
