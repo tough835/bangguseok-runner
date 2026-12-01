@@ -32,11 +32,17 @@ def hav(a, b):
     return 6371000 * math.hypot(x, y)
 
 
-def ok(idx, official=False):
+# 12/1 실험실 승격: 위성·그림 지도 확대 사진 눈 확인 '맞음'(data/lab_mapok.json, 앱 id) → 되돌림 '경계'·길 밖 기준만 면제
+try: LABOK = json.load(open('data/lab_mapok.json', encoding='utf-8'))
+except FileNotFoundError: LABOK = {}
+
+
+def ok(idx, official=False, aid=None):
     a, o = A.get(idx, {}), O.get(idx, {})
     why = []
-    if a.get('grade') != '통과': why.append('되돌림·엉킴 %s(되돌림%s 겹침%s 교차%s U턴%s)' % (a.get('grade'), a.get('rev'), a.get('same'), a.get('cross'), a.get('uturn')))
-    if o.get('off', 99) > 5: why.append('그림 지도 길 밖 %s%%' % o.get('off'))
+    seen = LABOK.get(aid or ('dw' + idx[4:] if idx.startswith('osm-') else idx)) == '맞음'
+    if a.get('grade') != '통과' and not (seen and a.get('grade') == '경계'): why.append('되돌림·엉킴 %s(되돌림%s 겹침%s 교차%s U턴%s)' % (a.get('grade'), a.get('rev'), a.get('same'), a.get('cross'), a.get('uturn')))
+    if o.get('off', 99) > 5 and not (seen and o.get('off', 99) <= 10): why.append('그림 지도 길 밖 %s%%' % o.get('off'))
     if o.get('car', 99) > 40 and not (official and not why): why.append('찻길 %s%%' % o.get('car'))   # 11/30 보스 '열어': 두루누비 공식 노선은 찻길만 걸리면 오픈('찻길 많음' 표시는 verify_courses CAR_HEAVY)
     return why
 
@@ -80,7 +86,7 @@ for c in W:
     if not m: continue
     no = int(m.group(1)) + (int(m.group(2)) / 10 if m.group(2) else 0)
     p = json.load(open('data/walk/%s.json' % c['idx']))['p']
-    why = ok(c['idx'], True)
+    why = ok(c['idx'], True, 'kt-dmz-' + str(no).replace('.', '-'))
     place = (c.get('sigun') or '').split()[-1] if c.get('sigun') and not c['sigun'].startswith('서울') else ''   # 두루누비 지역 칸이 서울로 잘못 든 우회로 2개
     nm = re.sub(r'\s+', ' ', c['name']).strip()
     dmz.append([no, nm, place, c['len'], five(p), 1 if why else 0, c['idx']])

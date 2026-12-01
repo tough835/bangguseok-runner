@@ -11410,5 +11410,23 @@
 "lab": false,
 "src": "산림청 100대명산 GPX · 한국등산·트레킹지원센터 (공공데이터포털)",
 "grade": "통과"
+},
+{
+"km": 3.46,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 245,
+"type": "road",
+"id": "sangnim-out",
+"city": "hamyang",
+"name": "상림 아웃코스",
+"kind": "도보",
+"loop": false,
+"lab": false,
+"src": "bgr_course_sub#2",
+"L": 3460,
+"grade": "통과"
 }
 ]

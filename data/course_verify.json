@@ -17,6 +17,18 @@
 },
 {
 "kind": "길",
+"id": "sangnim-out",
+"name": "상림 아웃코스",
+"basis": "보스 현장 GPS (내 코스 공개 신청 승인 bgr_course_sub#2)",
+"audit": "통과",
+"probe": null,
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "길",
 "id": "dulle-gd-11k",
 "name": "지리산둘레길 금계→동강",
 "basis": "지리산둘레길 공식 GPX",
@@ -430,10 +442,8 @@
 "trail": 18.6,
 "car": 6.4
 },
-"ok": false,
-"why": [
-"되돌림·엉킴 경계"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -1862,10 +1872,8 @@
 "trail": 0.2,
 "car": 7.8
 },
-"ok": false,
-"why": [
-"길 밖 6.8%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -1896,10 +1904,8 @@
 "trail": 50.3,
 "car": 2.9
 },
-"ok": false,
-"why": [
-"되돌림·엉킴 경계"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -2077,10 +2083,8 @@
 "trail": 3.0,
 "car": 31.5
 },
-"ok": false,
-"why": [
-"길 밖 9.4%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -3347,10 +3351,8 @@
 "trail": 19.7,
 "car": 20.2
 },
-"ok": false,
-"why": [
-"길 밖 6.1%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -3561,10 +3563,8 @@
 "trail": 5.5,
 "car": 18.5
 },
-"ok": false,
-"why": [
-"길 밖 6.9%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -4249,10 +4249,8 @@
 "trail": 8.5,
 "car": 0.2
 },
-"ok": false,
-"why": [
-"길 밖 7.0%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -5048,10 +5046,8 @@
 "trail": 15.3,
 "car": 5.6
 },
-"ok": false,
-"why": [
-"길 밖 6.3%"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -5926,10 +5922,8 @@
 "trail": 0.0,
 "car": 71.8
 },
-"ok": false,
-"why": [
-"되돌림·엉킴 경계"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
@@ -8601,12 +8595,9 @@
 "trail": 2.9,
 "car": 7.3
 },
-"ok": false,
-"why": [
-"되돌림·엉킴 경계",
-"길 밖 5.4%"
-],
-"routeLab": true,
+"ok": true,
+"why": [],
+"routeLab": false,
 "carHeavy": false
 },
 {
@@ -8620,13 +8611,10 @@
 "trail": 1.6,
 "car": 43.9
 },
-"ok": false,
-"why": [
-"길 밖 8.7%",
-"찻길 43.9%"
-],
-"routeLab": true,
-"carHeavy": false
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": true
 },
 {
 "kind": "길",
