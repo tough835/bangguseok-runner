@@ -1,0 +1,24 @@
+name: lab-mapcheck
+# 12/1 실험실 승격 점검: 실험실 코스 위성·그림 지도 확대 사진 → 이 작업 가지의 shots/lab (main·앱 변경 없음)
+# data/lab_mapcheck.json 을 바꿔 작업 가지에 푸시하면 돎 (main 에선 안 돎)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-s5ovaz' ]
+    paths: [ 'data/lab_mapcheck.json' ]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: python -u tools/lab_mapcheck.py
+      - run: |
+          git config user.name "lab-bot"; git config user.email "lab-bot@users.noreply.github.com"
+          git add -f shots/lab && git commit -qm "실험실 승격 점검 지도 사진"
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
