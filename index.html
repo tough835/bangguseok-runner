@@ -1503,7 +1503,7 @@
 </div>
 
 <script>
-const BUILD = '202612012030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612012240';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5355,7 +5355,62 @@ function meterBoxFill(){
   rows.push('📥 와이파이 자동 받기 · 코스 자료 ' + (DB.preAll ? DB.preAll.n + '개 받음' : '아직') + ' · 3D 높이 자료 ' + pn + '곳');
   box.innerHTML = '🔧 측정 (최근 10회 평균, 이 폰에만 저장)<br>' + rows.join('<br>');
   box.innerHTML += '<a href="stats.html" style="display:block;margin-top:8px;padding:10px 0;color:var(--vtx);font-weight:700;text-decoration:none">📊 오늘의 숫자 (사용자 통계) ›</a>';   /* 11/19 보스: 통계 화면을 내 폰 앱에서만 — 측정 보기를 켠 폰만 보임 */
+  box.innerHTML += sheetBoxHtml(); sheetBoxWire();   // 12/1 보스: 구글 시트로 내보내기 (이 폰만)
 }
+/* 12/1 보스: 구글 시트로 내보내기 — 보스 폰만
+   · 보이는 조건: 실험실 켠 폰(LAB_ON) + 이 폰에 '시트 연결 주소'를 붙여 둔 경우에만 작동 (주소는 이 폰 localStorage 'bgsj_sheet'에만 · 저장소·백업 코드에 안 들어감)
+   · 주소 = 보스 구글 계정의 Apps Script 웹 앱 주소 → 그 스크립트가 보스 비공개 시트에 날짜별로 덮어씀 (같은 날짜 = 고쳐 씀, 중복 없음)
+   · 보내는 것: 최근 14일 날짜별 걸음·거리·kcal·앱 운동 횟수·운동 시간 + 앱 운동 하나하나 (몸무게 등 몸 정보는 안 보냄)
+   · 자동: 앱을 열거나 다시 볼 때 3시간에 한 번 · 수동: 실험실 칸의 '지금 보내기' */
+const SHEET = { busy: false };
+const sheetUrl = () => { try { return localStorage.getItem('bgsj_sheet') || ''; } catch(e){ return ''; } };
+const sheetOK = u => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(u);
+function sheetRows(days){
+  const out = { app: 'bgr', v: 1, build: BUILD, sent: new Date().toISOString(), days: [], runs: [] };
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  for (let i = days - 1; i >= 0; i--){
+    const dt = new Date(now); dt.setDate(now.getDate() - i); const k = calKey(dt), x = dayAll(k);
+    const ymd = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    const sec = x.recs.reduce((a, r) => a + (r.sec || 0), 0);
+    out.days.push({ date: ymd, steps: x.n, km: Math.round(x.km * 100) / 100, kcal: Math.round(x.kc), runs: x.recs.length, runMin: Math.round(sec / 60),
+      runKm: Math.round(x.recs.filter(r => actGroup(r) !== 'up').reduce((a, r) => a + (r.distM || 0), 0) / 10) / 100, today: k === dayKey() });
+    x.recs.forEach(r => { const t = new Date(r.date);
+      out.runs.push({ id: String(r.id), date: ymd, time: String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'), act: r.act || 'tread',
+        km: Math.round((r.distM || 0) / 10) / 100, upM: r.upM || 0, min: Math.round((r.sec || 0) / 60), kcal: Math.round(kcalOf(r) || 0), where: (() => { try { return recWhere(r); } catch(e){ return ''; } })() }); });
+  }
+  return out;
+}
+async function sheetSend(manual){
+  const u = sheetUrl(); if (!LAB_ON() || !sheetOK(u) || SHEET.busy || !navigator.onLine) return;
+  if (!manual){ let last = 0; try { last = +localStorage.getItem('bgsj_sheetT') || 0; } catch(e){} if (Date.now() - last < 3 * 3600 * 1000) return; }
+  SHEET.busy = true; let msg = '';
+  try {
+    const body = JSON.stringify(sheetRows(14));
+    let ok = false;
+    try { const r = await fetch(u, { method: 'POST', body }); const j = await r.json(); ok = !!(j && j.ok); if (!ok) msg = (j && j.err) || '시트가 거절함'; }
+    catch(e){ await fetch(u, { method: 'POST', body, mode: 'no-cors' }); ok = true; msg = '보냄 (답은 못 받음)'; }   // 답을 못 읽어도 보내기는 됨
+    if (ok){ try { localStorage.setItem('bgsj_sheetT', String(Date.now())); } catch(e){} }
+    if (manual) toastMsg(ok ? '📤 구글 시트로 보냈어요 (최근 14일)' + (msg ? ' · ' + msg : '') : '📤 못 보냈어요 · ' + msg, 3500);
+  } catch(e){ if (manual) toastMsg('📤 못 보냈어요 · 인터넷이나 연결 주소를 확인해 주세요', 3500); }
+  SHEET.busy = false; try { meterBoxFill(); } catch(e){}
+}
+function sheetBoxHtml(){
+  const u = sheetUrl(); let last = 0; try { last = +localStorage.getItem('bgsj_sheetT') || 0; } catch(e){}
+  const when = last ? new Date(last).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '아직';
+  return '<div id="sheetBox" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(var(--ink),.12)">📤 <b>구글 시트로 보내기</b> (이 폰만)<br>' +
+    (sheetOK(u)
+      ? '<span class="muted">마지막: ' + esc(when) + ' · 앱을 열면 3시간마다 자동</span><button id="sheetGo" class="mrApply">지금 보내기</button><a id="sheetOff" class="muted" style="display:block;text-align:right;font-size:12px;text-decoration:underline;padding:12px 0 2px">연결 끊기</a>'
+      : '<span class="muted">시트 연결 주소(script.google.com/…/exec)를 붙여 넣으세요</span><div class="dbFix"><input id="sheetIn" type="url" placeholder="https://script.google.com/macros/s/…/exec"><button id="sheetSet">연결</button></div>') + '</div>';
+}
+function sheetBoxWire(){
+  if ($('sheetGo')) $('sheetGo').onclick = () => sheetSend(true);
+  if ($('sheetOff')) $('sheetOff').onclick = () => { try { localStorage.removeItem('bgsj_sheet'); localStorage.removeItem('bgsj_sheetT'); } catch(e){} toastMsg('📤 시트 연결을 끊었어요'); meterBoxFill(); };
+  if ($('sheetSet')) $('sheetSet').onclick = () => { const v = ($('sheetIn').value || '').trim();
+    if (!sheetOK(v)){ toastMsg('주소 모양이 달라요 · script.google.com/macros/s/…/exec', 3500); return; }
+    try { localStorage.setItem('bgsj_sheet', v); } catch(e){} sheetSend(true); };
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => sheetSend(false), 4000); });
+setTimeout(() => sheetSend(false), 8000);
 (() => { let n = 0, t = 0; const h = document.querySelector('#recScreen h1'); if (!h) return;
   h.addEventListener('click', () => { const now = Date.now(); n = now - t < 1500 ? n + 1 : 1; t = now;
     if (n >= 5){ n = 0; DB.meterShow = !DB.meterShow; saveDB(); labVideos(); meterBoxFill(); toastMsg(DB.meterShow ? '🧪 실험실 켬 — 해외·실험 코스와 측정이 이 폰에만 보여요 (통계에서 빠짐)' : '🧪 실험실 끔 — 일반 사용자 화면'); try { refreshStart(); } catch(e){} } }); })();
