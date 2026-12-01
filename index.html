@@ -82,6 +82,14 @@
   #hudTop #bVoice{width:40px;padding:0;justify-content:center}
   #hudTop .brk2{order:3}#hudTop #altiPill,#hudTop #notePill,#hudTop #gpsPill{order:4}
   #hudTop #notePill{font-size:14px;padding:6px 12px}
+  /* 12/1 보스 "오르막·내리막을 말로만 하니 안 들림 · 잠깐만 보이게": 경사가 바뀌기 직전 7초 카드 = 앞 구간 높이 그림 + 내 위치 점 + 숫자(거리·평균 경사·높이 차) */
+  #hudTop #gCard{order:5;flex-basis:100%;max-width:232px;box-sizing:border-box;padding:7px 10px 6px;border-radius:14px;background:rgba(20,22,25,.9);color:#fff;pointer-events:none;transition:opacity .45s,transform .45s}
+  #hudTop #gCard.off{opacity:0;transform:translateY(-6px)}
+  #gcT{display:block;font-size:17px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #gcT small{display:block;font-size:13px;font-weight:700;opacity:.88}
+  #gcC{display:block;width:100%;height:56px;margin-top:4px}
+  body.gcOn #popup{top:calc(196px + env(safe-area-inset-top))}
+  html[data-skin=light] #hudTop #gCard{background:#fff;color:#1b1c1f;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   #conqLine{display:none!important}   /* 11/25 A안 1단계: 시작 화면 정복 줄 = 지역 카드 🏴 숫자와 중복 → 숨김 (코드는 남김) */
   /* 11/23 15:37 보스 "오른쪽 고도 표시를 위로 올려 영상을 더 크게": 영상 중엔 고도 칸을 코스 이름 옆 작은 칸으로, 전체 지도도 작게 → 위 띠가 두 줄(이름·버튼)로 끝남 */
   #hudTop #vAlt{order:0;font-weight:800;flex:none;font-size:13px;padding:6px 9px}
@@ -918,6 +926,7 @@
   <div class="pill" id="namePill"></div><div class="pill hidden" id="vAlt"></div><i class="brk brk1"></i><i class="brk brk2"></i>
   <div class="pill alt hidden" id="altiPill"></div>
   <div class="pill note hidden" id="notePill"></div>
+  <div id="gCard" class="hidden" aria-live="polite"><b id="gcT"></b><canvas id="gcC"></canvas></div>   <!-- 12/1 오르막·내리막 잠깐 카드 -->
   <div class="pill hidden" id="gpsPill"></div>
   <button class="pill satb hidden" id="bSat"></button>
   <button class="pill satb hidden" id="b3d"></button>
@@ -1494,7 +1503,7 @@
 </div>
 
 <script>
-const BUILD = '202612011910';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612012000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3783,6 +3792,38 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
    · 오르막 150m 전: "앞으로 400미터 오르막, 평균 경사 5%. 기계 경사를 5로 올려 보세요." (자전거 = 저항) · 가파르고(6%↑) 시속 8 넘게 달리면 "속도를 조금 낮춰도 돼요"
    · 오르막 끝: "오르막 끝. 기계 경사를 0으로 내리세요." · 긴 내리막(200m↑) 앞: "내리막. 경사를 0으로 두고 속도를 조금 올려 보세요."
    · 기계와 직접 연결하지 않으므로 권유만 함(블루투스 연결 기계는 나중에) */
+/* 12/1 오르막·내리막 카드: 음성 안내와 같은 순간(구간 150m 전 · 출발 직후)에 7초만 → 사라짐. 설명 글 없이 숫자와 그림만 */
+const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
+function gradeCard(isUp, from, to, g){
+  if (S.gps || !$('gCard')) return;
+  const dh = Math.round(elevAt(Math.min(L - 1, to)) - elevAt(from)), d = to - from;
+  Object.assign(GC, { a: from, b: to, up: isUp, col: isUp ? (g > 6 ? '#d9534a' : '#f0a03c') : '#4a8fd9', t0: Date.now() });
+  const km = d >= 1000 ? (d / 1000).toFixed(1) + 'km' : Math.round(d / 10) * 10 + 'm';
+  $('gcT').innerHTML = '<span style="color:' + GC.col + '">' + (isUp ? '↗ ' + esc(T.legUp) : '↘ ' + esc(T.legDown)) + '</span> ' + km + ' <small>' + (isUp ? '' : '−') + g + '% · ' + (dh > 0 ? '+' : dh < 0 ? '−' : '') + Math.abs(dh) + 'm</small>';
+  const c = $('gCard'); c.classList.remove('hidden'); c.classList.add('off'); document.body.classList.add('gcOn');
+  requestAnimationFrame(() => { c.classList.remove('off'); gradeCardDraw(); });
+  clearInterval(GC.iv); GC.iv = setInterval(() => {
+    if (Date.now() - GC.t0 > 7000 || !S.running){ clearInterval(GC.iv); GC.iv = null; c.classList.add('off'); setTimeout(() => { if (!GC.iv){ c.classList.add('hidden'); document.body.classList.remove('gcOn'); } }, 480); return; }
+    gradeCardDraw(); }, 400);
+}
+function gradeCardDraw(){
+  const cv = $('gcC'), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  if (cv.width !== Math.round(w * DPR)){ cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); }
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, pos = ((totalNow() % L) + L) % L;
+  const x0 = Math.max(0, Math.min(pos, GC.a) - 250), x1 = Math.min(L, Math.max(GC.b + 350, x0 + 1200)), N = 72;
+  const E = []; for (let i = 0; i <= N; i++) E.push(elevAt(x0 + (x1 - x0) * i / N));
+  let lo = Math.min(...E), hi = Math.max(...E); const rng = Math.max(24, hi - lo); lo -= (rng - (hi - lo)) / 2; hi = lo + rng;   // 아주 낮은 언덕이 절벽처럼 보이지 않게 최소 24m 폭
+  const X = d => (d - x0) / (x1 - x0) * W, Y = e => H - 4 * DPR - (e - lo) / rng * (H - 14 * DPR);
+  g.clearRect(0, 0, W, H);
+  const area = (a, b, fill) => { g.beginPath(); g.moveTo(X(a), H); for (let i = 0; i <= N; i++){ const d = x0 + (x1 - x0) * i / N; if (d >= a - 1 && d <= b + 1) g.lineTo(X(d), Y(E[i])); } g.lineTo(X(b), H); g.closePath(); g.fillStyle = fill; g.fill(); };
+  const lt = document.documentElement.dataset.skin === 'light';
+  area(x0, x1, lt ? 'rgba(27,28,31,.12)' : 'rgba(255,255,255,.16)');
+  area(Math.max(x0, GC.a), Math.min(x1, GC.b), GC.col);
+  g.beginPath(); for (let i = 0; i <= N; i++){ const x = X(x0 + (x1 - x0) * i / N), y = Y(E[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.strokeStyle = lt ? 'rgba(27,28,31,.55)' : 'rgba(255,255,255,.75)'; g.lineWidth = 1.5 * DPR; g.stroke();
+  const px = X(pos), py = Y(elevAt(pos));
+  g.fillStyle = '#e8574a'; g.strokeStyle = '#fff'; g.lineWidth = 2 * DPR; g.beginPath(); g.arc(px, py, 5 * DPR, 0, 7); g.fill(); g.stroke();
+}
 function inclineCoach(){
   const pos = ((totalNow() % L) + L) % L, lap = Math.floor(totalNow() / L), B = gradeBands(), bike = S.act === 'bike';
   if (VOICE.upEnd && VOICE.upEnd.lap === lap && pos >= VOICE.upEnd.at){ VOICE.upEnd = null; say(bike ? T.v_upEndBike : T.v_upEnd); return; }
@@ -3801,6 +3842,7 @@ function inclineCoach(){
       if (!bike && g >= 6 && sp >= 8) t += T.v_slow;
       say(t); VOICE.upEnd = { lap, at: to };
     } else say(fillT(ahead > 0 ? 'v_dnAhead' : 'v_dnNow', { d: sayM(to - b.from) }) + (bike ? T.v_dnBike : T.v_dnTread));
+    gradeCard(isUp, b.from, to, Math.max(1, g));
     break;
   }
 }
@@ -5969,11 +6011,16 @@ $('bAuto').onclick = () => { DB.autoSensor = !DB.autoSensor; saveDB(); updateAut
 /* =====================================================================
    고도 (코스 설정의 elev: [거리, 해발] 점들을 이어서 계산)
    ===================================================================== */
-const ELEV = COURSE.elev || [[0, 165], [L, 165]];
+/* 12/1 보스 자전거 "위성 지도로는 산인데 평지로 나옴": 행안부 자전거길·코리아둘레길·걷기길은 높이 없이 '해발 10m 평지'(noElev)였음
+   → 노선 파일의 e(50m마다 높이, Copernicus GLO-30, tools/road_height.py)를 코스 길이에 맞춰 펼쳐 씀 */
+const ELEV = (() => { const e = COURSE.noElev && GEO_NOW && GEO_NOW.e;
+  if (e && e.length > 1){ COURSE.noElev = false; COURSE.elevReal = true; return e.map((h, i) => [i / (e.length - 1) * L, h]); }
+  return COURSE.elev || [[0, 165], [L, 165]]; })();
 function elevAt(d){
   d = ((d % L) + L) % L;
-  for (let i = 1; i < ELEV.length; i++) if (d <= ELEV[i][0]){ const a = ELEV[i-1], b = ELEV[i], t = (d - a[0]) / ((b[0] - a[0]) || 1); return a[1] + (b[1] - a[1]) * t; }
-  return ELEV[ELEV.length - 1][1];
+  let lo = 1, hi = ELEV.length - 1; while (lo < hi){ const m = (lo + hi) >> 1; if (ELEV[m][0] < d) lo = m + 1; else hi = m; }   // 점이 수천 개라 반씩 찾음
+  const a = ELEV[lo - 1], b = ELEV[lo]; if (!b) return ELEV[ELEV.length - 1][1];
+  const t = Math.max(0, Math.min(1, (d - a[0]) / ((b[0] - a[0]) || 1))); return a[1] + (b[1] - a[1]) * t;
 }
 const gradeAt = d => (elevAt(Math.min(L - 1, d + 60)) - elevAt(Math.max(0, d - 60))) / 120 * 100;
 function gradeText(d){ const g = gradeAt(d); return g > 2.5 ? T.up + ' ' + Math.round(g) + '%' : g < -2.5 ? T.down + ' ' + Math.round(-g) + '%' : T.flat; }
@@ -6027,7 +6074,7 @@ function buildMapView(){
     g.fillStyle = '#24332a'; g.fillText(tr(lm.name), lx, ly);
   });
   g.fillStyle = '#16382a'; g.fillText(sName, sx, s0[1] + 18 * DPR);
-  g.fillStyle = onMap ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.35)'; g.font = Math.round(11 * DPR) + 'px sans-serif'; g.fillText(onMap ? mapCredit() + (GEO_NOW && GEO_NOW.src === 'official' && !/gps\d*\.json$/.test(COURSE.official || '') ? ' · ' + T.mapOfficial : '') : T.mapNote, 12 * DPR, AREA.bot - 8 * DPR);   // 공식 노선이면 출처 표시
+  g.fillStyle = onMap ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.35)'; g.font = Math.round(11 * DPR) + 'px sans-serif'; g.fillText(onMap ? mapCredit() + (GEO_NOW && GEO_NOW.src === 'official' && !/gps\d*\.json$/.test(COURSE.official || '') ? ' · ' + T.mapOfficial : '') + (COURSE.elevReal ? ' · ⛰ Copernicus 30m' : '') : T.mapNote, 12 * DPR, AREA.bot - 8 * DPR);   // 공식 노선이면 출처 표시
   const key = fz + '/' + NAV.fx + '/' + NAV.fy + '/' + NAV.fa + '/' + mapSty();
   mvN = mvKey === key ? mvN + 1 : 0; mvKey = key;
   mv = { base, tf, step, w: W, h: H, top: AREA.top, bot: AREA.bot, key, onMap, t: performance.now() };
@@ -7699,13 +7746,16 @@ function poly6(str){   // Valhalla 경로 문자열 → [[경도, 위도]...] (O
   return out;
 }
 function snapRoads(){
-  if ((!RAW_PATH && !COURSE.official) || GEO_NOW || S.free) return;   // 공식 GPX 노선 파일이 있으면 좌표 없는 코스도 받음   // 장거리도 거점끼리 실제 길(도보·자전거)로 이어 받음 (11/16 보스: 그림 지도만 나옴)
+  const needE = !!(GEO_NOW && COURSE.official && COURSE.noElev && GEO_NOW.src === 'official' && !GEO_NOW.ev);   // 12/1 높이(e) 없이 기억한 노선 파일 → 지금 길은 그대로 쓰고 한 번 다시 받음(끊겨도 길은 보임)
+  if ((!RAW_PATH && !COURSE.official) || (GEO_NOW && !needE) || S.free) return;
+  if (needE){ fetch(COURSE.official + '?v=' + BUILD).then(r => r.ok ? r.json() : null).then(j => { if (!j) return;   // 조용히: 알림·오류 글 없음
+      Object.assign(RGEO[GEO_ID], { ev: 1 }, j.e ? { e: j.e } : {}); saveGeo(); if (j.e) geoReload(); }).catch(() => {}); return; }   // 공식 GPX 노선 파일이 있으면 좌표 없는 코스도 받음   // 장거리도 거점끼리 실제 길(도보·자전거)로 이어 받음 (11/16 보스: 그림 지도만 나옴)
   const old = RGEO[GEO_ID]; if (old && old.bad && old.v3 && Date.now() - old.t < 864e5) return;   // v3 이전 실패 기록은 무시하고 다시
   if (navigator.onLine === false){ GEO_ST = 'off'; geoNote(); return; }
   GEO_ST = 'wait'; geoNote();
   if (COURSE.official){   /* 코리아둘레길: 두루누비 공식 GPX로 만든 노선 파일(앱과 같은 곳에 있음)을 받음 — 길 찾기 서버 안 씀 */
     fetch(COURSE.official + '?v=' + BUILD).then(r => { if (!r.ok) throw new Error('노선 파일 ' + r.status); return r.json(); }).then(j => {
-      RGEO[GEO_ID] = { p: j.p, ats: j.ats, src: 'official', of: COURSE.official, d: (j.km || 0) * 1000, t: Date.now(), v2: 1 }; saveGeo(); GEO_ST = 'ok'; geoNote(); geoReload();
+      RGEO[GEO_ID] = { p: j.p, ats: j.ats, src: 'official', of: COURSE.official, d: (j.km || 0) * 1000, t: Date.now(), v2: 1, e: j.e, ev: 1 }; saveGeo(); GEO_ST = 'ok'; geoNote(); geoReload();
     }).catch(e => { GEO_ST = 'err'; GEO_ERR = String(e && e.message || e).slice(0, 60); geoNote(); });
     return;
   }
