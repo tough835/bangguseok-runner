@@ -31,6 +31,9 @@
   .seg button.on{background:var(--ch3);color:#fff}
   svg text{fill:var(--mut);font-size:10px}
   .err{color:#ff8a7a;font-size:13px;margin-top:8px}
+  select{width:100%;height:46px;border-radius:12px;border:0;background:var(--ch2);color:#fff;font-size:16px;font-weight:700;padding:0 12px;margin-bottom:8px}
+  .st{display:flex;align-items:center;gap:10px;padding:7px 0}.st i{font-style:normal;font-size:22px;width:30px;text-align:center}.st span{flex:1;font-size:14px;color:var(--mut)}.st span small{display:block;font-size:12px}.st b{font-size:24px}
+  .ar{color:var(--mut);font-size:12px;padding-left:40px}
 </style>
 </head>
 <body>
@@ -53,11 +56,14 @@
     <div class="muted" style="padding:0 6px"><i style="color:var(--vt);font-style:normal">■</i> 사용자 &nbsp; <i style="color:#6e7178;font-style:normal">■</i> 운동 완료</div></div>
   <h2>인기 코스 (30일 · 완료 기준)</h2><div class="c" id="courses"></div>
   <h2>운동 종류 · 장소 · 앱판 (30일)</h2><div class="c" id="mix"></div>
+  <h2>📍 지역 보고 (지자체에 보여 줄 숫자)</h2>   <!-- 12/2 보스 '적용해' -->
+  <div id="rgWrap"><div class="muted">불러오는 중…</div></div>
   <h2>보는 법</h2>
   <div class="muted">
     · <b>사용자</b> = 앱을 연 폰 수 (같은 폰은 하루 1명) · <b>새 사용자</b> = 처음 연 날 기준<br>
     · <b>운동 완료율</b> = 7일간 운동 완료 ÷ 운동 시작 — 가장 중요한 활성화 지표<br>
     · <b>다음날 재방문</b> = 처음 쓴 다음날 다시 연 비율 · <b>1주 뒤</b> = 7~13일 사이 다시 연 비율<br>
+    · <b>지역 보고</b>: QR = QR 주소로 연 폰 수 · 방구석 완주 = 길 코스를 끝까지 걸은 횟수 · 진짜로 걸어 보기 = 끝 화면 카드를 누른 폰 수 · 현장 완주 = 현장에서 실제로 완주하고 '보내기'를 켠 사람만 (실제 방문은 이보다 많음) · 12/2부터 쌓임<br>
     · 통계를 끈 사용자, 인터넷이 없을 때 쓴 기록(다음 연결 때 들어옴)은 늦게 반영될 수 있어요
   </div>
   <button class="ghost" id="reload" style="margin-top:16px">새로고침</button>
@@ -76,7 +82,7 @@ async function load(k){
     const r = await fetch(API, { method: 'POST', headers: { apikey: AK, 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, days }) });
     if (!r.ok) throw new Error(r.status === 400 || r.status === 401 || r.status === 403 ? '열쇠가 맞지 않아요' : '불러오기 실패 (' + r.status + ')');
     const d = await r.json(); try { localStorage.setItem('bgr_stats_key', k); } catch(e){}
-    $('login').style.display = 'none'; $('view').style.display = ''; draw(d);
+    $('login').style.display = 'none'; $('view').style.display = ''; draw(d); rgLoad(k);
   } catch(e){ $('login').style.display = ''; $('view').style.display = 'none'; $('err').textContent = e.message === 'Failed to fetch' ? '인터넷 연결을 확인해 주세요' : e.message; }
 }
 function list(arr, nameOf){
@@ -108,6 +114,40 @@ function draw(d){
   $('mix').innerHTML = '<div class="muted" style="margin-bottom:4px">운동 종류</div>' + list(d.acts, x => ACT[x.act] || x.act) +
     '<div class="muted" style="margin:12px 0 4px">시작한 곳</div>' + list(d.zones, x => ZONE[x.zone] || x.zone) +
     '<div class="muted" style="margin:12px 0 4px">앱판 (사용자 수)</div>' + list(d.plats, x => PLAT[x.plat] || x.plat);
+}
+/* 12/2 지역 보고: 서버 함수 bgr_region (보스가 SQL 한 번 붙여넣기) · 없으면 안내만 · 이름은 data/course_names.json */
+const RG_API = API.replace('bgr_stats', 'bgr_region');
+let RG = { names: null, data: null, city: null };
+function rgName(k){ const n = RG.names && RG.names.courses && RG.names.courses[k]; return n || k.split('/').slice(1).join('/'); }
+function rgCity(c){ return (RG.names && RG.names.cities && RG.names.cities[c]) || c; }
+function rgDraw(){
+  const w = $('rgWrap'), d = RG.data;
+  if (!d){ w.innerHTML = '<div class="muted">서버 설정이 한 번 필요해요 (지역보고 SQL 붙여넣기). 그 전에는 비어 있어요.</div>'; return; }
+  const cs = d.courses || [];
+  if (!cs.length){ w.innerHTML = '<div class="muted">아직 기록이 없어요 · 12/2 새 앱부터 쌓여요</div>'; return; }
+  const by = {}; cs.forEach(c => { (by[c.city] = by[c.city] || []).push(c); });
+  const sum = (l, k) => l.reduce((a, c) => a + (c[k] || 0), 0);
+  const cities = Object.keys(by).sort((a, b) => sum(by[b], 'fin_in') + sum(by[b], 'qr') - sum(by[a], 'fin_in') - sum(by[a], 'qr'));
+  if (!RG.city || !by[RG.city]) RG.city = by.hamyang ? 'hamyang' : cities[0];
+  const l = by[RG.city];
+  w.innerHTML = '<select id="rgSel">' + cities.map(c => '<option value="' + c + '"' + (c === RG.city ? ' selected' : '') + '>📍 ' + rgCity(c) + '</option>').join('') + '</select>' +
+    '<div class="c">' +
+    '<div class="st"><i>🔳</i><span>QR로 들어옴<small>안내판·누리집 QR (폰 수)</small></span><b>' + N(sum(l, 'qr')) + '</b></div><div class="ar">↓</div>' +
+    '<div class="st"><i>🏠</i><span>방구석에서 코스 완주<small>길 코스를 끝까지 (횟수)</small></span><b>' + N(sum(l, 'fin_in')) + '</b></div><div class="ar">↓</div>' +
+    '<div class="st"><i>📍</i><span>\'진짜로 걸어 보기\' 누름<small>길 찾기 열어 봄 (폰 수)</small></span><b>' + N(sum(l, 'visit')) + '</b></div><div class="ar">↓</div>' +
+    '<div class="st"><i>🏅</i><span>현장에서 실제 완주<small>보내기에 동의한 사람만</small></span><b style="color:var(--vt)">' + N(sum(l, 'site')) + '</b></div></div>' +
+    '<div class="muted" style="margin:12px 0 4px">코스별 (' + d.days + '일)</div><div class="c">' +
+    list(l.map(c => ({ ...c, n: (c.fin_in || 0) + (c.fin_out || 0) })).sort((a, b) => b.n - a.n || (b.qr || 0) - (a.qr || 0)),
+      x => rgName(x.course) + '<br><small class="muted">완주 ' + N(x.fin_in) + (x.fin_out ? ' · 바깥 ' + N(x.fin_out) : '') + ' · 현장 ' + N(x.site) + ' · QR ' + N(x.qr) + '</small>') + '</div>';
+  $('rgSel').onchange = e => { RG.city = e.target.value; rgDraw(); };
+}
+async function rgLoad(k){
+  try { if (!RG.names){ const r0 = await fetch('data/course_names.json'); if (r0.ok) RG.names = await r0.json(); } } catch(e){}
+  try {
+    const r = await fetch(RG_API, { method: 'POST', headers: { apikey: AK, 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, days }) });
+    RG.data = r.ok ? await r.json() : null;
+  } catch(e){ RG.data = null; }
+  rgDraw();
 }
 $('go').onclick = () => load($('key').value.trim());
 $('key').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
