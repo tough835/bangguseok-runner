@@ -57,6 +57,14 @@ def scene(nm):
     return 'forest'
 
 
+def tidy(nm):   # 12/2 전체 검수: 같은 길 이름 표기 통일 — '지리산둘레길 (가탄-송정)' → '지리산둘레길 가탄→송정'(함양 구간과 같게), 영어 덧붙임 빼기, 'N코스(이름)' → 'N코스 (이름)'
+    nm = re.sub(r'^Ollegil\s*(\d+)', r'올레길\1', nm)
+    nm = re.sub(r'\s*\((?:Ollegil|Olle)[^)]*\)', '', nm)
+    m = re.match(r'^지리산둘레길 \(([^)]+)\)$', nm)
+    if m: nm = '지리산둘레길 ' + '→'.join(x.strip() for x in re.split('[-–]', m.group(1)))
+    return re.sub(r'(\d코스)\(', r'\1 (', nm)
+
+
 rows, table, sido_of = [], [], {}
 for c in W:
     if not c['idx'].startswith('osm-'): continue
@@ -75,8 +83,9 @@ for c in W:
     why = ok(c['idx'])
     if c['idx'] in MAP_LAB: why.append('지도 사진 확인: ' + MAP_LAB[c['idx']])
     if c.get('fixed') and c.get('gapm', 0) > 200: why.append('끊긴 묶음을 이어 붙임(틈 %dm)' % c['gapm'])   # 11/30 끊긴 묶음 고침: 이은 틈이 크면 실험실
+    nm0, nm = nm, tidy(nm)
     short = re.sub(r'^\[([^\]]+)\]\s*', r'\1 ', nm).replace(' / ', ' ')   # '[서울둘레길] 20코스' → '서울둘레길 20코스'
-    rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm), 1 if why else 0, c['idx']])
+    rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm0), 1 if why else 0, c['idx']])
     table.append(('실험실' if why else '오픈', nm, (SHORT[sd] + ' ' + sgg + ' · %.1fkm' % (c['len'] / 1000)) + (' · ' + ' / '.join(why) if why else '')))
 
 dmz = []
