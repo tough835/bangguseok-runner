@@ -1515,7 +1515,7 @@
 </div>
 
 <script>
-const BUILD = '202612022100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612022120';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7274,28 +7274,28 @@ function tripKm(){
    · DB.trip = { id 지금 목표, base 이 목표를 시작한 누적 km, done 이번 바퀴에 끝낸 목표, st [[목표, 날짜]] 도장 }
    · 처음 켤 때: 예전 방식(서울→부산→목포→서울 반복)의 지금 위치를 그대로 이어 받음 — 끝낸 구간은 도장으로 */
 const tripName = s => String(s || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
-const tripPool = () => ['old:0'].concat(Object.values(ALL_ROADS).filter(c => c.long && c.lengthM > 50000 && (c.landmarks || []).length >= 2).sort((a, b) => a.lengthM - b.lengthM).map(c => c.id));
+/* 12/2 보스 '출발을 함양부터': 첫 여행 = 지리산둘레길 한 바퀴를 함양 거점(마천 금계)에서 시작하도록 돌린 것 (거점 이름·거리 = 그 길 자료 그대로, 시작점만 옮김) · 뒤 목록에서 지리산둘레길은 뺌 */
+const TRIP_FIRST = 'hy:jirisan-dulle-274k';
+const tripPool = () => [TRIP_FIRST].concat(Object.values(ALL_ROADS).filter(c => c.long && c.lengthM > 50000 && (c.landmarks || []).length >= 2 && 'hy:' + c.id !== TRIP_FIRST).sort((a, b) => a.lengthM - b.lengthM).map(c => c.id));
 function tripGoal(id){   // { id, title, len km, stops [[이름, km]] }
   if (/^old:/.test(id)){ const t = TRIPS[+id.slice(4)] || TRIPS[0]; return { id, nm: T[t[0][0]] + ' → ' + T[t[t.length - 1][0]], title: fillT('tp_title', { a: T[t[0][0]], b: T[t[t.length - 1][0]] }), len: t[t.length - 1][1], stops: t.map(x => [T[x[0]], x[1]]), old: true }; }
-  const c = ALL_ROADS[id]; if (!c) return null; const L = c.lengthM / 1000;
-  const stops = (c.landmarks || []).map((m, i, a) => [tripName(tr(m.name)), i === 0 ? 0 : i === a.length - 1 ? L : Math.min(L, (m.at || 0) / 1000)]);
+  const hy = /^hy:/.test(id), c = ALL_ROADS[hy ? id.slice(3) : id]; if (!c) return null; const L = c.lengthM / 1000;
+  let stops = (c.landmarks || []).map((m, i, a) => [tripName(tr(m.name)), i === 0 ? 0 : i === a.length - 1 ? L : Math.min(L, (m.at || 0) / 1000)]);
+  if (hy && stops.length > 2 && stops[0][0] === stops[stops.length - 1][0]){ const u = stops.slice(0, -1), i0 = Math.max(0, stops.findIndex(x => /함양/.test(x[0] + ' ' + JSON.stringify((c.landmarks[stops.indexOf(x)] || {}).name || '')))), a0 = u[i0][1];   // 한 바퀴 길을 함양 거점부터 다시 셈
+    stops = u.slice(i0).concat(u.slice(0, i0)).map(x => [x[0], (x[1] - a0 + L) % L]).concat([[u[i0][0], L]]); }
   return { id, nm: tr(c.short || c.name), title: fillT('tp_title2', { c: tr(c.short || c.name) }), len: L, stops };
 }
 function tripNext(cur){
   const P = tripPool().filter(id => tripGoal(id)); let left = P.filter(id => !DB.trip.done.includes(id));
   if (!left.length){ DB.trip.done = []; left = P.filter(id => id !== cur); }   // 다 돌면 처음부터 (방금 끝낸 길은 바로 다시 안 나오게)
   left.sort((a, b) => tripGoal(a).len - tripGoal(b).len); const near = left.slice(0, 3);
-  return near[Math.floor(Math.random() * near.length)] || 'old:0';
+  return near[Math.floor(Math.random() * near.length)] || TRIP_FIRST;
 }
 function tripState(km){   // 누적 km로 지금 목표까지 진행 · 새로 끝낸 목표 목록을 돌려줌
   let fresh = [], ch = false;
   if (DB.trip && DB.trip.bb == null) DB.trip.bb = 0;   // 자전거를 쌓기 전 상태 → 지금까지 탄 자전거는 이번 목표 몫으로
-  if (!DB.trip || !tripGoal(DB.trip.id)){
-    const tot = TRIPS.reduce((a, t) => a + t[t.length - 1][1], 0), n = Math.floor(km / tot); let rest = km - n * tot, ti = 0, st = [];
-    for (let i = 0; i < n * TRIPS.length; i++) st.push(['old:' + (i % TRIPS.length), localYmd()]);
-    while (rest >= TRIPS[ti][TRIPS[ti].length - 1][1]){ rest -= TRIPS[ti][TRIPS[ti].length - 1][1]; st.push(['old:' + ti, localYmd()]); ti++; }
-    DB.trip = { id: 'old:' + ti, base: Math.max(0, km - rest), bb: 0, done: st.length ? ['old:0'] : [], st }; ch = true;
-  }
+  if (DB.trip && DB.trip.id === 'old:0'){ DB.trip.id = TRIP_FIRST; ch = true; }   // 서울→부산을 가던 사람: 같은 누적 거리로 함양 출발 첫 여행에 옮김
+  if (!DB.trip || !tripGoal(DB.trip.id)){ DB.trip = { id: TRIP_FIRST, base: 0, bb: 0, done: [], st: [] }; ch = true; }   // 처음: 지금까지 걸은 거리 전부를 첫 여행에
   const S0 = DB.trip; S0.done = S0.done || []; S0.st = S0.st || [];
   for (let g = tripGoal(S0.id), i = 0; g && km - S0.base >= g.len && i < 50; g = tripGoal(S0.id), i++){
     S0.st.push([S0.id, localYmd()]); if (!S0.done.includes(S0.id)) S0.done.push(S0.id); fresh.push(g);
