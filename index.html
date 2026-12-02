@@ -1503,7 +1503,7 @@
 </div>
 
 <script>
-const BUILD = '202612021530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612021545';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6819,8 +6819,8 @@ function refreshRec(){
   const cnt = list.filter(r => r.src !== 'legacy').length;
   $('recSum').innerHTML =
     (dist < 50 && up > 0 ? '<div><span>오른 층수</span><b>' + Math.floor(up / FLOOR_M).toLocaleString() + T.floorUnit + '</b></div>'   // 11/19 보스 폰: 계단만 한 날 '거리 0.0km'가 고장처럼 보임
-      : '<div><span>' + T.sDist + '</span><b>' + (dist / 1000).toFixed(1) + ' km</b></div>') +
-    '<div><span>' + T.sUp + '</span><b>' + up.toLocaleString() + ' m</b></div>' +
+      : '<div><span>' + T.sDist + '</span><b>' + (dist / 1000).toFixed(1) + 'km</b></div>') +
+    '<div><span>' + T.sUp + '</span><b>' + up.toLocaleString() + 'm</b></div>' +
     '<div><span>' + T.sCount + '</span><b>' + cnt + T.cntUnit + '</b></div>' +
     '<div><span>' + T.sTime + '</span><b>' + (sec >= 3600 ? (sec / 3600).toFixed(1) + T.hourUnit : Math.round(sec / 60) + T.min) + '</b></div>';   // 11/26: 칼로리 칸은 위 오늘 카드·주·월 합계로 옮김 (같은 숫자 한 곳)
   $('bBody').textContent = T.bodyBtn;
@@ -6989,7 +6989,7 @@ function mrDayFill(){
     '<div class="mrDays hrs">' + hsx.out.map((v, h) => '<span>' + (h % 6 === 0 ? h + (ACTIVE.lang === 'ko' ? '시' : 'h') : '') + '</span>').join('') + '</div>' +
     (x.n > 0 && !hsx.hc && !hsx.sh ? '<div class="muted" style="font-size:12px;margin:8px 2px 0;line-height:1.4">' + T.mr_hrNote + '</div>' : '') +   // 삼성 헬스 시간대 자료가 있으면 안내 뺌
 
-    '<div class="mrSum"><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div><div><small>' + T.mr_kcSum + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b></div><div><small>' + T.mr_runs + '</small><b>' + x.recs.length + T.cntUnit + '</b></div></div>';
+    (td ? '' : '<div class="mrSum"><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div><div><small>' + T.mr_kcSum + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b></div></div>');   // 12/2 보스 승인(아미 추천 '같은 숫자 하나 줄이기'): 일 칸 아래 줄 — 오늘이면 위 '오늘' 카드와 같은 걸은 거리·칼로리라 뺌, '앱 운동 N번'은 바로 아래 'N일 합계'의 운동 N번과 같아 늘 뺌
   const go = n => { const a = new Date(y, m - 1, d + n, 12); if (a > new Date()) return; REC.dk = calKey(a); refreshRec(); };
   $('wkPrev').onclick = () => go(-1); $('wkNext').onclick = () => { if (!td) go(1); };
 }
