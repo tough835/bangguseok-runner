@@ -502,7 +502,7 @@
 
   /* ── 11/16 보스: 시작 화면 간결화 + 색 = 차콜 바탕·볼트(형광 노랑) 강조 하나 ──
      중요도: 코스 고르기 > 출발 버튼(아래 고정) > 오늘 한 줄 > 방식·찾기 탭. 지도 색(주황·빨강·파랑·초록)과 안 겹치게 */
-  :root{--vt:#d7f548;--ch:#1b1c1f;--ch2:#26282c;--ch3:#34373c;--mut:#9a9ca1;--bg0:#131416;--tx:#fff;--tx2:#c9cbd0;--tx2b:#cfd2d6;--ink:255,255,255;--vtx:#d7f548;--onv:#1b1c1f;--pop:38,40,44;--warn:#ff9d6e;--sha:.5}
+  :root{--vt:#d7f548;--ch:#1b1c1f;--ch2:#26282c;--ch3:#34373c;--mut:#9a9ca1;--bg0:#131416;--tx:#fff;--tx2:#c9cbd0;--tx2b:#cfd2d6;--ink:255,255,255;--exc:#ffa94d;--vtx:#d7f548;--onv:#1b1c1f;--pop:38,40,44;--warn:#ff9d6e;--sha:.5}
   .screen{background:var(--ch)}
   #startScreen{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   #startScreen .titlebar .zoneBtn,#startScreen .titlebar .stepbtn,#startScreen .titlebar .recbtn{height:34px;border-radius:999px;font-size:13px;font-weight:700;padding:0 12px;background:var(--ch2)}
@@ -829,6 +829,9 @@
   .mr2 small{display:block;font-size:12px;color:var(--mut);font-weight:700}
   .mr2 b{font-size:22px;font-weight:900}
   .mr2 b i{font-style:normal;font-size:14px;font-weight:700;color:var(--tx2);margin-left:2px}
+  .kcBar{display:flex;gap:2px;height:6px;margin:6px 0 4px;border-radius:3px;overflow:hidden}.kcBar i{display:block;min-width:3px;background:rgba(var(--ink),.3)}.kcBar i.x{background:var(--exc)}
+  .kcL{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12px;font-weight:800;color:var(--tx2);white-space:nowrap}.kcL .x{color:var(--exc)}   /* 12/2 칼로리 걷기·운동 나눔 */
+  .mrBars .c{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.mrBars .c i.x{display:block;background:var(--exc)}
   .mrApply{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:var(--vt);color:#1b1c1f;font-size:15px;font-weight:900}
   .mrSeg{display:flex;gap:6px;margin-top:14px;background:var(--ch2);padding:4px;border-radius:999px}
   .mrSeg button{flex:1;height:40px;border:0;border-radius:999px;background:transparent;color:var(--tx);font-size:15px;font-weight:700}
@@ -877,7 +880,7 @@
   /* ── 11/19 보스: 화면 색 고르기 (어두운 / 밝은) ── 기본 = 어두운. 밝은 모드 = <html data-skin="light"> (내 기록 → ⚙️ 설정)
      규칙: 글자색 = var(--tx)·var(--tx2) · 흰 반투명 = rgba(var(--ink),α) · 볼트를 글자·테두리·얇은 선으로 쓸 땐 var(--vtx) · 볼트 바탕 위 글자 = var(--onv)
      새 칸에 #fff · rgba(255,255,255,…)를 직접 적으면 밝은 모드에서 안 보임 → 위 변수로 적을 것 */
-  html[data-skin=light]{--ch:#eef0ea;--ch2:#fff;--ch3:#e2e5dd;--mut:#6a6e74;--bg0:#e4e7df;--tx:#1b1c1f;--tx2:#44474c;--tx2b:#44474c;--ink:27,28,31;--vtx:#5d7a00;--pop:255,255,255;--warn:#b5482f;--sha:.16}
+  html[data-skin=light]{--ch:#eef0ea;--ch2:#fff;--ch3:#e2e5dd;--mut:#6a6e74;--bg0:#e4e7df;--tx:#1b1c1f;--tx2:#44474c;--tx2b:#44474c;--ink:27,28,31;--exc:#e8590c;--vtx:#5d7a00;--pop:255,255,255;--warn:#b5482f;--sha:.16}
   /* 운동 중 화면: 지도 위 칸 = 흰 바탕 + 진한 글자 (햇빛 아래에서 잘 보이게). 알림·일시정지·사진 보기는 두 모드 모두 어두운 칸 */
   html[data-skin=light] #altChip{background:rgba(255,255,255,.92);color:#1b1c1f}
   html[data-skin=light] .pill:not(.note){background:rgba(255,255,255,.92);color:#1b1c1f}
@@ -1511,7 +1514,7 @@
 </div>
 
 <script>
-const BUILD = '202612021800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612022000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6721,7 +6724,7 @@ const kcalTxt = n => n.toLocaleString() + ' kcal';
 function dayKcal(){
   const today = new Date().toDateString(), recs = DB.records.filter(r => r.src !== 'steps' && r.src !== 'legacy' && new Date(r.date).toDateString() === today);
   let si = { other: 0 }; try { si = stepInfo(); } catch(e){}
-  const life = Math.max(0, si.other || 0), lines = [];
+  const life = Math.max(0, (si.other || 0) - exStepsOn(dayKey()).n), lines = [];   // 12/2: 자전거 타는 동안 센 걸음은 뺌 (dayAll과 같은 규칙)
   const lifeK = kcalOf({ act: 'walk', src: 'steps', distM: life * (DB.stride.walk || 0.72) });
   if (life) lines.push(['👣', T.kcLife, life.toLocaleString() + T.kcSteps, lifeK]);
   const G = [['foot', '🏃', T.aFoot], ['bike', '🚴', T.aBike], ['up', '🪜', T.fUpAct]];
@@ -6952,16 +6955,35 @@ function stepsOn(k){   // 그날 걸음 { n 합계, work 운동 걸음 } — 오
   const n = t.set != null ? t.set + Math.max(0, raw - (t.setBase != null ? t.setBase : raw)) : raw;
   return { n, work: Math.min(work, n) };
 }
-function dayAll(k){   // { n 걸음, kc 칼로리, km 걸은 거리, recs 앱 운동 }
-  const s = stepsOn(k), st = DB.stride.walk || 0.72, life = Math.max(0, s.n - s.work);
+/* 12/2 보스 '실내 자전거 칼로리와 걷기 칼로리가 합쳐진 건지 헷갈림': 칼로리를 걷기 몫·운동 몫으로 나눔
+   · 자전거는 운동 걸음이 0으로 잡혀(recSteps), 타는 동안 폰(삼성 헬스)이 페달질을 걸음으로 세면 걷기 칼로리에 한 번 더 들어감
+   · 그래서 자전거 시간과 겹치는 시간대 걸음(삼성·폰칸 시간대 자료가 있을 때만, 겹친 분만큼 비율)을 걷기 칼로리·걸은 거리에서 뺌. 걸음 숫자 자체는 삼성 숫자 그대로 */
+function exStepsOn(k){   // { n 자전거 타는 동안 폰이 센 걸음, h 시간대별 }
+  const h = new Array(24).fill(0), rs = DB.records.filter(r => r.act === 'bike' && r.src !== 'legacy' && r.src !== 'steps' && (r.sec || 0) >= 60 && calKey(new Date(r.date)) === k);
+  if (!rs.length) return { n: 0, h };
+  const hx = hourSteps(k); if (!hx.hc && !hx.sh) return { n: 0, h };
+  const [y, m, d] = k.split('-').map(Number);
+  rs.forEach(r => { const t = +new Date(r.date), a = r.src === 'manual' ? t - r.sec * 1000 : t, b = r.src === 'manual' ? t : t + r.sec * 1000;   // 손으로 넣은 기록은 넣은 시각 = 끝
+    for (let i = 0; i < 24; i++){ const hs = new Date(y, m - 1, d, i).getTime(), ov = Math.max(0, Math.min(b, hs + 3600000) - Math.max(a, hs)) / 3600000; if (ov > 0) h[i] = Math.min(hx.out[i], h[i] + hx.out[i] * ov); } });
+  for (let i = 0; i < 24; i++) h[i] = Math.round(h[i]);
+  return { n: h.reduce((s2, v) => s2 + v, 0), h };
+}
+const KC_G = [['foot', '🏃'], ['bike', '🚴'], ['up', '🪜']];
+function dayAll(k){   // { n 걸음, kc 칼로리(합계), kcW 걷기 몫, kcX [[그림, 운동 몫]], km 걸은 거리, recs 앱 운동 }
+  const s = stepsOn(k), st = DB.stride.walk || 0.72, ex = exStepsOn(k), life = Math.max(0, s.n - s.work - ex.n);
   const recs = DB.records.filter(r => r.src !== 'legacy' && r.src !== 'steps' && calKey(new Date(r.date)) === k);
-  const kc = kcalOf({ act: 'walk', src: 'steps', distM: life * st }) + recs.reduce((a, r) => a + kcalOf(r), 0);
+  const kcW = kcalOf({ act: 'walk', src: 'steps', distM: life * st });
+  const kcX = KC_G.map(([g, ic]) => [ic, recs.filter(r => actGroup(r) === g).reduce((a, r) => a + kcalOf(r), 0)]).filter(x => x[1] > 0);
+  const kc = kcW + kcX.reduce((a, x) => a + x[1], 0);
   const km = (life * st + recs.filter(r => actGroup(r) === 'foot').reduce((a, r) => a + (r.distM || 0), 0)) / 1000;
-  return { n: s.n, kc, km, recs };
+  return { n: s.n, kc, kcW, kcX, km, recs, exH: ex.h };
 }
 const mrSU = () => (/^(ko|zh|ja)$/.test(ACTIVE.lang) ? '' : ' ') + T.kcSteps;   // '7,334보' / '7,334 steps'
 const mrDate = (dt, o) => ACTIVE.lang === 'ko' ? (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일' + (o ? ' (' + '일월화수목금토'[dt.getDay()] + ')' : '') : calFmt(dt, o ? { month: 'short', day: 'numeric', weekday: 'short' } : { month: 'short', day: 'numeric' });
-const mr2Html = x => '<div class="mr2"><div data-kc><small>' + T.mr_kcal + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b></div><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div></div>';
+const kcSplit = x => { if (!x.kcX || !x.kcX.length || !x.kc) return '';   // 운동한 날만: 걷기(회색)·운동(주황) 한 막대 + 숫자 한 줄
+  return '<span class="kcBar"><i style="flex:' + x.kcW + '"></i>' + x.kcX.map(e => '<i class="x" style="flex:' + e[1] + '"></i>').join('') + '</span>' +
+    '<span class="kcL">' + (x.kcW ? '<span title="' + esc(T.kcLife) + '">👣 ' + x.kcW.toLocaleString() + '</span>' : '') + x.kcX.map(e => '<span class="x">' + e[0] + ' ' + e[1].toLocaleString() + '</span>').join('') + '</span>'; };
+const mr2Html = x => '<div class="mr2"><div data-kc><small>' + T.mr_kcal + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b>' + kcSplit(x) + '</div><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div></div>';
 function mrTodayFill(){
   const now = new Date(), x = dayAll(calKey(now)), free = stepFree(), road = DB.pick.type !== 'climb';
   $('mrToday').innerHTML = '<div class="mrH"><span>' + T.mr_today + ' · ' + mrDate(now, true) + '</span><a id="mrFix">' + T.mr_fix + '</a></div>' +
@@ -7007,10 +7029,10 @@ function hourSteps(k){
 }
 function mrDayFill(){
   const k = REC.dk || dayKey(), [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d, 12), td = k === dayKey(), x = dayAll(k), hsx = hourSteps(k);
-  const runH = new Array(24).fill(0); x.recs.forEach(r => { runH[new Date(r.date).getHours()]++; });
+  const runH = new Array(24).fill(''); x.recs.forEach(r => { const h = new Date(r.date).getHours(); if (!runH[h]) runH[h] = (ACTS[r.act] || ACTS.tread).icon; });   // 12/2: 🏃 대신 실제 운동 그림(🚴 등)
   const nowH = td ? new Date().getHours() : 99, mx = Math.max(500, ...hsx.out) * 1.08, H = 128, top = hsx.out.indexOf(Math.max(...hsx.out));
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + mrDate(dt, true) + ' · ' + x.n.toLocaleString() + mrSU() + '</span><button id="wkNext" aria-label="&rsaquo;"' + (td ? ' style="opacity:.25"' : '') + '>›</button></div>' +
-    '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + '">' + (runH[h] ? '<span class="r">🏃</span>' : '') + '<span class="v">' + (v && h === top ? v.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px"></div></div>').join('') + '</div>' +
+    '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + '">' + (runH[h] ? '<span class="r">' + runH[h] + '</span>' : '') + '<span class="v">' + (v && h === top ? v.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px">' + (v && x.exH[h] ? '<i class="x" style="height:' + Math.round(Math.min(1, x.exH[h] / v) * 100) + '%"></i>' : '') + '</div></div>').join('') + '</div>' +
     '<div class="mrDays hrs">' + hsx.out.map((v, h) => '<span>' + (h % 6 === 0 ? h + (ACTIVE.lang === 'ko' ? '시' : 'h') : '') + '</span>').join('') + '</div>' +
     (x.n > 0 && !hsx.hc && !hsx.sh ? '<div class="muted" style="font-size:12px;margin:8px 2px 0;line-height:1.4">' + T.mr_hrNote + '</div>' : '') +   // 삼성 헬스 시간대 자료가 있으면 안내 뺌
 
@@ -7559,7 +7581,7 @@ function stepInfo(){   // { total 하루 합계, work 운동 걸음, other 운�
   if (total > 0){ const h = new Date().getHours(); d.hs = d.hs || {}; if (!(d.hs[h] >= total)){ const nw = d.hs[h] == null; d.hs[h] = total; if (nw) try { saveDB(); } catch(e){} } }   // 11/28 시간대 걸음: 그 시각까지의 하루 합계를 시간마다 남김 (앱이 켜져 있을 때)
   return { total, work, other: total - work, free };
 }
-function stepFree(){ return stepInfo().free; }
+function stepFree(){ let x = 0; try { x = exStepsOn(dayKey()).n; } catch(e){} return Math.max(0, stepInfo().free - x); }   // 12/2: 자전거 타는 동안 센 걸음은 코스 반영에서도 뺌 (자전거 거리로 이미 반영)
 let stepSaveT = 0;
 function onBgMotion(e){
   const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
@@ -7590,7 +7612,7 @@ function refreshSteps(){
   $('stSub').textContent = T.stSplit.replace('{w}', si.work.toLocaleString()).replace('{o}', si.other.toLocaleString()) + (appSteps ? '' : '\n' + (STEP.ok ? T.stSub : NSTEP.perm ? T.stSubPerm : T.stSubNo));
   if (LAB_ON() && HC.dbg) $('stSub').textContent += '\n🧪 ' + HC.dbg;
   $('stSub').style.whiteSpace = 'pre-line';
-  const free = si.free, km = free * (DB.stride.walk || 0.7) / 1000, road = DB.pick.type !== 'climb';
+  const free = stepFree(), km = free * (DB.stride.walk || 0.7) / 1000, road = DB.pick.type !== 'climb';
   $('stApply').textContent = T.stApply.replace('{n}', free.toLocaleString()).replace('{d}', km.toFixed(2));
   $('stApply').disabled = !road || free < 10; $('stApply').classList.toggle('hidden', $('stApply').disabled);   // 11/26: 반영할 걸음이 없으면 큰 버튼 숨김 (아래 글이 이유를 알려 줌)
   $('stMsg').textContent = !road ? T.stClimb : (free < 10 ? T.stNone : T.stHelp.replace('{c}', tr(COURSE.name))) + (d.used ? '\n' + T.stApplied.replace('{n}', d.used.toLocaleString()) : '');
