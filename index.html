@@ -663,10 +663,6 @@
   #visitCard .vt1{font-size:16px;font-weight:900}
   #visitCard .vr{margin-top:5px;font-size:13px;color:var(--mut)}
   #visitCard .vr b{color:var(--tx)}
-  #liveFold{display:none;width:100%;align-items:center;gap:8px;margin:12px 0 0;padding:14px 16px;border:0;border-radius:14px;background:var(--ch2);color:var(--tx);font-size:16px;font-weight:700;text-align:left;flex-basis:100%}
-  #liveFold .lfR{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap}
-  #liveBox.fold #liveFold{display:flex}
-  #liveBox.fold #tGoal,#liveBox.fold #speedArea,#liveBox.fold #bAuto{display:none!important}   /* 12/2 보스 '적용해': 거리·속도를 한 줄로 접기 (누르면 펼침) */
   #homeTrip{margin:18px 0 0;padding:16px;border-radius:16px;background:var(--ch2);color:var(--tx)}
   #homeTrip .tpH{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
   #homeTrip .tpN{font-size:30px;font-weight:900;margin:6px 0 4px}#homeTrip .tpN small{font-size:16px}#homeTrip .tpN em{font-style:normal;font-size:18px;color:var(--vtx,var(--vt));margin-left:6px}
@@ -1196,8 +1192,7 @@
     <div class="card" id="goalList"></div>
   </div>
 
-  <div id="liveBox" class="fold">
-    <button id="liveFold" type="button"><span class="lfL"></span><span class="lfR"></span></button>
+  <div id="liveBox">
     <div id="autoNote" class="hidden"></div>
     <div id="tGoal" class="hidden">   <!-- 11/20 보스 "30분도 힘들다 — 10분·20분 하는 경우도": 테마 등산·계단의 오늘 목표 시간 -->
       <div class="tgl" data-t="h_tGoalQ">⏱ 오늘은 얼마나?</div>
@@ -1516,7 +1511,7 @@
 </div>
 
 <script>
-const BUILD = '202612021730';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612021800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2545,13 +2540,13 @@ Object.assign(TEXT.es, {"rk_title": "Clasificación", "rk_count": "{n} rutas com
 Object.assign(TEXT.es, {"rk_best": "Mejor", "rk_newBest": "🎉 ¡Nueva mejor marca!"});   // 11/30 내 코스 기록
 Object.assign(TEXT.es, {"rk_mineRuns": "{n} veces yo", "rk_minePub": "Cuando se apruebe tu solicitud pública, este será el primer registro (🚩 pionero) de la clasificación."});   // 11/30 내 코스 개척
 Object.assign(TEXT.es, {"rk_outTop": "N.º 1 al aire libre {n} {t} · {c} rutas completadas", "rk_emptyIn": "Aún no hay rutas completadas al aire libre. La clasificación solo cuenta rutas reales elegidas al aire libre.", "rk_pioBtn": "🚩 Registrarme como pionero con mi primer tiempo {t}", "rk_pioSub": "La salida que creó esta ruta será el primer registro. Solo se envían ruta, fecha, tiempo por vuelta y apodo.", "rk_pioDone": "🚩 Registrado como pionero", "rk_faster": "🎉 {t} más rápido que la última vez", "rk_slower": "{t} más lento que la última vez", "rk_same": "Igual que la última vez", "rk_vsLast": "Última vez", "rk_kmh": "Vel. media", "rk_dist": "Distancia"});   // 12/1 바깥 랭킹·개척 등록·지난번 비교
-Object.assign(TEXT.ko, {"tp_title": "🧭 내 여행 · {a} → {b}", "tp_next": "다음 도착 {s}까지 {k}km", "tp_lap": "{n}번째 여행", "tp_help": "걸은 거리(걸음 + 앱 운동)만큼 지도 위를 가요 · 거리는 대략", "lf_more": "바꾸기", "c_seoul": "서울", "c_daejeon": "대전", "c_daegu": "대구", "c_busan": "부산", "c_jinju": "진주", "c_suncheon": "순천", "c_mokpo": "목포", "c_gwangju": "광주", "c_jeonju": "전주"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.en, {"tp_title": "🧭 My journey · {a} → {b}", "tp_next": "Next stop {s} in {k} km", "tp_lap": "Journey {n}", "tp_help": "You move on the map as far as you walk (steps + workouts) · distances are approximate", "lf_more": "Change", "c_seoul": "Seoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.zh, {"tp_title": "🧭 我的旅程 · {a} → {b}", "tp_next": "距下一站{s}还有{k}km", "tp_lap": "第{n}次旅程", "tp_help": "走多远（步数 + 运动）就在地图上前进多远 · 距离为大约值", "lf_more": "更改", "c_seoul": "首尔", "c_daejeon": "大田", "c_daegu": "大邱", "c_busan": "釜山", "c_jinju": "晋州", "c_suncheon": "顺天", "c_mokpo": "木浦", "c_gwangju": "光州", "c_jeonju": "全州"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.ja, {"tp_title": "🧭 わたしの旅 · {a} → {b}", "tp_next": "次の到着 {s}まで {k}km", "tp_lap": "{n}回目の旅", "tp_help": "歩いた距離（歩数 + 運動）だけ地図の上を進みます · 距離はおおよそ", "lf_more": "変更", "c_seoul": "ソウル", "c_daejeon": "大田", "c_daegu": "大邱", "c_busan": "釜山", "c_jinju": "晋州", "c_suncheon": "順天", "c_mokpo": "木浦", "c_gwangju": "光州", "c_jeonju": "全州"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.vi, {"tp_title": "🧭 Hành trình · {a} → {b}", "tp_next": "Còn {k} km đến {s}", "tp_lap": "Hành trình thứ {n}", "tp_help": "Bạn đi trên bản đồ bằng quãng đường đã đi bộ (bước chân + bài tập) · khoảng cách ước tính", "lf_more": "Đổi", "c_seoul": "Seoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.fr, {"tp_title": "🧭 Mon voyage · {a} → {b}", "tp_next": "Prochaine étape {s} dans {k} km", "tp_lap": "Voyage n°{n}", "tp_help": "Vous avancez sur la carte autant que vous marchez (pas + séances) · distances approximatives", "lf_more": "Changer", "c_seoul": "Séoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
-Object.assign(TEXT.es, {"tp_title": "🧭 Mi viaje · {a} → {b}", "tp_next": "Próxima parada {s} en {k} km", "tp_lap": "Viaje n.º {n}", "tp_help": "Avanzas en el mapa lo que caminas (pasos + entrenamientos) · distancias aproximadas", "lf_more": "Cambiar", "c_seoul": "Seúl", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행 · 시작 화면 접기
+Object.assign(TEXT.ko, {"tp_title": "🧭 내 여행 · {a} → {b}", "tp_next": "다음 도착 {s}까지 {k}km", "tp_lap": "{n}번째 여행", "tp_help": "걸은 거리(걸음 + 앱 운동)만큼 지도 위를 가요 · 거리는 대략", "c_seoul": "서울", "c_daejeon": "대전", "c_daegu": "대구", "c_busan": "부산", "c_jinju": "진주", "c_suncheon": "순천", "c_mokpo": "목포", "c_gwangju": "광주", "c_jeonju": "전주"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.en, {"tp_title": "🧭 My journey · {a} → {b}", "tp_next": "Next stop {s} in {k} km", "tp_lap": "Journey {n}", "tp_help": "You move on the map as far as you walk (steps + workouts) · distances are approximate", "c_seoul": "Seoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.zh, {"tp_title": "🧭 我的旅程 · {a} → {b}", "tp_next": "距下一站{s}还有{k}km", "tp_lap": "第{n}次旅程", "tp_help": "走多远（步数 + 运动）就在地图上前进多远 · 距离为大约值", "c_seoul": "首尔", "c_daejeon": "大田", "c_daegu": "大邱", "c_busan": "釜山", "c_jinju": "晋州", "c_suncheon": "顺天", "c_mokpo": "木浦", "c_gwangju": "光州", "c_jeonju": "全州"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.ja, {"tp_title": "🧭 わたしの旅 · {a} → {b}", "tp_next": "次の到着 {s}まで {k}km", "tp_lap": "{n}回目の旅", "tp_help": "歩いた距離（歩数 + 運動）だけ地図の上を進みます · 距離はおおよそ", "c_seoul": "ソウル", "c_daejeon": "大田", "c_daegu": "大邱", "c_busan": "釜山", "c_jinju": "晋州", "c_suncheon": "順天", "c_mokpo": "木浦", "c_gwangju": "光州", "c_jeonju": "全州"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.vi, {"tp_title": "🧭 Hành trình · {a} → {b}", "tp_next": "Còn {k} km đến {s}", "tp_lap": "Hành trình thứ {n}", "tp_help": "Bạn đi trên bản đồ bằng quãng đường đã đi bộ (bước chân + bài tập) · khoảng cách ước tính", "c_seoul": "Seoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.fr, {"tp_title": "🧭 Mon voyage · {a} → {b}", "tp_next": "Prochaine étape {s} dans {k} km", "tp_lap": "Voyage n°{n}", "tp_help": "Vous avancez sur la carte autant que vous marchez (pas + séances) · distances approximatives", "c_seoul": "Séoul", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행
+Object.assign(TEXT.es, {"tp_title": "🧭 Mi viaje · {a} → {b}", "tp_next": "Próxima parada {s} en {k} km", "tp_lap": "Viaje n.º {n}", "tp_help": "Avanzas en el mapa lo que caminas (pasos + entrenamientos) · distancias aproximadas", "c_seoul": "Seúl", "c_daejeon": "Daejeon", "c_daegu": "Daegu", "c_busan": "Busan", "c_jinju": "Jinju", "c_suncheon": "Suncheon", "c_mokpo": "Mokpo", "c_gwangju": "Gwangju", "c_jeonju": "Jeonju"});   // 12/2 첫 화면 누적 여행
 Object.assign(TEXT.es, {"rk_myPio": "Abierta por mí", "rk_myBest": "Mi mejor", "my_loopW": "Circuito ", "my_pathW": "Mi ruta"});   // 12/1 A안 내 주변 코스 정리
 Object.assign(TEXT.es, {"rk_myRec": "Mis registros", "rk_nRuns": "{n} veces"});   // 12/1 공식 코스 안 내 기록
 Object.assign(TEXT.es, {"rk_unpick": "Quitar"});   // 12/1 해제 버튼
@@ -7267,22 +7262,6 @@ document.querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
   setAct(S.act); askResume();
 });
 $('bZone').onclick = showHome;
-/* 12/2 보스 '적용해' (사용자 검토 ①): 시작 화면 '오늘은 얼마나'·속도·자동을 한 줄로 접음 → 누르면 지금처럼 펼침 (이번에 앱을 켠 동안 펼친 채로) */
-const LIVEF = { open: false };
-const lfVis = id => { const e = $(id); return !!(e && !e.classList.contains('hidden') && e.style.display !== 'none'); };
-function liveFoldFill(){
-  const box = $('liveBox'), row = $('liveFold'); if (!box || !row) return;
-  const g = lfVis('tGoal'), sp = lfVis('speedArea'), any = g || sp || lfVis('bAuto');
-  box.classList.toggle('fold', !LIVEF.open && any); if (LIVEF.open || !any) return;
-  const on = g ? $('tGoalSeg').querySelector('.on') : null, auto = $('bAuto') && $('bAuto').classList.contains('on');
-  const L0 = [on ? on.textContent.trim() : '', sp ? ($('speedVal').textContent + ' ' + $('speedUnit').textContent).trim() : '', auto ? '📱' : ''].filter(Boolean).join(' · ');
-  const note = g ? ($('tGoalNote').textContent || '').trim() : '';
-  const l = row.querySelector('.lfL'), r = row.querySelector('.lfR'), lt = '⏱ ' + (L0 || T.lf_more), rt = (note ? note + ' ' : '') + '▾';
-  if (l.textContent !== lt) l.textContent = lt; if (r.textContent !== rt) r.textContent = rt;
-}
-$('liveFold').onclick = () => { LIVEF.open = true; liveFoldFill(); };
-try { new MutationObserver(() => liveFoldFill()).observe($('liveBox'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch(e){}
-setTimeout(liveFoldFill, 0);
 
 /* ---- 산 3단 구조 도우미: 같은 산(peak)의 길들, 정상 도장, 다른 지역 길로 바로 이동 ---- */
 function peakTrails(m){ return m && m.peak ? TARGETS.filter(t => t.peak === m.peak) : [m]; }
