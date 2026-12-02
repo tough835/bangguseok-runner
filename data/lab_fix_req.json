@@ -1,0 +1,2375 @@
+[
+{
+"id": "jeju-ring-234k",
+"name": "제주 환상 자전거길 (한 바퀴)",
+"kind": "road",
+"file": "data/bike/jeju-ring-gov.json",
+"bike": true,
+"loop": true,
+"nomatch": true
+},
+{
+"id": "haeparang-750k",
+"name": "해파랑길 (부산 오륙도 → 강원 고성 통일전망대)",
+"kind": "road",
+"file": "data/kt/haeparang2.json",
+"bike": false,
+"loop": false,
+"nomatch": true
+},
+{
+"id": "nampa-1470k",
+"name": "남파랑길 (부산 오륙도 → 해남 땅끝)",
+"kind": "road",
+"file": "data/kt/nampa2.json",
+"bike": false,
+"loop": false,
+"nomatch": true
+},
+{
+"id": "seohae-1800k",
+"name": "서해랑길 (해남 땅끝 → 인천 강화)",
+"kind": "road",
+"file": "data/kt/seohae2.json",
+"bike": false,
+"loop": false,
+"nomatch": true
+},
+{
+"id": "jirisan-dulle-274k",
+"name": "지리산둘레길 (한 바퀴 · 남원 주천 출발)",
+"kind": "road",
+"file": "data/jiri/loop2.json",
+"bike": false,
+"loop": false,
+"nomatch": true
+},
+{
+"id": "namsan-7k",
+"name": "남산 한 바퀴 (북측순환로 → 남산공원길)",
+"kind": "road",
+"file": "data/route/namsan-7k-v2.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "yeouido-10k",
+"name": "여의도 한강 다리 한 바퀴 (원효대교·마포대교)",
+"kind": "road",
+"file": "data/route/yeouido-10k.json",
+"bike": true,
+"loop": true
+},
+{
+"id": "greenrail-5k",
+"name": "해운대 그린레일웨이 (미포→청사포→송정)",
+"kind": "road",
+"file": "data/route/greenrail-5k-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "moontan-3k",
+"name": "달맞이 문탠로드 (한 바퀴)",
+"kind": "road",
+"file": "data/route/moontan-3k-v3.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "oncheon-bike-8k",
+"name": "온천천 자전거길 (수영강 합류 → 온천장)",
+"kind": "road",
+"file": "data/route/oncheon-bike-8k.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "oncheon-loop-14k",
+"name": "온천천 양쪽 둑길 순환 (교대 출발 · 수영강 합류~부산대)",
+"kind": "road",
+"file": "data/route/oncheon-loop-14k.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "giheung-gil",
+"name": "기흥호수 한 바퀴",
+"kind": "road",
+"file": "data/route/giheung-gil.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "sinjeong-gil",
+"name": "신정호 한 바퀴",
+"kind": "road",
+"file": "data/route/sinjeong-gil-v2.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "upo-gil",
+"name": "우포늪 생명길",
+"kind": "road",
+"file": "data/route/upo-gil.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "jinjuseong-gil",
+"name": "진주성·남강 한 바퀴",
+"kind": "road",
+"file": "data/route/jinjuseong-gil-v2.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "daecheong-bike",
+"name": "대전 갑천·금강 자전거길 (엑스포다리→대청댐)",
+"kind": "road",
+"file": "data/route/daecheong-bike.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "expo-gil",
+"name": "대전 한밭수목원·엑스포 한 바퀴",
+"kind": "road",
+"file": "data/route/expo-gil-v2.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "musimcheon-gil",
+"name": "청주 무심천 (꽃다리→송천교)",
+"kind": "road",
+"file": "data/route/musimcheon-gil-v2.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "sorigil-gil",
+"name": "가야산 소리길 (대장경테마파크→해인사)",
+"kind": "road",
+"file": "data/route/sorigil-gil.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "seomjin-bike",
+"name": "섬진강 자전거길 (섬진강댐→장군목→향가유원지)",
+"kind": "road",
+"file": "data/route/seomjin-bike.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "tangeum-bike",
+"name": "충주 탄금호 자전거길 (충주댐→탄금대→중앙탑)",
+"kind": "road",
+"file": "data/route/tangeum-bike.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "cheonhoji-gil",
+"name": "천호지 한 바퀴 (단대호수)",
+"kind": "road",
+"file": "data/route/cheonhoji-gil.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "yeongsan-bike",
+"name": "영산강 자전거길 (승촌보→죽산보)",
+"kind": "road",
+"file": "data/route/yeongsan-bike.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "sincheon-gil",
+"name": "대구 신천 (상동교→침산교)",
+"kind": "road",
+"file": "data/route/sincheon-gil-v2.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "dalseong-bike",
+"name": "낙동강 자전거길 (강정고령보→달성보)",
+"kind": "road",
+"file": "data/route/dalseong-bike.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "gyeongchun-bike-24k",
+"name": "경춘선 자전거길 (마석 → 대성리 → 청평 → 가평)",
+"kind": "road",
+"file": "data/route/gyeongchun-bike-24k.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "olle7-18k",
+"name": "제주올레 7코스 (여행자센터→외돌개→월평)",
+"kind": "road",
+"file": "data/route/olle7-18k.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "olle1-15k",
+"name": "제주올레 1코스 (시흥→말미오름→성산→광치기)",
+"kind": "road",
+"file": "data/route/olle1-15k.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "olle6-11k",
+"name": "제주올레 6코스 (쇠소깍→정방폭포→서귀포)",
+"kind": "road",
+"file": "data/route/olle6-11k.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-03",
+"name": "해파랑길 3코스",
+"kind": "road",
+"file": "data/kt/seg/hp-03.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-04",
+"name": "해파랑길 4코스",
+"kind": "road",
+"file": "data/kt/seg/hp-04.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-05",
+"name": "해파랑길 5코스",
+"kind": "road",
+"file": "data/kt/seg/hp-05.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-08",
+"name": "해파랑길 8코스",
+"kind": "road",
+"file": "data/kt/seg/hp-08.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-09",
+"name": "해파랑길 9코스",
+"kind": "road",
+"file": "data/kt/seg/hp-09.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-10",
+"name": "해파랑길 10코스",
+"kind": "road",
+"file": "data/kt/seg/hp-10.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-12",
+"name": "해파랑길 12코스",
+"kind": "road",
+"file": "data/kt/seg/hp-12-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-13",
+"name": "해파랑길 13코스",
+"kind": "road",
+"file": "data/kt/seg/hp-13.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-15",
+"name": "해파랑길 15코스",
+"kind": "road",
+"file": "data/kt/seg/hp-15.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-18",
+"name": "해파랑길 18코스",
+"kind": "road",
+"file": "data/kt/seg/hp-18-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-25",
+"name": "해파랑길 25코스",
+"kind": "road",
+"file": "data/kt/seg/hp-25.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-33",
+"name": "해파랑길 33코스",
+"kind": "road",
+"file": "data/kt/seg/hp-33.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-38",
+"name": "해파랑길 38코스",
+"kind": "road",
+"file": "data/kt/seg/hp-38.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-39",
+"name": "해파랑길 39코스",
+"kind": "road",
+"file": "data/kt/seg/hp-39.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-40",
+"name": "해파랑길 40코스",
+"kind": "road",
+"file": "data/kt/seg/hp-40.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-42",
+"name": "해파랑길 42코스",
+"kind": "road",
+"file": "data/kt/seg/hp-42.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-44",
+"name": "해파랑길 44코스",
+"kind": "road",
+"file": "data/kt/seg/hp-44.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-45",
+"name": "해파랑길 45코스",
+"kind": "road",
+"file": "data/kt/seg/hp-45.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-47",
+"name": "해파랑길 47코스",
+"kind": "road",
+"file": "data/kt/seg/hp-47.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-49",
+"name": "해파랑길 49코스",
+"kind": "road",
+"file": "data/kt/seg/hp-49.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-hp-50",
+"name": "해파랑길 50코스",
+"kind": "road",
+"file": "data/kt/seg/hp-50.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-06",
+"name": "남파랑길 6코스",
+"kind": "road",
+"file": "data/kt/seg/np-06.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-10",
+"name": "남파랑길 10코스",
+"kind": "road",
+"file": "data/kt/seg/np-10.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-11",
+"name": "남파랑길 11코스",
+"kind": "road",
+"file": "data/kt/seg/np-11.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-13",
+"name": "남파랑길 13코스",
+"kind": "road",
+"file": "data/kt/seg/np-13.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-14",
+"name": "남파랑길 14코스",
+"kind": "road",
+"file": "data/kt/seg/np-14.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-17",
+"name": "남파랑길 17코스",
+"kind": "road",
+"file": "data/kt/seg/np-17.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-20",
+"name": "남파랑길 20코스",
+"kind": "road",
+"file": "data/kt/seg/np-20.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-21",
+"name": "남파랑길 21코스",
+"kind": "road",
+"file": "data/kt/seg/np-21.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-22",
+"name": "남파랑길 22코스",
+"kind": "road",
+"file": "data/kt/seg/np-22.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-28",
+"name": "남파랑길 28코스",
+"kind": "road",
+"file": "data/kt/seg/np-28.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-30",
+"name": "남파랑길 30코스",
+"kind": "road",
+"file": "data/kt/seg/np-30.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-31",
+"name": "남파랑길 31코스",
+"kind": "road",
+"file": "data/kt/seg/np-31.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-32",
+"name": "남파랑길 32코스",
+"kind": "road",
+"file": "data/kt/seg/np-32.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-39",
+"name": "남파랑길 39코스",
+"kind": "road",
+"file": "data/kt/seg/np-39.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-41",
+"name": "남파랑길 41코스",
+"kind": "road",
+"file": "data/kt/seg/np-41.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-42",
+"name": "남파랑길 42코스",
+"kind": "road",
+"file": "data/kt/seg/np-42.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-43",
+"name": "남파랑길 43코스",
+"kind": "road",
+"file": "data/kt/seg/np-43.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-46",
+"name": "남파랑길 46코스",
+"kind": "road",
+"file": "data/kt/seg/np-46.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-51",
+"name": "남파랑길 51코스",
+"kind": "road",
+"file": "data/kt/seg/np-51.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-57",
+"name": "남파랑길 57코스",
+"kind": "road",
+"file": "data/kt/seg/np-57.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-60",
+"name": "남파랑길 60코스",
+"kind": "road",
+"file": "data/kt/seg/np-60.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-65",
+"name": "남파랑길 65코스",
+"kind": "road",
+"file": "data/kt/seg/np-65.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-66",
+"name": "남파랑길 66코스",
+"kind": "road",
+"file": "data/kt/seg/np-66.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-68",
+"name": "남파랑길 68코스",
+"kind": "road",
+"file": "data/kt/seg/np-68.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-69",
+"name": "남파랑길 69코스",
+"kind": "road",
+"file": "data/kt/seg/np-69.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-70",
+"name": "남파랑길 70코스",
+"kind": "road",
+"file": "data/kt/seg/np-70.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-71",
+"name": "남파랑길 71코스",
+"kind": "road",
+"file": "data/kt/seg/np-71.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-72",
+"name": "남파랑길 72코스",
+"kind": "road",
+"file": "data/kt/seg/np-72.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-73",
+"name": "남파랑길 73코스",
+"kind": "road",
+"file": "data/kt/seg/np-73.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-75",
+"name": "남파랑길 75코스",
+"kind": "road",
+"file": "data/kt/seg/np-75.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-77",
+"name": "남파랑길 77코스",
+"kind": "road",
+"file": "data/kt/seg/np-77.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-78",
+"name": "남파랑길 78코스",
+"kind": "road",
+"file": "data/kt/seg/np-78.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-np-79",
+"name": "남파랑길 79코스",
+"kind": "road",
+"file": "data/kt/seg/np-79.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-06",
+"name": "서해랑길 6코스",
+"kind": "road",
+"file": "data/kt/seg/sh-06.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-07",
+"name": "서해랑길 7코스",
+"kind": "road",
+"file": "data/kt/seg/sh-07.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-13",
+"name": "서해랑길 13코스",
+"kind": "road",
+"file": "data/kt/seg/sh-13.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-19",
+"name": "서해랑길 19코스",
+"kind": "road",
+"file": "data/kt/seg/sh-19.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-20",
+"name": "서해랑길 20코스",
+"kind": "road",
+"file": "data/kt/seg/sh-20.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-23",
+"name": "서해랑길 23코스",
+"kind": "road",
+"file": "data/kt/seg/sh-23.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-24",
+"name": "서해랑길 24코스",
+"kind": "road",
+"file": "data/kt/seg/sh-24-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-26",
+"name": "서해랑길 26코스",
+"kind": "road",
+"file": "data/kt/seg/sh-26.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-27",
+"name": "서해랑길 27코스",
+"kind": "road",
+"file": "data/kt/seg/sh-27.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-29",
+"name": "서해랑길 29코스",
+"kind": "road",
+"file": "data/kt/seg/sh-29.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-34",
+"name": "서해랑길 34코스",
+"kind": "road",
+"file": "data/kt/seg/sh-34-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-36",
+"name": "서해랑길 36코스",
+"kind": "road",
+"file": "data/kt/seg/sh-36.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-38",
+"name": "서해랑길 38코스",
+"kind": "road",
+"file": "data/kt/seg/sh-38.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-39",
+"name": "서해랑길 39코스",
+"kind": "road",
+"file": "data/kt/seg/sh-39.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-40",
+"name": "서해랑길 40코스",
+"kind": "road",
+"file": "data/kt/seg/sh-40.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-41",
+"name": "서해랑길 41코스",
+"kind": "road",
+"file": "data/kt/seg/sh-41.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-42",
+"name": "서해랑길 42코스",
+"kind": "road",
+"file": "data/kt/seg/sh-42.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-44",
+"name": "서해랑길 44코스",
+"kind": "road",
+"file": "data/kt/seg/sh-44.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-45",
+"name": "서해랑길 45코스",
+"kind": "road",
+"file": "data/kt/seg/sh-45.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-46",
+"name": "서해랑길 46코스",
+"kind": "road",
+"file": "data/kt/seg/sh-46-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-47",
+"name": "서해랑길 47코스",
+"kind": "road",
+"file": "data/kt/seg/sh-47.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-48",
+"name": "서해랑길 48코스",
+"kind": "road",
+"file": "data/kt/seg/sh-48.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-50",
+"name": "서해랑길 50코스",
+"kind": "road",
+"file": "data/kt/seg/sh-50.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-55",
+"name": "서해랑길 55코스",
+"kind": "road",
+"file": "data/kt/seg/sh-55.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-56",
+"name": "서해랑길 56코스",
+"kind": "road",
+"file": "data/kt/seg/sh-56-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-58",
+"name": "서해랑길 58코스",
+"kind": "road",
+"file": "data/kt/seg/sh-58-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-62",
+"name": "서해랑길 62코스",
+"kind": "road",
+"file": "data/kt/seg/sh-62-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-64",
+"name": "서해랑길 64코스",
+"kind": "road",
+"file": "data/kt/seg/sh-64.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-67",
+"name": "서해랑길 67코스",
+"kind": "road",
+"file": "data/kt/seg/sh-67-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-69",
+"name": "서해랑길 69코스",
+"kind": "road",
+"file": "data/kt/seg/sh-69-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-70",
+"name": "서해랑길 70코스",
+"kind": "road",
+"file": "data/kt/seg/sh-70.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-71",
+"name": "서해랑길 71코스",
+"kind": "road",
+"file": "data/kt/seg/sh-71-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-76",
+"name": "서해랑길 76코스",
+"kind": "road",
+"file": "data/kt/seg/sh-76.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-85",
+"name": "서해랑길 85코스",
+"kind": "road",
+"file": "data/kt/seg/sh-85-v2.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-86",
+"name": "서해랑길 86코스",
+"kind": "road",
+"file": "data/kt/seg/sh-86.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-87",
+"name": "서해랑길 87코스",
+"kind": "road",
+"file": "data/kt/seg/sh-87.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-89",
+"name": "서해랑길 89코스",
+"kind": "road",
+"file": "data/kt/seg/sh-89.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-91",
+"name": "서해랑길 91코스",
+"kind": "road",
+"file": "data/kt/seg/sh-91.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-94",
+"name": "서해랑길 94코스",
+"kind": "road",
+"file": "data/kt/seg/sh-94.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-sh-101",
+"name": "서해랑길 101코스",
+"kind": "road",
+"file": "data/kt/seg/sh-101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "bk-nd-07",
+"name": "낙동강 자전거길 (달성보 → 합천창녕보)",
+"kind": "road",
+"file": "data/bike/bk-nd-07.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-gg-01",
+"name": "금강 자전거길 (대청댐 → 합강공원)",
+"kind": "road",
+"file": "data/bike/bk-gg-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-gg-02",
+"name": "금강 자전거길 (합강공원 → 공주보)",
+"kind": "road",
+"file": "data/bike/bk-gg-02.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-gg-05",
+"name": "금강 자전거길 (익산성당포구 → 금강하구둑)",
+"kind": "road",
+"file": "data/bike/bk-gg-05.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ys-01",
+"name": "영산강 자전거길 (담양댐 → 담양대나무숲)",
+"kind": "road",
+"file": "data/bike/bk-ys-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-sm-01",
+"name": "섬진강 자전거길 (섬진강댐 → 장군목)",
+"kind": "road",
+"file": "data/bike/bk-sm-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-sm-02",
+"name": "섬진강 자전거길 (장군목 → 향가유원지)",
+"kind": "road",
+"file": "data/bike/bk-sm-02.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-eb-05",
+"name": "동해안(경북) 자전거길 (망양휴계소 → 울진은어다리)",
+"kind": "road",
+"file": "data/bike/bk-eb-05.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-eb-06",
+"name": "동해안(경북) 자전거길 (울진은어다리 → 울진 북면)",
+"kind": "road",
+"file": "data/bike/bk-eb-06.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-jj-01",
+"name": "제주 환상 자전거길 (용두암 → 다락쉼터)",
+"kind": "road",
+"file": "data/bike/bk-jj-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-hg-01",
+"name": "한강 자전거길 (아라한강갑문 → 여의도서울마리나)",
+"kind": "road",
+"file": "data/bike/bk-hg-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-bh-01",
+"name": "북한강 자전거길 (밝은광장 → 샛터삼거리)",
+"kind": "road",
+"file": "data/bike/bk-bh-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ea-01",
+"name": "동해안(강원) 자전거길 (고성 통일전망대 → 북천철교)",
+"kind": "road",
+"file": "data/bike/bk-ea-01.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ea-04",
+"name": "동해안(강원) 자전거길 (동호해변 → 지경공원)",
+"kind": "road",
+"file": "data/bike/bk-ea-04.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ea-06",
+"name": "동해안(강원) 자전거길 (경포해변 → 정동진)",
+"kind": "road",
+"file": "data/bike/bk-ea-06.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ea-07",
+"name": "동해안(강원) 자전거길 (정동진 → 망상해변)",
+"kind": "road",
+"file": "data/bike/bk-ea-07.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-ea-08",
+"name": "동해안(강원) 자전거길 (망상해변 → 추암촛대바위)",
+"kind": "road",
+"file": "data/bike/bk-ea-08.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-okcheon",
+"name": "옥천 향수 100리 자전거길",
+"kind": "road",
+"file": "data/bike/bk-okcheon.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-jeungdo",
+"name": "신안 증도 자전거섬",
+"kind": "road",
+"file": "data/bike/bk-jeungdo.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-jeju-sunrise",
+"name": "제주 해맞이 해안로 자전거길",
+"kind": "road",
+"file": "data/bike/bk-jeju-sunrise.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-geumodo",
+"name": "여수 금오도 해안도로 자전거길",
+"kind": "road",
+"file": "data/bike/bk-geumodo.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-saengil",
+"name": "완도 생일도 자전거길",
+"kind": "road",
+"file": "data/bike/bk-saengil.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-heuksan",
+"name": "신안 흑산도 자전거길",
+"kind": "road",
+"file": "data/bike/bk-heuksan.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-sinsudo",
+"name": "사천 신수도 바다 자전거길",
+"kind": "road",
+"file": "data/bike/bk-sinsudo.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-namhae",
+"name": "남해 자전거길 (남해대교 → 남해읍 선소)",
+"kind": "road",
+"file": "data/bike/bk-namhae.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "bk-gujwa",
+"name": "제주 구좌읍 해맞이 해안로 자전거길",
+"kind": "road",
+"file": "data/bike/bk-gujwa.json",
+"bike": true,
+"loop": false
+},
+{
+"id": "dw3793143",
+"name": "올레길7",
+"kind": "road",
+"file": "data/walk/osm-3793143.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw5637062",
+"name": "올레길6(B)",
+"kind": "road",
+"file": "data/walk/osm-5637062.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw17538301",
+"name": "[서울둘레길] 10코스",
+"kind": "road",
+"file": "data/walk/osm-17538301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw21622745",
+"name": "안산자락길",
+"kind": "road",
+"file": "data/walk/osm-21622745.json",
+"bike": false,
+"loop": true
+},
+{
+"id": "dw21955834",
+"name": "서울둘레길 수락산코스",
+"kind": "road",
+"file": "data/walk/osm-21955834.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw21955973",
+"name": "서울둘레길 2코스",
+"kind": "road",
+"file": "data/walk/osm-21955973.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw22069922",
+"name": "서울둘레길 망우.용마산코스",
+"kind": "road",
+"file": "data/walk/osm-22069922.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw22212862",
+"name": "서울둘레길 장지.탄천코스",
+"kind": "road",
+"file": "data/walk/osm-22212862.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw6083165",
+"name": "인천둘레길 2코스",
+"kind": "road",
+"file": "data/walk/osm-6083165.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw10275197",
+"name": "평화누리길 9코스 (율곡길)",
+"kind": "road",
+"file": "data/walk/osm-10275197.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw10287215",
+"name": "평화누리길 12코스 (통일이음길)",
+"kind": "road",
+"file": "data/walk/osm-10287215.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw10287543",
+"name": "평화누리길 5코스 (킨텍스길)",
+"kind": "road",
+"file": "data/walk/osm-10287543.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw11304602",
+"name": "[북한산둘레길] 17구간 다락원길",
+"kind": "road",
+"file": "data/walk/osm-11304602.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw16262226",
+"name": "평화누리길11코스",
+"kind": "road",
+"file": "data/walk/osm-16262226.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15663109",
+"name": "지리산둘레길 산동→주천",
+"kind": "road",
+"file": "data/walk/osm-15663109.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15635696",
+"name": "지리산둘레길 위태→하동호",
+"kind": "road",
+"file": "data/walk/osm-15635696.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15635698",
+"name": "지리산둘레길 운리→덕산",
+"kind": "road",
+"file": "data/walk/osm-15635698.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15662694",
+"name": "지리산둘레길 대축→원부춘",
+"kind": "road",
+"file": "data/walk/osm-15662694.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15663108",
+"name": "지리산둘레길 하동호→삼화실",
+"kind": "road",
+"file": "data/walk/osm-15663108.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "dw15688948",
+"name": "지리산둘레길 운봉→인월",
+"kind": "road",
+"file": "data/walk/osm-15688948.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-5",
+"name": "DMZ 평화의 길 5코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005629.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-8",
+"name": "DMZ 평화의 길 8코스 (예약노선)",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005632.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-11",
+"name": "DMZ 평화의 길 11코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005635.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-16",
+"name": "DMZ 평화의 길 16코스 (예약노선)",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005640.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-18",
+"name": "DMZ 평화의 길 18코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005642.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-19",
+"name": "DMZ 평화의 길 19코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005643.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-19-1",
+"name": "DMZ 평화의 길 19-1코스(우회로)",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-21",
+"name": "DMZ 평화의 길 21코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005645.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-22",
+"name": "DMZ 평화의 길 22코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005646.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-23",
+"name": "DMZ 평화의 길 23코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005647.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-26-1",
+"name": "DMZ 평화의 길 26-1코스(우회로)",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005673.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-33-1",
+"name": "DMZ 평화의 길 33-1코스(우회로)",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005677.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "kt-dmz-34",
+"name": "DMZ 평화의 길 34코스",
+"kind": "road",
+"file": "data/walk/T_CRS_MNG0000005658.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "cheonwang-hwaeom",
+"name": "지리산 천왕봉",
+"kind": "mtn",
+"file": "data/mtn/cheonwang-hwaeom.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-068",
+"name": "유명산",
+"kind": "mtn",
+"file": "data/mtn/m100-068.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-080",
+"name": "천마산",
+"kind": "mtn",
+"file": "data/mtn/m100-080.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-044",
+"name": "백운산(정선)",
+"kind": "mtn",
+"file": "data/mtn/m100-044.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-023",
+"name": "덕숭산",
+"kind": "mtn",
+"file": "data/mtn/m100-023.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-089",
+"name": "태화산",
+"kind": "mtn",
+"file": "data/mtn/m100-089.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-043",
+"name": "백운산(광양)",
+"kind": "mtn",
+"file": "data/mtn/m100-043.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-051",
+"name": "선운산",
+"kind": "mtn",
+"file": "data/mtn/m100-051.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-070",
+"name": "장안산",
+"kind": "mtn",
+"file": "data/mtn/m100-070.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-079",
+"name": "천관산",
+"kind": "mtn",
+"file": "data/mtn/m100-079.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-015",
+"name": "금정산",
+"kind": "mtn",
+"file": "data/mtn/m100-015.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-037",
+"name": "미륵산",
+"kind": "mtn",
+"file": "data/mtn/m100-037.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-048",
+"name": "비슬산",
+"kind": "mtn",
+"file": "data/mtn/m100-048.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "m100-057",
+"name": "신불산",
+"kind": "mtn",
+"file": "data/mtn/m100-057.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-277104301",
+"name": "잠용산",
+"kind": "mtn",
+"file": "data/mtn/std-277104301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-287101101",
+"name": "진강산",
+"kind": "mtn",
+"file": "data/mtn/std-287101101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-418201401",
+"name": "명지산",
+"kind": "mtn",
+"file": "data/mtn/std-418201401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-418302701",
+"name": "양자산",
+"kind": "mtn",
+"file": "data/mtn/std-418302701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-418302901",
+"name": "어비산",
+"kind": "mtn",
+"file": "data/mtn/std-418302901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-416502401",
+"name": "왕방산",
+"kind": "mtn",
+"file": "data/mtn/std-416502401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-418303701",
+"name": "중원산",
+"kind": "mtn",
+"file": "data/mtn/std-418303701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427700301",
+"name": "각희산",
+"kind": "mtn",
+"file": "data/mtn/std-427700301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-422300201",
+"name": "간대산",
+"kind": "mtn",
+"file": "data/mtn/std-422300201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427200301",
+"name": "고양산",
+"kind": "mtn",
+"file": "data/mtn/std-427200301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421500401",
+"name": "괘장산",
+"kind": "mtn",
+"file": "data/mtn/std-421500401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421100801",
+"name": "금병산",
+"kind": "mtn",
+"file": "data/mtn/std-421100801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427709801",
+"name": "나팔봉",
+"kind": "mtn",
+"file": "data/mtn/std-427709801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427701901",
+"name": "노목산",
+"kind": "mtn",
+"file": "data/mtn/std-427701901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427303901",
+"name": "독재봉",
+"kind": "mtn",
+"file": "data/mtn/std-427303901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-428203601",
+"name": "두백산",
+"kind": "mtn",
+"file": "data/mtn/std-428203601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427202901",
+"name": "문암산",
+"kind": "mtn",
+"file": "data/mtn/std-427202901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427203101",
+"name": "백우산",
+"kind": "mtn",
+"file": "data/mtn/std-427203101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-422306001",
+"name": "범바위봉",
+"kind": "mtn",
+"file": "data/mtn/std-422306001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427709101",
+"name": "부금산",
+"kind": "mtn",
+"file": "data/mtn/std-427709101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-422303101",
+"name": "사금산",
+"kind": "mtn",
+"file": "data/mtn/std-422303101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421503701",
+"name": "새봉",
+"kind": "mtn",
+"file": "data/mtn/std-421503701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427503001",
+"name": "선달산",
+"kind": "mtn",
+"file": "data/mtn/std-427503001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427207501",
+"name": "성치산",
+"kind": "mtn",
+"file": "data/mtn/std-427207501.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-422302904",
+"name": "숲뒤산",
+"kind": "mtn",
+"file": "data/mtn/std-422302904.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421507101",
+"name": "오봉산",
+"kind": "mtn",
+"file": "data/mtn/std-421507101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421500203",
+"name": "전후치",
+"kind": "mtn",
+"file": "data/mtn/std-421500203.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427902401",
+"name": "죽엽산",
+"kind": "mtn",
+"file": "data/mtn/std-427902401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427604601",
+"name": "청옥산",
+"kind": "mtn",
+"file": "data/mtn/std-427604601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421506201",
+"name": "칠봉산",
+"kind": "mtn",
+"file": "data/mtn/std-421506201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-421507001",
+"name": "칠성산",
+"kind": "mtn",
+"file": "data/mtn/std-421507001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427705001",
+"name": "토끼봉",
+"kind": "mtn",
+"file": "data/mtn/std-427705001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427705201",
+"name": "푯대봉",
+"kind": "mtn",
+"file": "data/mtn/std-427705201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427505201",
+"name": "화채봉",
+"kind": "mtn",
+"file": "data/mtn/std-427505201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-427903201",
+"name": "회목봉",
+"kind": "mtn",
+"file": "data/mtn/std-427903201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-437200301",
+"name": "구룡산",
+"kind": "mtn",
+"file": "data/mtn/std-437200301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-437500301",
+"name": "두타산",
+"kind": "mtn",
+"file": "data/mtn/std-437500301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-431103001",
+"name": "샘봉산",
+"kind": "mtn",
+"file": "data/mtn/std-431103001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-431503401",
+"name": "용두산",
+"kind": "mtn",
+"file": "data/mtn/std-431503401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-437402901",
+"name": "용소봉",
+"kind": "mtn",
+"file": "data/mtn/std-437402901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-441304101",
+"name": "국사봉",
+"kind": "mtn",
+"file": "data/mtn/std-441304101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-441500801",
+"name": "국사봉",
+"kind": "mtn",
+"file": "data/mtn/std-441500801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-442300601",
+"name": "노성산",
+"kind": "mtn",
+"file": "data/mtn/std-442300601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-441501201",
+"name": "무성산",
+"kind": "mtn",
+"file": "data/mtn/std-441501201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-447101301",
+"name": "백암산",
+"kind": "mtn",
+"file": "data/mtn/std-447101301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-447102601",
+"name": "인대산",
+"kind": "mtn",
+"file": "data/mtn/std-447102601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-448101701",
+"name": "천방산",
+"kind": "mtn",
+"file": "data/mtn/std-448101701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-457100701",
+"name": "만덕산",
+"kind": "mtn",
+"file": "data/mtn/std-457100701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-457900401",
+"name": "문수산",
+"kind": "mtn",
+"file": "data/mtn/std-457900401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-457701501",
+"name": "성미산",
+"kind": "mtn",
+"file": "data/mtn/std-457701501.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-457501401",
+"name": "성수산",
+"kind": "mtn",
+"file": "data/mtn/std-457501401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-457302601",
+"name": "향로산",
+"kind": "mtn",
+"file": "data/mtn/std-457302601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468601401",
+"name": "곤봉산",
+"kind": "mtn",
+"file": "data/mtn/std-468601401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-462300301",
+"name": "구봉화산",
+"kind": "mtn",
+"file": "data/mtn/std-462300301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-469000701",
+"name": "도리산",
+"kind": "mtn",
+"file": "data/mtn/std-469000701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468801301",
+"name": "병풍산",
+"kind": "mtn",
+"file": "data/mtn/std-468801301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468401501",
+"name": "보평산",
+"kind": "mtn",
+"file": "data/mtn/std-468401501.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468700901",
+"name": "봉덕산",
+"kind": "mtn",
+"file": "data/mtn/std-468700901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468901401",
+"name": "상산",
+"kind": "mtn",
+"file": "data/mtn/std-468901401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-467201101",
+"name": "설산",
+"kind": "mtn",
+"file": "data/mtn/std-467201101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468801501",
+"name": "성미산",
+"kind": "mtn",
+"file": "data/mtn/std-468801501.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-468102701",
+"name": "천태산",
+"kind": "mtn",
+"file": "data/mtn/std-468102701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-471700201",
+"name": "건지산",
+"kind": "mtn",
+"file": "data/mtn/std-471700201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-478400701",
+"name": "독용산",
+"kind": "mtn",
+"file": "data/mtn/std-478400701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-479200801",
+"name": "만리산",
+"kind": "mtn",
+"file": "data/mtn/std-479200801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-479201401",
+"name": "미림산",
+"kind": "mtn",
+"file": "data/mtn/std-479201401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-478300601",
+"name": "미숭산",
+"kind": "mtn",
+"file": "data/mtn/std-478300601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-479301101",
+"name": "백암산",
+"kind": "mtn",
+"file": "data/mtn/std-479301101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-471901101",
+"name": "베틀산",
+"kind": "mtn",
+"file": "data/mtn/std-471901101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-477501701",
+"name": "보현산",
+"kind": "mtn",
+"file": "data/mtn/std-477501701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-472100701",
+"name": "봉수산",
+"kind": "mtn",
+"file": "data/mtn/std-472100701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-472901101",
+"name": "삼성산",
+"kind": "mtn",
+"file": "data/mtn/std-472901101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-478201801",
+"name": "선의산",
+"kind": "mtn",
+"file": "data/mtn/std-478201801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-478502401",
+"name": "시묘산",
+"kind": "mtn",
+"file": "data/mtn/std-478502401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-472802401",
+"name": "어룡산",
+"kind": "mtn",
+"file": "data/mtn/std-472802401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-478401901",
+"name": "영취산",
+"kind": "mtn",
+"file": "data/mtn/std-478401901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-472802701",
+"name": "오정산",
+"kind": "mtn",
+"file": "data/mtn/std-472802701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-472803301",
+"name": "월방산",
+"kind": "mtn",
+"file": "data/mtn/std-472803301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-471704201",
+"name": "임봉산",
+"kind": "mtn",
+"file": "data/mtn/std-471704201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-479204601",
+"name": "장군봉",
+"kind": "mtn",
+"file": "data/mtn/std-479204601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-471304801",
+"name": "장륙산",
+"kind": "mtn",
+"file": "data/mtn/std-471304801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-479203101",
+"name": "조산봉",
+"kind": "mtn",
+"file": "data/mtn/std-479203101.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-471903601",
+"name": "천생산",
+"kind": "mtn",
+"file": "data/mtn/std-471903601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-477703701",
+"name": "팔각산",
+"kind": "mtn",
+"file": "data/mtn/std-477703701.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-481500301",
+"name": "광려산",
+"kind": "mtn",
+"file": "data/mtn/std-481500301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488500301",
+"name": "금오산",
+"kind": "mtn",
+"file": "data/mtn/std-488500301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-487204201",
+"name": "남산",
+"kind": "mtn",
+"file": "data/mtn/std-487204201.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488401901",
+"name": "망운산",
+"kind": "mtn",
+"file": "data/mtn/std-488401901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488202401",
+"name": "무량산",
+"kind": "mtn",
+"file": "data/mtn/std-488202401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-487302601",
+"name": "미봉산",
+"kind": "mtn",
+"file": "data/mtn/std-487302601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-487202001",
+"name": "벽화산",
+"kind": "mtn",
+"file": "data/mtn/std-487202001.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-487401801",
+"name": "석천산",
+"kind": "mtn",
+"file": "data/mtn/std-487401801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488802801",
+"name": "성령산",
+"kind": "mtn",
+"file": "data/mtn/std-488802801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-483301501",
+"name": "오봉산",
+"kind": "mtn",
+"file": "data/mtn/std-483301501.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488604401",
+"name": "왕산",
+"kind": "mtn",
+"file": "data/mtn/std-488604401.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-481702601",
+"name": "월아산 월아봉",
+"kind": "mtn",
+"file": "data/mtn/std-481702601.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488604901",
+"name": "이방산",
+"kind": "mtn",
+"file": "data/mtn/std-488604901.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-482202301",
+"name": "지리산(사량도)",
+"kind": "mtn",
+"file": "data/mtn/std-482202301.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-482705801",
+"name": "화악산",
+"kind": "mtn",
+"file": "data/mtn/std-482705801.json",
+"bike": false,
+"loop": false
+},
+{
+"id": "std-488606201",
+"name": "효렴산",
+"kind": "mtn",
+"file": "data/mtn/std-488606201.json",
+"bike": false,
+"loop": false
+}
+]
