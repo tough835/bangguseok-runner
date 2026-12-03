@@ -1015,9 +1015,10 @@
     <div id="ytRecentBox" class="hidden"><h2 data-t="h_ytRecent">최근 본 영상</h2><div id="ytRecent"></div></div>
     <details id="ytMore" style="margin-top:12px"><summary data-t="h_ytLink" class="muted">링크로 띄우기</summary>
       <button class="toggle" id="ytOpen" data-t="h_ytOpenApp" style="margin-top:8px">유튜브 앱에서 고르기</button>
-      <div class="muted" style="margin-top:6px;line-height:1.5" data-t="h_ytHow">영상에서 <b>공유 → 링크 복사</b> 뒤 돌아오면 떠요.</div>
+      <div class="muted" style="margin-top:6px;line-height:1.5" data-t="h_ytHow">영상이나 <b>내 재생목록</b>에서 <b>공유 → 링크 복사</b> 뒤 돌아오면 떠요. 재생목록은 공개·일부 공개만 돼요.</div>
       <div class="row"><input id="ytIn" placeholder="유튜브 링크" data-tp="h_ytLinkPh" inputmode="url" autocomplete="off"><button id="ytGo" data-t="h_paste">붙여넣기</button></div>
       <div class="muted hidden" id="ytMsg" style="margin-top:6px"></div>
+      <button class="toggle hidden" id="ytMyDel" data-t="yt_myDel" style="margin-top:8px">내 목록 지우기</button>
     </details>
     <div class="mbtn" style="margin-top:14px"><button id="ytClose" data-t="close">닫기</button></div>
   </div>
@@ -2669,6 +2670,7 @@ Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist"
 /* 11/30 지역별 2단계(큰 길 · 시·도) 글자 */ Object.assign(TEXT.ko, {"rg_bike": "🚲 국토종주 자전거길", "rg_kt": "🥾 코리아둘레길", "rg_m100": "⛰ 100대 명산", "rg_big": "큰 길", "rg_prov": "시·도"}); Object.assign(TEXT.en, {"rg_bike": "🚲 Cross-country bike paths", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ Top 100 Mountains", "rg_big": "Long routes", "rg_prov": "Provinces"}); Object.assign(TEXT.zh, {"rg_bike": "🚲 国土纵走自行车道", "rg_kt": "🥾 韩国环线步道", "rg_m100": "⛰ 百大名山", "rg_big": "长线路", "rg_prov": "省·市"}); Object.assign(TEXT.ja, {"rg_bike": "🚲 国土縦走自転車道", "rg_kt": "🥾 コリアトゥルレ道", "rg_m100": "⛰ 百名山", "rg_big": "長い道", "rg_prov": "道・市"}); Object.assign(TEXT.vi, {"rg_bike": "🚲 Đường xe đạp xuyên Hàn", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ 100 núi nổi tiếng", "rg_big": "Tuyến dài", "rg_prov": "Tỉnh·thành"}); Object.assign(TEXT.fr, {"rg_bike": "🚲 Pistes cyclables nationales", "rg_kt": "🥾 Sentier Korea Dulle", "rg_m100": "⛰ 100 grandes montagnes", "rg_big": "Grands itinéraires", "rg_prov": "Provinces"}); Object.assign(TEXT.es, {"rg_bike": "🚲 Rutas ciclistas nacionales", "rg_kt": "🥾 Sendero Korea Dulle", "rg_m100": "⛰ 100 grandes montañas", "rg_big": "Grandes rutas", "rg_prov": "Provincias"});
 /* 11/30 주제 칩 강·바다·섬 */ Object.assign(TEXT.ko, {"tp_river": "🏞 강·호수", "tp_sea": "🌊 바다", "tp_island": "🏝 섬·제주"}); Object.assign(TEXT.en, {"tp_river": "🏞 River·Lake", "tp_sea": "🌊 Sea", "tp_island": "🏝 Islands·Jeju"}); Object.assign(TEXT.zh, {"tp_river": "🏞 江·湖", "tp_sea": "🌊 海边", "tp_island": "🏝 海岛·济州"}); Object.assign(TEXT.ja, {"tp_river": "🏞 川・湖", "tp_sea": "🌊 海", "tp_island": "🏝 島・済州"}); Object.assign(TEXT.vi, {"tp_river": "🏞 Sông·Hồ", "tp_sea": "🌊 Biển", "tp_island": "🏝 Đảo·Jeju"}); Object.assign(TEXT.fr, {"tp_river": "🏞 Rivière·Lac", "tp_sea": "🌊 Mer", "tp_island": "🏝 Îles·Jeju"}); Object.assign(TEXT.es, {"tp_river": "🏞 Río·Lago", "tp_sea": "🌊 Mar", "tp_island": "🏝 Islas·Jeju"});
 /* 12/3 A안: 환영 한 장·위치 안내·첫 말풍선 */ Object.assign(TEXT.ko, {"wl_tag": "집에서 미리 걷고, 가서 진짜 걸어요", "wl_inT": "방구석 운동", "wl_inS": "걸은 만큼 실제 관광 길을 가요", "wl_outT": "바깥 운동", "wl_outS": "그때만 위치를 써요 · 길은 폰에만 저장", "wl_telT": "이름 없는 사용 통계", "wl_telS": "앱을 고치는 데만 써요 · ⚙️에서 끄기", "wl_go": "시작하기", "wl_fine": "시작하면 <a href=\"terms.html\" target=\"_blank\">이용약관</a>·<a href=\"privacy.html\" target=\"_blank\">개인정보처리방침</a>에 동의해요<br>가입·이름·연락처는 받지 않아요", "wl_tip": "👆 방구석 → '출발', 두 번이면 시작해요", "lc_title": "바깥 운동은 위치를 써요", "lc_aT": "거리 재기·내 주변 코스", "lc_aS": "바깥 운동 거리와 가까운 코스를 찾아요", "lc_bT": "화면이 꺼져도 기록", "lc_bS": "운동을 끝낼 때까지만 · '기록 중' 알림이 떠요", "lc_cT": "길은 폰에만 저장", "lc_cS": "운동한 길은 보내지 않아요", "lc_next": "다음", "lc_step": "다음 화면에서 '위치'와 '알림'을 허용해 주세요", "lc_stepW": "다음 화면에서 '위치'를 허용해 주세요"}); Object.assign(TEXT.en, {"wl_tag": "Walk it at home, then walk it for real", "wl_inT": "Indoor workout", "wl_inS": "Your steps move you along real travel routes", "wl_outT": "Outdoor workout", "wl_outS": "Location only then · routes stay on your phone", "wl_telT": "Anonymous usage stats", "wl_telS": "Only to improve the app · turn off in ⚙️", "wl_go": "Start", "wl_fine": "By starting, you agree to the <a href=\"terms.html\" target=\"_blank\">Terms</a> and <a href=\"privacy.html\" target=\"_blank\">Privacy Policy</a><br>No sign-up, name or contact needed", "wl_tip": "👆 Indoor → 'Go': two taps to start", "lc_title": "Outdoor workouts use location", "lc_aT": "Distance · courses near you", "lc_aS": "Measures outdoor distance and finds nearby courses", "lc_bT": "Records with screen off", "lc_bS": "Only until you finish · a 'recording' notice shows", "lc_cT": "Routes stay on your phone", "lc_cS": "Your workout routes are not sent", "lc_next": "Next", "lc_step": "On the next screens, allow 'Location' and 'Notifications'", "lc_stepW": "On the next screen, allow 'Location'"}); Object.assign(TEXT.zh, {"wl_tag": "在家先走一遍，再去实地走", "wl_inT": "室内运动", "wl_inS": "走多少，就在真实旅游路线上前进多少", "wl_outT": "户外运动", "wl_outS": "仅此时使用位置 · 路线只存在手机里", "wl_telT": "匿名使用统计", "wl_telS": "仅用于改进应用 · 可在⚙️关闭", "wl_go": "开始", "wl_fine": "开始即表示同意<a href=\"terms.html\" target=\"_blank\">使用条款</a>和<a href=\"privacy.html\" target=\"_blank\">隐私政策</a><br>无需注册、姓名或联系方式", "wl_tip": "👆 室内 → '出发'，点两下就开始", "lc_title": "户外运动会使用位置", "lc_aT": "测距离 · 附近路线", "lc_aS": "测量户外距离，查找附近路线", "lc_bT": "锁屏也能记录", "lc_bS": "只到运动结束 · 会显示'记录中'通知", "lc_cT": "路线只存在手机里", "lc_cS": "运动路线不会上传", "lc_next": "下一步", "lc_step": "请在下一个画面允许'位置'和'通知'", "lc_stepW": "请在下一个画面允许'位置'"}); Object.assign(TEXT.ja, {"wl_tag": "家で先に歩いて、現地で本当に歩く", "wl_inT": "室内運動", "wl_inS": "歩いた分だけ実際の観光ルートを進みます", "wl_outT": "屋外運動", "wl_outS": "そのときだけ位置を使用 · ルートはスマホだけに保存", "wl_telT": "匿名の利用統計", "wl_telS": "アプリ改善のためだけ · ⚙️でオフ", "wl_go": "はじめる", "wl_fine": "はじめると<a href=\"terms.html\" target=\"_blank\">利用規約</a>・<a href=\"privacy.html\" target=\"_blank\">プライバシーポリシー</a>に同意したことになります<br>登録・名前・連絡先は不要です", "wl_tip": "👆 室内 → '出発'、2回タップで開始", "lc_title": "屋外運動は位置情報を使います", "lc_aT": "距離 · 近くのコース", "lc_aS": "屋外の距離を測り、近くのコースを探します", "lc_bT": "画面オフでも記録", "lc_bS": "運動を終えるまで · '記録中'の通知が出ます", "lc_cT": "ルートはスマホだけに保存", "lc_cS": "運動したルートは送信しません", "lc_next": "次へ", "lc_step": "次の画面で'位置情報'と'通知'を許可してください", "lc_stepW": "次の画面で'位置情報'を許可してください"}); Object.assign(TEXT.vi, {"wl_tag": "Đi trước ở nhà, rồi đến đi thật", "wl_inT": "Tập trong nhà", "wl_inS": "Bước bao nhiêu, đi bấy nhiêu trên cung đường du lịch thật", "wl_outT": "Tập ngoài trời", "wl_outS": "Chỉ dùng vị trí lúc đó · đường đi chỉ lưu trên điện thoại", "wl_telT": "Thống kê sử dụng ẩn danh", "wl_telS": "Chỉ để cải thiện ứng dụng · tắt trong ⚙️", "wl_go": "Bắt đầu", "wl_fine": "Khi bắt đầu, bạn đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản</a> và <a href=\"privacy.html\" target=\"_blank\">Chính sách quyền riêng tư</a><br>Không cần đăng ký, tên hay liên hệ", "wl_tip": "👆 Trong nhà → 'Xuất phát': chạm hai lần là bắt đầu", "lc_title": "Tập ngoài trời dùng vị trí", "lc_aT": "Đo quãng đường · cung gần bạn", "lc_aS": "Đo quãng đường ngoài trời và tìm cung đường gần", "lc_bT": "Ghi cả khi tắt màn hình", "lc_bS": "Chỉ đến khi tập xong · có thông báo 'đang ghi'", "lc_cT": "Đường đi chỉ lưu trên điện thoại", "lc_cS": "Đường đã tập không được gửi đi", "lc_next": "Tiếp", "lc_step": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí' và 'Thông báo'", "lc_stepW": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí'"}); Object.assign(TEXT.fr, {"wl_tag": "Marchez-le chez vous, puis pour de vrai", "wl_inT": "Séance à la maison", "wl_inS": "Vos pas vous font avancer sur de vrais itinéraires", "wl_outT": "Séance en extérieur", "wl_outS": "Position utilisée seulement alors · trajets gardés sur le téléphone", "wl_telT": "Statistiques anonymes", "wl_telS": "Seulement pour améliorer l'appli · désactivables dans ⚙️", "wl_go": "Commencer", "wl_fine": "En commençant, vous acceptez les <a href=\"terms.html\" target=\"_blank\">Conditions</a> et la <a href=\"privacy.html\" target=\"_blank\">Politique de confidentialité</a><br>Ni inscription, ni nom, ni contact", "wl_tip": "👆 Maison → 'Départ' : deux touches pour commencer", "lc_title": "Les séances en extérieur utilisent la position", "lc_aT": "Distance · parcours proches", "lc_aS": "Mesure la distance et trouve des parcours proches", "lc_bT": "Enregistre écran éteint", "lc_bS": "Jusqu'à la fin de la séance · une notification s'affiche", "lc_cT": "Trajets gardés sur le téléphone", "lc_cS": "Vos trajets ne sont pas envoyés", "lc_next": "Suivant", "lc_step": "À l'écran suivant, autorisez « Position » et « Notifications »", "lc_stepW": "À l'écran suivant, autorisez « Position »"}); Object.assign(TEXT.es, {"wl_tag": "Camínalo en casa y luego de verdad", "wl_inT": "Entreno en casa", "wl_inS": "Tus pasos te llevan por rutas turísticas reales", "wl_outT": "Entreno al aire libre", "wl_outS": "Ubicación solo entonces · rutas guardadas en el móvil", "wl_telT": "Estadísticas anónimas", "wl_telS": "Solo para mejorar la app · desactívalas en ⚙️", "wl_go": "Empezar", "wl_fine": "Al empezar aceptas los <a href=\"terms.html\" target=\"_blank\">Términos</a> y la <a href=\"privacy.html\" target=\"_blank\">Política de privacidad</a><br>Sin registro, nombre ni contacto", "wl_tip": "👆 Casa → 'Salir': dos toques para empezar", "lc_title": "Los entrenos al aire libre usan la ubicación", "lc_aT": "Distancia · rutas cercanas", "lc_aS": "Mide la distancia y busca rutas cercanas", "lc_bT": "Graba con la pantalla apagada", "lc_bS": "Solo hasta terminar · aparece un aviso de 'grabando'", "lc_cT": "Rutas guardadas en el móvil", "lc_cS": "Tus rutas no se envían", "lc_next": "Siguiente", "lc_step": "En las siguientes pantallas, permite 'Ubicación' y 'Notificaciones'", "lc_stepW": "En la siguiente pantalla, permite 'Ubicación'"});
+/* 12/3 유튜브 노래 칸·내 재생목록 */ Object.assign(TEXT.ko, {"yc_jogK": "🏃 조깅 케이팝", "yc_ncs": "🎧 운동 비트", "yc_fun": "웃긴 쇼츠", "yc_show": "예능 레전드", "yc_pet": "귀여운 동물", "yc_moti": "운동 자극", "yc_mine": "⭐ 내 목록", "h_ytHow": "영상이나 <b>내 재생목록</b>에서 <b>공유 → 링크 복사</b> 뒤 돌아오면 떠요. 재생목록은 공개·일부 공개만 돼요.", "yt_private": "'좋아요'·'나중에 볼 동영상'은 비공개라 못 띄워요 · 새 재생목록에 담아 공개나 일부 공개로 바꾼 뒤 링크를 붙여 주세요", "yt_plFail": "목록을 못 불러왔어요 · 비공개 목록이면 공개나 일부 공개로 바꿔 주세요", "yt_playAll": "▶ 목록 통째로 틀기", "yt_myDel": "내 목록 지우기", "yt_mySaved": "⭐ 내 목록에 담았어요"}); Object.assign(TEXT.en, {"yc_jogK": "🏃 Jogging K-pop", "yc_ncs": "🎧 Workout beats", "yc_fun": "Funny shorts", "yc_show": "TV show classics", "yc_pet": "Cute animals", "yc_moti": "Motivation", "yc_mine": "⭐ My list", "h_ytHow": "In a video or <b>your playlist</b>, tap <b>Share → Copy link</b>, then come back and it will appear. Playlists must be public or unlisted.", "yt_private": "'Liked videos' and 'Watch later' are private and can't be played · Add them to a new playlist, set it to public or unlisted, then paste the link", "yt_plFail": "Couldn't load the list · If it's private, set it to public or unlisted", "yt_playAll": "▶ Play the whole list", "yt_myDel": "Remove my lists", "yt_mySaved": "⭐ Saved to My list"}); Object.assign(TEXT.zh, {"yc_jogK": "🏃 慢跑K-pop", "yc_ncs": "🎧 运动节拍", "yc_fun": "搞笑短片", "yc_show": "综艺经典", "yc_pet": "可爱动物", "yc_moti": "运动激励", "yc_mine": "⭐ 我的列表", "h_ytHow": "在视频或<b>我的播放列表</b>中点 <b>分享 → 复制链接</b>，返回后即可显示。播放列表须为公开或不公开(凭链接观看)。", "yt_private": "“赞过的视频”和“稍后观看”是私密的，无法播放 · 请加入新的播放列表并设为公开或不公开后粘贴链接", "yt_plFail": "无法加载列表 · 如果是私密列表，请改为公开或不公开", "yt_playAll": "▶ 播放整个列表", "yt_myDel": "删除我的列表", "yt_mySaved": "⭐ 已存入我的列表"}); Object.assign(TEXT.ja, {"yc_jogK": "🏃 ジョギングK-POP", "yc_ncs": "🎧 運動ビート", "yc_fun": "おもしろショート", "yc_show": "バラエティ名場面", "yc_pet": "かわいい動物", "yc_moti": "やる気動画", "yc_mine": "⭐ マイリスト", "h_ytHow": "動画や<b>自分の再生リスト</b>で <b>共有 → リンクをコピー</b> して戻ると表示されます。再生リストは公開・限定公開のみ。", "yt_private": "「高く評価した動画」「後で見る」は非公開のため再生できません · 新しい再生リストに入れて公開か限定公開にしてからリンクを貼ってください", "yt_plFail": "リストを読み込めませんでした · 非公開なら公開か限定公開にしてください", "yt_playAll": "▶ リストをまるごと再生", "yt_myDel": "マイリストを消す", "yt_mySaved": "⭐ マイリストに入れました"}); Object.assign(TEXT.vi, {"yc_jogK": "🏃 K-pop chạy bộ", "yc_ncs": "🎧 Nhạc tập", "yc_fun": "Video hài ngắn", "yc_show": "Show giải trí", "yc_pet": "Thú cưng dễ thương", "yc_moti": "Động lực tập", "yc_mine": "⭐ Danh sách của tôi", "h_ytHow": "Trong video hoặc <b>danh sách phát của bạn</b>, chạm <b>Chia sẻ → Sao chép liên kết</b>, quay lại là hiện ra. Danh sách phát phải ở chế độ công khai hoặc không công khai.", "yt_private": "'Video đã thích' và 'Xem sau' là riêng tư nên không phát được · Hãy thêm vào danh sách phát mới, đặt công khai hoặc không công khai rồi dán liên kết", "yt_plFail": "Không tải được danh sách · Nếu là riêng tư, hãy đặt công khai hoặc không công khai", "yt_playAll": "▶ Phát cả danh sách", "yt_myDel": "Xóa danh sách của tôi", "yt_mySaved": "⭐ Đã lưu vào danh sách của tôi"}); Object.assign(TEXT.fr, {"yc_jogK": "🏃 K-pop jogging", "yc_ncs": "🎧 Beats sport", "yc_fun": "Shorts drôles", "yc_show": "Émissions cultes", "yc_pet": "Animaux mignons", "yc_moti": "Motivation", "yc_mine": "⭐ Ma liste", "h_ytHow": "Dans une vidéo ou <b>votre playlist</b>, touchez <b>Partager → Copier le lien</b>, puis revenez : elle s'affichera. Playlists publiques ou non répertoriées uniquement.", "yt_private": "« Vidéos J'aime » et « À regarder plus tard » sont privées et ne peuvent pas être lues · Ajoutez-les à une nouvelle playlist publique ou non répertoriée, puis collez le lien", "yt_plFail": "Impossible de charger la liste · Si elle est privée, rendez-la publique ou non répertoriée", "yt_playAll": "▶ Lire toute la liste", "yt_myDel": "Supprimer mes listes", "yt_mySaved": "⭐ Ajoutée à Ma liste"}); Object.assign(TEXT.es, {"yc_jogK": "🏃 K-pop para trotar", "yc_ncs": "🎧 Ritmos para entrenar", "yc_fun": "Shorts graciosos", "yc_show": "Clásicos de TV", "yc_pet": "Animales tiernos", "yc_moti": "Motivación", "yc_mine": "⭐ Mi lista", "h_ytHow": "En un vídeo o <b>tu lista de reproducción</b>, toca <b>Compartir → Copiar enlace</b> y vuelve: aparecerá aquí. Solo listas públicas u ocultas.", "yt_private": "'Videos que me gustan' y 'Ver más tarde' son privados y no se pueden reproducir · Añádelos a una lista nueva pública u oculta y pega el enlace", "yt_plFail": "No se pudo cargar la lista · Si es privada, hazla pública u oculta", "yt_playAll": "▶ Reproducir toda la lista", "yt_myDel": "Borrar mis listas", "yt_mySaved": "⭐ Guardada en Mi lista"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -9596,23 +9598,26 @@ function ytBoxOpen(msg){
   if (!$('ytQ').value) ytTab(YTS.tab || ytTabFor());   // 검색 안 해도 바로 영상 목록
   $('ytIn').value = ''; $('ytMsg').textContent = msg || ''; $('ytMsg').classList.toggle('hidden', !msg); $('ytBox').classList.remove('hidden');
 }
-async function ytPlay(id){
-  $('ytBox').classList.add('hidden'); MYT.wait = 0; MYT.last = id; ytKeep(id);
-  VID.mine = id; VID.on = true; document.body.classList.add('vidOn', 'vidMine'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); $('vidBox').classList.add('mine'); $('vidBox').classList.remove('hidden'); $('vidPick').classList.remove('hidden');
+async function ytPlay(id, pl){   // pl = 재생목록 (있으면 그 곡 뒤로 목록을 이어서 재생, id 없으면 목록 처음부터)
+  $('ytBox').classList.add('hidden'); MYT.wait = 0; MYT.last = id || pl; if (id) ytKeep(id);
+  VID.mine = id || pl; VID.on = true; document.body.classList.add('vidOn', 'vidMine'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); $('vidBox').classList.add('mine'); $('vidBox').classList.remove('hidden'); $('vidPick').classList.remove('hidden');
   ytTop(); try { v3dBtn(); } catch(e){} vidLay(); $('vidTx').textContent = '▶ 불러오는 중…';
   try { await vidApi(); } catch(e){ $('vidTx').textContent = '영상을 못 불러왔어요 (인터넷 확인)'; return; }
-  if (VID.mine !== id) return;
+  if (VID.mine !== (id || pl)) return;
   vidDrop();
-  VID.P = new window.YT.Player('vidFrame', { videoId: id, playerVars: { playsinline: 1, autoplay: 1, rel: 0 },
+  const pv = Object.assign({ playsinline: 1, autoplay: 1, rel: 0 }, pl ? { listType: 'playlist', list: pl } : {});
+  VID.P = new window.YT.Player('vidFrame', Object.assign(id ? { videoId: id } : {}, { playerVars: pv,
     events: { onReady: () => { VID.ready = true; vidFit(); try { vSelf(); VID.P.playVideo(); } catch(e){} $('vidTx').textContent = '▶ 내 영상'; },
               onStateChange: e => vidUser(e.data),
-              onError: e => { const m = e.data === 101 || e.data === 150 ? '이 영상은 유튜브에서만 볼 수 있게 막혀 있어요 · 🎬 바꾸기' : '영상 재생 오류 ' + e.data; $('vidTx').textContent = m; toastMsg(m); } } });
+              onError: e => { if (pl && (e.data === 101 || e.data === 150 || e.data === 100)){ try { VID.P.nextVideo(); return; } catch(x){} }   // 목록 중 막힌 곡은 건너뜀
+                const m = e.data === 101 || e.data === 150 ? '이 영상은 유튜브에서만 볼 수 있게 막혀 있어요 · 🎬 바꾸기' : '영상 재생 오류 ' + e.data; $('vidTx').textContent = m; toastMsg(m); } } }));
 }
 function ytTop(){ if (!VID.mine) return; const a = $('altiPill'), t = $('namePill').textContent + (a.classList.contains('hidden') ? '' : ' · ' + a.textContent); if ($('vidTop').textContent !== t) $('vidTop').textContent = t; }
 async function ytClip(byTap){   // 복사해 둔 링크 읽기 — 폰에 따라 막혀 있으면 직접 붙여넣기
   let t = '';
   try { t = await navigator.clipboard.readText(); } catch(e){ t = ''; }
-  const id = ytVid(t);
+  const id = ytVid(t), pl = ytPlOf(t);
+  if (pl && (byTap || pl !== MYT.lastPl)){ MYT.lastPl = pl; return ytLinkPl(t); }
   if (id && (byTap || id !== MYT.last)){ ytPlay(id); return true; }
   if (byTap){ $('ytMsg').textContent = t ? '복사한 글에 유튜브 링크가 없어요' : '칸을 길게 눌러 붙여넣은 뒤 한 번 더 눌러 주세요'; $('ytMsg').classList.remove('hidden'); try { $('ytIn').focus(); } catch(e){} }
   return false;
@@ -9623,26 +9628,47 @@ async function ytClip(byTap){   // 복사해 둔 링크 읽기 — 폰에 따라
 const YTS = { url: TEL.url.replace('/rest/v1/bgr_event', '/functions/v1/bgr-yt-search'), tab: '',
   /* 11/23 보스: 길 영상 추천(걷기·라이딩·산길)은 속도·거리와 안 맞아 헷갈림 → 전부 뺌. 사람들이 즐겨 보는 것 위주
      · [이름, 재생목록] 또는 [이름, null, 검색어] — 검색어 칸은 서버가 6시간 기억해서 하루 검색 한도를 거의 안 씀 */
-  tabs: [['러닝 음악', 'PLx1uUaAhAnmvPQYN48PWINQ7RKewq7cjJ'], ['케이팝 운동', 'PL4fQaQrmnpKD8IEhkVNU3L6t6-a5NaV01'], ['웃긴 쇼츠', null, '웃긴 쇼츠'], ['예능 레전드', null, '예능 레전드 모음'],
-         ['귀여운 동물', null, '귀여운 동물 쇼츠'], ['운동 자극', null, '운동 동기부여 영상']] };
-const ytTabFor = () => '러닝 음악';
+  /* 12/3 보스 '조깅할 때 듣기 좋은 노래 모음 예시': 노래 칸은 권리가 분명한 목록만 — 영상마다 올린 채널이 가수·기획사 공식(또는 NCS 무료 음원)이고 앱 안 재생 허용인지 확인함
+     · 조깅 케이팝 = 37곡 전부 HYBE·SM·JYP·스타쉽 등 공식 뮤비 · 운동 비트 = NoCopyrightSounds 공식 100곡
+     · 예전 '러닝 음악'(남이 이어 붙인 노래모음 영상)·'케이팝 운동'(팬이 올린 영상 섞임)은 권리가 불분명해 뺌
+     · 이름은 글자 표(TEXT)의 열쇠 — 7개 언어 */
+  tabs: [['yc_jogK', 'PLkLoLC9WtKgG-h-ZTsrqD43rUv6--x61d'], ['yc_ncs', 'PLRBp0Fe2Gpgm-5QMbgC4UqRQ4vLx8I2UB'], ['yc_fun', null, '웃긴 쇼츠'], ['yc_show', null, '예능 레전드 모음'],
+         ['yc_pet', null, '귀여운 동물 쇼츠'], ['yc_moti', null, '운동 동기부여 영상']] };
+const ytTabFor = () => ytMyPl()[0] ? 'my:' + ytMyPl()[0] : 'yc_jogK';
+/* 12/3 보스 '내 유튜브 계정으로는 안 되나': 앱 안에서 구글 로그인은 구글이 막아 둠(앱 속 웹 화면 로그인 금지) → 대신 내 재생목록 링크를 붙여 '⭐ 내 목록' 칸으로 저장 (이 폰에만, 최대 3개)
+   · 공개·일부 공개 목록만 됨 · '좋아요'(LL)·'나중에 볼 동영상'(WL)은 비공개라 안 됨 */
+const ytPlOf = t => { const m = /[?&]list=([\w-]{2,})/.exec(String(t || '')); return m ? m[1] : null; };
+function ytMyPl(){ try { return JSON.parse(localStorage.getItem('bgsj_ytpl') || '[]').filter(x => /^[\w-]{10,}$/.test(x)).slice(0, 3); } catch(e){ return []; } }
+function ytMyKeep(pl){ try { localStorage.setItem('bgsj_ytpl', JSON.stringify([pl].concat(ytMyPl().filter(x => x !== pl)).slice(0, 3))); } catch(e){} ytChipsDraw(); }
+const ytPlBad = pl => /^(LL|WL)$/.test(pl) || /^LL/.test(pl) && pl.length < 10;
+function ytLinkPl(t){   // 링크에 재생목록이 있으면 내 목록으로 — 처리했으면 true
+  const pl = ytPlOf(t); if (!pl) return false;
+  const msg = m => { $('ytMsg').textContent = m; $('ytMsg').classList.remove('hidden'); };
+  if (ytPlBad(pl) || pl.length < 10){ msg(T.yt_private); $('ytMore').open = true; if ($('ytBox').classList.contains('hidden')) ytBoxOpen(T.yt_private); return true; }
+  ytMyKeep(pl); toastMsg(T.yt_mySaved);
+  const id = ytVid(t); if (id){ ytPlay(id, pl); return true; }
+  if ($('ytBox').classList.contains('hidden')) ytBoxOpen('');
+  ytTab('my:' + pl); try { $('ytBox').querySelector('.sb').scrollTop = 0; } catch(e){} return true;
+}
 function ytChipOn(name){ $('ytChips').querySelectorAll('[data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === name)); }
 async function ytTab(name){
-  const t = YTS.tabs.find(x => x[0] === name); if (!t) return; if (t[2]) return ytSearch(t[2], name); YTS.tab = name; ytChipOn(name); $('ytQ').value = '';
+  const t = /^my:/.test(name) ? [name, name.slice(3)] : YTS.tabs.find(x => x[0] === name); if (!t) return; if (t[2]) return ytSearch(t[2], name); YTS.tab = name; ytChipOn(name); $('ytQ').value = '';
   const ck = 'bgsj_ytp:' + t[1], msg = m => { $('ytQMsg').textContent = m; $('ytQMsg').classList.toggle('hidden', !m); };
-  try { const c = JSON.parse(localStorage.getItem(ck) || 'null'); if (c && Date.now() - c.t < 432e5 && c.items.length){ msg(''); ytResShow(c.items); return; } } catch(e){}
+  try { const c = JSON.parse(localStorage.getItem(ck) || 'null'); if (c && Date.now() - c.t < 432e5 && c.items.length){ msg(''); ytResShow(c.items, t[1]); return; } } catch(e){}
   msg('불러오는 중…'); $('ytRes').innerHTML = '';
   try {
     const r = await fetch(YTS.url + '?pl=' + encodeURIComponent(t[1]), { headers: { apikey: TEL.key } }), j = await r.json().catch(() => ({}));
     if (YTS.tab !== name) return;
-    if (!r.ok || j.err || !j.items || !j.items.length){ msg(j.err === 'nokey' ? '영상 목록 준비 중이에요 — 아래 "링크로 띄우기"를 써 주세요' : '목록을 못 불러왔어요 (인터넷 확인)'); return; }
-    msg(''); ytResShow(j.items); try { localStorage.setItem(ck, JSON.stringify({ t: Date.now(), items: j.items })); } catch(e){}
-  } catch(e){ msg('목록을 못 불러왔어요 (인터넷 확인)'); }
+    if (!r.ok || j.err || !j.items || !j.items.length){ msg(/^my:/.test(name) && j.err !== 'nokey' ? T.yt_plFail : j.err === 'nokey' ? '영상 목록 준비 중이에요 — 아래 "링크로 띄우기"를 써 주세요' : '목록을 못 불러왔어요 (인터넷 확인)'); ytAllBtn(t[1]); return; }
+    msg(''); ytResShow(j.items, t[1]); try { localStorage.setItem(ck, JSON.stringify({ t: Date.now(), items: j.items })); } catch(e){}
+  } catch(e){ msg('목록을 못 불러왔어요 (인터넷 확인)'); ytAllBtn(t[1]); }
 }
+/* 목록 내용을 못 받아도(검색 열쇠 한도·서버 문제) 유튜브 플레이어에 목록째 넘기면 재생됨 */
+function ytAllBtn(pl){ $('ytRes').innerHTML = '<button type="button" class="toggle" id="ytAll" style="margin-top:8px;width:100%">' + esc(T.yt_playAll) + '</button>'; $('ytAll').onclick = () => ytPlay(null, pl); }
 const ytDec = t => { const d = document.createElement('textarea'); d.innerHTML = t; return d.value; };
-function ytResShow(items){
+function ytResShow(items, pl){
   $('ytRes').innerHTML = items.map(x => '<button data-yt="' + esc(x.id) + '"><img src="https://i.ytimg.com/vi/' + esc(x.id) + '/mqdefault.jpg" alt="" loading="lazy"><span><b>' + esc(ytDec(x.t)) + '</b><small>' + esc(ytDec(x.ch)) + (x.live ? ' · 🔴 라이브' : '') + '</small></span></button>').join('');
-  $('ytRes').querySelectorAll('[data-yt]').forEach(b => b.onclick = () => ytPlay(b.dataset.yt));
+  $('ytRes').querySelectorAll('[data-yt]').forEach(b => b.onclick = () => ytPlay(b.dataset.yt, pl));   // 12/3 목록 칸에서 고르면 그 뒤 곡도 이어서 재생
 }
 async function ytSearch(q, tab){
   q = String(q || '').trim(); if (!q) return; $('ytQ').value = tab ? '' : q; try { $('ytQ').blur(); } catch(e){} YTS.tab = tab || ''; ytChipOn(tab || '');
@@ -9657,8 +9683,14 @@ async function ytSearch(q, tab){
   } catch(e){ msg('검색이 안 돼요 (인터넷 확인)'); }
 }
 $('ytQF').onsubmit = e => { e.preventDefault(); ytSearch($('ytQ').value); };
-$('ytChips').innerHTML = YTS.tabs.map(c => '<button type="button" data-q="' + c[0] + '">' + c[0] + '</button>').join('');
-$('ytChips').querySelectorAll('[data-q]').forEach(b => b.onclick = () => ytTab(b.dataset.q));
+function ytChipsDraw(){
+  const my = ytMyPl();
+  $('ytChips').innerHTML = my.map((pl, i) => '<button type="button" data-q="my:' + esc(pl) + '">' + esc(T.yc_mine + (i ? ' ' + (i + 1) : '')) + '</button>').join('') + YTS.tabs.map(c => '<button type="button" data-q="' + c[0] + '">' + esc(T[c[0]] || c[0]) + '</button>').join('');
+  $('ytChips').querySelectorAll('[data-q]').forEach(b => b.onclick = () => ytTab(b.dataset.q));
+  $('ytMyDel').classList.toggle('hidden', !my.length); ytChipOn(YTS.tab);
+}
+ytChipsDraw();
+$('ytMyDel').onclick = () => { try { localStorage.removeItem('bgsj_ytpl'); } catch(e){} if (/^my:/.test(YTS.tab)){ YTS.tab = ''; $('ytRes').innerHTML = ''; } ytChipsDraw(); ytTab(ytTabFor()); };
 $('bYt').onclick = e => { e.stopPropagation(); ytBoxOpen(''); };
 $('vidPick').onclick = e => { e.stopPropagation(); ytBoxOpen(''); };
 function ytShut(){ $('ytBox').classList.add('hidden'); }
@@ -9666,8 +9698,8 @@ $('ytClose').onclick = ytShut;
 $('ytX').onclick = ytShut;
 $('ytCourse').onclick = () => { $('ytBox').classList.add('hidden'); vidOn(); };
 $('ytOpen').onclick = () => { MYT.wait = Date.now(); try { window.open('https://m.youtube.com/', '_blank'); } catch(e){} };
-$('ytGo').onclick = () => { const id = ytVid($('ytIn').value); if (id) ytPlay(id); else ytClip(true); };
-$('ytIn').addEventListener('input', () => { const id = ytVid($('ytIn').value); $('ytGo').textContent = id ? '띄우기' : '붙여넣기'; });
+$('ytGo').onclick = () => { const v = $('ytIn').value; if (ytPlOf(v)){ MYT.lastPl = ytPlOf(v); ytLinkPl(v); return; } const id = ytVid(v); if (id) ytPlay(id); else ytClip(true); };
+$('ytIn').addEventListener('input', () => { const id = ytVid($('ytIn').value) || ytPlOf($('ytIn').value); $('ytGo').textContent = id ? '띄우기' : '붙여넣기'; });
 function ytBack(){ if (!MYT.wait || Date.now() - MYT.wait > 900000 || !S.running) return; setTimeout(async () => { if (!(await ytClip(false)) && $('ytBox').classList.contains('hidden')) ytBoxOpen('복사한 링크를 붙여넣어 주세요'); }, 400); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ytBack(); });
 window.addEventListener('focus', ytBack);
