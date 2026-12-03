@@ -194,6 +194,7 @@
   @keyframes aStretch{0%{transform:none}35%{transform:scale(.92,1.18)}50%{transform:scale(.94,1.14) translateX(-2px)}60%{transform:scale(.93,1.17) translateX(2px)}70%{transform:scale(.94,1.14) translateX(-2px)}100%{transform:scale(1,.96) translateY(6px)}}
   #cheer i img.ari{height:78px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
   @media (prefers-reduced-motion:reduce){#doorWho .wj,#doorWho img{animation:none!important}}
+  #doorBub .dsub{display:block;margin-top:4px;padding-top:3px;border-top:1px dashed rgba(0,0,0,.25);font-size:.74em;font-weight:600;line-height:1.3;opacity:.78}
   #doorBub{position:fixed;left:136px;z-index:23;pointer-events:none;max-width:min(210px,calc(100vw - 148px));background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;padding:8px 12px;font-size:17px;font-weight:900;line-height:1.3;word-break:keep-all;transform-origin:left bottom;animation:dfBub .25s cubic-bezier(.2,1.6,.4,1)}
   #doorBub.bang{background:none;border:none;color:#d7f548;font-size:32px;text-shadow:-2px 0 #111,2px 0 #111,0 -2px #111,0 2px #111;transform:rotate(6deg)}
   @keyframes dfBub{0%{transform:scale(.2)}100%{transform:none}}
@@ -1595,7 +1596,7 @@
 </div>
 
 <script>
-const BUILD = '202612031900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612032000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4104,7 +4105,7 @@ const MTC_DL = {
 };
 MTC_DL.gs = { p25: [['📣', '4분의 1 왔다! 젤 힘든 시작은 벌써 끝났데이', '화이링! 화이링~'], ['💪', '몸 풀렸제? 인자부터가 진짜 산이다', '아자 아자! 화이링~'], ['🙌', '초반 억수로 좋다. 이대로만 가믄 정상이다', '으쌰! 으쌰!']], goal: ['{min}분에 {up}m! 잘했데이', '목표 {min}분 끝. 잘했데이.', '목표 끝! 고마 쉬든가, 더 하든가~', '목표 반 왔다! {h}분만 더~', '목표 반 왔다.'] };
 Object.keys(DLG_I18N).forEach(l => { DOOR_DL_X[l] = DLG_I18N[l].door; MTC_DL[l] = DLG_I18N[l].mtc; });
-const mtcDl = () => MTC_DL[doorDialect()] || MTC_DL.gs;
+const mtcDl = () => MTC_DL[doorDialect(true)] || MTC_DL.gs;   // 산 작은 응원 글은 소리로도 읽음 → 화면 언어 그대로(현지어 X)
 const mtcGoal = (i, v) => (mtcDl().goal || MTC_DL.gs.goal)[i].replace('{min}', v.min).replace('{up}', v.up).replace('{h}', v.h);
 const MTC_BITS = { p25: ['💪', '✨', '👏', '🔥', '📣'], p75: ['🚩', '🎉', '👏', '✨', '🙌'] };   // 큰 응원 때 솟아오르는 그림문자
 const MTC_SAY = { p25: '화이링! 4분의 1 왔데이.', p75: '4분의 3. 다 왔다.', p50: '반 왔다.', p90: '정상 코앞이다.', t40: '{m}분 넘었다. 쉬어도 된다.', t60: '{m}분째. 오늘은 고마 해도 된다.' };   // 11/21 말투 통일 · 짧게
@@ -4213,21 +4214,54 @@ function areaDialect(t){ const s = String(t || '').split('~')[0]; for (const [d,
 const DL_SEG = { 'bk-sj': 'cc', 'bk-nd': 'gs', 'bk-gg': 'cc', 'bk-ys': 'jl', 'bk-sm': 'jl', 'bk-eb': 'gs', 'bk-ara': 'std', 'bk-hg': 'std', 'bk-nh': 'std', 'bk-bh': 'std', 'bk-oc': 'cc', 'bk-ea': 'gw', 'bk-jj': 'jj' };
 const DL_COURSE = { 'bk-sj-04': 'gs' /* 문경 */, 'bk-nh-05': 'cc' /* 비내섬 충주 */, 'bk-bh-03': 'gw' /* 경강교(가평·춘천 경계) → 춘천 쪽 길 */, 'bk-jeongeup': 'jl', 'bk-okcheon': 'cc', 'bk-namhae': 'gs', 'bk-sinsudo': 'gs',
   'bk-jeungdo': 'jl', 'bk-heuksan': 'jl', 'bk-saengil': 'jl', 'bk-geumodo': 'jl', 'bk-gujwa': 'jj', 'bk-jeju-sunrise': 'jj', 'kt-dmz-20': 'gw' /* 화천 */, 'kt-dmz-29': 'gw' /* 양구 */, 'kt-dmz-31-1': 'gw' /* 인제·고성 */ };
-function doorDialect(){   // 지금 코스가 있는 지역 → 말투 (일반 운동·해외·장거리·내 코스 = 경상, 앱 얼굴)
+/* 12/3 보스 "해외 코스는 그 나라 말로 · 이색적이고 재밌게": 해외 코스(길·산·빌딩)는 문 응원 말풍선을 그 나라 말로 + 아래 작게 화면 언어 뜻
+   · 앱에 이미 있는 6개 언어 한 벌(DLG_I18N)만 씀 — 독일어·이탈리아어·북유럽·아랍어·광둥어 지역은 지금처럼(한국어) · 여러 나라를 지나는 장거리(LONG)도 지금처럼
+   · 말풍선만 바뀜(문 응원은 원래 소리 없이 글만) · 산 작은 응원 글(소리 있음)은 화면 언어 그대로 */
+const DL_LOCAL = { US: 'en', GB: 'en', AU: 'en', CA: 'en', NZ: 'en', IE: 'en', JP: 'ja', FR: 'fr', ES: 'es', MX: 'es', AR: 'es', CL: 'es', PE: 'es', CO: 'es', VN: 'vi', CN: 'zh' };
+const DL_LOCAL_CITY = { geneva: 'fr', lausanne: 'fr', zurich: null, luzern: null };   // 스위스: 제네바·로잔 = 프랑스어, 취리히·루체른 = 독일어(없음 → 지금처럼)
+const DOOR_KO = {   // 외국어 한 벌(영어와 같은 순서)의 한국어 뜻 — 한국어 화면에서 현지어 아래 작게
+  peek: ['…누구야?', '…지금 몇 시야?', '또 쿵쿵…', '…무슨 소리야?'],
+  angry: ['쿵쿵쿵! 잠 좀 자자!!', '거기서 뭐 하는 거야?!', '잠 다 깼잖아!!', '지진 난 줄 알았어!!'],
+  bye: ['다시 자러 간다…', '또 깨우지 마…', '꿈에서 응원할게…', '치킨은 내 거… 쿨'],
+  start: ['운동 시작해? 그럼 가자 가자!!', '오~ 오늘도? 살살 해~', '시작이 반, 벌써 반 왔어!', '가자~!! 오늘도 달린다!'],
+  q1: ['4분의 1 했어? 제법인데!', '벌써 몸 풀렸네~ 계속 가', '출발 좋아! 가자 가자~'],
+  half: ['벌써 절반? 좋아 좋아~!!', '반 넘었어~ 이제 금방이야', '딱 반! 물 한 모금 마셔', '내가 네 응원단장이야? …좋아, 가자!!'],
+  q3: ['거의 다 왔어! 조금만 더~', '4분의 3? 진짜 거의 끝~', '마지막 구간, 힘내~!!'],
+  arr: ['해냈어?! 수고했어~!!', '와~ 해냈네! 좀 멋진데', '다 했어? 이제 나 좀 자자~ 수고했어', '오늘의 MVP는 너야!'],
+  keep: ['오~ 땀 난다, 계속 가~', '진짜 대단해~ 물 좀 마셔', '좋아 보여~ 가자!!'] };
+function localLang(){   // 지금 코스 나라 말(앱에 한 벌이 있을 때만), 없으면 null
+  try { if (S.free) return null;
+    const t = isClimb() ? TGT(DB.climb.sel) : null, cid = t ? t.cityId : CITY.id, l = cid in DL_LOCAL_CITY ? DL_LOCAL_CITY[cid] : DL_LOCAL[(WORLD.cities[cid] || {}).country];
+    return l && DLG_I18N[l] ? l : null; } catch(e){ return null; }
+}
+function dlRoad(c){   // 국내 길 코스 하나 → 말투 (없으면 null)
+  if (DL_COURSE[c.id] || DL_SEG[c.cityId]) return DL_COURSE[c.id] || DL_SEG[c.cityId];
+  const rg = regionOf(c.cityId); if (rg && DOOR_PROV[rg.prov]) return DOOR_PROV[rg.prov];
+  return areaDialect(c.place) || (/제주/.test(tr(c.name)) ? 'jj' : null);
+}
+function freeDialect(){   /* 12/3 보스 양평 자전거길 "사투리(경상)가 나오던데": 코스 없이 바깥 운동(자유)은 늘 경상이었음 → 지금 GPS 위치에서 40km 안 가장 가까운 국내 코스 지역 말투 */
+  const g = GPS.last; if (!g) return 'gs'; let best = null, bd = 40000;
+  Object.values(ALL_ROADS).forEach(c => { const p = c.nearPt; if (!p || ((WORLD.cities[c.cityId] || {}).country || 'KR') !== 'KR') return;
+    const d = gpsDist(g, { lat: p[0], lon: p[1] }); if (d < bd){ const x = dlRoad(c); if (x){ bd = d; best = x; } } });
+  return best || 'gs';
+}
+function doorDialect(noLocal){   // 지금 코스가 있는 지역 → 말투 (해외 = 그 나라 말 · 여러 지역 장거리·내 코스 = 경상, 앱 얼굴)
+  const loc = !noLocal && localLang(); if (loc && loc !== ACTIVE.lang) return loc;
   if (ACTIVE.lang !== 'ko' && DLG_I18N[ACTIVE.lang]) return ACTIVE.lang;   // 11/25 다국어: 다른 언어는 그 언어 표준 말투 한 벌
-  try { if (S.free) return 'gs';
+  try { if (S.free) return freeDialect();
     const t = isClimb() ? TGT(DB.climb.sel) : null, ids = t ? [t.cityId].concat(t.also || []) : [CITY.id];
-    if (!t && (DL_COURSE[COURSE.id] || DL_SEG[CITY.id])) return DL_COURSE[COURSE.id] || DL_SEG[CITY.id];
+    if (!t){ const x = dlRoad(COURSE); if (x) return x; }
     for (const id of ids){ const rg = regionOf(id); if (rg && DOOR_PROV[rg.prov]) return DOOR_PROV[rg.prov]; }
-    const a = areaDialect(t ? t.area : COURSE.place); if (a) return a;
-    if (!t && /제주/.test(tr(COURSE.name))) return 'jj'; } catch(e){}   // 제주 환상 자전거길·제주올레길 (여러 지역을 지나는 장거리·해외는 경상 = 앱 얼굴)
+    const a = areaDialect(t ? t.area : COURSE.place); if (a) return a; } catch(e){}
   return 'gs';
 }
 Object.assign(DOOR_DL, DOOR_DL_X);
 const DOOR_LAST = {};
 function doorScene(when){   // 한 장면 뽑기 — 바로 앞에 나온 마디는 피함
-  const dl = DOOR_DL[doorDialect()] || DOOR_DL.gs;
-  const one = k => { const l = dl[k] || DOOR_DL.gs[k]; let i = Math.floor(Math.random() * l.length); if (l.length > 1 && i === DOOR_LAST[k]) i = (i + 1) % l.length; DOOR_LAST[k] = i; return l[i]; };
+  const dk = doorDialect(), dl = DOOR_DL[dk] || DOOR_DL.gs, loc = dk === localLang() && dk !== ACTIVE.lang;   // 해외 코스: 현지어 + 아래 작게 화면 언어 뜻
+  const sub = loc ? (ACTIVE.lang === 'ko' ? DOOR_KO : (DLG_I18N[ACTIVE.lang] || {}).door) : null;
+  const one = k => { const l = dl[k] || DOOR_DL.gs[k]; let i = Math.floor(Math.random() * l.length); if (l.length > 1 && i === DOOR_LAST[k]) i = (i + 1) % l.length; DOOR_LAST[k] = i;
+    const m = sub && sub[k] && sub[k][i]; return l[i] + (m ? '<small class="dsub">' + m + '</small>' : ''); };
   const r = [one('peek'), one('angry'), one(when), one('bye')]; r.w = when; return r;   // r.w = 응원 때(출발·4분의1·중간·4분의3·도착·안부) → 몸짓이 달라짐
 }
 const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (보관용 옛 그림 · 12/3부터 아리판 img/who/ari/ 12장 = ARI)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
