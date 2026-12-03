@@ -3,8 +3,8 @@
    한 장 = 맨 위 전체(위성 | 그림 지도) + 아래 '봐야 할 곳' 확대 칸마다 (위성 | 그림 지도), 노란 동그라미가 그곳"""
 import json, os
 from playwright.sync_api import sync_playwright
-L = json.load(open('data/lab_mapcheck.json', encoding='utf-8'))
-OUT = 'shots/lab'; os.makedirs(OUT, exist_ok=True)
+L = json.load(open(os.environ.get('MC_IN', 'data/lab_mapcheck.json'), encoding='utf-8'))
+OUT = os.environ.get('MC_OUT', 'shots/lab'); os.makedirs(OUT, exist_ok=True)
 HTML = '''<!doctype html><html><head><meta charset=utf-8>
 <link rel=stylesheet href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>body{margin:0;font:14px sans-serif;width:924px}.t{padding:3px 8px;font-weight:700;white-space:nowrap;overflow:hidden;background:#222;color:#fff}
