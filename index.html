@@ -713,7 +713,7 @@
   #homeTrip .tpH{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
   #homeTrip .tpN{font-size:30px;font-weight:900;margin:6px 0 4px}#homeTrip .tpN small{font-size:16px}#homeTrip .tpN em{font-style:normal;font-size:18px;color:var(--vtx,var(--vt));margin-left:6px}
   #homeTrip .tpBar{height:10px;border-radius:5px;background:var(--ch3);overflow:hidden}#homeTrip .tpBar{display:flex}#homeTrip .tpBar i{display:block;height:100%;background:var(--vt)}#homeTrip .tpBar.sp i{background:rgba(var(--ink),.45)}#homeTrip .tpBar i.b{background:var(--exc)}#homeTrip .tpBar i.m{background:var(--mtc)}#homeTrip .tpL .m{color:var(--mtc)}
-  #homeTrip{cursor:pointer}#homeTrip .tpO{margin-top:10px;border-top:1px solid rgba(var(--ink),.1);padding-top:8px;cursor:default}
+  #homeTrip{cursor:pointer}#homeScreen{justify-content:flex-start}#homeScreen::before{content:'';flex:none;height:44px}#homeScreen h1{margin-top:auto}#homeScreen #homeTrip{margin-top:auto;margin-bottom:calc(6px + env(safe-area-inset-bottom))}#homeTrip .tpH>span:first-child{min-width:0}#homeTrip .tpH .d{white-space:nowrap;flex:none}#homeTrip .tpO{margin-top:10px;border-top:1px solid rgba(var(--ink),.1);padding-top:8px;cursor:default}
   #homeTrip .tpO .tpP{font-size:13px;color:var(--vtx);font-weight:800;margin:2px 2px 6px}#homeTrip .tpO .tpK{font-size:12px;color:var(--mut);margin:2px 2px 4px}
   #homeTrip .tpO button.r{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin-top:6px;padding:0 12px;border-radius:12px;border:0;background:rgba(var(--ink),.07);color:var(--tx);font-size:15px;font-weight:800;text-align:left}
   #homeTrip .tpO button.r span{color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap;margin-left:8px}#homeTrip .tpO button.r.on{outline:2px solid var(--vt)}
@@ -1596,7 +1596,7 @@
 </div>
 
 <script>
-const BUILD = '202612032000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612032230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7475,6 +7475,13 @@ function tripGoal(id){   // { id, nm, title, len km, stops [[이름, km]] }
     stops = u.slice(i0).concat(u.slice(0, i0)).map(x => [x[0], (x[1] - a0 + L) % L]).concat([[u[i0][0], L]]); }
   return { id, nm: tr(c.short || c.name), title: fillT('tp_title2', { c: tr(c.short || c.name) }), len: L, stops };
 }
+/* 12/3 보스 '여행 기간도 표기': 이 길을 시작한 날 sd. 예전 사용자(sd 없음) = 마지막 도장 날, 도장이 없으면 앱에 남은 가장 이른 걸음·운동 날 */
+function tripFirstDay(){ let m = '';
+  const ymd = d => localYmd(d);
+  Object.keys(DB.steps || {}).forEach(k => { if (!(DB.steps[k] && DB.steps[k].n > 0)) return; const p = k.split('-'); if (p.length !== 3) return; const v = ymd(new Date(+p[0], +p[1] - 1, +p[2])); if (!m || v < m) m = v; });
+  (DB.records || []).forEach(r => { if (!r.date || r.src === 'legacy') return; const v = ymd(new Date(r.date)); if (!m || v < m) m = v; });
+  return m || localYmd(); }
+const tripMd = d => { const p = String(d || '').split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : ''; };
 function tripNext(cur){
   const P = tripPool(); let left = P.filter(id => !DB.trip.done.includes(id));
   if (!left.length){ DB.trip.done = []; left = P.filter(id => id !== cur); }   // 다 돌면 처음부터 (방금 끝낸 길은 바로 다시 안 나오게)
@@ -7484,14 +7491,15 @@ function tripNext(cur){
 function tripState(km){   // 누적 km로 지금 길까지 진행 · 새로 끝낸 길 목록
   let fresh = [], ch = false;
   if (DB.trip && DB.trip.id === 'old:0'){ DB.trip.id = TRIP_FIRST; ch = true; }   // 서울→부산을 가던 사람: 같은 누적 거리로 함양 출발 첫 여행에
-  if (!DB.trip || !tripGoal(DB.trip.id)){ DB.trip = { id: TRIP_FIRST, base: 0, bb: 0, bm: 0, done: [], st: [], v: 3 }; ch = true; }   // 처음: 지금까지 거리 전부를 첫 여행에
+  if (!DB.trip || !tripGoal(DB.trip.id)){ DB.trip = { id: TRIP_FIRST, base: 0, bb: 0, bm: 0, done: [], st: [], v: 3, sd: tripFirstDay() }; ch = true; }   // 처음: 지금까지 거리 전부를 첫 여행에
   const S0 = DB.trip; S0.done = S0.done || []; S0.st = S0.st || [];
-  if (S0.v !== 3){ S0.bb = 0; S0.bm = 0; S0.v = 3; ch = true; }   // 12/3 자전거·산 따로 셈 (예전 bb = 앱 운동 전체)
+  if (S0.v !== 3){ S0.bb = 0; S0.bm = 0; S0.v = 3; ch = true; }
+  if (!S0.sd){ S0.sd = S0.st.length ? S0.st[S0.st.length - 1][1] : tripFirstDay(); ch = true; }   // 12/3 자전거·산 따로 셈 (예전 bb = 앱 운동 전체)
   for (let g = tripGoal(S0.id), i = 0; g && km - S0.base >= g.len && i < 50; g = tripGoal(S0.id), i++){
-    S0.st.push([S0.id, localYmd()]); if (!S0.done.includes(S0.id)) S0.done.push(S0.id); fresh.push(g);
+    S0.st.push([S0.id, localYmd(), S0.sd]); if (!S0.done.includes(S0.id)) S0.done.push(S0.id); fresh.push(g);
     const run = km - S0.base, over = run - g.len, k = run > 0 ? over / run : 0;   // 넘친 거리의 자전거·산 몫은 비율로 나눔
     S0.bb = TRIP_T.b - Math.max(0, TRIP_T.b - (S0.bb || 0)) * k; S0.bm = TRIP_T.m - Math.max(0, TRIP_T.m - (S0.bm || 0)) * k;
-    S0.base += g.len; S0.id = tripNext(S0.id); ch = true;
+    S0.base += g.len; S0.id = tripNext(S0.id); S0.sd = localYmd(); ch = true;
   }
   if (ch) try { saveDB(); } catch(e){}
   return fresh;
@@ -7509,7 +7517,7 @@ function homeTrip(){
   const bar = sp ? '<i style="width:' + pc(wR) + '%"></i>' + (bR > 0.01 ? '<i class="b" style="width:' + Math.max(0.6, pc(bR)) + '%"></i>' : '') + (mR > 0.01 ? '<i class="m" style="width:' + Math.max(0.6, pc(mR)) + '%"></i>' : '') : '<i style="width:' + Math.max(1, pct) + '%"></i>';
   const P = tripPool().filter(id => id !== g.id), sel = TRIP_SEL && P.includes(TRIP_SEL) ? TRIP_SEL : '', got = new Set(DB.trip.st.map(x => x[0]));
   const rw = (id, on) => { const q = tripGoal(id); return '<button class="r' + (on ? ' on' : '') + '" data-tp="' + esc(id) + '">' + (got.has(id) ? '🏅 ' : '') + esc(q.nm) + '<span>' + Math.round(q.len).toLocaleString() + ' km</span></button>' + (on ? '<button class="go" data-tpgo="' + esc(id) + '">' + esc(T.tp_change) + '</button>' : ''); };
-  el.innerHTML = '<div class="tpH"><span>' + esc(g.title) + ' ' + (TRIP_OPEN ? '▴' : '›') + '</span>' + (nst ? '<span>🏅 ' + nst + '</span>' : '') + '</div>' +
+  el.innerHTML = '<div class="tpH"><span>' + esc(g.title) + ' ' + (TRIP_OPEN ? '▴' : '›') + '</span><span class="d">' + esc(tripMd(DB.trip.sd) + ' ~' + (tripMd(DB.trip.sd) === tripMd(localYmd()) ? '' : ' ' + tripMd(localYmd()))) + (nst ? ' · 🏅 ' + nst : '') + '</span></div>' +
     '<div class="tpN">' + (rest >= 10 ? Math.round(rest) : rest.toFixed(1)) + '<small> / ' + Math.round(len).toLocaleString() + ' km</small><em>' + pct + '%</em></div>' +
     '<div class="tpBar' + (sp ? ' sp' : '') + '">' + bar + '</div>' +
     (sp && rest >= 0.05 ? '<div class="tpL"><span>' + kI('foot') + f(wR) + '</span>' + (bR > 0.01 ? '<span class="b">' + kI('bike') + f(bR) + '</span>' : '') + (mR > 0.01 ? '<span class="m">' + kI('up') + f(mR) + '</span>' : '') + '<span>km</span></div>' : '') +   // 자전거·산이 있을 때만: 걷기(회색)·자전거(주황)·산(파랑)
@@ -7536,7 +7544,7 @@ function recTripFill(){
   el.classList.toggle('hidden', !st.length); if (!st.length) return;
   const md = d => { const p2 = String(d).split('-'); return (+p2[1]) + '/' + (+p2[2]); };
   el.innerHTML = '<button id="recTripBtn">' + esc(fillT('tp_done', { n: st.length })) + ' ' + (REC_TRIP_OPEN ? '▴' : '▾') + '</button>' +
-    (REC_TRIP_OPEN ? '<div class="rfl">' + st.slice().reverse().map(x => { const q = tripGoal(x[0]); return '🏅 <b>' + esc(q.nm) + '</b> · ' + Math.round(q.len).toLocaleString() + 'km · ' + md(x[1]); }).join('<br>') + '</div>' : '');
+    (REC_TRIP_OPEN ? '<div class="rfl">' + st.slice().reverse().map(x => { const q = tripGoal(x[0]); return '🏅 <b>' + esc(q.nm) + '</b> · ' + Math.round(q.len).toLocaleString() + 'km · ' + (x[2] ? md(x[2]) + ' ~ ' : '') + md(x[1]); }).join('<br>') + '</div>' : '');
   $('recTripBtn').onclick = () => { REC_TRIP_OPEN = !REC_TRIP_OPEN; recTripFill(); };
 }
 function showHome(){
