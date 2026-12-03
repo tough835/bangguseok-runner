@@ -1,0 +1,28 @@
+name: lab-std9
+# 12/3 실험실에 남긴 코스 중 산림청 등산로 공식 노선이 있는 것(오름 4·사려니숲길·삼정산·거망산)을 그 노선으로 다시 만들고 → 그림 지도 대조 → 위성·그림 지도 사진
+# 결과는 이 작업 가지의 data/fix9 · data/mtn/*-std.json · data/route/saryeoni-std.json · shots/fix9 에만 (main·앱 변경 없음)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-s5ovaz' ]
+    paths: [ 'tools/lab_std9.py' ]
+permissions:
+  contents: write
+jobs:
+  std9:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install osmium numpy rasterio playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: python -u tools/lab_std9.py
+      - run: OSM_LIST=data/fix9/list.json OSM_OUT=data/fix9/probe.json timeout 3600 python -u tools/route_osm_local.py
+      - run: MC_IN=data/fix9/mapcheck.json MC_OUT=shots/fix9 python -u tools/lab_mapcheck.py
+      - if: always()
+        run: |
+          git config user.name "lab-bot"; git config user.email "lab-bot@users.noreply.github.com"
+          rm -f osm.pbf *.pbf
+          git add -f data/fix9 data/mtn/*-std.json data/route/saryeoni-std.json shots/fix9 2>/dev/null; git commit -qm "실험실 산림청 공식 노선 결과(노선·대조·사진)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
