@@ -161,81 +161,40 @@
   #doorFx .dlf:after{content:"";position:absolute;right:7px;top:52%;width:8px;height:8px;border-radius:50%;background:#d7f548;box-shadow:0 0 0 1.5px #1b1c1f}
   #doorFx.p1 .dlf,#doorFx.p2 .dlf,#doorFx.p3 .dlf{transform:perspective(400px) rotateY(-84deg)}
   #doorFx.p0{animation:dfKnock .28s 2}@keyframes dfKnock{50%{transform:translateX(3px) rotate(1.5deg)}}
-  /* 12/3 보스 사진 바탕 익살 캐릭터: 문틀 밖으로 살짝 튀어나와도 되게 문틀(.dfr)과 문짝(.dlf) 사이에 둠 · 몸짓은 transform만 */
-  #doorWho{position:absolute;left:-4px;bottom:0;width:104px;display:none}
+  /* 12/3 보스 그림 '아리판' 캐릭터(드라이브 캐릭터_아리 12장): 문짝 앞으로 크게 튀어나옴 · 짤처럼 탁탁 끊기는 몸짓(steps) · 그림 바뀔 때마다 확 커졌다 돌아옴 */
+  #doorWho{position:absolute;left:-8px;bottom:-6px;width:136px;height:156px;z-index:2;display:none;pointer-events:none}
   #doorFx.p1 #doorWho,#doorFx.p2 #doorWho,#doorFx.p3 #doorWho{display:block}
-  .who{display:block;width:100%;height:auto;overflow:visible}
-  .who .wb,.who .hd,.who .aL,.who .aR{transform-box:view-box}
-  .who .wb{transform-origin:60px 160px}.who .hd{transform-origin:60px 106px}.who .aL{transform-origin:26px 116px}.who .aR{transform-origin:94px 116px}
-  .who .vein,.who .yw,.who .zz,.who .spk,.who .stm{transform-box:fill-box;transform-origin:center}
-  .who .fz,.who .fa,.who .fc,.who .fy,.who .thb,.who .swt{display:none}
-  [data-m="0"] .fz,[data-m="1"] .fa,[data-m="2"] .fc,[data-m="3"] .fy,#doorFx[data-w="q1"][data-m="2"] .thb,#doorFx[data-w="keep"][data-m="2"] .swt,#doorFx[data-w="early"][data-m="2"] .swt{display:inline}
-  /* 졸린 얼굴로 빼꼼 → 고개 꾸벅 · 눈 비비기 */
-  #doorFx[data-m="0"] .wb{animation:wUp .45s cubic-bezier(.2,1.5,.4,1) both}
-  #doorFx[data-m="0"] .hd{animation:wNod 1.3s ease-in-out infinite}
-  #doorFx[data-m="0"] .aR{animation:wRub .3s ease-in-out infinite alternate}
-  #doorFx[data-m="0"] .zz{animation:wZz 1.3s ease-out infinite}
-  /* 버럭: 펄쩍 + 부들부들 + 주먹 흔들기 + 얼굴 빨개짐 */
-  #doorFx[data-m="1"] .wb{animation:wJump .35s ease-out,wJit .08s linear .35s infinite}
-  #doorFx[data-m="1"] .aL{animation:wFistL .14s ease-in-out infinite alternate}
-  #doorFx[data-m="1"] .aR{animation:wFistR .14s ease-in-out .07s infinite alternate}
-  #doorFx[data-m="1"] .vein{animation:wPulse .3s ease-in-out infinite alternate}
-  #doorFx[data-m="1"] .rd{animation:wRed .6s ease-in-out infinite alternate}
-  #doorFx[data-m="1"] .stm{animation:wStm .7s ease-out infinite}
-  /* 응원: 때마다 다른 몸짓 (출발 주먹 · 4분의1 엄지 · 중간 박수 · 4분의3 달리기 팔 · 도착 만세 점프 · 안부 손 흔들기) */
-  #doorFx[data-m="2"] .wb{animation:wBob .36s ease-in-out infinite alternate}
-  #doorFx[data-m="2"] .spk{animation:wSpk .5s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="start"] .aR{animation:wPump .36s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="start"] .aL{transform:rotate(25deg)}
-  #doorFx[data-m="2"][data-w="q1"] .aR{animation:wThumb .5s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="q1"] .hd{animation:wTilt .5s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="half"] .aL{animation:wClapL .2s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="half"] .aR{animation:wClapR .2s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="q3"] .wb{animation:wBob .2s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="q3"] .aL{animation:wRunL .4s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="q3"] .aR{animation:wRunR .4s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="q3"] .hd{transform:rotate(-5deg)}
-  #doorFx[data-m="2"][data-w="arr"] .wb{animation:wHop .5s cubic-bezier(.3,0,.5,1) infinite}
-  #doorFx[data-m="2"][data-w="arr"] .aL{animation:wHurL .25s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="arr"] .aR{animation:wHurR .25s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="keep"] .aR,#doorFx[data-m="2"][data-w="early"] .aR{animation:wWave .3s ease-in-out infinite alternate}
-  #doorFx[data-m="2"][data-w="keep"] .hd,#doorFx[data-m="2"][data-w="early"] .hd{animation:wTilt .6s ease-in-out infinite alternate}
-  /* 하품: 기지개 쭉 → 입 크게 */
-  #doorFx[data-m="3"] .aL{animation:wStrL 1s ease-out both}
-  #doorFx[data-m="3"] .aR{animation:wStrR 1s ease-out both}
-  #doorFx[data-m="3"] .hd{animation:wBack 1s ease-out both}
-  #doorFx[data-m="3"] .yw{animation:wYawn .9s ease-in-out both}
-  @keyframes wUp{from{transform:translateY(46px)}to{transform:none}}
-  @keyframes wNod{0%,100%{transform:rotate(-3deg)}55%{transform:rotate(9deg) translateY(3px)}70%{transform:rotate(-2deg)}}
-  @keyframes wRub{from{transform:rotate(150deg)}to{transform:rotate(162deg)}}
-  @keyframes wZz{from{transform:translate(0,4px);opacity:0}30%{opacity:1}to{transform:translate(6px,-10px);opacity:0}}
-  @keyframes wJump{0%{transform:scale(1,.85)}50%{transform:translateY(-14px) scale(.95,1.08)}100%{transform:none}}
-  @keyframes wJit{0%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}100%{transform:translateX(-1.6px)}}
-  @keyframes wFistL{from{transform:rotate(118deg)}to{transform:rotate(140deg)}}
-  @keyframes wFistR{from{transform:rotate(-118deg)}to{transform:rotate(-140deg)}}
-  @keyframes wPulse{from{transform:scale(.75)}to{transform:scale(1.25)}}
-  @keyframes wRed{from{opacity:0}to{opacity:.32}}
-  @keyframes wStm{from{transform:translateY(4px);opacity:0}40%{opacity:1}to{transform:translateY(-8px);opacity:0}}
-  @keyframes wBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-  @keyframes wSpk{from{transform:scale(.6) rotate(0)}to{transform:scale(1.15) rotate(20deg)}}
-  @keyframes wPump{from{transform:rotate(-128deg)}to{transform:rotate(-172deg)}}
-  @keyframes wThumb{from{transform:rotate(-100deg)}to{transform:rotate(-122deg)}}
-  @keyframes wTilt{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-  @keyframes wClapL{from{transform:rotate(-28deg)}to{transform:rotate(-62deg)}}
-  @keyframes wClapR{from{transform:rotate(28deg)}to{transform:rotate(62deg)}}
-  @keyframes wRunL{from{transform:rotate(-55deg)}to{transform:rotate(40deg)}}
-  @keyframes wRunR{from{transform:rotate(-40deg)}to{transform:rotate(55deg)}}
-  @keyframes wHop{0%,100%{transform:scale(1.06,.9)}20%{transform:none}50%{transform:translateY(-18px) scale(.96,1.05)}80%{transform:none}}
-  @keyframes wHurL{from{transform:rotate(145deg)}to{transform:rotate(178deg)}}
-  @keyframes wHurR{from{transform:rotate(-145deg)}to{transform:rotate(-178deg)}}
-  @keyframes wWave{from{transform:rotate(-120deg)}to{transform:rotate(-158deg)}}
-  @keyframes wStrL{from{transform:rotate(20deg)}60%,to{transform:rotate(168deg)}}
-  @keyframes wStrR{from{transform:rotate(-20deg)}60%,to{transform:rotate(-168deg)}}
-  @keyframes wBack{from{transform:none}60%,to{transform:rotate(-7deg) translateY(-2px)}}
-  @keyframes wYawn{from{transform:scale(.5,.3)}60%{transform:scale(1.1,1.2)}to{transform:scale(1,1)}}
-  #cheer i .who{width:62px}#cheer i .spk,#cheer i .zz{display:none}
-  @media (prefers-reduced-motion:reduce){.who *{animation:none!important}}
-  #doorBub{position:fixed;left:110px;z-index:23;pointer-events:none;max-width:min(210px,calc(100vw - 124px));background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;padding:8px 12px;font-size:17px;font-weight:900;line-height:1.3;word-break:keep-all;transform-origin:left bottom;animation:dfBub .25s cubic-bezier(.2,1.6,.4,1)}
+  #doorWho .wj{position:absolute;inset:0;transform-origin:50% 100%}
+  #doorWho img{position:absolute;left:0;bottom:0;width:100%;height:auto;user-select:none;transform-origin:50% 90%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  #doorWho img.pop{animation:aPop .22s cubic-bezier(.2,1.8,.4,1)}
+  #doorFx[data-m="0"] .wj{animation:aIn .35s cubic-bezier(.2,1.6,.4,1) both,aDoze 1s steps(2,jump-none) .35s infinite}
+  #doorFx[data-m="1"] .wj{animation:aBoing .3s cubic-bezier(.2,1.8,.4,1) both,aJit .1s steps(2,jump-none) .3s infinite}
+  #doorFx[data-m="2"] .wj{animation:aBob .3s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"][data-w="start"] .wj{animation:aPunch .32s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"][data-w="q1"] .wj{animation:aSmug .5s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"][data-w="half"] .wj{animation:aClap .14s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"][data-w="q3"] .wj{animation:aDash .2s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"][data-w="arr"] .wj{animation:aHop .5s cubic-bezier(.3,0,.5,1) infinite}
+  #doorFx[data-m="2"][data-w="keep"] .wj{animation:aPant .45s steps(2,jump-none) infinite}
+  #doorFx[data-m="2"] .wj.hype{animation:aHype .09s steps(2,jump-none) infinite}
+  #doorFx[data-m="3"] .wj{animation:aStretch 1.1s ease-out both}
+  @keyframes aPop{0%{transform:scale(.7) rotate(-6deg)}60%{transform:scale(1.22) rotate(4deg)}100%{transform:none}}
+  @keyframes aIn{0%{transform:translate(-40px,30px) scale(.5) rotate(-20deg)}100%{transform:none}}
+  @keyframes aDoze{0%{transform:rotate(-4deg)}100%{transform:rotate(5deg) translateY(3px)}}
+  @keyframes aBoing{0%{transform:scale(.6,.4)}60%{transform:translateY(-26px) scale(1.25,1.3)}100%{transform:none}}
+  @keyframes aJit{0%{transform:translate(-4px,1px) rotate(-3deg)}100%{transform:translate(4px,-1px) rotate(3deg)}}
+  @keyframes aBob{0%{transform:none}100%{transform:translateY(-8px)}}
+  @keyframes aPunch{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.14) rotate(4deg) translateX(6px)}}
+  @keyframes aSmug{0%{transform:scale(1) rotate(-4deg)}100%{transform:scale(1.1) rotate(4deg)}}
+  @keyframes aClap{0%{transform:translateX(-5px) scale(1.02)}100%{transform:translateX(5px) scale(.98)}}
+  @keyframes aDash{0%{transform:translate(-8px,0) rotate(-4deg)}100%{transform:translate(8px,-7px) rotate(3deg)}}
+  @keyframes aHop{0%,100%{transform:scale(1.12,.86)}25%{transform:none}50%{transform:translateY(-34px) scale(.95,1.06) rotate(-4deg)}75%{transform:none}}
+  @keyframes aPant{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(1.04,.95) rotate(3deg)}}
+  @keyframes aHype{0%{transform:translate(-5px,-3px) rotate(-6deg) scale(1.12)}100%{transform:translate(5px,2px) rotate(6deg) scale(1.18)}}
+  @keyframes aStretch{0%{transform:none}35%{transform:scale(.92,1.18)}50%{transform:scale(.94,1.14) translateX(-2px)}60%{transform:scale(.93,1.17) translateX(2px)}70%{transform:scale(.94,1.14) translateX(-2px)}100%{transform:scale(1,.96) translateY(6px)}}
+  #cheer i img.ari{height:78px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  @media (prefers-reduced-motion:reduce){#doorWho .wj,#doorWho img{animation:none!important}}
+  #doorBub{position:fixed;left:136px;z-index:23;pointer-events:none;max-width:min(210px,calc(100vw - 148px));background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;padding:8px 12px;font-size:17px;font-weight:900;line-height:1.3;word-break:keep-all;transform-origin:left bottom;animation:dfBub .25s cubic-bezier(.2,1.6,.4,1)}
   #doorBub.bang{background:none;border:none;color:#d7f548;font-size:32px;text-shadow:-2px 0 #111,2px 0 #111,0 -2px #111,0 2px #111;transform:rotate(6deg)}
   @keyframes dfBub{0%{transform:scale(.2)}100%{transform:none}}
   #cheerFx{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}
@@ -1636,7 +1595,7 @@
 </div>
 
 <script>
-const BUILD = '202612031730';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612031800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4265,43 +4224,16 @@ function doorScene(when){   // 한 장면 뽑기 — 바로 앞에 나온 마디
   const one = k => { const l = dl[k] || DOOR_DL.gs[k]; let i = Math.floor(Math.random() * l.length); if (l.length > 1 && i === DOOR_LAST[k]) i = (i + 1) % l.length; DOOR_LAST[k] = i; return l[i]; };
   const r = [one('peek'), one('angry'), one(when), one('bye')]; r.w = when; return r;   // r.w = 응원 때(출발·4분의1·중간·4분의3·도착·안부) → 몸짓이 달라짐
 }
-const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (12/3부터 그림 파일 대신 doorWho() 그림을 씀 · 파일은 보관용)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
-function doorWho(m){   /* 12/3 보스 사진 바탕 익살 캐릭터(모자·파란 운동복) — 앱이 직접 그리는 그림(SVG) · 몸짓은 CSS(#doorFx[data-m][data-w]) */
-  const K = '#1b1c1f', SK = '#ffe2c6', BL = '#2f8fe0', O = 'stroke="' + K + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
-  const arm = (c, x) => '<g class="' + c + '"><path d="M' + x + ' 116 L' + x + ' 146" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><path d="M' + x + ' 116 L' + x + ' 130" stroke="' + BL + '" stroke-width="8.5" stroke-linecap="round"/><path d="M' + x + ' 132 L' + x + ' 145" stroke="' + SK + '" stroke-width="8" stroke-linecap="round"/>'
-    + '<circle cx="' + x + '" cy="149" r="7.5" fill="' + SK + '" ' + O + '/>' + (c === 'aR' ? '<path class="thb" d="M' + (x + 4) + ' 144 h9 q5 0 5 4.5 q0 4 -5 4 h-9 Z" fill="' + SK + '" ' + O + '/>' : '') + '</g>';
-  const eye = (x, y) => '<ellipse cx="' + x + '" cy="' + y + '" rx="3.6" ry="4.4" fill="' + K + '"/><circle cx="' + (x + 1.2) + '" cy="' + (y - 1.6) + '" r="1.2" fill="#fff"/>';
-  const face = {
-    fz: '<path d="M38 70 q7 4 14 0 M68 70 q7 4 14 0" fill="none" ' + O + '/><path d="M40 62 q6 -2 11 1 M69 63 q6 -3 11 -1" fill="none" ' + O + '/><ellipse cx="60" cy="90" rx="4" ry="3" fill="' + K + '"/><path class="drl" d="M64 92 q2 7 0 10 q-3 -2 0 -10" fill="#9fd6ff" stroke="' + K + '" stroke-width="1.5"/>'
-      + '<g class="zz"><text x="92" y="36" font-size="15" font-weight="900" fill="' + K + '">z</text><text x="102" y="22" font-size="11" font-weight="900" fill="' + K + '">z</text></g>',
-    fa: '<path d="M36 58 L52 66 M84 58 L68 66" fill="none" stroke="' + K + '" stroke-width="4.5" stroke-linecap="round"/>' + eye(45, 72) + eye(75, 72)
-      + '<path d="M44 86 Q60 80 76 86 Q78 102 60 103 Q42 102 44 86 Z" fill="' + K + '" ' + O + '/><path d="M47 87 H73" stroke="#fff" stroke-width="5"/><path d="M52 99 q8 -5 16 0" stroke="#e66" stroke-width="3" fill="none"/>'
-      + '<g class="vein"><path d="M82 40 l6 6 M88 40 l-6 6 M85 37 v12 M79 43 h12" stroke="#e33" stroke-width="3" stroke-linecap="round"/></g>'
-      + '<ellipse class="rd" cx="60" cy="84" rx="31" ry="14" fill="#ff5a4a" opacity="0"/>'
-      + '<g class="stm"><path d="M14 44 q-6 -4 -2 -9 q5 -1 4 -6 M106 44 q6 -4 2 -9 q-5 -1 -4 -6" fill="none" stroke="#9aa" stroke-width="3" stroke-linecap="round"/></g>',
-    fc: '<path d="M38 72 q7 -10 14 0 M68 72 q7 -10 14 0" fill="none" stroke="' + K + '" stroke-width="3.6" stroke-linecap="round"/>'
-      + '<path d="M44 84 Q60 82 76 84 Q74 102 60 102 Q46 102 44 84 Z" fill="' + K + '" ' + O + '/><path d="M47 85.5 H73" stroke="#fff" stroke-width="4.5"/><path d="M52 98 q8 -6 16 0" fill="#ff8a8a"/>'
-      + '<ellipse cx="38" cy="84" rx="6" ry="3.5" fill="#ff9c9c" opacity=".75"/><ellipse cx="82" cy="84" rx="6" ry="3.5" fill="#ff9c9c" opacity=".75"/>'
-      + '<g class="spk"><path d="M10 40 l2 -7 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2 Z M104 28 l1.6 -5 l1.6 5 l5 1.6 l-5 1.6 l-1.6 5 l-1.6 -5 l-5 -1.6 Z" fill="#d7f548" stroke="' + K + '" stroke-width="1.5"/></g>'
-      + '<path class="swt" d="M94 52 q5 7 0 10 q-5 -3 0 -10" fill="#9fd6ff" stroke="' + K + '" stroke-width="1.5"/>',
-    fy: '<path d="M38 68 q7 -3 14 0 M68 68 q7 -3 14 0" fill="none" ' + O + '/><path class="tear" d="M84 72 q4 6 0 9 q-4 -3 0 -9" fill="#9fd6ff" stroke="' + K + '" stroke-width="1.5"/>'
-      + '<ellipse class="yw" cx="60" cy="92" rx="10" ry="13" fill="' + K + '" ' + O + '/><ellipse cx="60" cy="99" rx="6" ry="4" fill="#ff8a8a"/>'
-      + '<g class="zz"><text x="92" y="36" font-size="13" font-weight="900" fill="' + K + '">~</text></g>',
-  };
-  const head = '<g class="hd"><circle cx="26" cy="74" r="7" fill="' + SK + '" ' + O + '/><circle cx="94" cy="74" r="7" fill="' + SK + '" ' + O + '/>'
-    + '<path d="M60 26 C88 26 96 46 95 70 C94 96 80 108 60 108 C40 108 26 96 25 70 C24 46 32 26 60 26 Z" fill="' + SK + '" ' + O + '/>'
-    + '<path d="M26 60 q-2 -12 6 -16 l2 12 l4 -10 l3 9 Z M94 60 q2 -12 -6 -16 l-2 12 l-4 -10 l-3 9 Z" fill="' + K + '"/>'
-    + '<path d="M33 53 L87 53 l-2 9 l-6 -5 l-5 8 l-5 -7 l-5 8 l-5 -8 l-5 8 l-5 -7 l-5 7 l-4 -6 Z" fill="' + K + '"/>'
-    + '<path d="M25 48 C25 20 40 8 60 8 C80 8 95 20 95 48 Z" fill="#262a3c" ' + O + '/><circle cx="60" cy="26" r="7.5" fill="#2f6fe6" ' + O + '/><path d="M57 25 q3 -4 6 0 q-3 4 -6 0" fill="#fff"/><circle cx="64.5" cy="22" r="1.8" fill="#ff8a2a"/>'
-    + '<path d="M18 50 Q60 38 102 50 Q106 58 98 59 Q60 48 22 59 Q14 58 18 50 Z" fill="#c8ccd6" ' + O + '/>'
-    + '<path d="M54 80 q6 3 12 0" fill="none" stroke="' + K + '" stroke-width="2.4" stroke-linecap="round"/>'
-    + Object.keys(face).map(k => '<g class="' + k + '">' + face[k] + '</g>').join('') + '</g>';
-  const body = '<path d="M16 160 Q14 118 60 110 Q106 118 104 160 Z" fill="' + BL + '" ' + O + '/><path d="M47 111 Q60 124 73 111" fill="#eef4fb" ' + O + '/><path d="M30 132 q3 10 1 22 M90 132 q-3 10 -1 22" fill="none" stroke="#1d6fb8" stroke-width="2.2" stroke-linecap="round"/>';
-  return '<svg class="who"' + (m == null ? '' : ' data-m="' + m + '"') + ' viewBox="0 0 120 160" aria-hidden="true"><g class="wb">' + body + arm('aL', 26) + arm('aR', 94) + head + '</g></svg>';
-}
-const WHO_M = { sleepy: 0, angry: 1, cheer: 2, yawn: 3 };   // 작은 응원 글의 얼굴도 같은 캐릭터
+const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (보관용 옛 그림 · 12/3부터 아리판 img/who/ari/ 12장 = ARI)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
+/* 12/3 보스 그림 '아리판' 12장(img/who/ari/) — 정지 그림을 빨리 갈아 끼우며 짤처럼 · 이전 SVG 캐릭터는 커밋 2bc4dad 에 있음 */
+const ARI = { sleepy: 1, shock: 1, start: 1, thumb: 1, clap: 1, run: 1, arrive: 1, hello: 1, stretch: 1, base: 1, tired: 1, hype: 1 };
+const ARI_V = 1, ariSrc = k => 'img/who/ari/' + k + '.webp?v=' + ARI_V;
+const ARI_CHEER = { start: 'start', q1: 'thumb', half: 'clap', q3: 'run', arr: 'arrive', keep: 'hello' };   // 응원 때 → 그림
+const ARI_ALT = { keep: 'tired' };   // 응원 마디 중간에 번갈아 끼울 그림 (기본 = 12 격한응원 · 안부 = 11 운동하기 싫음)
+const WHO_M = { sleepy: 'sleepy', angry: 'shock', cheer: 'thumb', yawn: 'stretch' };   // 작은 응원 글(산 코스) 얼굴
+function doorWho(){ return '<span class="wj"><img alt="" draggable="false"></span>'; }
 const DOOR = { t: [], on: false };
-function doorPre(){}   // 12/3 그림을 앱이 직접 그려서 미리 받을 파일 없음
+function doorPre(){ if (doorPre.d) return; doorPre.d = 1; doorPre.i = Object.keys(ARI).map(k => { const i = new Image(); i.src = ariSrc(k); return i; }); }   // 운동 시작 때 12장 미리 받아 둠(장당 약 25KB)
 function doorFx(lines){
   const el = $('doorFx'), bub = $('doorBub'); if (DOOR.on || !lines) return; DOOR.on = true; S.doorAt = S.elapsed; MTC.last = Date.now();
   if (!$('doorWho').firstChild) $('doorWho').innerHTML = doorWho();
@@ -4309,11 +4241,17 @@ function doorFx(lines){
   const say = (tx, bang) => { bub.className = bang ? 'bang' : ''; bub.innerHTML = tx; bub.style.bottom = (bot + (bang ? 44 : 78)) + 'px'; bub.style.animation = 'none'; void bub.offsetWidth; bub.style.animation = ''; };
   const at = (ms, f) => DOOR.t.push(setTimeout(f, ms));
   el.className = 'out'; bub.className = 'hidden'; el.dataset.w = lines.w || 'keep'; el.dataset.m = ''; void el.offsetWidth; el.className = 'p0';   // 12/3 보스 "1~2초 늘려": 8.1초 → 9.6초 (응원 마디를 가장 길게)
-  const mood = (c, m) => { el.className = c; el.dataset.m = m; };
-  at(650, () => { mood('p1', 0); say(lines[0]); });
-  at(2000, () => { mood('p2', 1); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });
-  at(3700, () => { mood('p2', 2); say(lines[2]); });
-  at(7200, () => { mood('p3', 3); say(lines[3]); });
+  doorPre(); const img = $('doorWho').querySelector('img'), wj = $('doorWho').querySelector('.wj');
+  const pic = k => { img.src = ariSrc(k); img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); };   // 그림 바뀔 때마다 확 커졌다 돌아옴
+  const mood = (c, m, k) => { el.className = c; el.dataset.m = m; wj.classList.remove('hype'); if (k) pic(k); };
+  const w = el.dataset.w, cw = ARI_CHEER[w] || 'thumb', alt = ARI_ALT[w] || 'hype';
+  const swap = (k, hy) => () => { pic(k); wj.classList.toggle('hype', !!hy); };
+  at(650, () => { mood('p1', 0, 'base'); say(lines[0]); });   // 멀뚱 → 눈 비비며 졸림
+  at(1150, swap('sleepy'));
+  at(2000, () => { mood('p2', 1, 'shock'); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 깜짝 버럭
+  at(3700, () => { mood('p2', 2, cw); say(lines[2]); });   // 응원 3.5초: 때 그림 ↔ 격한 응원을 번갈아
+  at(5000, swap(alt, alt === 'hype')); at(5600, swap(cw)); at(6300, swap(alt, alt === 'hype')); at(6750, swap(cw));
+  at(7200, () => { mood('p3', 3, 'stretch'); say(lines[3]); });   // 기지개
   at(8400, () => { mood('', ''); say(T.v_bang, true); });
   at(9200, () => { el.className = 'out'; bub.className = 'hidden'; });
   at(9600, doorFxHide);
@@ -4360,7 +4298,7 @@ function doorTick(){   /* 11/22 보스: 출발 직후 · 4분의 1 · 중간 · 
 function doorFxHide(){ DOOR.t.forEach(clearTimeout); DOOR.t = []; DOOR.on = false; $('doorFx').className = 'hidden out'; $('doorBub').className = 'hidden'; }
 function cheerFxHide(){ const el = $('cheerFx'); clearTimeout(MTC.t2); if (el.classList.contains('hidden')) return; el.classList.add('out'); setTimeout(() => el.classList.add('hidden'), 500); }
 function cheerShow(c){
-  const el = $('cheer'); cheerFxHide(); if (WHO_IMG.includes(c.emo)) $('chEmo').innerHTML = doorWho(WHO_M[c.emo]); else $('chEmo').textContent = c.emo; $('chTx').textContent = c.tx; $('chRest').classList.toggle('hidden', !c.rest);
+  const el = $('cheer'); cheerFxHide(); if (WHO_M[c.emo]) $('chEmo').innerHTML = '<img class="ari" src="' + ariSrc(WHO_M[c.emo]) + '" alt="">'; else $('chEmo').textContent = c.emo; $('chTx').textContent = c.tx; $('chRest').classList.toggle('hidden', !c.rest);
   { let pt = 0; ['map', 'hudTop', 'infoPanel'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); }); if (pt) el.style.top = Math.round(pt + 8) + 'px'; }   // 거점 알림과 같은 자리(위쪽 칸 바로 아래) — 화살표(내 위치)를 가리지 않게
   el.classList.remove('hidden', 'out'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';   // 뜰 때마다 통통 튀게
   try { if (!document.hidden) navigator.vibrate && navigator.vibrate(60); } catch(e){}
