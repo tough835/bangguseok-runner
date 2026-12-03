@@ -30,7 +30,7 @@ for i, r in R.items():
         if p['off'] > 5: why.append('그림 지도 길 밖 %s%%' % p['off'])
         if r.get('bike') and p['trail'] > 3: why.append('자전거 코스에 산길 %s%%' % p['trail'])
         lane = ('행정안전부' in src and p.get('cycle', 0) >= 80) or i.startswith('bk-jj-')
-        if r['kind'] == 'road' and p['car'] > 40 and '두루누비' not in src and not lane and i != 'tapjeong-road': why.append('찻길 %s%%' % p['car'])
+        if r['kind'] == 'road' and p['car'] > 40 and '두루누비' not in src and not lane and i != 'tapjeong-road' and not r.get('bike_only'):   # 12/3 보스: 자전거 코스는 찻길 기준 뺌 why.append('찻길 %s%%' % p['car'])
     if why: judge[i] = ' / '.join(why); continue
     judge[i] = '사진'
     f = [[q[0], q[1], '길 밖 %dm' % q[2]] for q in clusters(sorted(p.get('offpts') or [], key=lambda q: -q[2]), 2, 400)]

@@ -63,11 +63,14 @@ for kind, lst, fk in (('길', d['roads'], 'official'), ('산', d['mtns'], 'geo')
                 gov_lane = '행정안전부' in src and p.get('cycle', 0) >= 80
                 # 11/30 보스 승인: 제주 환상 자전거길 구간(bk-jj-*)은 찻길 가장자리 공식 자전거길 → 찻길 기준 제외 (다른 기준은 그대로)
                 gov_lane = gov_lane or c['id'].startswith('bk-jj-')
-                if kind == '길' and p['car'] > 40 and c['id'] != 'tapjeong-road' and not gov_lane: why.append(f"찻길 {p['car']}%")
+                # 12/3 보스 결정 '자전거 코스는 아미 안대로': 자전거 코스(종류가 '자전거'로 시작)는 찻길 비율 기준만 뺌 (되돌림·길 밖·산길·사진 확인은 그대로)
+                bike_only = (c.get('kind') or '').startswith('자전거')
+                if kind == '길' and p['car'] > 40 and c['id'] != 'tapjeong-road' and not gov_lane and not bike_only: why.append(f"찻길 {p['car']}%")
         if LABOK.get(c['id']) == '맞음': why = [w for w in why if not w.startswith(WAIVE)]
         # 11/30 보스 승인 '열어': 두루누비 공식 노선(코리아둘레길 등)이 찻길 40% 기준 하나만 걸리면 '🚗 찻길 많음' 표시 달고 오픈
         car_heavy = bool(why) and b == 'official' and '두루누비' in src and all(w.startswith('찻길') for w in why)
         if car_heavy: why = []
+        if not why and b != 'gps' and kind == '길' and bike and p and 'err' not in p and (c.get('kind') or '').startswith('자전거') and p['car'] > 40 and not ('행정안전부' in src and p.get('cycle', 0) >= 80) and not c['id'].startswith('bk-jj-'): car_heavy = True
         rows.append(dict(kind=kind, id=c['id'], name=c['name'], basis=bs, audit=a.get('grade'),
                          probe=None if not p or 'err' in p else {k: p[k] for k in ('off', 'trail', 'car')},
                          ok=not why, why=why, routeLab=bool(c['lab']), carHeavy=car_heavy if kind == '길' and b != 'gps' else False))
