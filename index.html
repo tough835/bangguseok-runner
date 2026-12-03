@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612040630';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612040710';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2578,6 +2578,13 @@ Object.assign(TEXT.ja, {"o_promoOn": "🎁 {c} イベント開催中", "o_trkCap
 Object.assign(TEXT.vi, {"o_promoOn": "🎁 Sự kiện tại {c}", "o_trkCap": "🟢 Xuất phát · 🔴 Kết thúc · Đường hôm nay {d}km", "o_cmpFast": "Nhanh hơn lần trước ({md}) {t} trên cùng đường 🎉", "o_cmpSlow": "Chậm hơn lần trước ({md}) {t} trên cùng đường", "o_cmpSame": "Gần bằng lần trước ({md}) trên cùng đường", "o_recMine": "⭐ Lưu cung đường", "o_recMineDone": "⭐ Đã lưu \"{n}\" vào cung đường của tôi", "o_nearTitle": "📍 Cung đường gần tôi", "o_nearFrom": "cách đây {d}", "o_nearOff": "📍 Bật vị trí để xem cung đường gần bạn", "o_finDone": "🏅 Hoàn thành tại chỗ · {c}", "o_finCount": "Dấu tại chỗ của tôi: {n}", "o_finShort": "Hoàn thành tại chỗ"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.fr, {"o_promoOn": "🎁 Événement à {c}", "o_trkCap": "🟢 Départ · 🔴 Arrivée · Trajet du jour {d} km", "o_cmpFast": "{t} plus rapide que la dernière fois ({md}) sur ce trajet 🎉", "o_cmpSlow": "{t} plus lent que la dernière fois ({md}) sur ce trajet", "o_cmpSame": "Presque pareil que la dernière fois ({md}) sur ce trajet", "o_recMine": "⭐ Mon parcours", "o_recMineDone": "⭐ « {n} » ajouté à mes parcours", "o_nearTitle": "📍 Parcours près de moi", "o_nearFrom": "à {d} d'ici", "o_nearOff": "📍 Activez la localisation pour voir les parcours proches", "o_finDone": "🏅 Terminé sur place · {c}", "o_finCount": "Mes tampons sur place : {n}", "o_finShort": "Terminé sur place"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
 Object.assign(TEXT.es, {"o_promoOn": "🎁 Evento en {c}", "o_trkCap": "🟢 Salida · 🔴 Llegada · Recorrido de hoy {d} km", "o_cmpFast": "{t} más rápido que la última vez ({md}) en esta ruta 🎉", "o_cmpSlow": "{t} más lento que la última vez ({md}) en esta ruta", "o_cmpSame": "Casi igual que la última vez ({md}) en esta ruta", "o_recMine": "⭐ Mi ruta", "o_recMineDone": "⭐ «{n}» guardada en mis rutas", "o_nearTitle": "📍 Rutas cerca de mí", "o_nearFrom": "a {d} de aquí", "o_nearOff": "📍 Activa la ubicación para ver rutas cercanas", "o_finDone": "🏅 Completada en el lugar · {c}", "o_finCount": "Mis sellos en el lugar: {n}", "o_finShort": "Completada en el lugar"});   // 11/30 바깥 단순화·내 주변 코스·현장 완주
+Object.assign(TEXT.ko, {"r_more": "지난 기록 {n}일 더 보기"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.en, {"r_more": "Show {n} earlier days"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.zh, {"r_more": "查看更早的 {n} 天"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.ja, {"r_more": "過去の記録 {n}日分を見る"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.vi, {"r_more": "Xem thêm {n} ngày trước"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.fr, {"r_more": "Voir {n} jours précédents"});   // 12/4 내 기록 지난 날짜 접기
+Object.assign(TEXT.es, {"r_more": "Ver {n} días anteriores"});   // 12/4 내 기록 지난 날짜 접기
 Object.assign(TEXT.ko, {"o_nearBase": "📍 위치를 못 잡아 {s} 기준 대표 코스예요"});
 Object.assign(TEXT.en, {"o_nearBase": "📍 No location yet · popular courses around {s}"});
 Object.assign(TEXT.zh, {"o_nearBase": "📍 未获取到位置 · 显示{s}一带的代表路线"});
@@ -7019,11 +7026,16 @@ function refreshRec(){
      기록 글을 누르면 지나온 거점(사진·설명) · 내 코스면 공개 신청 */
   const groups = [];
   list.forEach(r => { const d = new Date(r.date), key = r.src === 'legacy' ? T.srcLegacy : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + '일월화수목금토'[d.getDay()] + ')';
-    const g = groups[groups.length - 1]; if (g && g.key === key) g.rs.push(r); else groups.push({ key, rs: [r] }); });
+    const g = groups[groups.length - 1]; if (g && g.key === key) g.rs.push(r); else groups.push({ key, rs: [r], t: d }); });
+  /* 12/4 보스 "일주일 이상은 더 보기" → 최근 7일(오늘 포함) 날짜만 · 7일 안에 없으면 가장 최근 3일 · 나머지는 '더 보기' 한 번에 펼침 (기록은 그대로) */
+  const cut7 = new Date(); cut7.setHours(0, 0, 0, 0); cut7.setDate(cut7.getDate() - 6);
+  const moreK = REC.mon.join('-') + '|' + REC.f;
+  let showN = groups.length;
+  if (!dayF && REC.moreK !== moreK){ const n7 = groups.filter(g => g.t >= cut7).length; showN = n7 || Math.min(3, groups.length); }
   if (!REC.days) REC.days = {};
   const TRK = trkAll();
   let html = '';
-  groups.forEach((g, gi) => {
+  groups.slice(0, showN).forEach((g, gi) => {
     const open = dayF ? true : REC.days[g.key] != null ? REC.days[g.key] : gi === 0;
     const km = g.rs.reduce((a, r) => a + (r.distM || 0), 0), up = g.rs.reduce((a, r) => a + (r.upM || 0), 0), mn = Math.round(g.rs.reduce((a, r) => a + (r.sec || 0), 0) / 60);
     html += '<div class="rday rdk' + (open ? ' on' : '') + '" data-dk="' + esc(g.key) + '"><span>' + g.key + '</span><span class="rds">' + g.rs.length + '번' + (km >= 50 ? ' · ' + (km / 1000).toFixed(1) + 'km' : '') + (up > 0 ? ' · ↑' + up.toLocaleString() + 'm' : '') + (mn ? ' · ' + mn + T.min : '') + ' ' + (open ? '▴' : '▾') + '</span></div>';
@@ -7041,7 +7053,9 @@ function refreshRec(){
         (isMine ? '<button class="toggle rpub" data-pub="' + r.credit.target + '">🌍 이 길 모두에게 공개 신청' + (MINE.find(x => x.id === r.credit.target).pub === 'wait' ? ' (신청함)' : '') + '</button>' : '') + '</div>';
     });
   });
+  if (groups.length > showN) html += '<button class="x2" id="recMore">' + fillT('r_more', { n: groups.length - showN }) + ' ▾</button>';
   $('recList').innerHTML = html || '<div class="muted" style="margin-top:14px">' + T.noRecord + '</div>';
+  if ($('recMore')) $('recMore').onclick = () => { REC.moreK = moreK; refreshRec(); };
   document.querySelector('[data-t="recHelp"]').classList.toggle('hidden', !html);   // 11/18 A15
   $('recList').querySelectorAll('[data-rx]').forEach(el => el.onclick = () => { const id = +el.dataset.rx; REC.open = REC.open === id ? null : id; REC.hub = null; REC.delId = REC.apId = null; refreshRec(); });
   $('recList').querySelectorAll('[data-dk]').forEach(el => el.onclick = () => { const k = el.dataset.dk, on = el.classList.contains('on'); REC.days[k] = !on; refreshRec(); });
