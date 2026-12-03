@@ -24,7 +24,10 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 
 /**
  * 운동 중 알림 + 이어폰 버튼 (11/18 보스 "워치·이어폰 연동"). 웹 화면에서 window.Capacitor.Plugins.Workout
@@ -34,7 +37,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *  clear() — 알림 지우기
  *  media({ on }) — 이어폰 톡(재생/일시정지 버튼) → 'action' {a:'toggle'}. 음악 앱이 재생 중이면 그쪽이 버튼을 가져감(안드로이드 규칙)
  */
-@CapacitorPlugin(name = "Workout")
+@CapacitorPlugin(name = "Workout", permissions = { @Permission(alias = "notif", strings = { Manifest.permission.POST_NOTIFICATIONS }) })
 public class WorkoutPlugin extends Plugin {
     private static final String CH = "workout";
     private static final int ID = 7301;
@@ -99,6 +102,18 @@ public class WorkoutPlugin extends Plugin {
         } catch (Exception e) {
             JSObject r = new JSObject(); r.put("ok", false); r.put("reason", "error"); call.resolve(r);
         }
+    }
+
+    /** 12/3 A안: 알림 권한을 앱 켜자마자가 아니라 바깥 운동 첫 출발(위치 안내 '다음') 때 묻기 → { granted } */
+    @PluginMethod
+    public void askNotif(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 33 || getPermissionState("notif") == PermissionState.GRANTED) { JSObject r = new JSObject(); r.put("granted", true); call.resolve(r); return; }
+        requestPermissionForAlias("notif", call, "notifDone");
+    }
+
+    @PermissionCallback
+    private void notifDone(PluginCall call) {
+        JSObject r = new JSObject(); r.put("granted", getPermissionState("notif") == PermissionState.GRANTED); call.resolve(r);
     }
 
     @PluginMethod

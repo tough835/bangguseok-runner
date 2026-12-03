@@ -344,6 +344,22 @@
   .hubrow.site{outline:2px solid #ffd27a}
   .chips.sm button{height:58px}
   #addBox .big{margin-top:14px}
+  /* 12/3 A안: 환영 한 장 · 위치 안내 · 첫 말풍선 */
+  #welBox{position:fixed;inset:0;z-index:60;background:var(--ch);display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px}
+  #welBox .wlIn{width:min(100%,340px);margin:auto}
+  #wlLang{position:absolute;top:14px;right:14px;max-width:46%;height:38px;border-radius:19px;border:1px solid rgba(var(--ink),.22);background:var(--ch2,#26282c);color:var(--tx);font-size:14px;padding:0 10px}
+  .wlIc{font-size:54px;text-align:center;line-height:1.2}
+  #welBox h2{font-size:24px;font-weight:900;text-align:center;margin:6px 0 4px;color:var(--tx)}
+  .wlTag{text-align:center;color:var(--vtx);font-weight:700;font-size:16px;margin-bottom:18px;word-break:keep-all}
+  .wlRow{display:flex;gap:12px;align-items:flex-start;background:rgba(var(--ink),.07);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.5;text-align:left}
+  .wlRow i{font-style:normal;font-size:24px;line-height:1.2}
+  .wlRow b{display:block;font-size:16px;color:var(--tx)}
+  .wlRow span{display:block;color:var(--mut);font-size:13.5px;word-break:keep-all}
+  .wlGo{margin-top:18px;width:100%;height:58px;border:0;border-radius:16px;background:var(--vt);color:#1b1c1f;font-size:19px;font-weight:900}
+  .wlFine{margin-top:12px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6;word-break:keep-all}
+  .wlFine a{color:var(--mut);text-decoration:underline}
+  #wlTip{position:fixed;z-index:34;left:16px;right:16px;margin:0 auto;max-width:328px;background:var(--vt);color:#1b1c1f;font-weight:800;font-size:15px;padding:10px 14px;border-radius:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  #wlTip:after{content:'';position:absolute;left:var(--ax,25%);margin-left:-8px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--vt)}
   .modal{z-index:35;position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
   .modal .sb{width:min(88vw,360px);background:#1b1c1f;border-radius:20px;padding:20px}
   #pubBox .sb{max-height:90vh;overflow:auto}#pubBox .form input{font-size:17px;height:48px}.pubNote{margin:12px 0 4px;font-size:12.5px;line-height:1.5;word-break:keep-all}
@@ -1460,6 +1476,29 @@
     <button class="x2" id="arNo" data-t="h_later">나중에</button>
   </div>
 </div>
+<div id="welBox" class="hidden">   <!-- 12/3 보스 승인 A안: 처음 켤 때 환영 한 장 (무슨 앱인지 + 통계 알림 + 약관·방침, '시작하기' = 동의) -->
+  <select id="wlLang" aria-label="Language"></select>
+  <div class="wlIn">
+    <div class="wlIc">👟</div><h2 data-t="appName">방구석러너</h2><div class="wlTag" data-t="wl_tag">집에서 미리 걷고, 가서 진짜 걸어요</div>
+    <div class="wlRow"><i>🏠</i><div><b data-t="wl_inT">방구석 운동</b><span data-t="wl_inS">걸은 만큼 실제 관광 길을 가요</span></div></div>
+    <div class="wlRow"><i>📍</i><div><b data-t="wl_outT">바깥 운동</b><span data-t="wl_outS">그때만 위치를 써요 · 길은 폰에만 저장</span></div></div>
+    <div class="wlRow"><i>📊</i><div><b data-t="wl_telT">이름 없는 사용 통계</b><span data-t="wl_telS">앱을 고치는 데만 써요 · ⚙️에서 끄기</span></div></div>
+    <button class="wlGo" id="wlGo" data-t="wl_go">시작하기</button>
+    <div class="wlFine" data-t="wl_fine">시작하면 <a href="terms.html" target="_blank">이용약관</a>·<a href="privacy.html" target="_blank">개인정보처리방침</a>에 동의해요<br>가입·이름·연락처는 받지 않아요</div>
+  </div>
+</div>
+<div id="wlTip" class="hidden" data-t="wl_tip">👆 방구석 → '출발', 두 번이면 시작해요</div>   <!-- 12/3 A안: 처음 한 번만, 아무 데나 누르면 사라짐 -->
+<div id="locBox" class="modal hidden">   <!-- 12/3 보스 승인 A안 · 구글 정책: 위치 폰 창보다 먼저 '왜 쓰는지' (처음 한 번, 바깥 운동·내 주변 코스) -->
+  <div class="sb">
+    <div class="wlIc" style="font-size:44px">📍</div><div class="st" style="text-align:center" data-t="lc_title">바깥 운동은 위치를 써요</div>
+    <div class="wlRow"><i>📏</i><div><b data-t="lc_aT">거리 재기·내 주변 코스</b><span data-t="lc_aS">바깥 운동 거리와 가까운 코스를 찾아요</span></div></div>
+    <div class="wlRow"><i>🔒</i><div><b data-t="lc_bT">화면이 꺼져도 기록</b><span data-t="lc_bS">운동을 끝낼 때까지만 · '기록 중' 알림이 떠요</span></div></div>
+    <div class="wlRow"><i>📱</i><div><b data-t="lc_cT">길은 폰에만 저장</b><span data-t="lc_cS">운동한 길은 보내지 않아요</span></div></div>
+    <button class="big" id="lcYes" data-t="lc_next" style="margin-top:14px">다음</button>
+    <button class="x2" id="lcNo" data-t="h_later">나중에</button>
+    <div class="muted" id="lcStep" style="font-size:12.5px;text-align:center;margin-top:10px"></div>
+  </div>
+</div>
 <div id="fbBox" class="modal hidden">   <!-- 11/23 보스 승인: 의견·문제 보내기 + 코스 신고 (구글 규칙: 사용자 콘텐츠는 신고 기능 필수) -->
   <div class="sb">
     <div class="st" id="fbTitle" data-t="h_fbTitle">💬 의견 보내기</div>
@@ -1527,7 +1566,7 @@
 </div>
 
 <script>
-const BUILD = '202612031600';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612031700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2599,6 +2638,7 @@ Object.assign(TEXT.fr, {"an_slope": "Plus raide (montée / descente)", "an_dist"
 Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist": "Distancia", "an_time": "Tiempo", "an_up": "Desnivel +", "an_more": "📊 Detalles", "an_avg": "Velocidad media", "an_avgMv": "Media en movimiento", "an_pace": "Ritmo", "an_vmax": "Velocidad máx.", "an_mv": "Tiempo en movimiento", "an_hi": "Punto más alto", "an_lo": "Punto más bajo", "an_down": "Desnivel −", "an_smax": "Subida más empinada", "an_smin": "Bajada más empinada", "an_gEle": "Altitud", "an_gSpd": "Velocidad", "an_noEle": "Obteniendo datos de altitud (requiere internet)"});   // 11/30 바깥 운동 분석
 /* 11/30 지역별 2단계(큰 길 · 시·도) 글자 */ Object.assign(TEXT.ko, {"rg_bike": "🚲 국토종주 자전거길", "rg_kt": "🥾 코리아둘레길", "rg_m100": "⛰ 100대 명산", "rg_big": "큰 길", "rg_prov": "시·도"}); Object.assign(TEXT.en, {"rg_bike": "🚲 Cross-country bike paths", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ Top 100 Mountains", "rg_big": "Long routes", "rg_prov": "Provinces"}); Object.assign(TEXT.zh, {"rg_bike": "🚲 国土纵走自行车道", "rg_kt": "🥾 韩国环线步道", "rg_m100": "⛰ 百大名山", "rg_big": "长线路", "rg_prov": "省·市"}); Object.assign(TEXT.ja, {"rg_bike": "🚲 国土縦走自転車道", "rg_kt": "🥾 コリアトゥルレ道", "rg_m100": "⛰ 百名山", "rg_big": "長い道", "rg_prov": "道・市"}); Object.assign(TEXT.vi, {"rg_bike": "🚲 Đường xe đạp xuyên Hàn", "rg_kt": "🥾 Korea Dulle Trail", "rg_m100": "⛰ 100 núi nổi tiếng", "rg_big": "Tuyến dài", "rg_prov": "Tỉnh·thành"}); Object.assign(TEXT.fr, {"rg_bike": "🚲 Pistes cyclables nationales", "rg_kt": "🥾 Sentier Korea Dulle", "rg_m100": "⛰ 100 grandes montagnes", "rg_big": "Grands itinéraires", "rg_prov": "Provinces"}); Object.assign(TEXT.es, {"rg_bike": "🚲 Rutas ciclistas nacionales", "rg_kt": "🥾 Sendero Korea Dulle", "rg_m100": "⛰ 100 grandes montañas", "rg_big": "Grandes rutas", "rg_prov": "Provincias"});
 /* 11/30 주제 칩 강·바다·섬 */ Object.assign(TEXT.ko, {"tp_river": "🏞 강·호수", "tp_sea": "🌊 바다", "tp_island": "🏝 섬·제주"}); Object.assign(TEXT.en, {"tp_river": "🏞 River·Lake", "tp_sea": "🌊 Sea", "tp_island": "🏝 Islands·Jeju"}); Object.assign(TEXT.zh, {"tp_river": "🏞 江·湖", "tp_sea": "🌊 海边", "tp_island": "🏝 海岛·济州"}); Object.assign(TEXT.ja, {"tp_river": "🏞 川・湖", "tp_sea": "🌊 海", "tp_island": "🏝 島・済州"}); Object.assign(TEXT.vi, {"tp_river": "🏞 Sông·Hồ", "tp_sea": "🌊 Biển", "tp_island": "🏝 Đảo·Jeju"}); Object.assign(TEXT.fr, {"tp_river": "🏞 Rivière·Lac", "tp_sea": "🌊 Mer", "tp_island": "🏝 Îles·Jeju"}); Object.assign(TEXT.es, {"tp_river": "🏞 Río·Lago", "tp_sea": "🌊 Mar", "tp_island": "🏝 Islas·Jeju"});
+/* 12/3 A안: 환영 한 장·위치 안내·첫 말풍선 */ Object.assign(TEXT.ko, {"wl_tag": "집에서 미리 걷고, 가서 진짜 걸어요", "wl_inT": "방구석 운동", "wl_inS": "걸은 만큼 실제 관광 길을 가요", "wl_outT": "바깥 운동", "wl_outS": "그때만 위치를 써요 · 길은 폰에만 저장", "wl_telT": "이름 없는 사용 통계", "wl_telS": "앱을 고치는 데만 써요 · ⚙️에서 끄기", "wl_go": "시작하기", "wl_fine": "시작하면 <a href=\"terms.html\" target=\"_blank\">이용약관</a>·<a href=\"privacy.html\" target=\"_blank\">개인정보처리방침</a>에 동의해요<br>가입·이름·연락처는 받지 않아요", "wl_tip": "👆 방구석 → '출발', 두 번이면 시작해요", "lc_title": "바깥 운동은 위치를 써요", "lc_aT": "거리 재기·내 주변 코스", "lc_aS": "바깥 운동 거리와 가까운 코스를 찾아요", "lc_bT": "화면이 꺼져도 기록", "lc_bS": "운동을 끝낼 때까지만 · '기록 중' 알림이 떠요", "lc_cT": "길은 폰에만 저장", "lc_cS": "운동한 길은 보내지 않아요", "lc_next": "다음", "lc_step": "다음 화면에서 '위치'와 '알림'을 허용해 주세요", "lc_stepW": "다음 화면에서 '위치'를 허용해 주세요"}); Object.assign(TEXT.en, {"wl_tag": "Walk it at home, then walk it for real", "wl_inT": "Indoor workout", "wl_inS": "Your steps move you along real travel routes", "wl_outT": "Outdoor workout", "wl_outS": "Location only then · routes stay on your phone", "wl_telT": "Anonymous usage stats", "wl_telS": "Only to improve the app · turn off in ⚙️", "wl_go": "Start", "wl_fine": "By starting, you agree to the <a href=\"terms.html\" target=\"_blank\">Terms</a> and <a href=\"privacy.html\" target=\"_blank\">Privacy Policy</a><br>No sign-up, name or contact needed", "wl_tip": "👆 Indoor → 'Go': two taps to start", "lc_title": "Outdoor workouts use location", "lc_aT": "Distance · courses near you", "lc_aS": "Measures outdoor distance and finds nearby courses", "lc_bT": "Records with screen off", "lc_bS": "Only until you finish · a 'recording' notice shows", "lc_cT": "Routes stay on your phone", "lc_cS": "Your workout routes are not sent", "lc_next": "Next", "lc_step": "On the next screens, allow 'Location' and 'Notifications'", "lc_stepW": "On the next screen, allow 'Location'"}); Object.assign(TEXT.zh, {"wl_tag": "在家先走一遍，再去实地走", "wl_inT": "室内运动", "wl_inS": "走多少，就在真实旅游路线上前进多少", "wl_outT": "户外运动", "wl_outS": "仅此时使用位置 · 路线只存在手机里", "wl_telT": "匿名使用统计", "wl_telS": "仅用于改进应用 · 可在⚙️关闭", "wl_go": "开始", "wl_fine": "开始即表示同意<a href=\"terms.html\" target=\"_blank\">使用条款</a>和<a href=\"privacy.html\" target=\"_blank\">隐私政策</a><br>无需注册、姓名或联系方式", "wl_tip": "👆 室内 → '出发'，点两下就开始", "lc_title": "户外运动会使用位置", "lc_aT": "测距离 · 附近路线", "lc_aS": "测量户外距离，查找附近路线", "lc_bT": "锁屏也能记录", "lc_bS": "只到运动结束 · 会显示'记录中'通知", "lc_cT": "路线只存在手机里", "lc_cS": "运动路线不会上传", "lc_next": "下一步", "lc_step": "请在下一个画面允许'位置'和'通知'", "lc_stepW": "请在下一个画面允许'位置'"}); Object.assign(TEXT.ja, {"wl_tag": "家で先に歩いて、現地で本当に歩く", "wl_inT": "室内運動", "wl_inS": "歩いた分だけ実際の観光ルートを進みます", "wl_outT": "屋外運動", "wl_outS": "そのときだけ位置を使用 · ルートはスマホだけに保存", "wl_telT": "匿名の利用統計", "wl_telS": "アプリ改善のためだけ · ⚙️でオフ", "wl_go": "はじめる", "wl_fine": "はじめると<a href=\"terms.html\" target=\"_blank\">利用規約</a>・<a href=\"privacy.html\" target=\"_blank\">プライバシーポリシー</a>に同意したことになります<br>登録・名前・連絡先は不要です", "wl_tip": "👆 室内 → '出発'、2回タップで開始", "lc_title": "屋外運動は位置情報を使います", "lc_aT": "距離 · 近くのコース", "lc_aS": "屋外の距離を測り、近くのコースを探します", "lc_bT": "画面オフでも記録", "lc_bS": "運動を終えるまで · '記録中'の通知が出ます", "lc_cT": "ルートはスマホだけに保存", "lc_cS": "運動したルートは送信しません", "lc_next": "次へ", "lc_step": "次の画面で'位置情報'と'通知'を許可してください", "lc_stepW": "次の画面で'位置情報'を許可してください"}); Object.assign(TEXT.vi, {"wl_tag": "Đi trước ở nhà, rồi đến đi thật", "wl_inT": "Tập trong nhà", "wl_inS": "Bước bao nhiêu, đi bấy nhiêu trên cung đường du lịch thật", "wl_outT": "Tập ngoài trời", "wl_outS": "Chỉ dùng vị trí lúc đó · đường đi chỉ lưu trên điện thoại", "wl_telT": "Thống kê sử dụng ẩn danh", "wl_telS": "Chỉ để cải thiện ứng dụng · tắt trong ⚙️", "wl_go": "Bắt đầu", "wl_fine": "Khi bắt đầu, bạn đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản</a> và <a href=\"privacy.html\" target=\"_blank\">Chính sách quyền riêng tư</a><br>Không cần đăng ký, tên hay liên hệ", "wl_tip": "👆 Trong nhà → 'Xuất phát': chạm hai lần là bắt đầu", "lc_title": "Tập ngoài trời dùng vị trí", "lc_aT": "Đo quãng đường · cung gần bạn", "lc_aS": "Đo quãng đường ngoài trời và tìm cung đường gần", "lc_bT": "Ghi cả khi tắt màn hình", "lc_bS": "Chỉ đến khi tập xong · có thông báo 'đang ghi'", "lc_cT": "Đường đi chỉ lưu trên điện thoại", "lc_cS": "Đường đã tập không được gửi đi", "lc_next": "Tiếp", "lc_step": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí' và 'Thông báo'", "lc_stepW": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí'"}); Object.assign(TEXT.fr, {"wl_tag": "Marchez-le chez vous, puis pour de vrai", "wl_inT": "Séance à la maison", "wl_inS": "Vos pas vous font avancer sur de vrais itinéraires", "wl_outT": "Séance en extérieur", "wl_outS": "Position utilisée seulement alors · trajets gardés sur le téléphone", "wl_telT": "Statistiques anonymes", "wl_telS": "Seulement pour améliorer l'appli · désactivables dans ⚙️", "wl_go": "Commencer", "wl_fine": "En commençant, vous acceptez les <a href=\"terms.html\" target=\"_blank\">Conditions</a> et la <a href=\"privacy.html\" target=\"_blank\">Politique de confidentialité</a><br>Ni inscription, ni nom, ni contact", "wl_tip": "👆 Maison → 'Départ' : deux touches pour commencer", "lc_title": "Les séances en extérieur utilisent la position", "lc_aT": "Distance · parcours proches", "lc_aS": "Mesure la distance et trouve des parcours proches", "lc_bT": "Enregistre écran éteint", "lc_bS": "Jusqu'à la fin de la séance · une notification s'affiche", "lc_cT": "Trajets gardés sur le téléphone", "lc_cS": "Vos trajets ne sont pas envoyés", "lc_next": "Suivant", "lc_step": "À l'écran suivant, autorisez « Position » et « Notifications »", "lc_stepW": "À l'écran suivant, autorisez « Position »"}); Object.assign(TEXT.es, {"wl_tag": "Camínalo en casa y luego de verdad", "wl_inT": "Entreno en casa", "wl_inS": "Tus pasos te llevan por rutas turísticas reales", "wl_outT": "Entreno al aire libre", "wl_outS": "Ubicación solo entonces · rutas guardadas en el móvil", "wl_telT": "Estadísticas anónimas", "wl_telS": "Solo para mejorar la app · desactívalas en ⚙️", "wl_go": "Empezar", "wl_fine": "Al empezar aceptas los <a href=\"terms.html\" target=\"_blank\">Términos</a> y la <a href=\"privacy.html\" target=\"_blank\">Política de privacidad</a><br>Sin registro, nombre ni contacto", "wl_tip": "👆 Casa → 'Salir': dos toques para empezar", "lc_title": "Los entrenos al aire libre usan la ubicación", "lc_aT": "Distancia · rutas cercanas", "lc_aS": "Mide la distancia y busca rutas cercanas", "lc_bT": "Graba con la pantalla apagada", "lc_bS": "Solo hasta terminar · aparece un aviso de 'grabando'", "lc_cT": "Rutas guardadas en el móvil", "lc_cS": "Tus rutas no se envían", "lc_next": "Siguiente", "lc_step": "En las siguientes pantallas, permite 'Ubicación' y 'Notificaciones'", "lc_stepW": "En la siguiente pantalla, permite 'Ubicación'"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -5281,7 +5321,9 @@ function showRun(on){
   $('startScreen').classList.add('hidden');
 }
 function clearPopups(){ $('popup').classList.add('hidden'); popupQueue = []; clearTimeout(popupTimer); popupTimer = null; }
-$('bStart').onclick = () => { S.goT = Date.now(); S.didFin = false; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
+$('bStart').onclick = () => {
+  if (!S.running && DB.zone === 'out' && !DB.locOk && gpsUsable() && !(isClimb() && !(hikeGpsOK() || thikeOK()))){ locGate(true).then(() => $('bStart').click(), () => {}); return; }   // 12/3 A안: 바깥 첫 출발 = 위치 안내 한 장 먼저
+  S.goT = Date.now(); S.didFin = false; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
   if (rView === 'cards' && !isFree()){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
   if ($('bStart').classList.contains('need') && !isFree()){ toastMsg(T.j_pickFirst); $('startScreen').scrollTop = 0; return; }
   if (!rsPass && askResume()) return;   // 완주 안 한 코스 → 이어서 / 처음부터 먼저 고르기
@@ -5544,7 +5586,8 @@ function telFlush(){
     .catch(() => {}).finally(() => { telBusy = false; });
 }
 const telCourse = () => S.free ? '일반' : isClimb() ? tr((TGT(DB.climb.sel) || {}).name || { ko: '' }) : tr(COURSE.short || COURSE.name);
-setTimeout(() => { if (DB.telSeen || DB.tel === false) return; DB.telSeen = true; saveDB(); toastMsg(T.j_telFirst, 7000); }, 3500);   // 11/21 검수 A6: 2.6초면 못 읽음 → 7초   // 11/19 검수: 첫 실행 알림 없던 것
+setTimeout(() => { if (!DB.welOk || DB.telSeen || DB.tel === false) return;   // 12/3 A안: 새로 설치하면 환영 한 장이 통계를 알림
+  DB.telSeen = true; saveDB(); toastMsg(T.j_telFirst, 7000); }, 3500);   // 11/21 검수 A6: 2.6초면 못 읽음 → 7초   // 11/19 검수: 첫 실행 알림 없던 것
 function telBtn(){ const b = $('bTel'); if (!b) return; b.classList.add('swrow'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', DB.tel !== false); b.innerHTML = swHtml(T.j_telName || '📊', DB.tel !== false); }
 $('bTel').onclick = () => { DB.tel = DB.tel === false ? true : false; saveDB(); telBtn(); toastMsg(DB.tel === false ? T.j_telOffT : T.j_telOnT); };
 setTimeout(() => { telBtn(); tel('open', { zone: DB.zone || null }); }, 1500);
@@ -5646,6 +5689,7 @@ function backStep(){   // 닫은 것이 있으면 true
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
   if (shown('hubSheet')){ $('hubSheet').classList.add('hidden'); return true; }
   if (shown('hcFixBox')){ $('hcFixBox').classList.add('hidden'); return true; }
+  if (shown('locBox')){ $('lcNo').click(); return true; }   // 12/3 위치 안내
   if (shown('hcBox')){ $('hcBox').classList.add('hidden'); return true; }
   if (shown('fbBox')){ $('fbBox').classList.add('hidden'); return true; }
   if (shown('ytBox')){ ytShut(); return true; }   // 11/23 영상 고르는 창 → 영상 → 운동 끝 묻기 순서
@@ -6222,7 +6266,8 @@ function climbNote(st){
    · 고른 코스 = 내 코스(⭐ 내 코스 지역)에 저장 → 그 코스를 걸으면 진행 */
 const LP = { km: 3, cond: new Set(), here: null, feats: null, cands: [] };
 const mPerLat = 111320, mPerLon = la => 111320 * Math.cos(la * Math.PI / 180);
-function lpHere(){   // 웹: 브라우저 위치 / 앱: 안 되면 백그라운드 위치 기능으로 한 번만 받기
+function lpHere(force){ return locGate(force).then(lpHere0); }   // 12/3 A안: 처음 한 번 위치 안내 뒤에만 폰 위치 창
+function lpHere0(){   // 웹: 브라우저 위치 / 앱: 안 되면 백그라운드 위치 기능으로 한 번만 받기
   const viaBG = () => new Promise((ok, no) => {
     if (!BG) return no(new Error('위치 권한'));
     let id = null, done = false; const fin = (v, e) => { if (done) return; done = true; try { if (id != null) BG.removeWatcher({ id }); } catch(x){} v ? ok(v) : no(e); };
@@ -6387,7 +6432,7 @@ function lpOffCand(){   // 출발점 300m 안을 지나는 공식 순환 코스 
 async function lpFind(){
   $('lpList').innerHTML = ''; $('lpGo').disabled = true; LP.cands = [];
   try {
-    $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere();
+    $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere(true);
     $('lpMsg').textContent = T.lpMap; LP.feats = await lpFeats(LP.here, LP.km * 1000 * 0.6).catch(() => ({ green: [], water: [] }));
     LP.park = await lpPark(LP.here).catch(() => null);
     const oc = lpOffCand(); if (oc){ LP.cands.push(oc); lpCard(oc, LP.cands.length - 1); }
@@ -7868,7 +7913,7 @@ $('hcYes').onclick = () => {
   }).catch(() => {});
 };
 $('stHc').onclick = () => { const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Health; if (!H) return; if (HC.granted) hcFix(); else hcOffer(true); };
-nativeSteps(true);
+if (DB.welOk) nativeSteps(true);   // 12/3 A안: 처음 켜면 환영 한 장 '시작하기' 뒤에 걸음 안내
 setInterval(() => { if (!document.hidden) nativeSteps(false); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) nativeSteps(false); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveDB(); else refreshSteps(); });
@@ -7883,6 +7928,26 @@ function gpsUsable(){ return !!BG || (typeof geoUsable === 'function' && geoUsab
 function gpsDist(a, b){ const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371000; }
 /* 설치형 앱(APK) 안에서 열리면: 폰 기능(잠금 중 GPS)을 직접 씀 */
 var CAP = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? window.Capacitor : null;
+/* 12/3 보스 승인 A안 · 구글 사용자 데이터 정책: 위치 폰 창보다 먼저 앱 안에서 '왜 쓰는지' 한 장 → '다음'을 누를 때만 폰 창
+   · 처음 한 번(DB.locOk). '나중에'면 이번에 켠 동안은 저절로 다시 안 띄움(LOCNO), 출발·내 주변 코스 만들기를 직접 누르면 다시
+   · 알림 권한도 앱 켜자마자(예전 APK) → 여기서 같이 (새 APK의 Workout.askNotif) */
+let LOCNO = false, LOCP = null;
+function locGate(force){
+  if (DB.locOk) return Promise.resolve();
+  if (LOCNO && !force) return Promise.reject(Object.assign(new Error('later'), { code: 1 }));
+  if (LOCP) return LOCP;
+  LOCP = new Promise((ok, no) => {
+    $('lcStep').textContent = CAP ? T.lc_step : T.lc_stepW;
+    $('locBox').classList.remove('hidden');
+    $('lcYes').onclick = () => { $('locBox').classList.add('hidden'); DB.locOk = Date.now(); saveDB(); LOCP = null; askNotif().then(ok, ok); };
+    $('lcNo').onclick = () => { $('locBox').classList.add('hidden'); LOCNO = true; LOCP = null; no(Object.assign(new Error('later'), { code: 1 })); };
+  });
+  return LOCP;
+}
+function askNotif(){
+  const W = CAP && CAP.Plugins && CAP.Plugins.Workout; if (!W || typeof W.askNotif !== 'function') return Promise.resolve();
+  return Promise.race([Promise.resolve().then(() => W.askNotif()).catch(() => {}), new Promise(r => setTimeout(r, 20000))]);
+}
 try { if (ttsNative() && ACTIVE.lang !== 'ko') CAP.Plugins.Tts.available({ lang: VLANG[ACTIVE.lang] }).then(r => { TTS_MULTI.ok = !!(r && r.multi && r.lang !== false); }).catch(() => {}); } catch(e){}   // 11/25 새 앱인지(그 언어 목소리 있는지) 확인
 var BG = CAP && CAP.Plugins && CAP.Plugins.BackgroundGeolocation;
 function hubLL(h){ return h.ll || geoOf(pointAt(Math.min(L - 1, h.at))); }   // 길에서 떨어진 명소는 그 명소의 실제 위치(ll)
@@ -10023,6 +10088,22 @@ if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 �
   setTimeout(() => { try { tel('qr', { zone: QR_IN.z, course: QR_IN.cid + '/' + QR_IN.id }); } catch(e){} }, 1800);
 }
 applyPick();
+/* 12/3 보스 승인 A안: 처음 켜면 환영 한 장(무슨 앱 + 통계 + 약관·방침). '시작하기' = 동의. 언어도 여기서 고름 */
+function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말풍선, 아무 데나 누르면 사라짐
+  const z = document.querySelector('#homeScreen .zin'), t = $('wlTip'); if (!z || !t || $('homeScreen').classList.contains('hidden')) return;
+  const r = z.getBoundingClientRect(); t.style.top = (r.bottom + 12) + 'px'; t.classList.remove('hidden');
+  const q = t.getBoundingClientRect(); t.style.setProperty('--ax', Math.max(22, Math.min(q.width - 22, r.left + r.width / 2 - q.left)) + 'px');
+  const off = () => { t.classList.add('hidden'); removeEventListener('pointerdown', off, true); };
+  setTimeout(() => addEventListener('pointerdown', off, true), 300); setTimeout(off, 15000);
+}
+(() => { if (DB.welOk) return;
+  const s = $('wlLang'); let saved = ''; try { saved = localStorage.getItem('bgsj_lang') || ''; } catch(e){}
+  s.innerHTML = LANGS.map(l => '<option value="' + l[0] + '">🌐 ' + l[1] + '</option>').join(''); s.value = saved || ACTIVE.lang;
+  s.onchange = () => { try { localStorage.setItem('bgsj_lang', s.value); } catch(e){} location.reload(); };
+  $('welBox').classList.remove('hidden');
+  $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden');
+    if (fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500); };
+})();
 /* 처음 열면 첫 화면(방구석 | 바깥). 코스를 바꿔서 화면을 새로 불러온 경우엔 바로 시작 화면 */
 let fromReload = false; try { fromReload = sessionStorage.getItem('bgsj_inapp') === '1'; } catch(e){}
 if (fromReload && DB.zone){ $('startScreen').classList.remove('hidden'); askResume(); } else showHome();
