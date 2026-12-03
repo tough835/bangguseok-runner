@@ -253,8 +253,8 @@
 "how": "pbf"
 },
 "greenrail-5k": {
-"name": "Haeundae Green Railway (Mipo→Cheongsapo→Songjeong)",
-"kind": "해안길",
+"name": "해운대 그린레일웨이 (미포→청사포→송정)",
+"kind": "걷기",
 "lab": true,
 "km": 5.12,
 "off": 0.0,
@@ -282,7 +282,7 @@
 ],
 [
 "(path)",
-12
+13
 ],
 [
 "(residential)",
@@ -689,8 +689,8 @@
 "how": "pbf"
 },
 "sinjeong-gil": {
-"name": "Sinjeongho Lake Loop",
-"kind": "도보·조깅",
+"name": "신정호 한 바퀴",
+"kind": "걷기",
 "lab": true,
 "km": 4.8,
 "off": 0.0,
@@ -718,20 +718,20 @@
 "how": "pbf"
 },
 "upo-gil": {
-"name": "Uponeup Saengmyeong Trail",
-"kind": "도보",
+"name": "우포늪 생명길",
+"kind": "걷기",
 "lab": true,
-"km": 7.78,
+"km": 7.72,
 "off": 0.0,
 "trail": 45.0,
 "steps_m": 25,
 "car": 0.0,
 "cycle": 0.0,
-"foot": 43.1,
+"foot": 43.4,
 "names": [
 [
 "(track)",
-146
+144
 ],
 [
 "(path)",
@@ -874,20 +874,20 @@
 "how": "pbf"
 },
 "expo-gil": {
-"name": "Daejeon Hanbat Arboretum·Expo Loop",
-"kind": "도보·조깅",
+"name": "대전 한밭수목원·엑스포 한 바퀴",
+"kind": "걷기",
 "lab": true,
 "km": 4.15,
 "off": 0.0,
 "trail": 11.4,
 "steps_m": 0,
 "car": 0.0,
-"cycle": 31.9,
-"foot": 92.8,
+"cycle": 32.5,
+"foot": 94.0,
 "names": [
 [
 "(footway)",
-116
+117
 ],
 [
 "(path)",
@@ -899,15 +899,15 @@
 ],
 [
 "(service)",
-8
+7
 ],
 [
 "(pedestrian)",
-5
+6
 ],
 [
 "(cycleway)",
-3
+2
 ]
 ],
 "rel": [],
@@ -1536,8 +1536,8 @@
 "how": "pbf"
 },
 "cheonhoji-gil": {
-"name": "Cheonhoji Loop (Dandaehosu Lake)",
-"kind": "도보·조깅",
+"name": "천호지 한 바퀴 (단대호수)",
+"kind": "걷기",
 "lab": true,
 "km": 2.35,
 "off": 0.0,
@@ -1713,24 +1713,24 @@
 "how": "pbf"
 },
 "yeongsan-bike": {
-"name": "Yeongsangang River Bike Path (Seungchonbo→Juksanbo)",
+"name": "영산강 자전거길 (승촌보→죽산보)",
 "kind": "자전거",
-"lab": false,
-"km": 20.05,
+"lab": true,
+"km": 20.02,
 "off": 0.0,
-"trail": 0.0,
+"trail": 0.1,
 "steps_m": 0,
-"car": 32.0,
-"cycle": 34.7,
-"foot": 0.0,
+"car": 31.6,
+"cycle": 34.3,
+"foot": 0.1,
 "names": [
 [
 "영산강자전거길",
-113
+112
 ],
 [
 "나주로",
-86
+84
 ],
 [
 "구진포로",
@@ -1738,11 +1738,11 @@
 ],
 [
 "승촌보길",
-80
+79
 ],
 [
 "나주시자전거길",
-76
+75
 ],
 [
 "청동길",
@@ -2288,16 +2288,16 @@
 "how": "pbf"
 },
 "olle6-11k": {
-"name": "Jeju Olle Course 6 (Soesokkak→Jeongbang Falls→Seogwipo)",
-"kind": "해안길",
+"name": "제주올레 6코스 (쇠소깍→정방폭포→서귀포)",
+"kind": "걷기",
 "lab": true,
-"km": 8.07,
+"km": 7.65,
 "off": 0.0,
-"trail": 6.5,
-"steps_m": 200,
-"car": 33.7,
-"cycle": 5.0,
-"foot": 10.5,
+"trail": 5.6,
+"steps_m": 150,
+"car": 34.6,
+"cycle": 5.6,
+"foot": 11.1,
 "names": [
 [
 "칠십리로",
@@ -2305,23 +2305,23 @@
 ],
 [
 "검은여로",
-40
+39
 ],
 [
 "문필로35번길",
 20
 ],
 [
-"쇠소깍로",
+"(track)",
 19
 ],
 [
-"(track)",
-18
+"쇠소깍로",
+17
 ],
 [
 "(footway)",
-18
+17
 ]
 ],
 "rel": [],
@@ -15448,20 +15448,20 @@
 "how": "pbf"
 },
 "kt-sh-06": {
-"name": "Seohaerang Trail Course 6",
+"name": "서해랑길 6코스",
 "kind": "걷기",
-"lab": false,
-"km": 15.28,
+"lab": true,
+"km": 15.47,
 "off": 0.0,
-"trail": 17.5,
+"trail": 17.9,
 "steps_m": 0,
-"car": 43.0,
+"car": 43.1,
 "cycle": 0.0,
-"foot": 26.0,
+"foot": 26.3,
 "names": [
 [
 "명량대첩로",
-239
+242
 ],
 [
 "(track)",
@@ -15469,11 +15469,11 @@
 ],
 [
 "(footway)",
-99
+100
 ],
 [
 "(path)",
-60
+63
 ],
 [
 "(service)",
@@ -15489,40 +15489,40 @@
 "how": "pbf"
 },
 "kt-sh-07": {
-"name": "Seohaerang Trail Course 7",
+"name": "서해랑길 7코스",
 "kind": "걷기",
-"lab": false,
-"km": 12.15,
+"lab": true,
+"km": 12.68,
 "off": 0.0,
-"trail": 29.2,
-"steps_m": 75,
-"car": 6.8,
+"trail": 30.8,
+"steps_m": 50,
+"car": 6.9,
 "cycle": 0.0,
-"foot": 21.2,
+"foot": 22.5,
 "names": [
 [
 "(track)",
-233
+238
 ],
 [
 "(path)",
-83
+96
 ],
 [
 "(residential)",
-44
+45
 ],
 [
 "(unclassified)",
 35
 ],
 [
-"오일시2길",
+"(service)",
 28
 ],
 [
-"(service)",
-25
+"오일시2길",
+28
 ]
 ],
 "rel": [],
@@ -24793,24 +24793,24 @@
 "how": "pbf"
 },
 "m100-051": {
-"name": "Seonunsan",
-"kind": "등산",
-"lab": false,
-"km": 16.18,
+"name": "선운산",
+"kind": "산",
+"lab": true,
+"km": 14.57,
 "off": 0.0,
-"trail": 92.3,
+"trail": 91.1,
 "steps_m": 50,
 "car": 0.2,
 "cycle": 0.0,
-"foot": 88.3,
+"foot": 86.8,
 "names": [
 [
 "선운산 등산로",
-354
+304
 ],
 [
 "(path)",
-176
+160
 ],
 [
 "(track)",
@@ -24818,11 +24818,11 @@
 ],
 [
 "(footway)",
-41
+42
 ],
 [
 "도솔길",
-5
+6
 ],
 [
 "선운사로",
@@ -25669,28 +25669,24 @@
 "how": "pbf"
 },
 "m100-037": {
-"name": "Mireuksan",
-"kind": "등산",
-"lab": false,
-"km": 3.8,
+"name": "미륵산",
+"kind": "산",
+"lab": true,
+"km": 3.6,
 "off": 0.0,
-"trail": 92.8,
+"trail": 92.4,
 "steps_m": 0,
 "car": 0.0,
 "cycle": 0.0,
-"foot": 92.8,
+"foot": 92.4,
 "names": [
 [
 "(path)",
-141
+133
 ],
 [
 "봉수로",
-10
-],
-[
-"(service)",
-1
+11
 ]
 ],
 "rel": [],
@@ -25698,28 +25694,28 @@
 "how": "pbf"
 },
 "m100-048": {
-"name": "Biseulsan",
-"kind": "등산",
-"lab": false,
-"km": 8.43,
-"off": 1.8,
-"trail": 86.6,
+"name": "비슬산",
+"kind": "산",
+"lab": true,
+"km": 7.72,
+"off": 1.6,
+"trail": 86.4,
 "steps_m": 0,
-"car": 10.4,
+"car": 11.0,
 "cycle": 0.0,
-"foot": 87.5,
+"foot": 87.1,
 "names": [
 [
 "(path)",
-292
+267
 ],
 [
 "(tertiary)",
-35
+34
 ],
 [
 "(footway)",
-3
+2
 ],
 [
 "(service)",
@@ -25729,34 +25725,29 @@
 "rel": [],
 "offpts": [
 [
-35.74781,
-128.51861,
-34
-],
-[
-35.74775,
-128.51883,
-51
-],
-[
-35.74795,
-128.51894,
-68
-],
-[
-35.74808,
-128.51916,
-56
-],
-[
-35.74823,
-128.51937,
-49
-],
-[
-35.7484,
-128.51938,
+35.74772,
+128.51862,
 31
+],
+[
+35.7478,
+128.51885,
+54
+],
+[
+35.74799,
+128.51899,
+73
+],
+[
+35.74812,
+128.51921,
+53
+],
+[
+35.74828,
+128.51936,
+43
 ]
 ],
 "how": "pbf"
@@ -27072,37 +27063,37 @@
 "name": "금강 자전거길 (대청댐 → 합강공원)",
 "kind": "자전거",
 "lab": true,
-"km": 27.18,
+"km": 27.27,
 "off": 0.0,
-"trail": 0.4,
+"trail": 0.2,
 "steps_m": 0,
-"car": 14.1,
-"cycle": 74.9,
-"foot": 9.2,
+"car": 14.8,
+"cycle": 74.7,
+"foot": 9.3,
 "names": [
 [
 "금강 자전거길",
-568
+564
 ],
 [
 "금강자전거길",
-195
+196
 ],
 [
 "(path)",
-98
+101
 ],
 [
 "양지시목로",
-87
+90
 ],
 [
 "부강금호로",
-34
+36
 ],
 [
 "대청로",
-26
+27
 ]
 ],
 "rel": [],
@@ -29773,37 +29764,37 @@
 "name": "북한강 자전거길 (밝은광장 → 샛터삼거리)",
 "kind": "자전거",
 "lab": true,
-"km": 15.75,
+"km": 14.62,
 "off": 0.0,
-"trail": 0.3,
+"trail": 0.2,
 "steps_m": 0,
-"car": 30.6,
-"cycle": 68.3,
-"foot": 0.3,
+"car": 34.0,
+"cycle": 65.5,
+"foot": 0.2,
 "names": [
 [
 "북한강 자전거길",
-413
+380
 ],
 [
 "북한강로",
-192
-],
-[
-"야연터널 (북한강 자전거길)",
-15
+198
 ],
 [
 "(cycleway)",
-2
+3
+],
+[
+"(unclassified)",
+1
 ],
 [
 "(track)",
-2
+1
 ],
 [
-"(service)",
-2
+"서울양양고속도로",
+1
 ]
 ],
 "rel": [],
@@ -31861,24 +31852,24 @@
 "how": "pbf-walk"
 },
 "dw15635696": {
-"name": "지리산둘레길 (위태-하동호)",
-"kind": "도보",
-"lab": false,
-"km": 10.85,
+"name": "지리산둘레길 위태→하동호",
+"kind": "걷기",
+"lab": true,
+"km": 10.93,
 "off": 0.0,
-"trail": 43.1,
+"trail": 43.7,
 "steps_m": 0,
-"car": 1.2,
+"car": 0.9,
 "cycle": 0.0,
-"foot": 34.6,
+"foot": 35.0,
 "names": [
 [
 "(track)",
-190
+191
 ],
 [
 "(path)",
-150
+153
 ],
 [
 "고래실길",
@@ -31890,7 +31881,7 @@
 ],
 [
 "궁항길",
-4
+3
 ],
 [
 "돌고지로",
@@ -31902,28 +31893,28 @@
 "how": "pbf-walk"
 },
 "dw15635698": {
-"name": "지리산둘레길 (운리-덕산)",
-"kind": "도보",
-"lab": false,
-"km": 12.1,
+"name": "지리산둘레길 운리→덕산",
+"kind": "걷기",
+"lab": true,
+"km": 12.25,
 "off": 0.0,
 "trail": 49.4,
 "steps_m": 0,
-"car": 0.8,
+"car": 1.0,
 "cycle": 0.0,
-"foot": 31.8,
+"foot": 32.0,
 "names": [
 [
 "마근담길",
-189
+190
 ],
 [
 "(path)",
-154
+157
 ],
 [
 "(track)",
-133
+134
 ],
 [
 "(residential)",
@@ -31931,7 +31922,7 @@
 ],
 [
 "남명로",
-3
+4
 ],
 [
 "호암로",
@@ -32954,38 +32945,38 @@
 },
 "dw21622745": {
 "name": "안산자락길",
-"kind": "도보",
-"lab": false,
-"km": 6.5,
+"kind": "걷기",
+"lab": true,
+"km": 6.15,
 "off": 0.0,
-"trail": 90.8,
-"steps_m": 50,
-"car": 1.2,
+"trail": 91.1,
+"steps_m": 25,
+"car": 0.4,
 "cycle": 0.0,
-"foot": 95.8,
+"foot": 96.7,
 "names": [
 [
 "안산자락길",
-208
+200
 ],
 [
 "(path)",
-26
+25
 ],
 [
 "안살자락길",
-7
+6
 ],
 [
 "(residential)",
 6
 ],
 [
-"성산로",
+"천연황톳길",
 3
 ],
 [
-"천연황톳길",
+"안산자락길 / 서대문 이음길",
 2
 ]
 ],
@@ -32995,38 +32986,34 @@
 },
 "dw21955834": {
 "name": "서울둘레길 수락산코스",
-"kind": "도보",
-"lab": false,
-"km": 5.67,
+"kind": "걷기",
+"lab": true,
+"km": 5.75,
 "off": 0.0,
-"trail": 87.2,
-"steps_m": 925,
+"trail": 87.4,
+"steps_m": 850,
 "car": 0.0,
-"cycle": 1.8,
-"foot": 81.5,
+"cycle": 2.6,
+"foot": 82.6,
 "names": [
 [
 "[서울둘레길] 1코스 수락산코스",
-214
+217
 ],
 [
 "(cycleway)",
-4
+6
 ],
 [
 "(path)",
-4
-],
-[
-"(footway)",
-3
+5
 ],
 [
 "[서울둘레길] 21코스 북한산.도봉코스",
 1
 ],
 [
-"(service)",
+"(steps)",
 1
 ]
 ],
@@ -33151,15 +33138,15 @@
 },
 "dw22212862": {
 "name": "서울둘레길 장지.탄천코스",
-"kind": "도보",
-"lab": false,
-"km": 9.22,
+"kind": "걷기",
+"lab": true,
+"km": 9.2,
 "off": 0.0,
-"trail": 3.0,
-"steps_m": 100,
-"car": 1.6,
-"cycle": 26.8,
-"foot": 65.6,
+"trail": 2.4,
+"steps_m": 125,
+"car": 1.9,
+"cycle": 26.9,
+"foot": 63.9,
 "names": [
 [
 "[서울둘레길] 8-1코스  장지.탄천코스",
@@ -33171,19 +33158,19 @@
 ],
 [
 "(cycleway)",
-12
-],
-[
-"(footway)",
-10
+14
 ],
 [
 "(secondary_link)",
 5
 ],
 [
-"[서울둘레길] 9코스  대모.구룡산코스",
-1
+"(footway)",
+3
+],
+[
+"오금로51길",
+3
 ]
 ],
 "rel": [],
@@ -35764,23 +35751,23 @@
 },
 "dw3793143": {
 "name": "올레길7",
-"kind": "도보",
-"lab": false,
-"km": 19.85,
+"kind": "걷기",
+"lab": true,
+"km": 19.95,
 "off": 0.0,
-"trail": 0.9,
+"trail": 1.0,
 "steps_m": 25,
-"car": 2.8,
-"cycle": 3.7,
+"car": 2.4,
+"cycle": 3.9,
 "foot": 88.2,
 "names": [
 [
 "올레길 7코스(서귀포-월평 올레)",
-312
+308
 ],
 [
 "올레길 8코스(월평-대평 올레)",
-213
+222
 ],
 [
 "Jeju Olle 7",
@@ -35788,15 +35775,15 @@
 ],
 [
 "(footway)",
-46
+45
+],
+[
+"Jeju Olle 7(A)",
+23
 ],
 [
 "올레길7",
 23
-],
-[
-"Jeju Olle 7(A)",
-22
 ]
 ],
 "rel": [],
@@ -35928,39 +35915,39 @@
 },
 "dw6083165": {
 "name": "인천둘레길 2코스",
-"kind": "도보",
-"lab": false,
-"km": 4.25,
+"kind": "걷기",
+"lab": true,
+"km": 4.38,
 "off": 0.0,
-"trail": 1.2,
+"trail": 1.1,
 "steps_m": 0,
-"car": 1.8,
+"car": 2.3,
 "cycle": 0.0,
-"foot": 67.1,
+"foot": 65.7,
 "names": [
 [
 "(footway)",
-112
+113
 ],
 [
 "경명대로784번길",
-26
+27
+],
+[
+"(residential)",
+10
 ],
 [
 "심곡로124번길",
 10
 ],
 [
-"(residential)",
-8
-],
-[
 "심곡로100번길",
 6
 ],
 [
-"심곡로132번길",
-3
+"심곡로",
+4
 ]
 ],
 "rel": [],
@@ -36277,16 +36264,16 @@
 "how": "pbf-walk"
 },
 "dw15662694": {
-"name": "지리산둘레길 (대축-원부춘)",
-"kind": "도보",
-"lab": false,
-"km": 11.93,
+"name": "지리산둘레길 대축→원부춘",
+"kind": "걷기",
+"lab": true,
+"km": 11.97,
 "off": 0.0,
-"trail": 39.4,
+"trail": 39.9,
 "steps_m": 0,
-"car": 2.5,
+"car": 2.7,
 "cycle": 0.0,
-"foot": 33.3,
+"foot": 33.8,
 "names": [
 [
 "(track)",
@@ -36294,23 +36281,23 @@
 ],
 [
 "(path)",
-159
+162
 ],
 [
 "입석길",
 31
 ],
 [
-"(unclassified)",
-17
-],
-[
 "대촌길",
 17
 ],
 [
+"(unclassified)",
+16
+],
+[
 "악양서로",
-12
+13
 ]
 ],
 "rel": [],
@@ -36318,24 +36305,24 @@
 "how": "pbf-walk"
 },
 "dw15663108": {
-"name": "지리산둘레길 (하동호–삼화실)",
-"kind": "도보",
-"lab": false,
-"km": 9.62,
+"name": "지리산둘레길 하동호→삼화실",
+"kind": "걷기",
+"lab": true,
+"km": 9.38,
 "off": 0.0,
-"trail": 24.2,
+"trail": 24.8,
 "steps_m": 0,
-"car": 7.3,
+"car": 5.9,
 "cycle": 0.0,
-"foot": 10.4,
+"foot": 10.7,
 "names": [
 [
 "(track)",
-163
+153
 ],
 [
 "명사길",
-75
+77
 ],
 [
 "(path)",
@@ -36343,15 +36330,15 @@
 ],
 [
 "(residential)",
-31
-],
-[
-"청학로",
-28
+33
 ],
 [
 "동촌길",
-26
+27
+],
+[
+"청학로",
+22
 ]
 ],
 "rel": [],
@@ -36359,36 +36346,36 @@
 "how": "pbf-walk"
 },
 "dw15663109": {
-"name": "지리산둘레길 (산동-주천)",
-"kind": "도보",
-"lab": false,
-"km": 15.5,
+"name": "지리산둘레길 산동→주천",
+"kind": "걷기",
+"lab": true,
+"km": 15.75,
 "off": 0.0,
-"trail": 51.0,
-"steps_m": 150,
-"car": 11.9,
+"trail": 51.1,
+"steps_m": 175,
+"car": 11.1,
 "cycle": 0.0,
-"foot": 25.3,
+"foot": 25.2,
 "names": [
 [
 "(track)",
-239
+246
 ],
 [
 "(path)",
-157
+159
 ],
 [
 "(tertiary)",
-40
+45
 ],
 [
 "(unclassified)",
-40
+41
 ],
 [
 "현천길",
-26
+28
 ],
 [
 "(residential)",
@@ -36400,32 +36387,32 @@
 "how": "pbf-walk"
 },
 "dw15688948": {
-"name": "지리산둘레길 (운봉-인월)",
-"kind": "도보",
-"lab": false,
-"km": 9.3,
+"name": "지리산둘레길 운봉→인월",
+"kind": "걷기",
+"lab": true,
+"km": 9.18,
 "off": 0.0,
-"trail": 38.2,
+"trail": 40.3,
 "steps_m": 0,
-"car": 8.6,
+"car": 8.2,
 "cycle": 0.0,
-"foot": 12.1,
+"foot": 13.1,
 "names": [
 [
 "(track)",
-256
+261
 ],
 [
 "(path)",
-45
-],
-[
-"(residential)",
-23
+48
 ],
 [
 "(tertiary)",
-23
+21
+],
+[
+"(residential)",
+12
 ],
 [
 "달오름길",
@@ -36874,43 +36861,504 @@
 },
 "dw17538301": {
 "name": "[서울둘레길] 10코스",
-"kind": "도보",
-"lab": false,
-"km": 7.3,
+"kind": "걷기",
+"lab": true,
+"km": 7.45,
 "off": 0.0,
-"trail": 82.2,
-"steps_m": 925,
-"car": 2.7,
+"trail": 83.6,
+"steps_m": 950,
+"car": 1.3,
 "cycle": 1.7,
-"foot": 81.5,
+"foot": 82.9,
 "names": [
 [
 "[서울둘레길] 10코스  우면산코스",
-276
+287
 ],
 [
 "비우뫼로14길",
 3
 ],
 [
+"(path)",
+2
+],
+[
 "방배선행길",
-3
+2
+],
+[
+"[서울둘레길] 9코스  대모.구룡산코스",
+1
 ],
 [
 "(footway)",
-2
-],
-[
-"우면산로",
-2
-],
-[
-"강남순환로",
-2
+1
 ]
 ],
 "rel": [],
 "offpts": [],
 "how": "pbf-walk"
+},
+"std-277104301": {
+"name": "잠용산",
+"kind": "산",
+"lab": true,
+"km": 1.48,
+"off": 0.0,
+"trail": 100.0,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 100.0,
+"names": [
+[
+"(path)",
+59
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-416502401": {
+"name": "왕방산",
+"kind": "산",
+"lab": true,
+"km": 4.0,
+"off": 0.0,
+"trail": 100.0,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 62.5,
+"names": [
+[
+"(path)",
+100
+],
+[
+"(track)",
+60
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-421506201": {
+"name": "칠봉산",
+"kind": "산",
+"lab": true,
+"km": 1.85,
+"off": 0.0,
+"trail": 89.2,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 89.2,
+"names": [
+[
+"(path)",
+66
+],
+[
+"칠봉로",
+8
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-421507001": {
+"name": "칠성산",
+"kind": "산",
+"lab": true,
+"km": 3.3,
+"off": 0.0,
+"trail": 90.2,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 90.2,
+"names": [
+[
+"(path)",
+119
+],
+[
+"(residential)",
+13
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-421507101": {
+"name": "오봉산",
+"kind": "산",
+"lab": true,
+"km": 1.77,
+"off": 0.0,
+"trail": 98.6,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 98.6,
+"names": [
+[
+"(path)",
+70
+],
+[
+"(residential)",
+1
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-422300201": {
+"name": "간대산",
+"kind": "산",
+"lab": true,
+"km": 2.1,
+"off": 0.0,
+"trail": 96.4,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 96.4,
+"names": [
+[
+"(path)",
+81
+],
+[
+"(residential)",
+3
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-427701901": {
+"name": "노목산",
+"kind": "산",
+"lab": true,
+"km": 3.45,
+"off": 0.0,
+"trail": 21.0,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 21.0,
+"names": [
+[
+"노른가리길",
+51
+],
+[
+"(residential)",
+36
+],
+[
+"(path)",
+29
+],
+[
+"(track)",
+22
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-431103001": {
+"name": "샘봉산",
+"kind": "산",
+"lab": true,
+"km": 2.23,
+"off": 0.0,
+"trail": 91.0,
+"steps_m": 0,
+"car": 9.0,
+"cycle": 0.0,
+"foot": 91.0,
+"names": [
+[
+"(path)",
+81
+],
+[
+"회남문의로",
+8
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-437500301": {
+"name": "두타산",
+"kind": "산",
+"lab": true,
+"km": 5.65,
+"off": 0.0,
+"trail": 0.4,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 97.3,
+"names": [
+[
+"(path)",
+220
+],
+[
+"(track)",
+6
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-457701501": {
+"name": "성미산",
+"kind": "산",
+"lab": true,
+"km": 2.88,
+"off": 0.0,
+"trail": 11.3,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 64.3,
+"names": [
+[
+"(footway)",
+61
+],
+[
+"(service)",
+41
+],
+[
+"(path)",
+13
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-468401501": {
+"name": "보평산",
+"kind": "산",
+"lab": true,
+"km": 1.6,
+"off": 0.0,
+"trail": 48.4,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 48.4,
+"names": [
+[
+"(unclassified)",
+33
+],
+[
+"보평산 등산로",
+31
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-471700201": {
+"name": "건지산",
+"kind": "산",
+"lab": true,
+"km": 4.0,
+"off": 0.0,
+"trail": 86.9,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 86.9,
+"names": [
+[
+"(path)",
+139
+],
+[
+"(service)",
+21
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-472100701": {
+"name": "봉수산",
+"kind": "산",
+"lab": true,
+"km": 1.93,
+"off": 0.0,
+"trail": 71.4,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 71.4,
+"names": [
+[
+"(path)",
+55
+],
+[
+"(service)",
+22
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-472802701": {
+"name": "오정산",
+"kind": "산",
+"lab": true,
+"km": 4.6,
+"off": 0.0,
+"trail": 99.5,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 99.5,
+"names": [
+[
+"(path)",
+183
+],
+[
+"진남휴게소",
+1
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-478401901": {
+"name": "영취산",
+"kind": "산",
+"lab": true,
+"km": 1.48,
+"off": 0.0,
+"trail": 74.6,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 74.6,
+"names": [
+[
+"(path)",
+44
+],
+[
+"(residential)",
+13
+],
+[
+"(unclassified)",
+2
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-488500301": {
+"name": "금오산",
+"kind": "산",
+"lab": true,
+"km": 3.75,
+"off": 0.0,
+"trail": 86.7,
+"steps_m": 0,
+"car": 0.7,
+"cycle": 0.0,
+"foot": 62.7,
+"names": [
+[
+"(path)",
+93
+],
+[
+"(track)",
+37
+],
+[
+"(residential)",
+14
+],
+[
+"금오산길",
+4
+],
+[
+"경충로",
+1
+],
+[
+"(footway)",
+1
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"std-488606201": {
+"name": "효렴산",
+"kind": "산",
+"lab": true,
+"km": 1.65,
+"off": 0.0,
+"trail": 71.2,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 66.7,
+"names": [
+[
+"(path)",
+44
+],
+[
+"(unclassified)",
+17
+],
+[
+"(track)",
+3
+],
+[
+"(residential)",
+2
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
 }
 }

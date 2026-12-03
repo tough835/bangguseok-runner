@@ -35,6 +35,10 @@ def hav(a, b):
 # 12/1 실험실 승격: 위성·그림 지도 확대 사진 눈 확인 '맞음'(data/lab_mapok.json, 앱 id) → 되돌림 '경계'·길 밖 기준만 면제
 try: LABOK = json.load(open('data/lab_mapok.json', encoding='utf-8'))
 except FileNotFoundError: LABOK = {}
+# 12/2 실험실 정리(tools/lab_apply.py): 정비 노선으로 다시 맞추고 사진 '맞음'인 코스(오픈)는 예전 노선 기준 사진 메모·끊김 표시를 안 씀 · 지운 코스(삭제)는 겹침 판정에 그대로 셈(겹쳐서 빠지던 길이 새로 생기지 않게)
+try: LABRES = json.load(open('data/lab_result.json', encoding='utf-8'))
+except FileNotFoundError: LABRES = {}
+FIXED = {k for k, v in LABRES.items() if v[0] == '오픈'}; DROPPED = {k for k, v in LABRES.items() if v[0] == '삭제'}
 
 
 def ok(idx, official=False, aid=None):
@@ -70,8 +74,8 @@ for c in W:
     if not c['idx'].startswith('osm-'): continue
     nm = c['name'].strip()
     if not INC.search(nm) or nm in SKIP_NAMES: table.append(('제외', nm, '둘레길·산책길 이름 아님(산길·이름 없음)')); continue
-    dup = [x for x in A[c['idx']].get('over', []) if x[1] >= 60 and x[0] in dump and not x[0].startswith(('dw', 'kt-dmz', 'kt-np-87')) and not dump[x[0]].get('long') and '자전거' not in (dump[x[0]].get('kind') or '')]
-    if dup: table.append(('제외', nm, '이미 있는 코스와 같은 길: %s %d%%' % (dump[dup[0][0]]['name'], dup[0][1]))); continue
+    dup = [x for x in A[c['idx']].get('over', []) if x[1] >= 60 and (x[0] in dump or x[0] in DROPPED) and not x[0].startswith(('dw', 'kt-dmz', 'kt-np-87')) and not dump.get(x[0], {}).get('long') and '자전거' not in (dump.get(x[0], {}).get('kind') or '')]
+    if dup: table.append(('제외', nm, '이미 있는 코스와 같은 길: %s %d%%' % (dump[dup[0][0]]['name'] if dup[0][0] in dump else LABRES[dup[0][0]][2] + '(12/2 지움)', dup[0][1]))); continue
     tok = (c.get('sigun') or '').split()
     sd = SIDO.get(tok[0]) if tok else None
     if not sd:   # 시도 이름이 없으면 가까운 다른 코스의 시도
@@ -81,8 +85,8 @@ for c in W:
     sgg = tok[-1] if len(tok) > 1 else (tok[0] if tok and tok[0] not in SIDO else '')
     p = json.load(open('data/walk/%s.json' % c['idx']))['p']
     why = ok(c['idx'])
-    if c['idx'] in MAP_LAB: why.append('지도 사진 확인: ' + MAP_LAB[c['idx']])
-    if c.get('fixed') and c.get('gapm', 0) > 200: why.append('끊긴 묶음을 이어 붙임(틈 %dm)' % c['gapm'])   # 11/30 끊긴 묶음 고침: 이은 틈이 크면 실험실
+    if c['idx'] in MAP_LAB and 'dw' + c['idx'][4:] not in FIXED: why.append('지도 사진 확인: ' + MAP_LAB[c['idx']])
+    if c.get('fixed') and c.get('gapm', 0) > 200 and 'dw' + c['idx'][4:] not in FIXED: why.append('끊긴 묶음을 이어 붙임(틈 %dm)' % c['gapm'])   # 11/30 끊긴 묶음 고침: 이은 틈이 크면 실험실
     nm0, nm = nm, tidy(nm)
     short = re.sub(r'^\[([^\]]+)\]\s*', r'\1 ', nm).replace(' / ', ' ')   # '[서울둘레길] 20코스' → '서울둘레길 20코스'
     rows.append(['dw' + c['idx'][4:], sd, nm, short, sgg, c['len'], 1 if c['gap'] < 150 else 0, five(p), scene(nm0), 1 if why else 0, c['idx']])

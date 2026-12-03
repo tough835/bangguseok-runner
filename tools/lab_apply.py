@@ -17,7 +17,7 @@ FIN = json.load(open('data/lab_fix_final.json', encoding='utf-8'))
 NOW = json.load(open('data/lab_now.json', encoding='utf-8'))
 NAME = {r['id']: r['name'] for r in NOW['roads'] + NOW['mt']}
 CITY = {r['id']: r['city'] for r in NOW['roads'] + NOW['mt']}
-KEEP = lambda i: CITY.get(i) in ('hamyang', 'longwalk', 'longkr', 'longbike') or LOG.get(i, {}).get('km0', 0) > 60
+KEEP = lambda i: CITY.get(i) in ('hamyang', 'longwalk', 'longkr', 'longbike') or LOG.get(i, {}).get('km0', 0) > 60 or i in ('cheonwang-hwaeom',)   # 지리산 천왕봉: 함양 바로 옆 대표 산 → 현장 GPS로 살림
 
 res = {}
 for i, (k, why) in PLAN.items():
@@ -37,17 +37,25 @@ fix = {}
 for i in OPEN:
     d = json.load(open('data/fix/%s.json' % i, encoding='utf-8')); fix[i] = ['data/fix/%s.json' % i, d['km']]
 s = open('index.html', encoding='utf-8').read()
+PASS = "Object.values(WORLD.cities).forEach(ct => Object.keys(ct.courses || {}).forEach(k => { const c = ct.courses[k]; if (COURSE_DROP.has(k)) delete ct.courses[k]; else if (c && c.segments) c.segments = c.segments.filter(g => !COURSE_DROP.has(g.id)); }));\n"
 blk = ('/* COURSE_DROP_START — tools/lab_apply.py 가 만듦 · 12/2 보스 "실험실에서 정비가 불가능한 건 실험실에서도 빼버려": 아래 코스는 앱에서 아예 뺌\n'
-       '   (노선 파일·예전 기록은 저장소에 그대로 · 목록에서 id를 지우면 되살아남 · 이유 data/lab_result.json) */\n'
-       'const COURSE_DROP = new Set(' + json.dumps(DROP) + ');\n'
-       'Object.values(WORLD.cities).forEach(ct => Object.keys(ct.courses || {}).forEach(k => { const c = ct.courses[k]; if (COURSE_DROP.has(k)) delete ct.courses[k]; else if (c && c.segments) c.segments = c.segments.filter(g => !COURSE_DROP.has(g.id)); }));\n'
+       '   (노선 파일·예전 기록은 저장소에 그대로 · 목록에서 id를 지우면 되살아남 · 이유 data/lab_result.json)\n'
+       '   마지막으로 고른 코스(bgsj_course)를 되살리기 전에 길 코스를 먼저 빼고, 산은 산 목록을 다 만든 뒤(COURSE_DROP2) 한 번 더 뺌 */\n'
+       'const COURSE_DROP = new Set(' + json.dumps(DROP) + ');\n' + PASS +
+       '/* 12/2 실험실 정비로 살린 코스: 노선을 오픈스트리트맵 길 위로 다시 맞추고 곁가지를 자른 새 노선 파일 [파일, km] (길이가 3% 넘게 달라졌으면 코스 길이도 새 노선 길이로)\n'
+       '   길 코스는 마지막 코스(COURSE)를 정하고 기억해 둔 길 모양(GEO_NOW)과 맞춰 보기 전에 바꿔야 함(안 그러면 받을 때마다 새로 고침) · 산은 아래 ROUTE_FIX 칸에서 */\n'
+       'const ROUTE_FIX = ' + json.dumps(fix, ensure_ascii=False) + ';\n'
+       "Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { const f = c && c.mode !== 'climb' && ROUTE_FIX[c.id]; if (!f) return; c.official = f[0]; if (c.lengthM && Math.abs(f[1] * 1000 / c.lengthM - 1) > 0.03) c.lengthM = Math.round(f[1] * 1000); }));\n"
        '/* COURSE_DROP_END */\n')
-if '/* COURSE_DROP_START' in s: s = s[:s.index('/* COURSE_DROP_START')] + blk + s[s.index('/* COURSE_DROP_END */') + len('/* COURSE_DROP_END */\n'):]
-else: s = s.replace('const TARGETS = [], ALL_ROADS = {};', blk + 'const TARGETS = [], ALL_ROADS = {};', 1)
-blk2 = ('/* ROUTE_FIX_START — tools/lab_apply.py 가 만듦 · 12/2 실험실 정비로 살린 코스: 노선을 오픈스트리트맵 길 위로 다시 맞추고 곁가지를 자른 새 노선 파일 [파일, km]\n'
-        '   (길이가 3% 넘게 달라졌으면 코스 길이도 새 노선 길이로) */\n'
-        'const ROUTE_FIX = ' + json.dumps(fix, ensure_ascii=False) + ';\n'
-        'Object.values(ALL_ROADS).forEach(c => { const f = ROUTE_FIX[c.id]; if (!f) return; c.official = f[0]; if (c.lengthM && Math.abs(f[1] * 1000 / c.lengthM - 1) > 0.03) c.lengthM = Math.round(f[1] * 1000); });\n'
+blkB = '/* COURSE_DROP2_START — 산·나중에 만든 코스도 빼기 (위 COURSE_DROP) */\n' + PASS + '/* COURSE_DROP2_END */\n'
+def put(s, tag, b, anchor):
+    a, e = '/* %s_START' % tag, '/* %s_END */\n' % tag
+    if a in s: return s[:s.index(a)] + b + s[s.index(e) + len(e):]
+    assert anchor in s, anchor
+    return s.replace(anchor, b + anchor, 1)
+s = put(s, 'COURSE_DROP', blk, "try {\n  const c = localStorage.getItem('bgsj_course');")
+s = put(s, 'COURSE_DROP2', blkB, 'const TARGETS = [], ALL_ROADS = {};')
+blk2 = ('/* ROUTE_FIX_START — tools/lab_apply.py 가 만듦 · 12/2 실험실 정비로 살린 산: 새 등산로 파일 (ROUTE_FIX 는 위 COURSE_DROP 칸) */\n'
         'TARGETS.forEach(t => { const f = ROUTE_FIX[t.id]; if (!f) return; t.geo = f[0]; if (t.distKm && Math.abs(f[1] / t.distKm - 1) > 0.03) t.distKm = f[1]; });\n'
         '/* ROUTE_FIX_END */\n')
 anchor = '/* 11/19: 공식 노선 파일만 있고 위치 점이 없던 길 코스'
@@ -78,7 +86,7 @@ for c in W:
     if c.get('kt') == 'DMZ' and mm: idx['kt-dmz-' + mm.group(1) + ('-' + mm.group(2) if mm.group(2) else '')] = c['idx']
 for i in OPEN:
     if i in idx: WA[idx[i]] = dict(WA.get(idx[i], {}), **LOG[i]['audit'], grade=LOG[i]['grade']); WO[idx[i]] = dict(PRB[i])
-json.dump(WA, open('data/walk_audit.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(WA, open('data/walk_audit.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(WO, open('data/walk_osm.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 from collections import Counter
 print(Counter(v[0] for v in res.values()), '오픈', len(OPEN), '삭제', len(DROP))
