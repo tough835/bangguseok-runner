@@ -1438,24 +1438,6 @@
 "grade": "불량"
 },
 {
-"km": 7.66,
-"rev": 0.0,
-"same": 0.0,
-"cross": 0,
-"uturn": 0,
-"gap_m": 7571,
-"type": "road",
-"id": "saryeoni-10k",
-"city": "jeju",
-"name": "사려니숲길 (비자림로→물찻오름→붉은오름)",
-"kind": "도보",
-"loop": false,
-"lab": true,
-"src": "손으로 찍은 점",
-"L": 10000,
-"grade": "통과"
-},
-{
 "km": 2.33,
 "rev": 0.0,
 "same": 0.0,
@@ -9387,22 +9369,6 @@
 "grade": "통과"
 },
 {
-"km": 0.8,
-"rev": 0.0,
-"same": 0.0,
-"cross": 0,
-"uturn": 0,
-"gap_m": 567,
-"type": "mtn",
-"id": "darangswi",
-"city": "jeju",
-"name": "다랑쉬오름",
-"trail": "기슭→분화구 둘레 (오름 자체 높이 227m · 가파른 오르막)",
-"lab": false,
-"src": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
-"grade": "통과"
-},
-{
 "type": "mtn",
 "id": "saebyeol",
 "city": "jeju",
@@ -11481,6 +11447,30 @@
 "grade": "통과",
 "km": 20.02,
 "src": "12/2 정비 노선",
+"type": "road"
+},
+{
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"id": "darangswi",
+"name": "다랑쉬오름",
+"grade": "통과",
+"km": 0.64,
+"src": "12/3 산림청 등산로 공식 노선",
+"type": "mtn"
+},
+{
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"id": "saryeoni-10k",
+"name": "사려니숲길 (비자림로→물찻오름→붉은오름)",
+"grade": "통과",
+"km": 10.1,
+"src": "12/3 산림청 등산로 공식 노선",
 "type": "road"
 }
 ]

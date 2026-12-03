@@ -859,6 +859,22 @@
 },
 {
 "kind": "길",
+"id": "saryeoni-10k",
+"name": "사려니숲길 (비자림로→물찻오름→붉은오름)",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2019년 기준 · 코드 491101204) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"audit": "통과",
+"probe": {
+"off": 0.0,
+"trail": 100.0,
+"car": 0.0
+},
+"ok": true,
+"why": [],
+"routeLab": false,
+"carHeavy": false
+},
+{
+"kind": "길",
 "id": "zurich-lake",
 "name": "취리히 호숫가 (뷔르클리 광장 → 티펜브루넨)",
 "basis": "지도 확인(공식 노선 없는 산책길 · 보스 11/27 \"지도확인으로 충분\") · 오픈스트리트맵 길 찾기(OSRM)",
@@ -6018,17 +6034,15 @@
 "kind": "산",
 "id": "darangswi",
 "name": "다랑쉬오름",
-"basis": "오픈스트리트맵 등산로(Valhalla) · 11/23 자동 생성 · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
+"basis": "산림청 등산로(전국등산로표준데이터 · 2016년 기준 · 코드 491100304) · 높이 Copernicus GLO-30 (© DLR·Airbus, EU·ESA)",
 "audit": "통과",
 "probe": {
 "off": 0.0,
 "trail": 100.0,
 "car": 0.0
 },
-"ok": false,
-"why": [
-"공식 노선 아님(지도 자동 생성 등산로)"
-],
+"ok": true,
+"why": [],
 "routeLab": false,
 "carHeavy": false
 },
