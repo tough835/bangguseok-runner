@@ -112,21 +112,28 @@ def spath(src, dst, N, ADJ, limit, bike):
 
 def match(p, bike, G):
     N, ADJ, EG = G
-    s = resample(p, 25); out = [s[0]]; last = None
+    s = resample(p, 25); out = [s[0]]; last = None; raw = []   # raw = 길에 못 붙은 원래 점(끊긴 곳)
     for i, q in enumerate(s):
         m = snap(q, N, EG)
-        if m is None: out.append(q); last = None; continue
+        if m is None:
+            if last is not None or raw: raw.append(q)
+            else: out.append(q)
+            continue
         d, u, v, t = m; a, b = N[u], N[v]; pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; L = hav(a, b)
         if last is not None:
             lu, lv, lt, lpt, lL = last
-            if {u, v} == {lu, lv}: out.append(pt)
+            if {u, v} == {lu, lv} and not raw: out.append(pt)
             else:
                 src = {lu: lt * lL, lv: (1 - lt) * lL}; dst = {u: t * L, v: (1 - t) * L}
-                straight = hav(lpt, pt); r = spath(src, dst, N, ADJ, 1.6 * straight + 50, bike)
-                if r and r[0] <= 1.6 * straight + 50: out += [list(N[n]) for n in r[1]] + [pt]
-                else: out.append(pt)
-        else: out.append(pt)
+                straight = hav(lpt, pt)
+                lim = (3 * straight + 300) if raw else (1.6 * straight + 50)   # 12/3 끊긴 곳(길 없는 땅 가로지름)은 앞뒤 붙은 점 사이를 실제 길로 이음(조금 돌아가도 됨)
+                r = spath(src, dst, N, ADJ, lim, bike)
+                if r and r[0] <= lim: out += [list(N[n]) for n in r[1]] + [pt]
+                else: out += raw + [pt]
+        else: out += raw + [pt]
+        raw = []
         last = (u, v, t, pt, L)
+    out += raw
     # 이웃한 같은 점 정리
     q2 = [out[0]]
     for x in out[1:]:
