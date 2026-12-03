@@ -133,15 +133,16 @@ def match(p, bike, G):
         if hav(x, q2[-1]) > 0.5: q2.append(x)
     return q2, 'ok'
 
-R = json.load(open('data/lab_fix_req.json', encoding='utf-8'))
-os.makedirs('data/fix', exist_ok=True)
+DIR = os.environ.get('LF_DIR', 'data/fix')   # 12/3: 한 코스만 다시 할 때 LF_REQ·LF_DIR 로 따로
+R = json.load(open(os.environ.get('LF_REQ', 'data/lab_fix_req.json'), encoding='utf-8'))
+os.makedirs(DIR, exist_ok=True)
 _pts = {}
 for c in R:
     try: _pts[c['id']] = [q[:2] for q in json.load(open(c['file'], encoding='utf-8'))['p']]
     except Exception: pass
 t0 = time.time(); GRAPH = build_graph([v for k, v in _pts.items() if not next((c for c in R if c['id'] == k), {}).get('nomatch')])
 print('길 그물', len(GRAPH[0]), '점', round(time.time() - t0), '초', flush=True)
-try: LOG = json.load(open('data/fix/log.json', encoding='utf-8'))
+try: LOG = json.load(open(DIR + '/log.json', encoding='utf-8'))
 except Exception: LOG = {}
 lst = []
 for n, c in enumerate(R):
@@ -167,13 +168,13 @@ for n, c in enumerate(R):
         out['p'] = q2; out['km'] = round(length(q2) / 1000, 2)
         out['src'] = (d.get('src') or '') + ' · 12/2 오픈스트리트맵 길 위로 다시 맞춤·곁가지 정리'
         out['fix'] = ' / '.join(how)
-        f = 'data/fix/%s.json' % c['id']; json.dump(out, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        f = DIR + '/%s.json' % c['id']; json.dump(out, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         r = audit([x[:2] for x in q2] + ([q2[0][:2]] if c.get('loop') and hav(q2[0], q2[-1]) > 30 else []), c.get('loop', False))
         LOG[c['id']] = {'how': how, 'km0': round(length(p) / 1000, 2), 'km': out['km'], 'audit': {k: r[k] for k in ('rev', 'same', 'cross', 'uturn')}, 'grade': grade(r)}
         lst.append({'id': c['id'], 'name': c.get('name', c['id']), 'kind': '자전거' if c.get('bike') else ('산' if c['kind'] == 'mtn' else '걷기'), 'lab': True, 'file': f})
         print(n, c['id'], how, LOG[c['id']]['grade'], flush=True)
-        if n % 20 == 0: json.dump(LOG, open('data/fix/log.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        if n % 20 == 0: json.dump(LOG, open(DIR + '/log.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     except Exception as e:
         LOG[c['id']] = {'how': ['오류 ' + str(e)[:120]]}; print(n, c['id'], '오류', e, flush=True)
-json.dump(LOG, open('data/fix/log.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-json.dump(lst, open('data/fix/list.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(LOG, open(DIR + '/log.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(lst, open(DIR + '/list.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

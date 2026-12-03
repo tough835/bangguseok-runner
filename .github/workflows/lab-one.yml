@@ -1,0 +1,41 @@
+name: lab-one
+# 12/3 한 코스만 다시 정비: data/fix1/req.json(lab_fix_req 형식) → 길 맞춤·곁가지 → 그림 지도 대조 → 사진 (작업 가지 data/fix1 · shots/fix1 에만)
+on:
+  push:
+    branches: [ 'claude/project-thread-s5ovaz' ]
+    paths: [ 'data/fix1/req.json' ]
+permissions:
+  contents: write
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install osmium playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: LF_REQ=data/fix1/req.json LF_DIR=data/fix1 python -u tools/lab_fix.py
+      - run: OSM_LIST=data/fix1/list.json OSM_OUT=data/fix1/probe.json timeout 3600 python -u tools/route_osm_local.py
+      - run: |
+          python - <<'PY'
+          import json, math
+          def hav(a, b):
+              p = math.pi / 180; x = (b[1] - a[1]) * p * math.cos((a[0] + b[0]) / 2 * p); y = (b[0] - a[0]) * p
+              return 6371000 * math.hypot(x, y)
+          L = json.load(open('data/fix1/log.json')); P = json.load(open('data/fix1/probe.json')); mc = []
+          for r in json.load(open('data/fix1/req.json')):
+              i = r['id']; d = json.load(open('data/fix1/%s.json' % i)); p = P.get(i, {})
+              out = []
+              for q in sorted(p.get('offpts') or [], key=lambda q: -q[2]):
+                  if all(hav(q, o) > 400 for o in out): out.append(q)
+              mc.append({'id': i, 'name': r['name'], 'why': ['정비 후 %s · 길 밖 %s%% · 찻길 %s%%' % (L[i].get('grade'), p.get('off'), p.get('car'))], 'p': [x[:2] for x in d['p']], 'focus': [[q[0], q[1], '길 밖 %dm' % q[2]] for q in out[:6]]})
+          json.dump(mc, open('data/fix1/mapcheck.json', 'w'), ensure_ascii=False)
+          PY
+      - run: MC_IN=data/fix1/mapcheck.json MC_OUT=shots/fix1 python -u tools/lab_mapcheck.py
+      - if: always()
+        run: |
+          git config user.name "lab-bot"; git config user.email "lab-bot@users.noreply.github.com"
+          rm -f osm.pbf *.pbf
+          git add -f data/fix1 shots/fix1 2>/dev/null; git commit -qm "한 코스 정비 결과(fix1)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
