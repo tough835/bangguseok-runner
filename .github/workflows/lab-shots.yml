@@ -1,0 +1,23 @@
+name: lab-shots
+# 12/3 위성·그림 지도 확대 사진만 다시 찍기: data/shots_req/<이름>.json(lab_mapcheck 형식)을 작업 가지에 푸시하면 shots/<이름>/ 에 올림 (main·앱 변경 없음)
+on:
+  push:
+    branches: [ 'claude/project-thread-s5ovaz' ]
+    paths: [ 'data/shots_req/*.json' ]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: for f in data/shots_req/*.json; do n=$(basename $f .json); [ -d shots/$n ] && continue; MC_IN=$f MC_OUT=shots/$n python -u tools/lab_mapcheck.py; done
+      - if: always()
+        run: |
+          git config user.name "lab-bot"; git config user.email "lab-bot@users.noreply.github.com"
+          git add -f shots 2>/dev/null; git commit -qm "지도 사진(shots_req)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
