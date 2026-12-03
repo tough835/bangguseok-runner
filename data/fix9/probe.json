@@ -1,0 +1,254 @@
+{
+"yongnuni": {
+"name": "yongnuni",
+"kind": "산",
+"lab": true,
+"km": 0.78,
+"off": 22.6,
+"trail": 64.5,
+"steps_m": 0,
+"car": 12.9,
+"cycle": 0.0,
+"foot": 64.5,
+"names": [
+[
+"(path)",
+20
+],
+[
+"용눈이오름로",
+4
+]
+],
+"rel": [],
+"offpts": [
+[
+33.46181,
+126.82856,
+35
+],
+[
+33.46166,
+126.82877,
+59
+],
+[
+33.46152,
+126.82896,
+83
+],
+[
+33.46131,
+126.82903,
+72
+],
+[
+33.46109,
+126.82896,
+67
+],
+[
+33.46088,
+126.82888,
+53
+],
+[
+33.46073,
+126.82905,
+30
+]
+],
+"how": "pbf"
+},
+"darangswi": {
+"name": "darangswi",
+"kind": "산",
+"lab": true,
+"km": 0.65,
+"off": 0.0,
+"trail": 100.0,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 100.0,
+"names": [
+[
+"(path)",
+26
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"geumoreum": {
+"name": "geumoreum",
+"kind": "산",
+"lab": true,
+"km": 1.1,
+"off": 0.0,
+"trail": 79.5,
+"steps_m": 0,
+"car": 4.5,
+"cycle": 0.0,
+"foot": 15.9,
+"names": [
+[
+"(track)",
+28
+],
+[
+"(path)",
+7
+],
+[
+"(residential)",
+6
+],
+[
+"한창로",
+2
+],
+[
+"(unclassified)",
+1
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"abu": {
+"name": "abu",
+"kind": "산",
+"lab": true,
+"km": 0.23,
+"off": 0.0,
+"trail": 88.9,
+"steps_m": 0,
+"car": 11.1,
+"cycle": 0.0,
+"foot": 88.9,
+"names": [
+[
+"(path)",
+8
+],
+[
+"송당6길",
+1
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"saryeoni-10k": {
+"name": "saryeoni-10k",
+"kind": "걷기",
+"lab": true,
+"km": 10.12,
+"off": 0.0,
+"trail": 100.0,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 100.0,
+"names": [
+[
+"한라산둘레길 (사려니숲길)",
+397
+],
+[
+"(path)",
+8
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"samjeong": {
+"name": "samjeong",
+"kind": "산",
+"lab": true,
+"km": 4.7,
+"off": 0.0,
+"trail": 96.3,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 72.9,
+"names": [
+[
+"(path)",
+124
+],
+[
+"(track)",
+44
+],
+[
+"비법정등산로",
+13
+],
+[
+"(service)",
+7
+]
+],
+"rel": [],
+"offpts": [],
+"how": "pbf"
+},
+"geomang": {
+"name": "geomang",
+"kind": "산",
+"lab": true,
+"km": 4.8,
+"off": 2.1,
+"trail": 57.8,
+"steps_m": 0,
+"car": 0.0,
+"cycle": 0.0,
+"foot": 57.8,
+"names": [
+[
+"(path)",
+111
+],
+[
+"(unclassified)",
+59
+],
+[
+"(service)",
+18
+]
+],
+"rel": [],
+"offpts": [
+[
+35.68922,
+127.75918,
+33
+],
+[
+35.68877,
+127.75857,
+36
+],
+[
+35.68427,
+127.75374,
+31
+],
+[
+35.6834,
+127.75024,
+38
+]
+],
+"how": "pbf"
+}
+}

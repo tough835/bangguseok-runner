@@ -1,0 +1,93 @@
+{
+ "yongnuni": {
+  "file": "data/mtn/yongnuni-std.json",
+  "km": 0.77,
+  "up": 79,
+  "top": 243,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "darangswi": {
+  "file": "data/mtn/darangswi-std.json",
+  "km": 0.64,
+  "up": 209,
+  "top": 375,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "geumoreum": {
+  "file": "data/mtn/geumoreum-std.json",
+  "km": 1.08,
+  "up": 130,
+  "top": 399,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "abu": {
+  "file": "data/mtn/abu-std.json",
+  "km": 0.2,
+  "up": 36,
+  "top": 297,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "saryeoni-10k": {
+  "file": "data/route/saryeoni-std.json",
+  "km": 10.1,
+  "up": 17,
+  "top": 617,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "samjeong": {
+  "file": "data/mtn/samjeong-std.json",
+  "km": 4.69,
+  "up": 900,
+  "top": 1253,
+  "audit": {
+   "rev": 0.0,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 0
+  },
+  "grade": "통과"
+ },
+ "geomang": {
+  "file": "data/mtn/geomang-std.json",
+  "km": 4.79,
+  "up": 730,
+  "top": 1179,
+  "audit": {
+   "rev": 13.9,
+   "same": 0.0,
+   "cross": 0,
+   "uturn": 1
+  },
+  "grade": "불량"
+ }
+}
