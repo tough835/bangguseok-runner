@@ -1595,7 +1595,7 @@
 </div>
 
 <script>
-const BUILD = '202612031800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612031900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4208,10 +4208,16 @@ const DL_AREA = [['gw', /강원|삼척|동해|강릉|양양|속초|정선|평창
   ['std', /서울|경기|인천|평택|화성|안산|시흥|김포|강화|파주|고양|수원|용인|성남|가평|양평|포천|연천|옹진/],
   ['gs', /부산|울산|대구|경북|경남|경상|경주|포항|창원|거제|통영|사천|남해|영덕|울진|진주|하동|김해|밀양|양산|함양|산청|거창|합천|안동|문경|상주|영주|봉화|청송|구미|김천|칠곡|성주|고령|의성|군위|예천|영천|경산|청도|창녕|의령|함안|고성군/]];
 function areaDialect(t){ const s = String(t || '').split('~')[0]; for (const [d, re] of DL_AREA) if (re.test(s)) return d; return null; }
+/* 12/3 보스 "지역마다 사투리 다 반영": 국토종주 자전거길 구간·DMZ 일부는 묶음 지역(bk-…)이라 지역을 못 찾아 모두 경상으로 나왔음
+   → 구간 시작점이 있는 시·도 말투. 묶음 기본값(DL_SEG) + 시작점이 다른 시·도인 구간만 따로(DL_COURSE) */
+const DL_SEG = { 'bk-sj': 'cc', 'bk-nd': 'gs', 'bk-gg': 'cc', 'bk-ys': 'jl', 'bk-sm': 'jl', 'bk-eb': 'gs', 'bk-ara': 'std', 'bk-hg': 'std', 'bk-nh': 'std', 'bk-bh': 'std', 'bk-oc': 'cc', 'bk-ea': 'gw', 'bk-jj': 'jj' };
+const DL_COURSE = { 'bk-sj-04': 'gs' /* 문경 */, 'bk-nh-05': 'cc' /* 비내섬 충주 */, 'bk-bh-03': 'gw' /* 경강교(가평·춘천 경계) → 춘천 쪽 길 */, 'bk-jeongeup': 'jl', 'bk-okcheon': 'cc', 'bk-namhae': 'gs', 'bk-sinsudo': 'gs',
+  'bk-jeungdo': 'jl', 'bk-heuksan': 'jl', 'bk-saengil': 'jl', 'bk-geumodo': 'jl', 'bk-gujwa': 'jj', 'bk-jeju-sunrise': 'jj', 'kt-dmz-20': 'gw' /* 화천 */, 'kt-dmz-29': 'gw' /* 양구 */, 'kt-dmz-31-1': 'gw' /* 인제·고성 */ };
 function doorDialect(){   // 지금 코스가 있는 지역 → 말투 (일반 운동·해외·장거리·내 코스 = 경상, 앱 얼굴)
   if (ACTIVE.lang !== 'ko' && DLG_I18N[ACTIVE.lang]) return ACTIVE.lang;   // 11/25 다국어: 다른 언어는 그 언어 표준 말투 한 벌
   try { if (S.free) return 'gs';
     const t = isClimb() ? TGT(DB.climb.sel) : null, ids = t ? [t.cityId].concat(t.also || []) : [CITY.id];
+    if (!t && (DL_COURSE[COURSE.id] || DL_SEG[CITY.id])) return DL_COURSE[COURSE.id] || DL_SEG[CITY.id];
     for (const id of ids){ const rg = regionOf(id); if (rg && DOOR_PROV[rg.prov]) return DOOR_PROV[rg.prov]; }
     const a = areaDialect(t ? t.area : COURSE.place); if (a) return a;
     if (!t && /제주/.test(tr(COURSE.name))) return 'jj'; } catch(e){}   // 제주 환상 자전거길·제주올레길 (여러 지역을 지나는 장거리·해외는 경상 = 앱 얼굴)
