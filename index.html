@@ -840,7 +840,7 @@
   .mr2 b{font-size:22px;font-weight:900}
   .mr2 b i{font-style:normal;font-size:14px;font-weight:700;color:var(--tx2);margin-left:2px}
   .kcBar{display:flex;gap:2px;height:6px;margin:6px 0 4px;border-radius:3px;overflow:hidden}.kcBar i{display:block;min-width:3px;background:rgba(var(--ink),.3)}.kcBar i.x{background:var(--exc)}.kcBar i.m{background:var(--mtc)}
-  .kcL{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12px;font-weight:800;color:var(--tx2);white-space:nowrap}.kcL .x{color:var(--exc)}.kcL .m{color:var(--mtc)}   /* 12/2 칼로리 걷기·운동 나눔 */
+  .kcL{display:flex;flex-wrap:nowrap;gap:2px 7px;font-size:12px;letter-spacing:-.2px;font-weight:800;color:var(--tx2);white-space:nowrap}.kcL .x{color:var(--exc)}.kcL .m{color:var(--mtc)}   /* 12/2 칼로리 걷기·운동 나눔 */
   .mrBars .c{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.mrBars .c i.x{display:block;background:var(--exc)}.mrBars .c i.m{display:block;background:var(--mtc)}
   .mrApply{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:var(--vt);color:#1b1c1f;font-size:15px;font-weight:900}
   .mrSeg{display:flex;gap:6px;margin-top:14px;background:var(--ch2);padding:4px;border-radius:999px}
@@ -856,7 +856,9 @@
   .mrDays{display:flex;gap:6px;margin-top:6px;padding:0 2px}
   .mrDays span{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
   .mrDays span.td{color:var(--vtx);font-weight:900}
-  .mrBars.hrs,.mrDays.hrs{gap:2px}.mrBars.hrs .c{border-radius:3px 3px 1px 1px}.mrBars.hrs .r{font-size:13px;margin-left:-3px;margin-right:-3px}.mrBars.hrs .v{overflow:visible;font-size:10px}.mrDays.hrs span{overflow:visible;text-align:left;font-size:11px}   /* 11/28 일 = 24칸 */
+  .mrBars.hrs,.mrDays.hrs{gap:2px}.mrBars.hrs .c{border-radius:3px 3px 1px 1px}.mrBars.hrs .r{font-size:13px;margin-left:-3px;margin-right:-3px}
+  .ki{display:inline-flex;vertical-align:-4px;width:18px;height:18px;margin-right:3px;flex:none}.ki svg{width:100%;height:100%;display:block}.ki-foot{color:var(--tx2)}.ki-bike{color:var(--exc)}.ki-up{color:var(--mtc)}
+  .mrBars .r .ki{width:18px;height:18px;margin:0}.mrBars.hrs .r .ki{width:16px;height:16px}.kcL .ki{width:16px;height:16px;margin-right:1px}.kl .ki{margin-right:5px}.mrBars.hrs .v{overflow:visible;font-size:10px}.mrDays.hrs span{overflow:visible;text-align:left;font-size:11px}   /* 11/28 일 = 24칸 */
   .mrSum{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:12px}
   .mrSum div{background:rgba(var(--ink),.07);border-radius:12px;padding:9px 10px;text-align:left;min-width:0}   /* 11/27 보스: 세 칸 제목·숫자 위치를 아래 합계 칸·오늘 카드와 같게 (왼쪽 정렬, 같은 높이) */
   .mrSum small{display:block;font-size:12px;line-height:18px;height:18px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1525,7 +1527,7 @@
 </div>
 
 <script>
-const BUILD = '202612031540';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612031600';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6767,8 +6769,8 @@ function dayKcal(){
   let si = { other: 0 }; try { si = stepInfo(); } catch(e){}
   const life = Math.max(0, (si.other || 0) - exStepsOn(dayKey()).n), lines = [];   // 12/2: 자전거 타는 동안 센 걸음은 뺌 (dayAll과 같은 규칙)
   const lifeK = kcalOf({ act: 'walk', src: 'steps', distM: life * (DB.stride.walk || 0.72) });
-  if (life) lines.push(['👣', T.kcLife, life.toLocaleString() + T.kcSteps, lifeK]);
-  const G = [['foot', '🏃', T.aFoot], ['bike', '🚲', T.aBike], ['up', '🪜', T.fUpAct]];
+  if (life) lines.push([kI('foot'), T.kcLife, life.toLocaleString() + T.kcSteps, lifeK]);
+  const G = [['foot', kI('foot'), T.aFoot], ['bike', kI('bike'), T.aBike], ['up', kI('up'), T.fUpAct]];
   G.forEach(([g, ic, nm]) => { const rs = recs.filter(r => actGroup(r) === g); if (!rs.length) return;
     const k = rs.reduce((a, r) => a + kcalOf(r), 0), d = rs.reduce((a, r) => a + (r.distM || 0), 0), u = rs.reduce((a, r) => a + (r.upM || 0), 0), sec = rs.reduce((a, r) => a + (r.sec || 0), 0);
     lines.push([ic, nm, (g === 'up' ? u.toLocaleString() + 'm' : (d / 1000).toFixed(1) + 'km') + (sec >= 60 ? ' · ' + Math.round(sec / 60) + T.min : ''), k]); });
@@ -6776,7 +6778,7 @@ function dayKcal(){
 }
 function kcalDayHtml(){ const dk = dayKcal();
   return '<div class="kt"><span>🔥 ' + T.kcToday + '</span><span>' + kcalTxt(dk.total) + '</span></div>' +
-    (dk.lines.length ? dk.lines.map(l => '<div class="kl"><span>' + l[0] + ' ' + l[1] + ' <span class="muted">' + l[2] + '</span></span><b' + (l[0] === '🚲' ? ' style="color:var(--exc)"' : l[0] === '🪜' ? ' style="color:var(--mtc)"' : '') + '>' + kcalTxt(l[3]) + '</b></div>').join('') : '<div class="kl muted">' + T.kcNone + '</div>') +
+    (dk.lines.length ? dk.lines.map(l => '<div class="kl"><span>' + l[0] + ' ' + l[1] + ' <span class="muted">' + l[2] + '</span></span><b' + (/ki-bike/.test(l[0]) ? ' style="color:var(--exc)"' : /ki-up/.test(l[0]) ? ' style="color:var(--mtc)"' : '') + '>' + kcalTxt(l[3]) + '</b></div>').join('') : '<div class="kl muted">' + T.kcNone + '</div>') +
     '<div class="kl muted" style="font-size:12px">' + T['kcalLv' + bodyFix()[2]] + '</div>'; }
 /* 11/24 보스: 동백섬처럼 짧은 순환 코스는 '몇 바퀴'가 자랑 → 기록에 🔁 N바퀴 */
 const lapsOf = r => { const c = r.credit; if (!c || c.course !== 'walk') return 0; const co = ALL_ROADS[c.target]; if (!co || !co.loop || co.lengthM > 3000) return 0; return Math.floor((c.m || 0) / co.lengthM + 0.05); };
@@ -6970,7 +6972,7 @@ function calFill(fOK){
     '<div class="calsum">' + fillT('w_calDays', { n: cnt }) + (st >= 2 && y === now.getFullYear() && m === now.getMonth() ? fillT('w_streak', { n: st }) : '') + '</div>' +   // 11/18 A14: 시간·칼로리는 위 합계 칸에 있어 뺌
     '<div class="calg">' + (ko ? '일월화수목금토'.split('') : [0, 1, 2, 3, 4, 5, 6].map(i => calFmt(new Date(2026, 10, 1 + i), { weekday: 'narrow' }))).map(c => '<i>' + c + '</i>').join('') + cells + '</div>' +
     '<div class="mrLeg"><span>' + T.mr_lg10k + '</span><span>' + T.mr_lg5k + '</span><span><i></i>' + T.mr_lgRun + '</span></div>' +
-    '<div class="mrSum"><div><small>👣 ' + T.mr_avg + '</small><b>' + (mDays ? Math.round(mSteps / mDays).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + mKc.toLocaleString() + '<i>kcal</i></b></div></div>' +
+    '<div class="mrSum"><div><small>' + kI('foot') + T.mr_avg + '</small><b>' + (mDays ? Math.round(mSteps / mDays).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + mKc.toLocaleString() + '<i>kcal</i></b></div></div>' +
     (sel ? '<div class="calday"><span>' + (ko ? sel[1] + '월 ' + sel[2] + '일 기록만 보는 중' : fillT('w_dayOnly', { p: calFmt(new Date(REC.day + 'T12:00'), { month: 'short', day: 'numeric' }) })) + '</span><button id="calAll">' + T.w_showAll + '</button></div>' : '');
   $('recCal').querySelectorAll('[data-cd]').forEach(b => b.onclick = () => dayPop(b.dataset.cd));   // 11/26: 누르면 그날 걸음·칼로리 팝업 → '그날 기록 보기'로 아래 목록을 그날만
   $('calPrev').onclick = () => { REC.mon = m ? [y, m - 1] : [y - 1, 11]; refreshRec(); };
@@ -7015,7 +7017,12 @@ function exStepsOn(k){   // { n 자전거·오르기(등산·계단) 하는 동�
   for (let i = 0; i < 24; i++) h[i] = Math.round(h[i]);
   return { n: h.reduce((s2, v) => s2 + v, 0), h, nb: Math.round(hb.reduce((s2, v) => s2 + v, 0)), nm: Math.round(hm.reduce((s2, v) => s2 + v, 0)) };
 }
-const KC_G = [['foot', '🏃'], ['bike', '🚲'], ['up', '🪜']];
+/* 12/3 보스 '발자국·자전거가 어두운 화면에서 안 보이고 너무 작음': 그림문자(폰 회사 그림, 색 못 바꿈) 대신 앱이 직접 그리는 그림 — 종류 색(회색 걷기·주황 자전거·파랑 산)을 입혀 어두운·밝은 화면 모두 또렷하게 */
+const KI_SVG = { foot: '<ellipse cx="7.5" cy="7.2" rx="3.6" ry="5.3"/><ellipse cx="7.5" cy="15.8" rx="2.6" ry="2.3"/><ellipse cx="16.5" cy="10.2" rx="3.6" ry="5.3"/><ellipse cx="16.5" cy="18.8" rx="2.6" ry="2.3"/>',
+  bike: '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9 9.5h6.5L18.5 16M9 9.5l2.6 6.5h-6M15.5 9.5l-3.9 6.5M7.6 7.5h3M15.5 9.5l-.6-3h2.4"/></g>',
+  up: '<path d="M1.8 20.5 8.6 7.8l3.6 6.4 2.4-3.6 7.6 9.9z"/>' };
+const kI = g => '<i class="ki ki-' + g + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (KI_SVG[g] || KI_SVG.foot) + '</svg></i>';
+const KC_G = [['foot', kI('foot')], ['bike', kI('bike')], ['up', kI('up')]];
 function dayAll(k){   // { n 걸음, kc 칼로리(합계), kcW 걷기 몫, kcX [[그림, 운동 몫]], km 걸은 거리, recs 앱 운동 }
   const s = stepsOn(k), st = DB.stride.walk || 0.72, ex = exStepsOn(k), life = Math.max(0, s.n - s.work - ex.n);
   const recs = DB.records.filter(r => r.src !== 'legacy' && r.src !== 'steps' && calKey(new Date(r.date)) === k);
@@ -7025,7 +7032,7 @@ function dayAll(k){   // { n 걸음, kc 칼로리(합계), kcW 걷기 몫, kcX [
   const km = (life * st + recs.filter(r => actGroup(r) === 'foot').reduce((a, r) => a + (r.distM || 0), 0)) / 1000;
   const bikeKm = recs.filter(r => actGroup(r) === 'bike').reduce((a, r) => a + (r.distM || 0), 0) / 1000, upKm = recs.filter(r => actGroup(r) === 'up').reduce((a, r) => a + upDistKm(r), 0);
   const footKm = recs.filter(r => actGroup(r) === 'foot').reduce((a, r) => a + (r.distM || 0), 0) / 1000;
-  const exIc = kcX.length ? kcX.slice().sort((a, b) => b[1] - a[1])[0][0] : recs.length ? (ACTS[recs[0].act] || ACTS.tread).icon : '';
+  const exIc = kcX.length ? kcX.slice().sort((a, b) => b[1] - a[1])[0][0] : recs.length ? kI(actGroup(recs[0])) : '';
   const kcF = recs.filter(r => actGroup(r) === 'foot').reduce((a, r) => a + kcalOf(r), 0), kcB = recs.filter(r => actGroup(r) === 'bike').reduce((a, r) => a + kcalOf(r), 0), kcM = kc - kcW - kcF - kcB;
   const upSt = recs.filter(r => actGroup(r) === 'up').reduce((a, r) => a + recSteps(r), 0), stB = Math.min(s.n, ex.nb || 0), stM = Math.min(s.n - stB, upSt + (ex.nm || 0));
   return { n: s.n, kc, kcW, kcX, km, recs, exH: ex.h, bikeKm, upKm, footKm, lifeKm: life * st / 1000, exSteps: Math.min(s.n, Math.max(0, s.n - life)), exIc,
@@ -7052,7 +7059,7 @@ function upDistKm(r){
 const mrSU = () => (/^(ko|zh|ja)$/.test(ACTIVE.lang) ? '' : ' ') + T.kcSteps;   // '7,334보' / '7,334 steps'
 const mrDate = (dt, o) => ACTIVE.lang === 'ko' ? (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일' + (o ? ' (' + '일월화수목금토'[dt.getDay()] + ')' : '') : calFmt(dt, o ? { month: 'short', day: 'numeric', weekday: 'short' } : { month: 'short', day: 'numeric' });
 const kcSplit = x => { const t = x.kt; if (!t || !(t.b > 0 || t.m > 0)) return '';   // 자전거·산 운동한 날만: 걷기(회색)·자전거(주황)·산(파랑) 한 막대 + 숫자 한 줄
-  return kcBarOnly(t) + '<span class="kcL"><span title="' + esc(T.kcLife) + '">👣 ' + Math.round(t.w).toLocaleString() + '</span>' + (t.b > 0 ? '<span class="x">🚲 ' + Math.round(t.b).toLocaleString() + '</span>' : '') + (t.m > 0 ? '<span class="m">⛰ ' + Math.round(t.m).toLocaleString() + '</span>' : '') + '</span>'; };
+  return kcBarOnly(t) + '<span class="kcL"><span title="' + esc(T.kcLife) + '">' + kI('foot') + Math.round(t.w).toLocaleString() + '</span>' + (t.b > 0 ? '<span class="x">' + kI('bike') + Math.round(t.b).toLocaleString() + '</span>' : '') + (t.m > 0 ? '<span class="m">' + kI('up') + Math.round(t.m).toLocaleString() + '</span>' : '') + '</span>'; };
 const mr2Html = x => '<div class="mr2"><div data-kc><small>' + T.mr_kcal + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b>' + kcSplit(x) + '</div><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div></div>';
 function mrTodayFill(){
   const now = new Date(), x = dayAll(calKey(now)), free = stepFree(), road = DB.pick.type !== 'climb';
@@ -7071,7 +7078,7 @@ function mrWeekFill(){
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + mrDate(ds[0].dt) + ' ~ ' + mrDate(ds[6].dt) + '</span><button id="wkNext" aria-label="&rsaquo;"' + (REC.wk ? '' : ' style="opacity:.25"') + '>›</button></div>' +
     '<div class="mrBars">' + ds.map(x => '<div data-wd="' + x.k + '" class="' + (x.td ? 'td' : '') + '">' + (x.recs.length ? '<span class="r">' + x.exIc + '</span>' : '') + '<span class="v">' + (x.n ? x.n.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(x.n / mx * H) + 'px">' + exSeg(x.stT, x.n) + '</div></div>').join('') + '</div>' +
     '<div class="mrDays">' + ds.map(x => '<span class="' + (x.td ? 'td' : '') + '">' + (x.td ? T.mr_todayTag : ko ? '일월화수목금토'[x.dt.getDay()] : calFmt(x.dt, { weekday: 'narrow' })) + '</span>').join('') + '</div>' +
-    '<div class="mrSum"><div><small>👣 ' + T.mr_avg + '</small><b>' + (have ? Math.round(tot / have).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + kc.toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(ds.reduce((a, x) => ktAdd(a, x.kt), {})) + '</div><div><small>' + T.mr_runs + '</small><b>' + runs + T.cntUnit + '</b></div></div>';
+    '<div class="mrSum"><div><small>' + kI('foot') + T.mr_avg + '</small><b>' + (have ? Math.round(tot / have).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + kc.toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(ds.reduce((a, x) => ktAdd(a, x.kt), {})) + '</div><div><small>' + T.mr_runs + '</small><b>' + runs + T.cntUnit + '</b></div></div>';
   $('wkPrev').onclick = () => { REC.wk = (REC.wk || 0) + 1; mrWeekFill(); };
   $('wkNext').onclick = () => { if (REC.wk){ REC.wk--; mrWeekFill(); } };
   $('mrWeek').querySelectorAll('[data-wd]').forEach(b => b.onclick = () => dayPop(b.dataset.wd));
@@ -7099,7 +7106,7 @@ function hourSteps(k){
 }
 function mrDayFill(){
   const k = REC.dk || dayKey(), [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d, 12), td = k === dayKey(), x = dayAll(k), hsx = hourSteps(k), exB = hourExAll(k, hsx.out, x.recs.filter(r => actGroup(r) === 'bike')), exM = hourExAll(k, hsx.out, x.recs.filter(r => actGroup(r) === 'up'));
-  const runH = new Array(24).fill(''); x.recs.forEach(r => { const h = new Date(r.date).getHours(); if (!runH[h]) runH[h] = (ACTS[r.act] || ACTS.tread).icon; });   // 12/2: 🏃 대신 실제 운동 그림(🚲 등)
+  const runH = new Array(24).fill(''); x.recs.forEach(r => { const h = new Date(r.date).getHours(); if (!runH[h]) runH[h] = kI(actGroup(r)); });   // 12/2: 🏃 대신 실제 운동 그림(🚲 등)
   const nowH = td ? new Date().getHours() : 99, mx = Math.max(500, ...hsx.out) * 1.08, H = 128, top = hsx.out.indexOf(Math.max(...hsx.out));
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + mrDate(dt, true) + ' · ' + x.n.toLocaleString() + mrSU() + '</span><button id="wkNext" aria-label="&rsaquo;"' + (td ? ' style="opacity:.25"' : '') + '>›</button></div>' +
     '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + '">' + (runH[h] ? '<span class="r">' + runH[h] + '</span>' : '') + '<span class="v">' + (v && h === top ? v.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px">' + exSeg({ b: exB[h], m: Math.min(v - exB[h], exM[h]) }, v) + '</div></div>').join('') + '</div>' +
@@ -7117,8 +7124,8 @@ function mrMonFill(){
     let n = 0, kc = 0, kt = {}, stT = { b: 0, m: 0 }, runs = 0, days = 0; const ic = {};
     for (let dd = 1; dd <= nd; dd++){ const dt = new Date(yy, mm, dd); if (dt > now) break; const k = calKey(dt), s = stepsOn(k).n;
       if (s > 0){ const x = dayAll(k); n += s; kc += x.kc; kt = ktAdd(kt, x.kt); stT.b += x.stT.b; stT.m += x.stT.m; runs += x.recs.length; days++; x.kcX.forEach(e => ic[e[0]] = (ic[e[0]] || 0) + e[1]); }
-      else { const rs = DB.records.filter(r => r.src !== 'legacy' && r.src !== 'steps' && calKey(new Date(r.date)) === k); runs += rs.length; rs.forEach(r => { const e = (ACTS[r.act] || ACTS.tread).icon, v = kcalOf(r), g = actGroup(r); ic[e] = (ic[e] || 0) + v; kc += v; kt = ktAdd(kt, { w: g === 'foot' ? v : 0, b: g === 'bike' ? v : 0, m: g === 'up' ? v : 0 }); }); } }
-    const exIc = Object.keys(ic).sort((a, b) => ic[b] - ic[a])[0] || '🏃';
+      else { const rs = DB.records.filter(r => r.src !== 'legacy' && r.src !== 'steps' && calKey(new Date(r.date)) === k); runs += rs.length; rs.forEach(r => { const e = kI(actGroup(r)), v = kcalOf(r), g = actGroup(r); ic[e] = (ic[e] || 0) + v; kc += v; kt = ktAdd(kt, { w: g === 'foot' ? v : 0, b: g === 'bike' ? v : 0, m: g === 'up' ? v : 0 }); }); } }
+    const exIc = Object.keys(ic).sort((a, b) => ic[b] - ic[a])[0] || kI('foot');
     ms.push({ yy, mm, n, kc, kt, stT, exIc, runs, days, cur: yy === now.getFullYear() && mm === now.getMonth(), sel: yy === REC.mon[0] && mm === REC.mon[1] }); }
   const mx = Math.max(50000, ...ms.map(x => x.n)) * 1.08, H = 128, tot = ms.reduce((a, x) => a + x.n, 0), days = ms.reduce((a, x) => a + x.days, 0);
   const lab = x => ko ? (x.mm + 1) + '월' : calFmt(new Date(x.yy, x.mm, 15), { month: 'short' });
@@ -7126,7 +7133,7 @@ function mrMonFill(){
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + yr(ms[0]) + ' ~ ' + (ko && ms[0].yy === ms[5].yy ? (ms[5].mm + 1) + '월' : yr(ms[5])) + '</span><button id="wkNext" aria-label="&rsaquo;"' + (off ? '' : ' style="opacity:.25"') + '>›</button></div>' +
     '<div class="mrBars">' + ms.map(x => '<div data-mo="' + x.yy + '-' + x.mm + '" class="' + (x.sel ? 'td' : '') + '">' + (x.runs ? '<span class="r">' + x.exIc + '</span>' : '') + '<span class="v">' + (x.n ? (x.n >= 100000 ? Math.round(x.n / 1000).toLocaleString() + 'k' : x.n.toLocaleString()) : '') + '</span><div class="c" style="height:' + Math.round(x.n / mx * H) + 'px">' + exSeg(x.stT, x.n) + '</div></div>').join('') + '</div>' +
     '<div class="mrDays">' + ms.map(x => '<span class="' + (x.sel ? 'td' : '') + '">' + lab(x) + '</span>').join('') + '</div>' +
-    '<div class="mrSum"><div><small>👣 ' + T.mr_avg + '</small><b>' + (days ? Math.round(tot / days).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + Math.round(ms.reduce((a, x) => a + x.kc, 0)).toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(ms.reduce((a, x) => ktAdd(a, x.kt), {})) + '</div><div><small>' + T.mr_runs + '</small><b>' + ms.reduce((a, x) => a + x.runs, 0) + T.cntUnit + '</b></div></div>';
+    '<div class="mrSum"><div><small>' + kI('foot') + T.mr_avg + '</small><b>' + (days ? Math.round(tot / days).toLocaleString() : 0) + mrSU() + '</b></div><div><small>' + T.mr_kcSum + '</small><b>' + Math.round(ms.reduce((a, x) => a + x.kc, 0)).toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(ms.reduce((a, x) => ktAdd(a, x.kt), {})) + '</div><div><small>' + T.mr_runs + '</small><b>' + ms.reduce((a, x) => a + x.runs, 0) + T.cntUnit + '</b></div></div>';
   $('wkPrev').onclick = () => { REC.mo = off + 1; mrMonFill(); };
   $('wkNext').onclick = () => { if (off){ REC.mo = off - 1; mrMonFill(); } };
   $('mrWeek').querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { const [a, c] = b.dataset.mo.split('-').map(Number); REC.mon = [a, c]; refreshRec(); });   // 막대를 누르면 아래 목록·합계가 그 달
@@ -7390,7 +7397,7 @@ function homeTrip(){
   el.innerHTML = '<div class="tpH"><span>' + esc(g.title) + ' ' + (TRIP_OPEN ? '▴' : '›') + '</span>' + (nst ? '<span>🏅 ' + nst + '</span>' : '') + '</div>' +
     '<div class="tpN">' + (rest >= 10 ? Math.round(rest) : rest.toFixed(1)) + '<small> / ' + Math.round(len).toLocaleString() + ' km</small><em>' + pct + '%</em></div>' +
     '<div class="tpBar' + (sp ? ' sp' : '') + '">' + bar + '</div>' +
-    (sp && rest >= 0.05 ? '<div class="tpL"><span>👣 ' + f(wR) + '</span>' + (bR > 0.01 ? '<span class="b">🚲 ' + f(bR) + '</span>' : '') + (mR > 0.01 ? '<span class="m">⛰ ' + f(mR) + '</span>' : '') + '<span>km</span></div>' : '') +   // 자전거·산이 있을 때만: 걷기(회색)·자전거(주황)·산(파랑)
+    (sp && rest >= 0.05 ? '<div class="tpL"><span>' + kI('foot') + f(wR) + '</span>' + (bR > 0.01 ? '<span class="b">' + kI('bike') + f(bR) + '</span>' : '') + (mR > 0.01 ? '<span class="m">' + kI('up') + f(mR) + '</span>' : '') + '<span>km</span></div>' : '') +   // 자전거·산이 있을 때만: 걷기(회색)·자전거(주황)·산(파랑)
     '<div class="tpS">' + row.map(x => '<span>' + esc(x[0]) + '</span>').join('') + '</div>' +
     '<div class="tpX">' + esc(fillT('tp_next', { s: nx[0], k: lk >= 10 ? Math.round(lk) : lk.toFixed(1) })) + (st >= 2 ? esc(fillT('w_streak', { n: st })) : '') + '</div>' +
     (km < 0.05 ? '<div class="tpQ">' + esc(T.tp_help) + '</div>' : '') +
