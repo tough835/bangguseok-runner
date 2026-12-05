@@ -31,9 +31,9 @@
   /* 12/1 보스 '유튜브·지도 글자 지우고 아이콘으로, 소리 버튼과 같은 크기': 지도 종류(🛰·🗺 등 지금 상태)·유튜브(▶️)·소리 = 같은 크기 아이콘 버튼 (이름은 aria-label) */
   #hudTop #b3d,#hudTop #bYt,#hudTop #bVoice{min-width:46px;padding:0 8px;font-size:18px;justify-content:center;box-sizing:border-box}
   body.rcol #hudTop #b3d,body.rcol #hudTop #bYt,body.rcol #hudTop #bVoice{width:46px;min-height:40px;padding:0;border-radius:20px}
-  body.rcol #altChip{display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 5px;border-radius:18px;box-sizing:border-box;white-space:nowrap;overflow:hidden;font-size:13px}
+  body.rcol #altChip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:46px;min-height:40px;padding:0 2px;border-radius:20px;box-sizing:border-box;white-space:nowrap;overflow:hidden;font-size:14px;line-height:1.05;text-align:center}
   body.rcol #altChip.hidden{display:none}
-  body.rcol #altChip small{display:inline;font-size:.85em}
+  body.rcol #altChip small{display:block;font-size:10px;font-weight:700}
   #vidBox{position:fixed;left:0;right:0;top:0;bottom:var(--vidB,300px);z-index:4;background:#000;display:flex;flex-direction:column}#vidWrap{flex:1;position:relative;overflow:hidden}#vidWrap iframe,#vidFrame{position:absolute;border:0;left:0;top:0;width:100%;height:100%}#vidBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#111;color:#c9cbd0;font-size:13px}#vidBar button{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#34373c;color:#fff;font-size:14px;font-weight:700}
   body.vidOn #hudTop,body.vidOn #map,body.vidOn #altChip{visibility:hidden}
   /* 11/23 보스 "위 탭·목표·전체 지도는 그대로, 밑에 띠만 없애고 영상은 꽉 차게": 세로 화면 = 위 띠 아래 ~ 기록판 위 전부 영상 (영상 위에는 아무것도 안 겹침) */
@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612051700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612051830';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3958,19 +3958,26 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
    · 오르막 150m 전: "앞으로 400미터 오르막, 평균 경사 5%. 기계 경사를 5로 올려 보세요." (자전거 = 저항) · 가파르고(6%↑) 시속 8 넘게 달리면 "속도를 조금 낮춰도 돼요"
    · 오르막 끝: "오르막 끝. 기계 경사를 0으로 내리세요." · 긴 내리막(200m↑) 앞: "내리막. 경사를 0으로 두고 속도를 조금 올려 보세요."
    · 기계와 직접 연결하지 않으므로 권유만 함(블루투스 연결 기계는 나중에) */
-/* 12/1 오르막·내리막 카드: 음성 안내와 같은 순간(구간 150m 전 · 출발 직후)에 7초만 → 사라짐. 설명 글 없이 숫자와 그림만 */
+/* 12/1 오르막·내리막 카드: 음성 안내와 같은 순간(구간 150m 전 · 출발 직후)에 뜸. 설명 글 없이 숫자와 그림만
+   12/5 보스 '처음에만 잠깐 나와 헷갈림' → 그 구간을 다 지날 때까지 계속 보이고, 안에 들어가면 '남은 거리'로 바뀜 */
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
 function gradeCard(isUp, from, to, g){
   if (S.gps || !$('gCard')) return;
   const dh = Math.round(elevAt(Math.min(L - 1, to)) - elevAt(from)), d = to - from;
   Object.assign(GC, { a: from, b: to, up: isUp, col: isUp ? (g > 6 ? '#d9534a' : '#f0a03c') : '#4a8fd9', t0: Date.now() });
-  const km = d >= 1000 ? (d / 1000).toFixed(1) + 'km' : Math.round(d / 10) * 10 + 'm';
-  $('gcT').innerHTML = '<span style="color:' + GC.col + '">' + (isUp ? '↗ ' + esc(T.legUp) : '↘ ' + esc(T.legDown)) + '</span> ' + km + ' <small>' + (isUp ? '' : '−') + g + '% · ' + (dh > 0 ? '+' : dh < 0 ? '−' : '') + Math.abs(dh) + 'm</small>';
+  GC.g = g; GC.dh = dh; GC.lap = Math.floor(totalNow() / L); GC.txt = ''; gradeCardText();
   const c = $('gCard'); c.classList.remove('hidden'); c.classList.add('off'); document.body.classList.add('gcOn');
   requestAnimationFrame(() => { c.classList.remove('off'); gradeCardDraw(); });
   clearInterval(GC.iv); GC.iv = setInterval(() => {
-    if (Date.now() - GC.t0 > 7000 || !S.running){ clearInterval(GC.iv); GC.iv = null; c.classList.add('off'); setTimeout(() => { if (!GC.iv){ c.classList.add('hidden'); document.body.classList.remove('gcOn'); } }, 480); return; }
-    gradeCardDraw(); }, 400);
+    const p = totalNow() - GC.lap * L, done = p > GC.b + 10 || p < GC.a - 400;   // 구간 끝을 지났거나(다음 바퀴 포함) 크게 뒤로 가면 닫음
+    if ((done && Date.now() - GC.t0 > 7000) || p > GC.b + 10 || !S.running){ clearInterval(GC.iv); GC.iv = null; c.classList.add('off'); setTimeout(() => { if (!GC.iv){ c.classList.add('hidden'); document.body.classList.remove('gcOn'); } }, 480); return; }
+    gradeCardText(); gradeCardDraw(); }, 400);
+}
+function gradeCardText(){
+  const p = totalNow() - GC.lap * L, inS = p >= GC.a, d = inS ? Math.max(0, GC.b - p) : GC.b - GC.a, isUp = GC.up;
+  const km = d >= 1000 ? (d / 1000).toFixed(1) + 'km' : Math.max(10, Math.round(d / 10) * 10) + 'm';
+  const t = '<span style="color:' + GC.col + '">' + (isUp ? '↗ ' + esc(GC.col === '#d9534a' ? T.legSteep : T.legUp) : '↘ ' + esc(T.legDown)) + '</span> ' + km + (inS ? ' ' + esc(T.left) : '') + ' <small>' + (isUp ? '' : '−') + GC.g + '% · ' + (GC.dh > 0 ? '+' : GC.dh < 0 ? '−' : '') + Math.abs(GC.dh) + 'm</small>';
+  if (t !== GC.txt){ GC.txt = t; $('gcT').innerHTML = t; }
 }
 function gradeCardDraw(){
   const cv = $('gcC'), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
@@ -6261,7 +6268,7 @@ function buildMapView(){
   const fz = NAV.fz || 1, sc = Math.min((x1 - x0) / ((maxX - minX) || 1), (y1 - y0) / ((maxY - minY) || 1)) * fz;
   let ox = x0 + ((x1 - x0) - (maxX - minX) * sc) / 2, oy = y0 + ((y1 - y0) - (maxY - minY) * sc) / 2;
   if (fz > 1){ const a = pointAt(NAV.fa || 0); ox = (x0 + x1) / 2 + NAV.fx - (a.x - minX) * sc; oy = (y0 + y1) / 2 + NAV.fy - (maxY - a.y) * sc; }   // 확대하면 그 지점을 가운데로
-  const tf = p => [ox + (p.x - minX) * sc, oy + (maxY - p.y) * sc], step = L / Math.min(20000, 400 * fz);
+  const tf = p => [ox + (p.x - minX) * sc, oy + (maxY - p.y) * sc], step = L / Math.min(20000, 400 * Math.max(1, fz));
   const base = document.createElement('canvas'); base.width = W; base.height = H;
   const g = base.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#e9efe2'); bg.addColorStop(1, '#dfe7d6');
@@ -6749,16 +6756,17 @@ $('map').onclick = () => {
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   let pan = null, drag = null;   // pan = 전체 경로 화면 끌기 · drag = 따라가는 지도(3D·위성·지도) 끌기 (11/20)
   const fullOn = () => NAV.full && S.running && !isClimb();   // 전체 경로 화면(큰 화면)인지
-  const setFz = z => { const was = NAV.fz; NAV.fz = Math.max(1, Math.min(30, z)); if (was <= 1 && NAV.fz > 1){ NAV.fa = Math.round(((totalNow() % L) + L) % L); NAV.fx = NAV.fy = 0; NAV.ipWas = !!DB.ipMini; ipFold(true); } if (NAV.fz <= 1){ NAV.fx = NAV.fy = 0; } zoomTag(); };
+  const setFz = z => { const was = NAV.fz; NAV.fz = Math.max(fzMin(), Math.min(30, z)); if (was <= 1 && NAV.fz > 1){ NAV.fa = Math.round(((totalNow() % L) + L) % L); NAV.fx = NAV.fy = 0; NAV.ipWas = !!DB.ipMini; ipFold(true); } if (NAV.fz <= 1){ NAV.fx = NAV.fy = 0; } zoomTag(); };
   /* 11/17 보스: 바깥 일반에서 확대 안 됨 → 지도가 화면 위쪽 절반뿐이라 손가락이 아래 숫자 칸·알약 위에 놓이면 안 먹었음.
      운동 중에는 화면 어디서 두 손가락을 벌려도 확대 (창·입력칸 위 제외). 한 손가락(두 번 톡·끌기)은 지도 위에서만 */
   const runTouch = e => S.running && e.target.closest && !e.target.closest('.modal,input,select,textarea');
-  const ZMIN = 1 / 16;
+  const ZMIN = 1 / 16, ZMAX = 4000;   /* 12/5 보스 '네이버·카카오처럼 우리나라 어디쯤인지까지 축소' → 운동 지도 화면 폭 약 900km까지 */
+  const fzMin = () => { const xs = P.map(p => p.x), ys = P.map(p => p.y), sp = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 1); return Math.min(1, Math.max(0.003, sp / 900000)); };   // 전체 지도도 약 900km 폭까지
   document.addEventListener('touchstart', e => { if (!runTouch(e)) return; if (e.touches.length === 2){ d0 = dist(e.touches); z0 = fullOn() ? NAV.fz : NAV.zoom; pan = null; drag = null; NAV.drag = false; e.preventDefault(); }
     else if (e.touches.length === 1 && e.target === cv){ const n = Date.now(); if (n - lastTap < 300){ if (fullOn()){ NAV.fz = 1; NAV.fx = NAV.fy = 0; if (NAV.ipWas !== undefined){ ipFold(NAV.ipWas); NAV.ipWas = undefined; } } else { NAV.zoom = 1; panReset(); } zoomTag(); } lastTap = n;
       if (fullOn() && NAV.fz > 1){ const t = e.touches[0]; pan = { x: t.clientX, y: t.clientY, fx: NAV.fx, fy: NAV.fy }; }
       else if (panOK()){ const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, px: NAV.px, py: NAV.py, on: false }; } } }, { passive: false });
-  document.addEventListener('touchmove', e => { if (!S.running) return; if (e.touches.length === 2 && d0){ if (fullOn()) setFz(z0 * dist(e.touches) / d0); else { NAV.zoom = Math.max(ZMIN, Math.min(5, z0 * d0 / dist(e.touches))); zoomTag(); } e.preventDefault(); }
+  document.addEventListener('touchmove', e => { if (!S.running) return; if (e.touches.length === 2 && d0){ if (fullOn()) setFz(z0 * dist(e.touches) / d0); else { NAV.zoom = Math.max(ZMIN, Math.min(ZMAX, z0 * d0 / dist(e.touches))); zoomTag(); } e.preventDefault(); }
     else if (e.touches.length === 1 && pan){ const t = e.touches[0]; NAV.fx = Math.round(pan.fx + (t.clientX - pan.x) * DPR); NAV.fy = Math.round(pan.fy + (t.clientY - pan.y) * DPR); e.preventDefault(); }
     else if (e.touches.length === 1 && drag){ const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
       if (!drag.on && Math.hypot(dx, dy) < 10) return;   // 살짝 닿은 것은 끌기로 안 봄
@@ -6775,7 +6783,7 @@ $('map').onclick = () => {
     if (!md.on && Math.hypot(dx, dy) < 6) return; md.on = NAV.drag = true; panSet(md.px + dx, md.py + dy); });
   addEventListener('mouseup', () => { if (md && md.on) NAV.pt = performance.now(); md = null; NAV.drag = false; });
   cv.addEventListener('dblclick', () => { if (S.running && !fullOn()) panReset(); });
-  cv.addEventListener('wheel', e => { if (fullOn()) setFz(NAV.fz * (e.deltaY > 0 ? 0.87 : 1.15)); else { NAV.zoom = Math.max(ZMIN, Math.min(5, NAV.zoom * (e.deltaY > 0 ? 1.15 : 0.87))); zoomTag(); } e.preventDefault(); }, { passive: false });
+  cv.addEventListener('wheel', e => { if (fullOn()) setFz(NAV.fz * (e.deltaY > 0 ? 0.87 : 1.15)); else { NAV.zoom = Math.max(ZMIN, Math.min(ZMAX, NAV.zoom * (e.deltaY > 0 ? 1.15 : 0.87))); zoomTag(); } e.preventDefault(); }, { passive: false });
 })();
 /* 11/20 보스 폰 "지도를 손으로 좌우로 이동이 안 됨": 한 손가락으로 끌면 지도가 따라 움직임 (3D · 위성 · 지도 · 바깥 실제 지도 · 산 실제 지도).
    NAV.px·py = 끌어 옮긴 양(화면 px). 7초 동안 손을 안 대면 내 위치로 돌아옴 · '◎ 내 위치로' 또는 두 번 톡 = 바로 돌아옴. 전체 경로 화면은 예전 방식(확대한 뒤 끌기) 그대로 */
@@ -6801,7 +6809,7 @@ $('panBack').onclick = () => panReset();
 function zoomTag(){ const t = $('zoomTag'); if (!t) return;
   if (!S.running){ t.classList.add('hidden'); return; }   // 시작 화면에 배율 안내가 남지 않게
   if (NAV.full && S.running && !isClimb()){ t.textContent = NAV.fz > 1 ? '🔍 ' + NAV.fz.toFixed(1) + '배 · 끌어서 이동' : ''; t.classList.toggle('hidden', NAV.fz <= 1); clearTimeout(t._t); if (NAV.fz > 1) t._t = setTimeout(() => t.classList.add('hidden'), 2500); return; }
-  t.textContent = NAV.zoom === 1 ? '' : (1 / NAV.zoom >= 1 ? '🔍 ' + (1 / NAV.zoom).toFixed(1) + '배' : '🔍 ' + (1 / NAV.zoom).toFixed(2) + '배'); t.classList.toggle('hidden', NAV.zoom === 1);
+  t.textContent = NAV.zoom === 1 ? '' : NAV.zoom > 10 ? '🔍 ' + Math.round(220 * NAV.zoom / 1000) + 'km' : (1 / NAV.zoom >= 1 ? '🔍 ' + (1 / NAV.zoom).toFixed(1) + '배' : '🔍 ' + (1 / NAV.zoom).toFixed(2) + '배'); t.classList.toggle('hidden', NAV.zoom === 1);
   clearTimeout(t._t); if (NAV.zoom !== 1) t._t = setTimeout(() => t.classList.add('hidden'), 1500); }   // 11/18 보스 "배율 표시가 그대로 남음" → 바꾼 뒤 잠깐만
 /* 11/16 보스: 정보창이 확대한 전체 경로를 가림 → 정보창을 누르면 한 줄로 접힘 / 다시 누르면 펼침 (화면 바꾸기는 오른쪽 위 작은 창) */
 function ipFold(mini){ DB.ipMini = !!mini; $('infoPanel').classList.toggle('mini', DB.ipMini); $('ipFold').textContent = DB.ipMini ? T.ipOpen : T.ipClose; AREA = viewArea(); }
@@ -8359,15 +8367,15 @@ function altChip(){
   if (S.gps){ if (ALT.rel != null){ top = ALT.src === 'baro' ? (ALT.off != null ? ALT.rel + ALT.off : null) : ALT.rel; sub = ALT.gain; } if (top != null && (top < -450 || top > 9000)) top = null; }   // 지형 자료를 못 받았을 때의 엉뚱한 숫자(-32,759m 등)는 숨김
   else if (isClimb()){ if (S.free) sub = S.sessionM; }   // 11/19 보스 폰 "좌우 정보 산만": 산 코스는 이 칸을 없앰 — 지금 해발 = 작은 그림 아래 / 오른 높이 = 오른쪽 아래 칸 / 기온 = 쉬어가기·응원 글
   else if (!S.free && ALT.rel != null && !COURSE.noElev){ top = ALT.rel; sub = ALT.gain; }
-  const show = S.running && (top != null || sub != null);
+  const show = S.running && top != null;   // 12/5: 해발만 보임 (오른 높이는 끝 화면·내 기록에)
   $('altChip').classList.toggle('hidden', !show);
   const va = $('vAlt'); va.classList.toggle('hidden', !(show && document.body.classList.contains('vidP')));
-  if (show) va.textContent = (top != null ? T.altSea + ' ' + Math.round(top).toLocaleString() + 'm' : '') + (typeof sub === 'number' && (sub >= 1 || top == null) ? (top != null ? ' · ' : '') + T.altUp + ' ' + Math.round(sub).toLocaleString() + 'm' : '');   // 줄임: 오른 높이 0이면 뺌
+  if (show) va.textContent = T.altSea + ' ' + Math.round(top).toLocaleString() + 'm';   // 줄임: 오른 높이 0이면 뺌
   if (!show) return rStack();
   const mp = $('map'), mr = !mp.classList.contains('hidden') && mp.getBoundingClientRect(); $('altChip').style.top = mr && mr.height ? Math.round(mr.bottom + 8) + 'px' : '';   // 작은 지도가 있으면 바로 아래
   const rc = document.body.classList.contains('rcol') || (S.running && !landUI() && !document.body.classList.contains('vidOn')), sp = rc ? '' : ' ';   // 11/28 보스 '한 줄로': 오른쪽 줄에선 빈칸을 빼 짧게
-  /* 12/5 보스 '▲37m ↑52m 뜻을 모르겠음'(삼성 글꼴에서 ⛰가 ▲로 보여 오르막처럼 읽힘) → 말로: '해발 37m · 오른 52m' */
-  $('altChip').innerHTML = (top != null ? esc(T.altSea) + ' ' + Math.round(top).toLocaleString() + 'm' : '') + (sub != null ? '<small' + (top != null && rc ? ' style="margin-left:3px"' : '') + '>' + esc(T.altUp) + ' ' + (typeof sub === 'number' ? Math.round(sub).toLocaleString() + 'm' : sub) + '</small>' : '');
+  /* 12/5 보스 '▲37m ↑52m 뜻을 모르겠음' → '해발'만 (오른 높이는 헷갈려 뺌). 오른쪽 줄에선 아래 아이콘(46x40)과 같은 크기: 위 '해발' 작게 · 아래 숫자 */
+  $('altChip').innerHTML = '<small>' + esc(T.altSea) + '</small>' + Math.round(top).toLocaleString() + 'm';
   rStack();
 }
 /* ---- 11/18 보스 "워치·이어폰 연동" (앱 v0.1.15~ WorkoutPlugin) ----
@@ -9031,13 +9039,13 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   g.fillStyle = '#e6ecdf'; g.fillRect(0, 0, g.canvas.width, g.canvas.height);
   const sat = !mini && satOn(); if (sat) drawSat(g, tf, c, R, sc);
   if (!mini && !sat){   // 바닥 격자: 움직임이 보이게
-    const gs = viewM <= 300 ? 50 : 200; g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 1; g.beginPath();
+    const gs = viewM <= 300 ? 50 : viewM <= 3000 ? 200 : Math.pow(10, Math.ceil(Math.log10(viewM / 15))); g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 1; g.beginPath();
     for (let x = Math.floor((c.x - R) / gs) * gs; x <= c.x + R; x += gs){ const a = tf({ x, y: c.y - R }), b = tf({ x, y: c.y + R }); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }
     for (let y = Math.floor((c.y - R) / gs) * gs; y <= c.y + R; y += gs){ const a = tf({ x: c.x - R, y }), b = tf({ x: c.x + R, y }); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }
     g.stroke();
   }
   const from = Math.max(0, pos - R), to = Math.min(L - 0.5, pos + R), stp = Math.max(3, R / 90), wd = (mini ? 5 : 11) * DPR;
-  if (!mini && !sat){
+  if (!mini && !sat && viewM <= 5000){   // 12/5: 크게 축소하면 길가 점 꾸밈은 안 그림(안 보이고 무거움)
     const near = viewM <= 300, gap = near ? 14 : 36, k = near ? 1 : 2.4;
     for (let i = Math.max(0, Math.floor(from / gap)); i * gap <= to; i++){
       const d = i * gap, sn = COURSE.segments[zoneIndexAt(d)].scene, hd = headingAt(d), p0 = pointAt(d), water = sn === 'bank' || sn === 'valley' || sn === 'beach' || sn === 'coast' || sn === 'river';
@@ -9063,14 +9071,13 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   const path = (a, b) => { g.beginPath(); let first = true; for (let d = a; d < b; d += stp){ const q = tf(pointAt(d)); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; } const q = tf(pointAt(b)); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); };
   g.lineJoin = 'round'; g.lineCap = 'round';
   g.strokeStyle = '#fff'; g.lineWidth = wd + 6 * DPR; path(from, to); g.stroke();
-  const seen = new Set();   // 12/5 보스 '빨강 범례 없음': 화면에 그린 경사 색만 모아 범례로
   for (let d = pos; d < to; ){   // 앞길: 경사에 따라 색
-    const bd = bandCol(d), col = bd.col; let e = Math.min(to, Math.max(d + stp, bd.to)); seen.add(col);
+    const bd = bandCol(d), col = bd.col; let e = Math.min(to, Math.max(d + stp, bd.to));
     g.strokeStyle = col; g.lineWidth = wd; path(d, e); g.stroke(); d = e;
   }
   if (pos > from){ g.strokeStyle = '#3f9a52'; g.lineWidth = wd; path(from, pos); g.stroke(); }
   if (!mini){   // 거리 눈금
-    const ts = viewM <= 300 ? 100 : 500; g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif'; g.textAlign = 'right';
+    const ts = viewM <= 300 ? 100 : viewM <= 3000 ? 500 : Math.pow(10, Math.ceil(Math.log10(viewM / 6))); g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif'; g.textAlign = 'right';
     for (let t = Math.ceil(from / ts) * ts; t <= to; t += ts){ if (t <= 0) continue; const q = tf(pointAt(t)); if (q[1] > vh) continue;
       g.fillStyle = '#fff'; g.beginPath(); g.arc(q[0], q[1], 3 * DPR, 0, 7); g.fill();
       g.fillStyle = 'rgba(36,51,42,.6)'; g.fillText(t >= 1000 ? (t / 1000).toFixed(1) + 'km' : t + 'm', q[0] - 13 * DPR, q[1] + 4 * DPR); }
@@ -9097,9 +9104,9 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   g.fillStyle = 'rgba(232,87,74,.22)'; g.beginPath(); g.arc(ax, ay, a * 1.7 * pulse, 0, 7); g.fill();
   g.fillStyle = '#e8574a'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * DPR;
   g.beginPath(); g.moveTo(ax, ay - a); g.lineTo(ax + a * 0.75, ay + a * 0.75); g.lineTo(ax, ay + a * 0.35); g.lineTo(ax - a * 0.75, ay + a * 0.75); g.closePath(); g.fill(); g.stroke();
-  if (!mini){   // 색 안내 (출처 글자 위로) — 12/5: 높이 차와 상관없이 지금 화면에 보이는 경사 색만 (지나온 길 초록·평지 회색은 뺌)
+  if (!mini && !COURSE.noElev){   // 색 안내 (출처 글자 위로) — 12/5 보스 '범례는 항상 보여야 당황 안 함': 높이 자료가 있는 길 코스면 세 가지 늘 (지나온 길 초록·평지 회색은 뺌)
     const y = vh - 32 * DPR; let x = 10 * DPR; g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif';
-    [['#f0a03c', T.legUp], ['#d9534a', T.legSteep], ['#4a8fd9', T.legDown]].forEach(([c, t]) => { if (!seen.has(c)) return;
+    [['#f0a03c', T.legUp], ['#d9534a', T.legSteep], ['#4a8fd9', T.legDown]].forEach(([c, t]) => {
       g.fillStyle = c; g.fillRect(x, y - 9 * DPR, 12 * DPR, 9 * DPR); g.fillStyle = 'rgba(36,51,42,.7)'; g.fillText(t, x + 16 * DPR, y); x += 24 * DPR + g.measureText(t).width; });
   }
   if (sat){ g.font = (10 * DPR) + 'px sans-serif'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText(mapCredit(), 8 * DPR, vh - 12 * DPR); }
@@ -9992,7 +9999,7 @@ function vidBtnPos(){ rStack(); }
 let RCOL_B = 0;
 function rStack(){
   const on = S.running && !landUI() && !document.body.classList.contains('vidOn'), B = document.body;
-  const eq = [$('altChip')], all = ['altChip', 'b3d', 'bYt', 'bVoice'].map($);   // 12/1: 지도 종류·유튜브는 소리와 같은 아이콘 크기 → 폭 맞춤은 고도 칸만
+  const eq = [$('altChip')], all = ['altChip', 'b3d', 'bYt', 'bVoice'].map($);   // 12/5: 고도 칸도 아이콘과 같은 46x40   // 12/1: 지도 종류·유튜브는 소리와 같은 아이콘 크기 → 폭 맞춤은 고도 칸만
   if (B.classList.contains('rcol') !== on) B.classList.toggle('rcol', on);
   all.forEach(e => { e.classList.remove('ytFix'); if (e.id !== 'altChip') e.style.top = ''; e.style.right = e.style.width = e.style.fontSize = ''; });
   if (!on) return;
@@ -10000,9 +10007,9 @@ function rStack(){
   const w = Math.round(mr ? mr.width : 96);   // 11/28 보스: 작은 지도 폭 이하 (지도 오른쪽 끝에 맞춤)
   let y = mr ? mr.bottom + 6 : ($('hudTop').getBoundingClientRect().top || 10);
   const r0 = mr ? innerWidth - mr.right : 10;   // 12/1 보스: 작은 지도 → 고도(가로로 긴 칸) → 그 아래 지도 종류·유튜브·소리 아이콘을 오른쪽 끝(고도 칸 오른쪽 끝)에 바짝 붙여 세로로, 간격 6px
-  all.filter(vis).forEach(e => { Object.assign(e.style, { top: Math.round(y) + 'px', width: e.id === 'altChip' ? w + 'px' : '' }); e.style.right = Math.round(r0) + 'px'; y += e.getBoundingClientRect().height + 6; });
+  all.filter(vis).forEach(e => { Object.assign(e.style, { top: Math.round(y) + 'px', width: '' }); e.style.right = Math.round(r0) + 'px'; y += e.getBoundingClientRect().height + 6; });
   RCOL_B = Math.round(y + 4);
-  eq.filter(vis).forEach(e => { for (let f = 13; f > 9 && e.scrollWidth > e.clientWidth + 1; ) e.style.fontSize = --f + 'px'; });   // 한 줄에 안 들어가면 글자만 조금씩 작게
+  eq.filter(vis).forEach(e => { for (let f = 14; f > 11 && e.scrollWidth > e.clientWidth + 1; ) e.style.fontSize = --f + 'px'; });   // 한 줄에 안 들어가면 글자만 조금씩 작게
 }
 function voiceBtn(on){ const b = $('bVoice'); b.classList.toggle('hidden', !on); b.textContent = DB.voice === false ? '🔇' : '🔊'; try { rStack(); } catch(e){} }
 $('bVoice').onclick = () => { DB.voice = DB.voice === false; saveDB(); voiceBtn(true); if (DB.voice !== false) say(T.j_voiceOnSay); else { try { if (ttsNative()) CAP.Plugins.Tts.stop(); else window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} } toastMsg(DB.voice === false ? T.j_voiceOff : T.j_voiceOn); };
