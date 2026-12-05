@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612051920';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612051930';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -8009,6 +8009,15 @@ function nativeSteps(first){
     if (any){
       HC.ok = true; NSTEP.ok = true; NSTEP.perm = false;
       HC.t = Date.now(); Object.values(DB.steps || {}).forEach(t => { delete t.set; delete t.setBase; delete t.setT; });   // 손으로 맞춘 값 지움 → 화면 숫자 = 삼성 숫자
+      /* 12/5 보스 '삼성 5784·방구석 5671': 헬스 커넥트 합계는 여러 앱·폰 자체 걸음을 우선순위로 섞어 삼성과 어긋날 수 있음 → 삼성 헬스 기록 합(debug.origins)이 있으면 그 숫자.
+         새 APK(debug.src 있음)는 폰에서 이미 고름. 옛 APK는 여기서 고름. 삼성 합이 합계의 1.5배를 넘으면(시계·폰 겹침) 합계 */
+      const hg = h.debug || {}, shN = +((hg.origins || {})['com.sec.android.app.shealth']) || 0, agN = +hg.agg || 0;
+      if (!hg.src && shN > 0 && (!agN || shN * 2 <= agN * 3) && shN !== h.steps){
+        const ha = (h.hours || {})[h.day || dayKey()], hsum = Array.isArray(ha) ? ha.reduce((a, v) => a + (+v || 0), 0) : 0;
+        if (hsum > 0) h.hours[h.day || dayKey()] = ha.map(v => Math.round((+v || 0) * shN / hsum));   // 오늘 시간 막대도 같은 숫자에 맞춤
+        h.steps = shN; hg.src = 'shealth(웹)';
+      }
+      HC.dbg += ' · 고른 숫자 ' + h.steps + (hg.src ? ' (' + hg.src + ')' : '');
       stepDay().native = h.steps; stepDay().hc = h.steps;   // 11/27: 삼성(헬스 커넥트) 숫자는 hc에 따로 → 폰 걸음 칩 기록이 덮어쓰지 못함
       Object.entries(h.history || {}).forEach(([k, v]) => { DB.steps = DB.steps || {}; if (!(v > 0)) return; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.native = v; t.hc = v; });   // 삼성 숫자로 덮어씀 (옛 센서 오차 지움)
       Object.entries(h.hours || {}).forEach(([k, a]) => { if (!Array.isArray(a) || a.length !== 24) return; DB.steps = DB.steps || {}; const t = DB.steps[k] || (DB.steps[k] = { n: 0, run: 0, used: 0 }); t.hh = a.map(v => Math.max(0, Math.round(+v || 0))); });   // 11/28 새 APK: 헬스 커넥트 시간대별 걸음 (오늘+지난 7일)
