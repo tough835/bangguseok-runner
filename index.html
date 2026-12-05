@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612041400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612051700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2413,7 +2413,7 @@ const TEXT = {
     gpsWait: '📡 GPS 찾는 중…', gpsOk: '📡 GPS ±{a}m', gpsWeak: '📡 GPS 약함 ±{a}m', gpsLost: 'GPS를 쓸 수 없어 기록을 멈춰요', srcGps: '📡 GPS',
     cancel: '취소', edit: '수정', delSure: '지울까요?', addBtn: '＋ 기록 넣기', addTitle: '✍ 빠진 기록 넣기',
     resetBtn: '↺ {s} 처음부터 다시', resetSure: '한 번 더 누르면 진행 위치가 0으로 (기록은 남음)', resetDone: '처음부터 다시 시작해요',
-    tagAll: '전체 ⤢', tagHere: '현위치 ⤢', tagTheme: '테마 ⤢', tagPic: '그림 ⤢', allOn: '🗺 전체 코스', allBack: '↩ 돌아가기', tagReal: '실제 ⤢', realBack: '실제 지도로', legUp: '오르막', legDown: '내리막', hubsOf: '거점 {a}/{b}', nWp: '곧 {s}',
+    tagAll: '전체 ⤢', tagHere: '현위치 ⤢', tagTheme: '테마 ⤢', tagPic: '그림 ⤢', allOn: '🗺 전체 코스', allBack: '↩ 돌아가기', tagReal: '실제 ⤢', realBack: '실제 지도로', legUp: '오르막', legSteep: '급오르막', legDown: '내리막', altSea: '해발', altUp: '오른', hubsOf: '거점 {a}/{b}', nWp: '곧 {s}',
     siteBtn: '📍 {s} 현장 인증', siteOk: '✅ 오늘 현장 확인 · {s}', siteWait: '위치 확인 중…', siteYes: '✅ 현장 확인! 거점 도장 📍는 운동 중 그 거점에 실제로 가면 찍혀요',
     siteFar: '여기는 {s}에서 {d}km 떨어져 있어요', siteNo: '이 화면에서는 위치를 읽을 수 없어요', siteTag: '📍 현장', siteHub: '현장 도장 인증!',
     walk: '걷기', run: '달리기', gain: '오를 높이', realDone: '실제 완등'
@@ -2669,6 +2669,13 @@ Object.assign(TEXT.ja, {"g_howTitle": "📤 他のアプリからGPXを書き出
 Object.assign(TEXT.vi, {"g_howTitle": "📤 Cách xuất GPX từ ứng dụng khác", "g_howBody": "Ramblr: web trên PC → My Archive → chọn bản ghi → Download GPX<br>Komoot: Hồ sơ → tuyến đã lưu / hoạt động đã xong → chọn → tải GPX<br>Garmin Connect: mở hoạt động trên web → bánh răng → Xuất GPX<br>OruxMaps: danh sách track → nhấn giữ track → Xuất → GPX<br>Rồi thêm tệp bằng '📂 Thêm cung đường từ tệp GPX' ở trên.", "g_export": "⬇ Xuất GPX", "g_exportNote": "Đưa vào Ramblr, Komoot hay đồng hồ Garmin để được dẫn đường tại chỗ theo tuyến này.", "g_src": "Dữ liệu đường:", "g_srcOfficial": "tệp tuyến chính thức", "g_srcOsm": "tuyến nối từ dữ liệu cộng tác viên OpenStreetMap (ODbL)", "g_warn": "Thực tế có thể khác, hãy xem thêm biển chỉ dẫn", "g_saved": "⬇ Đã lưu tệp GPX"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.fr, {"g_howTitle": "📤 Exporter un GPX depuis d'autres applis", "g_howBody": "Ramblr : site web sur PC → Mes archives → choisir → Télécharger GPX<br>Komoot : Profil → itinéraires enregistrés / sorties faites → choisir → télécharger GPX<br>Garmin Connect : ouvrir l'activité sur le web → roue dentée → Exporter en GPX<br>OruxMaps : liste des traces → appui long → Exporter → GPX<br>Ajoutez ensuite le fichier avec « 📂 Ajouter mon parcours depuis un GPX ».", "g_export": "⬇ Exporter en GPX", "g_exportNote": "Chargez-le dans Ramblr, Komoot ou une montre Garmin pour être guidé sur place sur ce parcours.", "g_src": "Données du tracé :", "g_srcOfficial": "fichier de tracé officiel", "g_srcOsm": "tracé calculé avec les données des contributeurs OpenStreetMap (ODbL)", "g_warn": "Le terrain peut différer, vérifiez aussi la signalisation", "g_saved": "⬇ Fichier GPX enregistré"});   // 11/30 GPX 꺼내기 안내·내보내기
 Object.assign(TEXT.es, {"g_howTitle": "📤 Cómo exportar GPX desde otras apps", "g_howBody": "Ramblr: web en PC → Mi archivo → elegir registro → Descargar GPX<br>Komoot: Perfil → rutas guardadas / actividades hechas → elegir → descargar GPX<br>Garmin Connect: abrir la actividad en la web → engranaje → Exportar a GPX<br>OruxMaps: lista de tracks → mantener pulsado → Exportar → GPX<br>Luego añade el archivo con «📂 Añadir mi ruta desde un GPX».", "g_export": "⬇ Exportar GPX", "g_exportNote": "Cárgalo en Ramblr, Komoot o un reloj Garmin para que te guíe en el lugar por esta ruta.", "g_src": "Datos del recorrido:", "g_srcOfficial": "archivo de ruta oficial", "g_srcOsm": "recorrido trazado con datos de colaboradores de OpenStreetMap (ODbL)", "g_warn": "El terreno puede variar, revisa también la señalización", "g_saved": "⬇ Archivo GPX guardado"});   // 11/30 GPX 꺼내기 안내·내보내기
+/* 12/5 급오르막 범례·고도 칸 글자 */
+Object.assign(TEXT.en, {"legSteep": "Steep climb", "altSea": "Elev", "altUp": "Climb"});
+Object.assign(TEXT.zh, {"legSteep": "陡坡", "altSea": "海拔", "altUp": "爬升"});
+Object.assign(TEXT.ja, {"legSteep": "急な上り", "altSea": "標高", "altUp": "登り"});
+Object.assign(TEXT.vi, {"legSteep": "Dốc gắt", "altSea": "Cao", "altUp": "Lên"});
+Object.assign(TEXT.fr, {"legSteep": "Forte montée", "altSea": "Alt.", "altUp": "D+"});
+Object.assign(TEXT.es, {"legSteep": "Subida fuerte", "altSea": "Alt.", "altUp": "Desn."});
 Object.assign(TEXT.ko, {"an_slope": "가장 가파른 곳 (오르·내리)", "an_dist": "거리", "an_time": "시간", "an_up": "오른 높이", "an_more": "📊 자세히", "an_avg": "평균 속도", "an_avgMv": "움직일 때 평균", "an_pace": "페이스", "an_vmax": "최고 속도", "an_mv": "움직인 시간", "an_hi": "가장 높은 곳", "an_lo": "가장 낮은 곳", "an_down": "내려간 높이", "an_smax": "가장 가파른 오르막", "an_smin": "가장 가파른 내리막", "an_gEle": "높이", "an_gSpd": "속도", "an_noEle": "높이 자료를 받는 중이에요 (인터넷이 필요해요)"});   // 11/30 바깥 운동 분석
 Object.assign(TEXT.en, {"an_slope": "Steepest (up / down)", "an_dist": "Distance", "an_time": "Time", "an_up": "Ascent", "an_more": "📊 Details", "an_avg": "Avg speed", "an_avgMv": "Avg moving", "an_pace": "Pace", "an_vmax": "Max speed", "an_mv": "Moving time", "an_hi": "Highest", "an_lo": "Lowest", "an_down": "Descent", "an_smax": "Steepest up", "an_smin": "Steepest down", "an_gEle": "Elevation", "an_gSpd": "Speed", "an_noEle": "Getting elevation data (needs internet)"});   // 11/30 바깥 운동 분석
 Object.assign(TEXT.zh, {"an_slope": "最陡处（上/下）", "an_dist": "距离", "an_time": "时间", "an_up": "爬升", "an_more": "📊 详细", "an_avg": "平均速度", "an_avgMv": "移动时平均", "an_pace": "配速", "an_vmax": "最高速度", "an_mv": "移动时间", "an_hi": "最高处", "an_lo": "最低处", "an_down": "下降", "an_smax": "最陡上坡", "an_smin": "最陡下坡", "an_gEle": "海拔", "an_gSpd": "速度", "an_noEle": "正在获取海拔资料（需要网络）"});   // 11/30 바깥 운동 분석
@@ -8177,17 +8184,18 @@ function poly6(str){   // Valhalla 경로 문자열 → [[경도, 위도]...] (O
   }
   return out;
 }
+const EV_VER = 2;   // 노선 파일 높이(e) 판 — 높이를 다시 채우면 올림
 function snapRoads(){
-  const needE = !!(GEO_NOW && COURSE.official && COURSE.noElev && GEO_NOW.src === 'official' && !GEO_NOW.ev);   // 12/1 높이(e) 없이 기억한 노선 파일 → 지금 길은 그대로 쓰고 한 번 다시 받음(끊겨도 길은 보임)
+  const needE = !!(GEO_NOW && COURSE.official && (COURSE.noElev || COURSE.elevReal) && GEO_NOW.src === 'official' && (GEO_NOW.ev || 0) < EV_VER);   // 12/5: 다듬은 길 21개 높이를 다시 채움 → 기억한 옛 높이(ev 1)도 한 번 다시 받음   // 12/1 높이(e) 없이 기억한 노선 파일 → 지금 길은 그대로 쓰고 한 번 다시 받음(끊겨도 길은 보임)
   if ((!RAW_PATH && !COURSE.official) || (GEO_NOW && !needE) || S.free) return;
   if (needE){ fetch(COURSE.official + '?v=' + BUILD).then(r => r.ok ? r.json() : null).then(j => { if (!j) return;   // 조용히: 알림·오류 글 없음
-      Object.assign(RGEO[GEO_ID], { ev: 1 }, j.e ? { e: j.e } : {}); saveGeo(); if (j.e) geoReload(); }).catch(() => {}); return; }   // 공식 GPX 노선 파일이 있으면 좌표 없는 코스도 받음   // 장거리도 거점끼리 실제 길(도보·자전거)로 이어 받음 (11/16 보스: 그림 지도만 나옴)
+      Object.assign(RGEO[GEO_ID], { ev: EV_VER }, j.e ? { e: j.e } : {}); saveGeo(); if (j.e) geoReload(); }).catch(() => {}); return; }   // 공식 GPX 노선 파일이 있으면 좌표 없는 코스도 받음   // 장거리도 거점끼리 실제 길(도보·자전거)로 이어 받음 (11/16 보스: 그림 지도만 나옴)
   const old = RGEO[GEO_ID]; if (old && old.bad && old.v3 && Date.now() - old.t < 864e5) return;   // v3 이전 실패 기록은 무시하고 다시
   if (navigator.onLine === false){ GEO_ST = 'off'; geoNote(); return; }
   GEO_ST = 'wait'; geoNote();
   if (COURSE.official){   /* 코리아둘레길: 두루누비 공식 GPX로 만든 노선 파일(앱과 같은 곳에 있음)을 받음 — 길 찾기 서버 안 씀 */
     fetch(COURSE.official + '?v=' + BUILD).then(r => { if (!r.ok) throw new Error('노선 파일 ' + r.status); return r.json(); }).then(j => {
-      RGEO[GEO_ID] = { p: j.p, ats: j.ats, src: 'official', of: COURSE.official, d: (j.km || 0) * 1000, t: Date.now(), v2: 1, e: j.e, ev: 1 }; saveGeo(); GEO_ST = 'ok'; geoNote(); geoReload();
+      RGEO[GEO_ID] = { p: j.p, ats: j.ats, src: 'official', of: COURSE.official, d: (j.km || 0) * 1000, t: Date.now(), v2: 1, e: j.e, ev: EV_VER }; saveGeo(); GEO_ST = 'ok'; geoNote(); geoReload();
     }).catch(e => { GEO_ST = 'err'; GEO_ERR = String(e && e.message || e).slice(0, 60); geoNote(); });
     return;
   }
@@ -8354,11 +8362,12 @@ function altChip(){
   const show = S.running && (top != null || sub != null);
   $('altChip').classList.toggle('hidden', !show);
   const va = $('vAlt'); va.classList.toggle('hidden', !(show && document.body.classList.contains('vidP')));
-  if (show) va.textContent = (top != null ? '⛰' + Math.round(top).toLocaleString() + 'm' : '') + (typeof sub === 'number' && (sub >= 1 || top == null) ? (top != null ? ' ' : '') + '↑' + Math.round(sub).toLocaleString() : '');   // 줄임: 오른 높이 0이면 뺌
+  if (show) va.textContent = (top != null ? T.altSea + ' ' + Math.round(top).toLocaleString() + 'm' : '') + (typeof sub === 'number' && (sub >= 1 || top == null) ? (top != null ? ' · ' : '') + T.altUp + ' ' + Math.round(sub).toLocaleString() + 'm' : '');   // 줄임: 오른 높이 0이면 뺌
   if (!show) return rStack();
   const mp = $('map'), mr = !mp.classList.contains('hidden') && mp.getBoundingClientRect(); $('altChip').style.top = mr && mr.height ? Math.round(mr.bottom + 8) + 'px' : '';   // 작은 지도가 있으면 바로 아래
   const rc = document.body.classList.contains('rcol') || (S.running && !landUI() && !document.body.classList.contains('vidOn')), sp = rc ? '' : ' ';   // 11/28 보스 '한 줄로': 오른쪽 줄에선 빈칸을 빼 짧게
-  $('altChip').innerHTML = (top != null ? '⛰' + sp + Math.round(top).toLocaleString() + 'm' : '⛰') + (sub != null ? '<small>↑' + sp + (typeof sub === 'number' ? Math.round(sub).toLocaleString() + 'm' : sub) + '</small>' : '');
+  /* 12/5 보스 '▲37m ↑52m 뜻을 모르겠음'(삼성 글꼴에서 ⛰가 ▲로 보여 오르막처럼 읽힘) → 말로: '해발 37m · 오른 52m' */
+  $('altChip').innerHTML = (top != null ? esc(T.altSea) + ' ' + Math.round(top).toLocaleString() + 'm' : '') + (sub != null ? '<small' + (top != null && rc ? ' style="margin-left:3px"' : '') + '>' + esc(T.altUp) + ' ' + (typeof sub === 'number' ? Math.round(sub).toLocaleString() + 'm' : sub) + '</small>' : '');
   rStack();
 }
 /* ---- 11/18 보스 "워치·이어폰 연동" (앱 v0.1.15~ WorkoutPlugin) ----
@@ -9054,8 +9063,9 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   const path = (a, b) => { g.beginPath(); let first = true; for (let d = a; d < b; d += stp){ const q = tf(pointAt(d)); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; } const q = tf(pointAt(b)); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); };
   g.lineJoin = 'round'; g.lineCap = 'round';
   g.strokeStyle = '#fff'; g.lineWidth = wd + 6 * DPR; path(from, to); g.stroke();
+  const seen = new Set();   // 12/5 보스 '빨강 범례 없음': 화면에 그린 경사 색만 모아 범례로
   for (let d = pos; d < to; ){   // 앞길: 경사에 따라 색
-    const bd = bandCol(d), col = bd.col; let e = Math.min(to, Math.max(d + stp, bd.to));
+    const bd = bandCol(d), col = bd.col; let e = Math.min(to, Math.max(d + stp, bd.to)); seen.add(col);
     g.strokeStyle = col; g.lineWidth = wd; path(d, e); g.stroke(); d = e;
   }
   if (pos > from){ g.strokeStyle = '#3f9a52'; g.lineWidth = wd; path(from, pos); g.stroke(); }
@@ -9087,10 +9097,10 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   g.fillStyle = 'rgba(232,87,74,.22)'; g.beginPath(); g.arc(ax, ay, a * 1.7 * pulse, 0, 7); g.fill();
   g.fillStyle = '#e8574a'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * DPR;
   g.beginPath(); g.moveTo(ax, ay - a); g.lineTo(ax + a * 0.75, ay + a * 0.75); g.lineTo(ax, ay + a * 0.35); g.lineTo(ax - a * 0.75, ay + a * 0.75); g.closePath(); g.fill(); g.stroke();
-  if (!mini && ELEV_MAX - ELEV_MIN > 15){   // 색 안내 (출처 글자 위로)
-    const y = vh - 32 * DPR; g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif';
-    g.fillStyle = '#f0a03c'; g.fillRect(10 * DPR, y - 9 * DPR, 12 * DPR, 9 * DPR); g.fillStyle = 'rgba(36,51,42,.7)'; g.fillText(T.legUp, 26 * DPR, y);
-    const x2 = 34 * DPR + g.measureText(T.legUp).width; g.fillStyle = '#4a8fd9'; g.fillRect(x2, y - 9 * DPR, 12 * DPR, 9 * DPR); g.fillStyle = 'rgba(36,51,42,.7)'; g.fillText(T.legDown, x2 + 16 * DPR, y);
+  if (!mini){   // 색 안내 (출처 글자 위로) — 12/5: 높이 차와 상관없이 지금 화면에 보이는 경사 색만 (지나온 길 초록·평지 회색은 뺌)
+    const y = vh - 32 * DPR; let x = 10 * DPR; g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif';
+    [['#f0a03c', T.legUp], ['#d9534a', T.legSteep], ['#4a8fd9', T.legDown]].forEach(([c, t]) => { if (!seen.has(c)) return;
+      g.fillStyle = c; g.fillRect(x, y - 9 * DPR, 12 * DPR, 9 * DPR); g.fillStyle = 'rgba(36,51,42,.7)'; g.fillText(t, x + 16 * DPR, y); x += 24 * DPR + g.measureText(t).width; });
   }
   if (sat){ g.font = (10 * DPR) + 'px sans-serif'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText(mapCredit(), 8 * DPR, vh - 12 * DPR); }
 }
@@ -9992,7 +10002,7 @@ function rStack(){
   const r0 = mr ? innerWidth - mr.right : 10;   // 12/1 보스: 작은 지도 → 고도(가로로 긴 칸) → 그 아래 지도 종류·유튜브·소리 아이콘을 오른쪽 끝(고도 칸 오른쪽 끝)에 바짝 붙여 세로로, 간격 6px
   all.filter(vis).forEach(e => { Object.assign(e.style, { top: Math.round(y) + 'px', width: e.id === 'altChip' ? w + 'px' : '' }); e.style.right = Math.round(r0) + 'px'; y += e.getBoundingClientRect().height + 6; });
   RCOL_B = Math.round(y + 4);
-  eq.filter(vis).forEach(e => { for (let f = 13; f > 10 && e.scrollWidth > e.clientWidth + 1; ) e.style.fontSize = --f + 'px'; });   // 한 줄에 안 들어가면 글자만 조금씩 작게
+  eq.filter(vis).forEach(e => { for (let f = 13; f > 9 && e.scrollWidth > e.clientWidth + 1; ) e.style.fontSize = --f + 'px'; });   // 한 줄에 안 들어가면 글자만 조금씩 작게
 }
 function voiceBtn(on){ const b = $('bVoice'); b.classList.toggle('hidden', !on); b.textContent = DB.voice === false ? '🔇' : '🔊'; try { rStack(); } catch(e){} }
 $('bVoice').onclick = () => { DB.voice = DB.voice === false; saveDB(); voiceBtn(true); if (DB.voice !== false) say(T.j_voiceOnSay); else { try { if (ttsNative()) CAP.Plugins.Tts.stop(); else window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} } toastMsg(DB.voice === false ? T.j_voiceOff : T.j_voiceOn); };
