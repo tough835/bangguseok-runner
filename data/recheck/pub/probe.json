@@ -1,0 +1,113 @@
+{
+ "15108080": {
+  "uddi": [
+   "uddi:a3f46404-4dfc-4baf-bbcf-94664cc059e3"
+  ],
+  "fid": [],
+  "js": [
+   "\n            \n          \n        </div>\n        \n          \n          \n          \n            <button type=\"button\" class=\"krds-btn medium primary wide-btn\"\n                    onclick=\"fileDetailObj.fn_fileDataDown('15108080', 'uddi:a3f46404-4dfc-4baf-bbcf-94664cc059e3', '','1', '2')\">\n              다운로드<i class=\"svg-icon ico-down\"></i>\n            </button>\n          \n        \n        <div class=\"btn-group btn-rank-group\">\n          <button id=\"likeBtn\" type=\"button\" class=\"krds-btn medium tertiary like-btn "
+  ],
+  "tries": [
+   [
+    "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15108080&publicDataDetailPk=uddi:a3f46404-4dfc-4baf-bbcf-94664cc059e3&fileDetailSn=1",
+    "text/html;charset=UTF-8",
+    null,
+    null,
+    "7b226461",
+    "{\"dataSetFileDetailInfo\":{\"rn\":\"\",\"searchCondition1\":\"\",\"searchCondition2\":\"\",\"searchCondition3\":\"\",\"searchCondition1Array\":null,\"searchCondition2Array\":null,\"searchCondition3Array\":null,\"searchKeyword1\":\"\",\"searchKeyword2\":\"\",\"searchKeyword3\":\"\",\"searchKeywordFrom1\":\"\",\"searchKeywordTo1\":\"\",\"search"
+   ],
+   [
+    "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002798232&fileDetailSn=1&dataNm=x",
+    "application/octet-stream; charset=UTF-8",
+    "1142834",
+    "504b0304"
+   ]
+  ],
+  "atch": [
+   [
+    "FILE_000000002798232",
+    "FILE_000000002798232"
+   ],
+   [
+    "1",
+    "1",
+    "1"
+   ]
+  ],
+  "saved": 1142834
+ },
+ "15098179": {
+  "uddi": [
+   "uddi:574b6449-dc10-46d9-ba88-8b61317a32fd"
+  ],
+  "fid": [],
+  "js": [
+   "\n            \n          \n        </div>\n        \n          \n          \n          \n            <button type=\"button\" class=\"krds-btn medium primary wide-btn\"\n                    onclick=\"fileDetailObj.fn_fileDataDown('15098179', 'uddi:574b6449-dc10-46d9-ba88-8b61317a32fd', '','1', '1')\">\n              다운로드<i class=\"svg-icon ico-down\"></i>\n            </button>\n          \n        \n        <div class=\"btn-group btn-rank-group\">\n          <button id=\"likeBtn\" type=\"button\" class=\"krds-btn medium tertiary like-btn "
+  ],
+  "tries": [
+   [
+    "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15098179&publicDataDetailPk=uddi:574b6449-dc10-46d9-ba88-8b61317a32fd&fileDetailSn=1",
+    "text/html;charset=UTF-8",
+    null,
+    null,
+    "7b226461",
+    "{\"dataSetFileDetailInfo\":{\"rn\":\"\",\"searchCondition1\":\"\",\"searchCondition2\":\"\",\"searchCondition3\":\"\",\"searchCondition1Array\":null,\"searchCondition2Array\":null,\"searchCondition3Array\":null,\"searchKeyword1\":\"\",\"searchKeyword2\":\"\",\"searchKeyword3\":\"\",\"searchKeywordFrom1\":\"\",\"searchKeywordTo1\":\"\",\"search"
+   ],
+   [
+    "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002501997&fileDetailSn=1&dataNm=x",
+    "application/octet-stream; charset=UTF-8",
+    "443273",
+    "504b0304"
+   ]
+  ],
+  "atch": [
+   [
+    "FILE_000000002501997",
+    "FILE_000000002501997"
+   ],
+   [
+    "1",
+    "1",
+    "1"
+   ]
+  ],
+  "saved": 443273
+ },
+ "15108086": {
+  "uddi": [
+   "uddi:cc4b610c-13bb-4eae-bdd2-9572734447f0"
+  ],
+  "fid": [],
+  "js": [
+   "\n            \n          \n        </div>\n        \n          \n          \n          \n            <button type=\"button\" class=\"krds-btn medium primary wide-btn\"\n                    onclick=\"fileDetailObj.fn_fileDataDown('15108086', 'uddi:cc4b610c-13bb-4eae-bdd2-9572734447f0', '','1', '2')\">\n              다운로드<i class=\"svg-icon ico-down\"></i>\n            </button>\n          \n        \n        <div class=\"btn-group btn-rank-group\">\n          <button id=\"likeBtn\" type=\"button\" class=\"krds-btn medium tertiary like-btn "
+  ],
+  "tries": [
+   [
+    "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15108086&publicDataDetailPk=uddi:cc4b610c-13bb-4eae-bdd2-9572734447f0&fileDetailSn=1",
+    "text/html;charset=UTF-8",
+    null,
+    null,
+    "7b226461",
+    "{\"dataSetFileDetailInfo\":{\"rn\":\"\",\"searchCondition1\":\"\",\"searchCondition2\":\"\",\"searchCondition3\":\"\",\"searchCondition1Array\":null,\"searchCondition2Array\":null,\"searchCondition3Array\":null,\"searchKeyword1\":\"\",\"searchKeyword2\":\"\",\"searchKeyword3\":\"\",\"searchKeywordFrom1\":\"\",\"searchKeywordTo1\":\"\",\"search"
+   ],
+   [
+    "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002645975&fileDetailSn=1&dataNm=x",
+    "application/octet-stream; charset=UTF-8",
+    "40637411",
+    "504b0304"
+   ]
+  ],
+  "atch": [
+   [
+    "FILE_000000002645975",
+    "FILE_000000002645975"
+   ],
+   [
+    "1",
+    "1",
+    "1"
+   ]
+  ],
+  "saved": 40637411
+ }
+}
