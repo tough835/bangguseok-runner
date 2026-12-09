@@ -1,0 +1,24 @@
+name: recheck-elev-1209
+# 12/9 재점검 2단계: 길 코스 높이를 오픈스트리트맵 다리·터널 표시로 다시 채워 봄 → data/recheck/elev_new.json (원본·앱 변경 없음)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-l01l47' ]
+    paths: [ 'tools/recheck_elev_1209.py' ]
+permissions:
+  contents: write
+jobs:
+  elev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install osmium rasterio numpy
+      - run: curl -sSL -o south-korea-latest.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
+      - run: timeout 6000 python -u tools/recheck_elev_1209.py
+      - run: |
+          git config user.name "recheck-bot"; git config user.email "recheck-bot@users.noreply.github.com"
+          git add -f data/recheck/elev_new.json; git commit -qm "코스 재점검 높이 다시 채워 봄(앱 변경 없음)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
