@@ -5,7 +5,7 @@
 import re, json, os, urllib.request, http.cookiejar
 cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 op.addheaders = [('User-Agent', 'Mozilla/5.0 (bangguseok-runner data check)')]
-os.makedirs('tools/src/pub_gpx', exist_ok=True); log = {}
+os.makedirs('tools/src/pub_gpx', exist_ok=True); os.makedirs('data/recheck/pub', exist_ok=True); log = {}
 for pk, big in (('15108080', False), ('15098179', False), ('15108086', True)):
     L = log[pk] = {}
     try:
@@ -23,7 +23,18 @@ for pk, big in (('15108080', False), ('15098179', False), ('15108086', True)):
                 if big and cl and int(cl) > 80 * 2**20: L['too_big'] = cl; break
                 data = head + r.read(); open('tools/src/pub_gpx/%s.zip' % pk, 'wb').write(data); L['saved'] = len(data); break
             else:
-                body = head + r.read(3000); L['tries'][-1].append(body.decode('utf-8', 'ignore')[:600])
+                body = head + r.read(); txt = body.decode('utf-8', 'ignore'); open('data/recheck/pub/%s_info.json' % pk, 'w').write(txt[:200000]); L['tries'][-1].append(txt[:300])
+                ids = re.findall(r'"atchFileId"\s*:\s*"([^"]+)"', txt); sns = re.findall(r'"fileDetailSn"\s*:\s*"?(\d+)', txt); L['atch'] = [ids[:3], sns[:3]]
+                for fid in dict.fromkeys(ids):
+                    for sn in list(dict.fromkeys(sns))[:3] or ['1']:
+                        u3 = 'https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=%s&fileDetailSn=%s&dataNm=x' % (fid, sn)
+                        try:
+                            r3 = op.open(u3, timeout=600); cl3 = r3.headers.get('Content-Length'); L['tries'].append([u3, r3.headers.get('Content-Type'), cl3])
+                            if big and cl3 and int(cl3) > 80 * 2**20: L['too_big'] = cl3; continue
+                            d3 = r3.read(); L['tries'][-1].append(d3[:4].hex())
+                            if d3[:2] == b'PK' or d3[:5] == b'<?xml': open('tools/src/pub_gpx/%s.zip' % pk, 'wb').write(d3); L['saved'] = len(d3)
+                        except Exception as e: L['tries'].append([u3, 'ERR', str(e)])
+                if L.get('saved'): break
                 m = re.search(r'"(?:atchFileId|fileId)"\s*:\s*"([^"]+)"', body.decode('utf-8', 'ignore'))
                 url2 = re.search(r'"(?:url|downloadUrl|fileUrl)"\s*:\s*"([^"]+)"', body.decode('utf-8', 'ignore'))
                 if url2:

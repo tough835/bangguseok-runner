@@ -44,6 +44,8 @@ for c in todo:
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1): need.add((gx + dx, gy + dy))
 print('코스', len(jobs), flush=True)
+if not os.path.exists(PBF):
+    import urllib.request; urllib.request.urlretrieve('https://download.geofabrik.de/asia/south-korea-latest.osm.pbf', PBF); print('지도 파일 받음', flush=True)
 grid = {}
 
 
