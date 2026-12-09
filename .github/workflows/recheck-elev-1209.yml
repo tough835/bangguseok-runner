@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ 'claude/project-thread-l01l47' ]
-    paths: [ 'tools/recheck_elev_1209.py' ]
+    paths: [ 'tools/recheck_elev_1209.py', 'tools/recheck_probe_1209.py' ]
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install osmium rasterio numpy
       - run: timeout 6000 python -u tools/recheck_elev_1209.py
+      - run: timeout 3000 python -u tools/recheck_probe_1209.py
       - run: |
           git config user.name "recheck-bot"; git config user.email "recheck-bot@users.noreply.github.com"
-          git add -f data/recheck/elev_new.json; git commit -qm "코스 재점검 높이 다시 채워 봄(앱 변경 없음)" || echo none
+          git add -f data/recheck/elev_new.json data/recheck/probe_out.json; git commit -qm "코스 재점검 높이 다시 채워 봄(앱 변경 없음)" || echo none
           for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

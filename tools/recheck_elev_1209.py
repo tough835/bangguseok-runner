@@ -97,14 +97,16 @@ for (c, pts, tot), v in zip(jobs, vals):
         w[a0:b0 + 1] = np.linspace(w[a0], w[b0], b0 - a0 + 1); i = j + 1
     e1 = medfilt(w, 11)
     bike = c['bike']
+    ef = fix_tunnels(e1, 30.0, 15)[0] if bike else e1   # 최종: 걷기 = 다리·터널 표시만, 자전거 = 표시 + 짐작(15%)
     e2, fixed = fix_tunnels(medfilt(v, 11), 30.0, 15 if bike else 25)
     n2 = max(2, int(tot // 50) + 1); xs = np.linspace(0, n - 1, n2)
     eo = [int(round(x)) for x in np.interp(xs, idx, e1)]
     eh = [int(round(x)) for x in np.interp(xs, idx, e2)]
+    eF = [int(round(x)) for x in np.interp(xs, idx, ef)]
     es = tot / (n2 - 1)
-    s1 = stats(eo, es); s2 = stats(eh, es)
+    s1 = stats(eo, es); s2 = stats(eh, es); s3 = stats(eF, es)
     out[c['id']] = {'e': eo, 'es': round(es, 2), 'bt_m': int((flag > 0).sum() * 30), 'bridge_m': int((flag == 1).sum() * 30), 'tunnel_m': int((flag == 2).sum() * 30),
-                    'up_new': s1[0], 'gmax_new': s1[2], 'gmin_new': s1[3], 'up_heur': s2[0], 'gmax_heur': s2[2], 'gmin_heur': s2[3], 'heur_fixed': fixed}
+                    'up_new': s1[0], 'gmax_new': s1[2], 'gmin_new': s1[3], 'up_heur': s2[0], 'gmax_heur': s2[2], 'gmin_heur': s2[3], 'heur_fixed': fixed, 'eF': eF, 'up_F': s3[0], 'gmax_F': s3[2], 'gmin_F': s3[3]}
     print(c['id'], out[c['id']]['bt_m'], s1, s2, flush=True)
 json.dump(out, open('data/recheck/elev_new.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('끝', len(out))
