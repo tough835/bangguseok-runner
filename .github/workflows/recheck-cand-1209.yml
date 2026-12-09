@@ -1,0 +1,30 @@
+name: recheck-cand-1209
+# 12/9 재점검 4번: 공공데이터포털 숲길·봉우리 GPX 후보 ↔ 오픈스트리트맵 대조 + 사진 (앱 변경 없음)
+# 결과는 이 작업 가지의 data/recheck · shots/recheck 에만 (main·앱 변경 없음)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-l01l47' ]
+    paths: [ 'data/recheck/cand/list.json' ]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install osmium playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: RC_LIST=data/recheck/cand/list.json RC_OUT=data/recheck/cand/osm.json RC_MC=data/recheck/cand/mapcheck.json RC_ALL=1 timeout 6000 python -u tools/recheck_1209.py
+      - run: |
+          git config user.name "recheck-bot"; git config user.email "recheck-bot@users.noreply.github.com"
+          git add -f data/recheck/cand/osm.json data/recheck/cand/mapcheck.json; git commit -qm "코스 재점검 대조 결과(앱 변경 없음)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
+      - run: MC_IN=data/recheck/cand/mapcheck.json MC_OUT=shots/cand timeout 7000 python -u tools/lab_mapcheck.py
+      - if: always()
+        run: |
+          rm -f *.pbf
+          git add -f shots/cand 2>/dev/null; git commit -qm "코스 재점검 지도 사진(앱 변경 없음)" || echo none
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

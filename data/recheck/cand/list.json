@@ -1,0 +1,479 @@
+[
+{
+"id": "pub-8080-32716735",
+"name": "DMZ펀치볼둘레길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-32716735.json"
+},
+{
+"id": "pub-8080-46327929",
+"name": "DMZ펀치볼둘레길_0000000003",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-46327929.json"
+},
+{
+"id": "pub-8080-72560167",
+"name": "DMZ펀치볼둘레길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-72560167.json"
+},
+{
+"id": "pub-8080-63653982",
+"name": "내포문화숲길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-63653982.json"
+},
+{
+"id": "pub-8080-59578886",
+"name": "대관령숲길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-59578886.json"
+},
+{
+"id": "pub-8080-19748462",
+"name": "대관령숲길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-19748462.json"
+},
+{
+"id": "pub-8080-66723152",
+"name": "대관령숲길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-66723152.json"
+},
+{
+"id": "pub-8080-7493912",
+"name": "대관령숲길_0000000008",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-7493912.json"
+},
+{
+"id": "pub-8080-57290346",
+"name": "대관령숲길_0000000010",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-57290346.json"
+},
+{
+"id": "pub-8080-76786791",
+"name": "대관령숲길_0000000015",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-76786791.json"
+},
+{
+"id": "pub-8080-35608600",
+"name": "대관령숲길_0000000016",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-35608600.json"
+},
+{
+"id": "pub-8080-86098077",
+"name": "울진금강소나무숲길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-86098077.json"
+},
+{
+"id": "pub-8080-51269257",
+"name": "울진금강소나무숲길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-51269257.json"
+},
+{
+"id": "pub-8080-49261802",
+"name": "울진금강소나무숲길_0000000003",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-49261802.json"
+},
+{
+"id": "pub-8080-67840412",
+"name": "울진금강소나무숲길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-67840412.json"
+},
+{
+"id": "pub-8080-48024720",
+"name": "울진금강소나무숲길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-48024720.json"
+},
+{
+"id": "pub-8080-60420729",
+"name": "지리산둘레길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-60420729.json"
+},
+{
+"id": "pub-8080-62498034",
+"name": "지리산둘레길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-62498034.json"
+},
+{
+"id": "pub-8080-70216232",
+"name": "지리산둘레길_0000000005",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-70216232.json"
+},
+{
+"id": "pub-8080-95527240",
+"name": "지리산둘레길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-95527240.json"
+},
+{
+"id": "pub-8080-10029348",
+"name": "지리산둘레길_0000000007",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-10029348.json"
+},
+{
+"id": "pub-8080-31652813",
+"name": "지리산둘레길_0000000010",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-31652813.json"
+},
+{
+"id": "pub-8080-50989984",
+"name": "지리산둘레길_0000000012",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-50989984.json"
+},
+{
+"id": "pub-8080-9447494",
+"name": "지리산둘레길_0000000013",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-9447494.json"
+},
+{
+"id": "pub-8080-48548074",
+"name": "지리산둘레길_0000000014",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-48548074.json"
+},
+{
+"id": "pub-8080-76015052",
+"name": "지리산둘레길_0000000015",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-76015052.json"
+},
+{
+"id": "pub-8080-702379",
+"name": "지리산둘레길_0000000016",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-702379.json"
+},
+{
+"id": "pub-8080-65920993",
+"name": "지리산둘레길_0000000017",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-65920993.json"
+},
+{
+"id": "pub-8080-96690693",
+"name": "지리산둘레길_0000000019",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-96690693.json"
+},
+{
+"id": "pub-8080-74732167",
+"name": "지리산둘레길_0000000020",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-74732167.json"
+},
+{
+"id": "pub-8080-61444129",
+"name": "지리산둘레길_0000000021",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8080-61444129.json"
+},
+{
+"id": "pub-8179-43170361",
+"name": "한라산둘레길 천아숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-43170361.json"
+},
+{
+"id": "pub-8179-36210041",
+"name": "한라산둘레길_돌오름길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-36210041.json"
+},
+{
+"id": "pub-8179-94702805",
+"name": "한라산둘레길_동백길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-94702805.json"
+},
+{
+"id": "pub-8179-22598720",
+"name": "한라산둘레길_사려니숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-22598720.json"
+},
+{
+"id": "pub-8179-51602140",
+"name": "내포문화숲길_내포01코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-51602140.json"
+},
+{
+"id": "pub-8179-48271065",
+"name": "내포문화숲길_내포03코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-48271065.json"
+},
+{
+"id": "pub-8179-25470683",
+"name": "내포문화숲길_내포04코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-25470683.json"
+},
+{
+"id": "pub-8179-82544810",
+"name": "내포문화숲길_내포05코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-82544810.json"
+},
+{
+"id": "pub-8179-86200460",
+"name": "내포문화숲길_내포06코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-86200460.json"
+},
+{
+"id": "pub-8179-70482311",
+"name": "내포문화숲길_내포07코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-70482311.json"
+},
+{
+"id": "pub-8179-85719389",
+"name": "내포문화숲길_내포08코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-85719389.json"
+},
+{
+"id": "pub-8179-92522751",
+"name": "내포문화숲길_내포12코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-92522751.json"
+},
+{
+"id": "pub-8179-2032358",
+"name": "광릉숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8179-2032358.json"
+},
+{
+"id": "pub-8086-26088601",
+"name": "거망산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-26088601.json"
+},
+{
+"id": "pub-8086-25735876",
+"name": "대봉산(천왕봉)_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-25735876.json"
+},
+{
+"id": "pub-8086-33734228",
+"name": "삼정산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-33734228.json"
+},
+{
+"id": "pub-8086-72986746",
+"name": "삼정산_0000000002",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-72986746.json"
+},
+{
+"id": "pub-8086-79967427",
+"name": "삼정산_0000000003",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-79967427.json"
+},
+{
+"id": "pub-8086-30453799",
+"name": "삼정산_0000000004",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-30453799.json"
+},
+{
+"id": "pub-8086-76653902",
+"name": "삼정산_0000000005",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-76653902.json"
+},
+{
+"id": "pub-8086-9648857",
+"name": "와불산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-9648857.json"
+},
+{
+"id": "pub-8086-10236314",
+"name": "영취산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/recheck/cand/pub-8086-10236314.json"
+}
+]

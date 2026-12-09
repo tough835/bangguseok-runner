@@ -59,7 +59,7 @@ def bike_ok(t):
     return False
 
 
-todo = json.load(open('data/recheck/list.json', encoding='utf-8'))
+todo = json.load(open(os.environ.get('RC_LIST', 'data/recheck/list.json'), encoding='utf-8'))
 C = []; need = set()
 for c in todo:
     try: p = [q[:2] for q in json.load(open(c['file'], encoding='utf-8'))['p']]
@@ -152,7 +152,7 @@ for c, s in C:
     res[c['id']] = r
     print(c['id'], 'off', r['off_pct'], r['off_max'], 'motor', r['motor_m'], 'trail', r['trail_m'], flush=True)
 
-json.dump(res, open('data/recheck/osm.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+json.dump(res, open(os.environ.get('RC_OUT', 'data/recheck/osm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 # 사진 찍을 곳: 걸린 것 전부 + 깨끗한 일반 코스 표본(종류마다 고르게, 고정 씨앗)
 def flagged(r):
@@ -176,6 +176,9 @@ for cid, r in res.items():
         for k, lab in (('motor', '고속·자동차전용'), ('gone', '공사·폐도'), ('trail', '자전거 산길'), ('nobike', '자전거금지'), ('nofoot', '보행금지'), ('rail', '철길'), ('off', '길 밖')):
             for L, q, at in r[k + '_runs'][:2]: foc.append([q[0], q[1], '%s %dm (%.1fkm 지점)' % (lab, L, at / 1000)])
         mc.append({'id': cid, 'name': r['name'], 'why': w, 'p': [[round(a, 5), round(b, 5)] for a, b in pts[cid][::2]], 'focus': foc[:3], 'flag': True})
+    elif os.environ.get('RC_ALL'):
+        s = pts[cid]; foc = [[round(s[len(s) // 3][0], 5), round(s[len(s) // 3][1], 5), '1/3 지점'], [round(s[2 * len(s) // 3][0], 5), round(s[2 * len(s) // 3][1], 5), '2/3 지점']]
+        mc.append({'id': cid, 'name': r['name'], 'why': ['후보(자동 점검 깨끗)'], 'p': [[round(a, 5), round(b, 5)] for a, b in s[::2]], 'focus': foc, 'flag': False})
     elif r['open']:
         clean.setdefault(r['kind'] if r['cat'] == 'road' else '산', []).append(cid)
 random.seed(1209)
@@ -184,5 +187,5 @@ for k, ids in sorted(clean.items()):
         r = res[cid]; s = pts[cid]
         foc = [[round(s[len(s) // 3][0], 5), round(s[len(s) // 3][1], 5), '1/3 지점'], [round(s[2 * len(s) // 3][0], 5), round(s[2 * len(s) // 3][1], 5), '2/3 지점']]
         mc.append({'id': cid, 'name': r['name'], 'why': ['표본(자동 점검 깨끗)'], 'p': [[round(a, 5), round(b, 5)] for a, b in s[::2]], 'focus': foc, 'flag': False})
-json.dump(mc, open('data/recheck/mapcheck.json', 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(mc, open(os.environ.get('RC_MC', 'data/recheck/mapcheck.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('끝', len(res), '사진', len(mc), '(걸림', sum(1 for m in mc if m['flag']), ')')

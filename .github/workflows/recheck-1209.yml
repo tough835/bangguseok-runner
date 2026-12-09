@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ 'claude/project-thread-l01l47' ]
-    paths: [ 'data/recheck/list.json', 'tools/recheck_1209.py' ]
+    paths: [ 'data/recheck/list.json' ]
 permissions:
   contents: write
 jobs:
