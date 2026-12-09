@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612081300';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612091100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4871,6 +4871,12 @@ const V3D_ROAD_OFF = true;
 const VERIFY_LAB = new Set(["haeparang-750k", "jeju-ring-234k", "jirisan-dulle-274k", "nampa-1470k", "seohae-1800k"]); const VERIFY_LAB_MTN = new Set(["abu", "cheonwang-hwaeom", "geomang", "geumoreum", "samjeong", "wabul"]); const CAR_HEAVY = new Set(["bk-ea-06", "bk-ea-07", "bk-ea-08", "bk-eb-05", "bk-jeju-sunrise", "kt-dmz-1", "kt-dmz-31-1", "kt-dmz-33", "kt-hp-34", "kt-hp-35", "kt-hp-43", "kt-hp-46", "kt-np-01", "kt-np-03", "kt-np-07", "kt-np-09", "kt-np-12", "kt-np-19", "kt-np-29", "kt-np-49", "kt-np-56", "kt-np-59", "kt-np-67", "kt-np-76", "kt-np-84", "kt-np-85", "kt-sh-06", "kt-sh-09", "kt-sh-11", "kt-sh-14", "kt-sh-60", "kt-sh-61", "kt-sh-81", "kt-sh-92", "kt-sh-95", "tangeum-bike", "tapjeong-road"]);
 Object.values(ALL_ROADS).forEach(c => { if (VERIFY_LAB.has(c.id)) c.vlab = true; if (typeof CAR_HEAVY !== 'undefined' && CAR_HEAVY.has(c.id)) c.carHeavy = true; });   // 11/30 찻길 많은 공식 노선 = 오픈 + '🚗 찻길 많음' 표시
 TARGETS.forEach(t => { if (VERIFY_LAB_MTN.has(t.id) || MTN_STD_LAB.has(t.id)) t.vlab = true; });   // 11/30 고침: 위 줄 주석에 붙어 산 실험실 표시가 꺼져 있었음
+/* 12/9 보스 "코스 전체 처음부터 다시 점검" → 지도 사진 눈 확인에서 안 맞은 일반 코스를 실험실로 (기록·진행 그대로, 목록에서 빼면 복구)
+   판정표 /mnt/project-files/코스재점검_1209/ · 도구 tools/recheck_1209.py(길 밖 최장 구간·자동차 전용·비법정 탐방로) */
+const RECHECK_LAB = new Set(["kt-hp-32", "kt-np-61", "kt-np-12", "kt-dmz-32-1", "kt-dmz-33", "bk-sm-03", "kt-hp-06"]);   // 강·바다를 다리 없이 곧게 건넘(해파랑32·남파랑61·12·DMZ32-1) · 길 없이 곧게 550m(DMZ33) · 자전거길에서 강가로 1km 벗어남(섬진강 향가→횡탄) · 자동차 전용도로(이예로) 위 100m(해파랑6)
+const RECHECK_LAB_MTN = new Set(["std-428201701"]);   // 신선봉: 설악산 '비법정 탐방로'(국립공원 출입 금지 길) 약 1.9km
+Object.values(ALL_ROADS).forEach(c => { if (RECHECK_LAB.has(c.id)) c.lab = true; });
+TARGETS.forEach(t => { if (RECHECK_LAB_MTN.has(t.id)) t.lab = true; });
 const LAB_CITY = new Set(['newyork', 'tokyo', 'fuji', 'hongkong', 'dubai', 'paris', 'pisa']);
 Object.entries(WORLD.cities).forEach(([cid, ct]) => Object.values(ct.courses || {}).forEach(c => { if (c && (LAB_CITY.has(cid) || (c.video && /^시험/.test(c.video.note || '')))) { c.lab = true; (c.segments || []).forEach(g => g.lab = true); } }));
 /* 11/26 보스 '직접 찍은 곳과 아닌 곳 구분': 보스가 직접 찍은 영상(video.mine) = 🎬, 남의 영상으로 만든 코스 영상 = 📺 · 영상 자료 하나로 판단 → 앞으로 추가될 코스도 저절로 (실험실 전용 영상은 실험실에서만 보이고 표시도 같이) */
