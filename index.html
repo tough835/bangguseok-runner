@@ -1597,7 +1597,7 @@
 </div>
 
 <script>
-const BUILD = '202612091100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612091240';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -8220,7 +8220,7 @@ function poly6(str){   // Valhalla 경로 문자열 → [[경도, 위도]...] (O
   }
   return out;
 }
-const EV_VER = 2;   // 노선 파일 높이(e) 판 — 높이를 다시 채우면 올림
+const EV_VER = 3;   // 노선 파일 높이(e) 판 — 높이를 다시 채우면 올림 (12/9: 자전거 가짜 급경사 12% 상한·걷기 13개 언덕 되살림 → 3)
 function snapRoads(){
   const needE = !!(GEO_NOW && COURSE.official && (COURSE.noElev || COURSE.elevReal) && GEO_NOW.src === 'official' && (GEO_NOW.ev || 0) < EV_VER);   // 12/5: 다듬은 길 21개 높이를 다시 채움 → 기억한 옛 높이(ev 1)도 한 번 다시 받음   // 12/1 높이(e) 없이 기억한 노선 파일 → 지금 길은 그대로 쓰고 한 번 다시 받음(끊겨도 길은 보임)
   if ((!RAW_PATH && !COURSE.official) || (GEO_NOW && !needE) || S.free) return;

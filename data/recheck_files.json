@@ -1,0 +1,1482 @@
+[
+{
+"id": "saryeoni-10k",
+"file": "data/route/saryeoni-std.json",
+"bike": false
+},
+{
+"id": "kt-hp-01",
+"file": "data/kt/seg/hp-01.json",
+"bike": false
+},
+{
+"id": "kt-hp-02",
+"file": "data/kt/seg/hp-02.json",
+"bike": false
+},
+{
+"id": "kt-hp-06",
+"file": "data/kt/seg/hp-06.json",
+"bike": false
+},
+{
+"id": "kt-hp-07",
+"file": "data/kt/seg/hp-07.json",
+"bike": false
+},
+{
+"id": "kt-hp-11",
+"file": "data/kt/seg/hp-11.json",
+"bike": false
+},
+{
+"id": "kt-hp-14",
+"file": "data/kt/seg/hp-14.json",
+"bike": false
+},
+{
+"id": "kt-hp-16",
+"file": "data/kt/seg/hp-16.json",
+"bike": false
+},
+{
+"id": "kt-hp-17",
+"file": "data/kt/seg/hp-17.json",
+"bike": false
+},
+{
+"id": "kt-hp-19",
+"file": "data/kt/seg/hp-19.json",
+"bike": false
+},
+{
+"id": "kt-hp-20",
+"file": "data/kt/seg/hp-20.json",
+"bike": false
+},
+{
+"id": "kt-hp-21",
+"file": "data/kt/seg/hp-21.json",
+"bike": false
+},
+{
+"id": "kt-hp-22",
+"file": "data/kt/seg/hp-22.json",
+"bike": false
+},
+{
+"id": "kt-hp-23",
+"file": "data/kt/seg/hp-23.json",
+"bike": false
+},
+{
+"id": "kt-hp-24",
+"file": "data/kt/seg/hp-24.json",
+"bike": false
+},
+{
+"id": "kt-hp-26",
+"file": "data/kt/seg/hp-26.json",
+"bike": false
+},
+{
+"id": "kt-hp-27",
+"file": "data/kt/seg/hp-27.json",
+"bike": false
+},
+{
+"id": "kt-hp-28",
+"file": "data/kt/seg/hp-28.json",
+"bike": false
+},
+{
+"id": "kt-hp-29",
+"file": "data/kt/seg/hp-29.json",
+"bike": false
+},
+{
+"id": "kt-hp-30",
+"file": "data/kt/seg/hp-30.json",
+"bike": false
+},
+{
+"id": "kt-hp-31",
+"file": "data/kt/seg/hp-31.json",
+"bike": false
+},
+{
+"id": "kt-hp-32",
+"file": "data/kt/seg/hp-32.json",
+"bike": false
+},
+{
+"id": "kt-hp-34",
+"file": "data/kt/seg/hp-34.json",
+"bike": false
+},
+{
+"id": "kt-hp-35",
+"file": "data/kt/seg/hp-35.json",
+"bike": false
+},
+{
+"id": "kt-hp-36",
+"file": "data/kt/seg/hp-36.json",
+"bike": false
+},
+{
+"id": "kt-hp-37",
+"file": "data/kt/seg/hp-37.json",
+"bike": false
+},
+{
+"id": "kt-hp-41",
+"file": "data/kt/seg/hp-41.json",
+"bike": false
+},
+{
+"id": "kt-hp-43",
+"file": "data/kt/seg/hp-43.json",
+"bike": false
+},
+{
+"id": "kt-hp-46",
+"file": "data/kt/seg/hp-46.json",
+"bike": false
+},
+{
+"id": "kt-hp-48",
+"file": "data/kt/seg/hp-48.json",
+"bike": false
+},
+{
+"id": "kt-np-01",
+"file": "data/kt/seg/np-01.json",
+"bike": false
+},
+{
+"id": "kt-np-02",
+"file": "data/kt/seg/np-02.json",
+"bike": false
+},
+{
+"id": "kt-np-03",
+"file": "data/kt/seg/np-03.json",
+"bike": false
+},
+{
+"id": "kt-np-04",
+"file": "data/kt/seg/np-04.json",
+"bike": false
+},
+{
+"id": "kt-np-05",
+"file": "data/kt/seg/np-05.json",
+"bike": false
+},
+{
+"id": "kt-np-07",
+"file": "data/kt/seg/np-07.json",
+"bike": false
+},
+{
+"id": "kt-np-08",
+"file": "data/kt/seg/np-08.json",
+"bike": false
+},
+{
+"id": "kt-np-09",
+"file": "data/kt/seg/np-09.json",
+"bike": false
+},
+{
+"id": "kt-np-12",
+"file": "data/kt/seg/np-12.json",
+"bike": false
+},
+{
+"id": "kt-np-15",
+"file": "data/kt/seg/np-15.json",
+"bike": false
+},
+{
+"id": "kt-np-16",
+"file": "data/kt/seg/np-16.json",
+"bike": false
+},
+{
+"id": "kt-np-18",
+"file": "data/kt/seg/np-18.json",
+"bike": false
+},
+{
+"id": "kt-np-19",
+"file": "data/kt/seg/np-19.json",
+"bike": false
+},
+{
+"id": "kt-np-23",
+"file": "data/kt/seg/np-23.json",
+"bike": false
+},
+{
+"id": "kt-np-24",
+"file": "data/kt/seg/np-24.json",
+"bike": false
+},
+{
+"id": "kt-np-25",
+"file": "data/kt/seg/np-25.json",
+"bike": false
+},
+{
+"id": "kt-np-26",
+"file": "data/kt/seg/np-26.json",
+"bike": false
+},
+{
+"id": "kt-np-27",
+"file": "data/kt/seg/np-27.json",
+"bike": false
+},
+{
+"id": "kt-np-29",
+"file": "data/kt/seg/np-29.json",
+"bike": false
+},
+{
+"id": "kt-np-33",
+"file": "data/kt/seg/np-33.json",
+"bike": false
+},
+{
+"id": "kt-np-34",
+"file": "data/kt/seg/np-34.json",
+"bike": false
+},
+{
+"id": "kt-np-35",
+"file": "data/kt/seg/np-35.json",
+"bike": false
+},
+{
+"id": "kt-np-36",
+"file": "data/kt/seg/np-36.json",
+"bike": false
+},
+{
+"id": "kt-np-37",
+"file": "data/kt/seg/np-37.json",
+"bike": false
+},
+{
+"id": "kt-np-38",
+"file": "data/kt/seg/np-38.json",
+"bike": false
+},
+{
+"id": "kt-np-40",
+"file": "data/kt/seg/np-40.json",
+"bike": false
+},
+{
+"id": "kt-np-44",
+"file": "data/kt/seg/np-44.json",
+"bike": false
+},
+{
+"id": "kt-np-48",
+"file": "data/kt/seg/np-48.json",
+"bike": false
+},
+{
+"id": "kt-np-49",
+"file": "data/kt/seg/np-49.json",
+"bike": false
+},
+{
+"id": "kt-np-54",
+"file": "data/kt/seg/np-54.json",
+"bike": false
+},
+{
+"id": "kt-np-55",
+"file": "data/kt/seg/np-55.json",
+"bike": false
+},
+{
+"id": "kt-np-56",
+"file": "data/kt/seg/np-56.json",
+"bike": false
+},
+{
+"id": "kt-np-58",
+"file": "data/kt/seg/np-58.json",
+"bike": false
+},
+{
+"id": "kt-np-59",
+"file": "data/kt/seg/np-59.json",
+"bike": false
+},
+{
+"id": "kt-np-61",
+"file": "data/kt/seg/np-61.json",
+"bike": false
+},
+{
+"id": "kt-np-62",
+"file": "data/kt/seg/np-62.json",
+"bike": false
+},
+{
+"id": "kt-np-63",
+"file": "data/kt/seg/np-63.json",
+"bike": false
+},
+{
+"id": "kt-np-64",
+"file": "data/kt/seg/np-64.json",
+"bike": false
+},
+{
+"id": "kt-np-67",
+"file": "data/kt/seg/np-67.json",
+"bike": false
+},
+{
+"id": "kt-np-74",
+"file": "data/kt/seg/np-74.json",
+"bike": false
+},
+{
+"id": "kt-np-76",
+"file": "data/kt/seg/np-76.json",
+"bike": false
+},
+{
+"id": "kt-np-80",
+"file": "data/kt/seg/np-80.json",
+"bike": false
+},
+{
+"id": "kt-np-81",
+"file": "data/kt/seg/np-81.json",
+"bike": false
+},
+{
+"id": "kt-np-82",
+"file": "data/kt/seg/np-82.json",
+"bike": false
+},
+{
+"id": "kt-np-83",
+"file": "data/kt/seg/np-83.json",
+"bike": false
+},
+{
+"id": "kt-np-84",
+"file": "data/kt/seg/np-84.json",
+"bike": false
+},
+{
+"id": "kt-np-85",
+"file": "data/kt/seg/np-85.json",
+"bike": false
+},
+{
+"id": "kt-np-86",
+"file": "data/kt/seg/np-86-v2.json",
+"bike": false
+},
+{
+"id": "kt-np-87",
+"file": "data/kt/seg/np-87.json",
+"bike": false
+},
+{
+"id": "kt-sh-01",
+"file": "data/kt/seg/sh-01.json",
+"bike": false
+},
+{
+"id": "kt-sh-02",
+"file": "data/kt/seg/sh-02.json",
+"bike": false
+},
+{
+"id": "kt-sh-03",
+"file": "data/kt/seg/sh-03.json",
+"bike": false
+},
+{
+"id": "kt-sh-04",
+"file": "data/kt/seg/sh-04.json",
+"bike": false
+},
+{
+"id": "kt-sh-05",
+"file": "data/kt/seg/sh-05.json",
+"bike": false
+},
+{
+"id": "kt-sh-06",
+"file": "data/fix/kt-sh-06.json",
+"bike": false
+},
+{
+"id": "kt-sh-07",
+"file": "data/fix/kt-sh-07.json",
+"bike": false
+},
+{
+"id": "kt-sh-08",
+"file": "data/kt/seg/sh-08.json",
+"bike": false
+},
+{
+"id": "kt-sh-09",
+"file": "data/kt/seg/sh-09.json",
+"bike": false
+},
+{
+"id": "kt-sh-10",
+"file": "data/kt/seg/sh-10.json",
+"bike": false
+},
+{
+"id": "kt-sh-11",
+"file": "data/kt/seg/sh-11.json",
+"bike": false
+},
+{
+"id": "kt-sh-12",
+"file": "data/kt/seg/sh-12.json",
+"bike": false
+},
+{
+"id": "kt-sh-14",
+"file": "data/kt/seg/sh-14.json",
+"bike": false
+},
+{
+"id": "kt-sh-15",
+"file": "data/kt/seg/sh-15.json",
+"bike": false
+},
+{
+"id": "kt-sh-16",
+"file": "data/kt/seg/sh-16-v2.json",
+"bike": false
+},
+{
+"id": "kt-sh-17",
+"file": "data/kt/seg/sh-17.json",
+"bike": false
+},
+{
+"id": "kt-sh-18",
+"file": "data/kt/seg/sh-18.json",
+"bike": false
+},
+{
+"id": "kt-sh-21",
+"file": "data/kt/seg/sh-21.json",
+"bike": false
+},
+{
+"id": "kt-sh-22",
+"file": "data/kt/seg/sh-22.json",
+"bike": false
+},
+{
+"id": "kt-sh-25",
+"file": "data/kt/seg/sh-25.json",
+"bike": false
+},
+{
+"id": "kt-sh-28",
+"file": "data/kt/seg/sh-28.json",
+"bike": false
+},
+{
+"id": "kt-sh-37",
+"file": "data/kt/seg/sh-37.json",
+"bike": false
+},
+{
+"id": "kt-sh-43",
+"file": "data/kt/seg/sh-43.json",
+"bike": false
+},
+{
+"id": "kt-sh-49",
+"file": "data/kt/seg/sh-49.json",
+"bike": false
+},
+{
+"id": "kt-sh-51",
+"file": "data/kt/seg/sh-51.json",
+"bike": false
+},
+{
+"id": "kt-sh-52",
+"file": "data/kt/seg/sh-52.json",
+"bike": false
+},
+{
+"id": "kt-sh-53",
+"file": "data/kt/seg/sh-53.json",
+"bike": false
+},
+{
+"id": "kt-sh-54",
+"file": "data/kt/seg/sh-54.json",
+"bike": false
+},
+{
+"id": "kt-sh-57",
+"file": "data/kt/seg/sh-57.json",
+"bike": false
+},
+{
+"id": "kt-sh-60",
+"file": "data/kt/seg/sh-60-v2.json",
+"bike": false
+},
+{
+"id": "kt-sh-61",
+"file": "data/kt/seg/sh-61.json",
+"bike": false
+},
+{
+"id": "kt-sh-66",
+"file": "data/kt/seg/sh-66.json",
+"bike": false
+},
+{
+"id": "kt-sh-72",
+"file": "data/kt/seg/sh-72.json",
+"bike": false
+},
+{
+"id": "kt-sh-73",
+"file": "data/kt/seg/sh-73-v2.json",
+"bike": false
+},
+{
+"id": "kt-sh-74",
+"file": "data/kt/seg/sh-74.json",
+"bike": false
+},
+{
+"id": "kt-sh-81",
+"file": "data/kt/seg/sh-81.json",
+"bike": false
+},
+{
+"id": "kt-sh-82",
+"file": "data/kt/seg/sh-82-v2.json",
+"bike": false
+},
+{
+"id": "kt-sh-84",
+"file": "data/kt/seg/sh-84-v2.json",
+"bike": false
+},
+{
+"id": "kt-sh-90",
+"file": "data/kt/seg/sh-90.json",
+"bike": false
+},
+{
+"id": "kt-sh-92",
+"file": "data/kt/seg/sh-92.json",
+"bike": false
+},
+{
+"id": "kt-sh-93",
+"file": "data/kt/seg/sh-93.json",
+"bike": false
+},
+{
+"id": "kt-sh-95",
+"file": "data/kt/seg/sh-95.json",
+"bike": false
+},
+{
+"id": "kt-sh-96",
+"file": "data/kt/seg/sh-96.json",
+"bike": false
+},
+{
+"id": "kt-sh-97",
+"file": "data/kt/seg/sh-97.json",
+"bike": false
+},
+{
+"id": "kt-sh-98",
+"file": "data/kt/seg/sh-98.json",
+"bike": false
+},
+{
+"id": "bk-sj-01",
+"file": "data/bike/bk-sj-01.json",
+"bike": true
+},
+{
+"id": "bk-sj-02",
+"file": "data/bike/bk-sj-02.json",
+"bike": true
+},
+{
+"id": "bk-sj-03",
+"file": "data/bike/bk-sj-03.json",
+"bike": true
+},
+{
+"id": "bk-sj-04",
+"file": "data/bike/bk-sj-04.json",
+"bike": true
+},
+{
+"id": "bk-nd-01",
+"file": "data/bike/bk-nd-01.json",
+"bike": true
+},
+{
+"id": "bk-nd-02",
+"file": "data/bike/bk-nd-02.json",
+"bike": true
+},
+{
+"id": "bk-nd-03",
+"file": "data/bike/bk-nd-03.json",
+"bike": true
+},
+{
+"id": "bk-nd-04",
+"file": "data/bike/bk-nd-04.json",
+"bike": true
+},
+{
+"id": "bk-nd-05",
+"file": "data/bike/bk-nd-05.json",
+"bike": true
+},
+{
+"id": "bk-nd-06",
+"file": "data/bike/bk-nd-06.json",
+"bike": true
+},
+{
+"id": "bk-nd-08",
+"file": "data/bike/bk-nd-08.json",
+"bike": true
+},
+{
+"id": "bk-nd-09",
+"file": "data/bike/bk-nd-09.json",
+"bike": true
+},
+{
+"id": "bk-nd-10",
+"file": "data/bike/bk-nd-10.json",
+"bike": true
+},
+{
+"id": "bk-gg-01",
+"file": "data/fix/bk-gg-01.json",
+"bike": true
+},
+{
+"id": "bk-gg-03",
+"file": "data/bike/bk-gg-03.json",
+"bike": true
+},
+{
+"id": "bk-gg-04",
+"file": "data/bike/bk-gg-04.json",
+"bike": true
+},
+{
+"id": "bk-ys-02",
+"file": "data/bike/bk-ys-02.json",
+"bike": true
+},
+{
+"id": "bk-ys-03",
+"file": "data/bike/bk-ys-03.json",
+"bike": true
+},
+{
+"id": "bk-ys-04",
+"file": "data/bike/bk-ys-04.json",
+"bike": true
+},
+{
+"id": "bk-ys-05",
+"file": "data/bike/bk-ys-05.json",
+"bike": true
+},
+{
+"id": "bk-sm-03",
+"file": "data/bike/bk-sm-03.json",
+"bike": true
+},
+{
+"id": "bk-sm-04",
+"file": "data/bike/bk-sm-04.json",
+"bike": true
+},
+{
+"id": "bk-sm-05",
+"file": "data/bike/bk-sm-05.json",
+"bike": true
+},
+{
+"id": "bk-sm-06",
+"file": "data/bike/bk-sm-06.json",
+"bike": true
+},
+{
+"id": "bk-sm-07",
+"file": "data/bike/bk-sm-07.json",
+"bike": true
+},
+{
+"id": "bk-eb-01",
+"file": "data/bike/bk-eb-01.json",
+"bike": true
+},
+{
+"id": "bk-eb-02",
+"file": "data/bike/bk-eb-02.json",
+"bike": true
+},
+{
+"id": "bk-eb-03",
+"file": "data/bike/bk-eb-03.json",
+"bike": true
+},
+{
+"id": "bk-eb-04",
+"file": "data/bike/bk-eb-04.json",
+"bike": true
+},
+{
+"id": "bk-eb-05",
+"file": "data/fix/bk-eb-05.json",
+"bike": true
+},
+{
+"id": "bk-jj-02",
+"file": "data/bike/bk-jj-02.json",
+"bike": true
+},
+{
+"id": "bk-jj-03",
+"file": "data/bike/bk-jj-03.json",
+"bike": true
+},
+{
+"id": "bk-jj-04",
+"file": "data/bike/bk-jj-04.json",
+"bike": true
+},
+{
+"id": "bk-jj-05",
+"file": "data/bike/bk-jj-05.json",
+"bike": true
+},
+{
+"id": "bk-jj-06",
+"file": "data/bike/bk-jj-06.json",
+"bike": true
+},
+{
+"id": "bk-jj-07",
+"file": "data/bike/bk-jj-07.json",
+"bike": true
+},
+{
+"id": "bk-jj-08",
+"file": "data/bike/bk-jj-08.json",
+"bike": true
+},
+{
+"id": "bk-jj-09",
+"file": "data/bike/bk-jj-09.json",
+"bike": true
+},
+{
+"id": "bk-ara-01",
+"file": "data/bike/bk-ara-01.json",
+"bike": true
+},
+{
+"id": "bk-hg-02",
+"file": "data/bike/bk-hg-02.json",
+"bike": true
+},
+{
+"id": "bk-nh-01",
+"file": "data/bike/bk-nh-01.json",
+"bike": true
+},
+{
+"id": "bk-nh-02",
+"file": "data/bike/bk-nh-02.json",
+"bike": true
+},
+{
+"id": "bk-nh-03",
+"file": "data/bike/bk-nh-03.json",
+"bike": true
+},
+{
+"id": "bk-nh-04",
+"file": "data/bike/bk-nh-04.json",
+"bike": true
+},
+{
+"id": "bk-nh-05",
+"file": "data/bike/bk-nh-05.json",
+"bike": true
+},
+{
+"id": "bk-bh-01",
+"file": "data/fix/bk-bh-01.json",
+"bike": true
+},
+{
+"id": "bk-bh-02",
+"file": "data/bike/bk-bh-02.json",
+"bike": true
+},
+{
+"id": "bk-bh-03",
+"file": "data/bike/bk-bh-03.json",
+"bike": true
+},
+{
+"id": "bk-oc-01",
+"file": "data/bike/bk-oc-01.json",
+"bike": true
+},
+{
+"id": "bk-oc-02",
+"file": "data/bike/bk-oc-02.json",
+"bike": true
+},
+{
+"id": "bk-oc-03",
+"file": "data/bike/bk-oc-03.json",
+"bike": true
+},
+{
+"id": "bk-oc-04",
+"file": "data/bike/bk-oc-04.json",
+"bike": true
+},
+{
+"id": "bk-ea-02",
+"file": "data/bike/bk-ea-02.json",
+"bike": true
+},
+{
+"id": "bk-ea-03",
+"file": "data/bike/bk-ea-03.json",
+"bike": true
+},
+{
+"id": "bk-ea-05",
+"file": "data/bike/bk-ea-05.json",
+"bike": true
+},
+{
+"id": "bk-ea-06",
+"file": "data/fix/bk-ea-06.json",
+"bike": true
+},
+{
+"id": "bk-ea-07",
+"file": "data/fix/bk-ea-07.json",
+"bike": true
+},
+{
+"id": "bk-ea-08",
+"file": "data/fix/bk-ea-08.json",
+"bike": true
+},
+{
+"id": "bk-ea-09",
+"file": "data/bike/bk-ea-09.json",
+"bike": true
+},
+{
+"id": "bk-ea-10",
+"file": "data/bike/bk-ea-10.json",
+"bike": true
+},
+{
+"id": "bk-jeongeup",
+"file": "data/bike/bk-jeongeup.json",
+"bike": true
+},
+{
+"id": "bk-jeju-sunrise",
+"file": "data/fix/bk-jeju-sunrise.json",
+"bike": true
+},
+{
+"id": "dw3793143",
+"file": "data/fix/dw3793143.json",
+"bike": false
+},
+{
+"id": "dw3809942",
+"file": "data/walk/osm-3809942.json",
+"bike": false
+},
+{
+"id": "dw4869085",
+"file": "data/walk/osm-4869085.json",
+"bike": false
+},
+{
+"id": "dw5232945",
+"file": "data/walk/osm-5232945.json",
+"bike": false
+},
+{
+"id": "dw6089470",
+"file": "data/walk/osm-6089470.json",
+"bike": false
+},
+{
+"id": "dw6089589",
+"file": "data/walk/osm-6089589.json",
+"bike": false
+},
+{
+"id": "dw7248523",
+"file": "data/walk/osm-7248523.json",
+"bike": false
+},
+{
+"id": "dw9149294",
+"file": "data/walk/osm-9149294.json",
+"bike": false
+},
+{
+"id": "dw9149725",
+"file": "data/walk/osm-9149725.json",
+"bike": false
+},
+{
+"id": "dw9173551",
+"file": "data/walk/osm-9173551.json",
+"bike": false
+},
+{
+"id": "dw4208010",
+"file": "data/walk/osm-4208010.json",
+"bike": false
+},
+{
+"id": "dw8731814",
+"file": "data/walk/osm-8731814.json",
+"bike": false
+},
+{
+"id": "dw11288178",
+"file": "data/walk/osm-11288178.json",
+"bike": false
+},
+{
+"id": "dw11304604",
+"file": "data/walk/osm-11304604.json",
+"bike": false
+},
+{
+"id": "dw11312769",
+"file": "data/walk/osm-11312769.json",
+"bike": false
+},
+{
+"id": "dw11340574",
+"file": "data/walk/osm-11340574.json",
+"bike": false
+},
+{
+"id": "dw11340616",
+"file": "data/walk/osm-11340616.json",
+"bike": false
+},
+{
+"id": "dw11627660",
+"file": "data/walk/osm-11627660.json",
+"bike": false
+},
+{
+"id": "dw11639674",
+"file": "data/walk/osm-11639674.json",
+"bike": false
+},
+{
+"id": "dw11639675",
+"file": "data/walk/osm-11639675.json",
+"bike": false
+},
+{
+"id": "dw11639676",
+"file": "data/walk/osm-11639676.json",
+"bike": false
+},
+{
+"id": "dw11639794",
+"file": "data/walk/osm-11639794.json",
+"bike": false
+},
+{
+"id": "dw17486182",
+"file": "data/walk/osm-17486182.json",
+"bike": false
+},
+{
+"id": "dw17486304",
+"file": "data/walk/osm-17486304.json",
+"bike": false
+},
+{
+"id": "dw17496414",
+"file": "data/walk/osm-17496414.json",
+"bike": false
+},
+{
+"id": "dw17500297",
+"file": "data/walk/osm-17500297.json",
+"bike": false
+},
+{
+"id": "dw17500325",
+"file": "data/walk/osm-17500325.json",
+"bike": false
+},
+{
+"id": "dw17505902",
+"file": "data/walk/osm-17505902.json",
+"bike": false
+},
+{
+"id": "dw17506000",
+"file": "data/walk/osm-17506000.json",
+"bike": false
+},
+{
+"id": "dw17506001",
+"file": "data/walk/osm-17506001.json",
+"bike": false
+},
+{
+"id": "dw17506050",
+"file": "data/walk/osm-17506050.json",
+"bike": false
+},
+{
+"id": "dw17506202",
+"file": "data/walk/osm-17506202.json",
+"bike": false
+},
+{
+"id": "dw17506639",
+"file": "data/walk/osm-17506639.json",
+"bike": false
+},
+{
+"id": "dw17538298",
+"file": "data/walk/osm-17538298.json",
+"bike": false
+},
+{
+"id": "dw17538301",
+"file": "data/fix/dw17538301.json",
+"bike": false
+},
+{
+"id": "dw19072992",
+"file": "data/walk/osm-19072992.json",
+"bike": false
+},
+{
+"id": "dw21622745",
+"file": "data/fix/dw21622745.json",
+"bike": false
+},
+{
+"id": "dw21955834",
+"file": "data/fix/dw21955834.json",
+"bike": false
+},
+{
+"id": "dw22020366",
+"file": "data/walk/osm-22020366.json",
+"bike": false
+},
+{
+"id": "dw22069936",
+"file": "data/walk/osm-22069936.json",
+"bike": false
+},
+{
+"id": "dw22122702",
+"file": "data/walk/osm-22122702.json",
+"bike": false
+},
+{
+"id": "dw22212862",
+"file": "data/fix/dw22212862.json",
+"bike": false
+},
+{
+"id": "dw22232403",
+"file": "data/walk/osm-22232403.json",
+"bike": false
+},
+{
+"id": "dw22272889",
+"file": "data/walk/osm-22272889.json",
+"bike": false
+},
+{
+"id": "dw22329774",
+"file": "data/walk/osm-22329774.json",
+"bike": false
+},
+{
+"id": "dw22354828",
+"file": "data/walk/osm-22354828.json",
+"bike": false
+},
+{
+"id": "dw6083165",
+"file": "data/fix/dw6083165.json",
+"bike": false
+},
+{
+"id": "dw6083186",
+"file": "data/walk/osm-6083186.json",
+"bike": false
+},
+{
+"id": "dw7212986",
+"file": "data/walk/osm-7212986.json",
+"bike": false
+},
+{
+"id": "dw10267987",
+"file": "data/walk/osm-10267987.json",
+"bike": false
+},
+{
+"id": "dw10267988",
+"file": "data/walk/osm-10267988.json",
+"bike": false
+},
+{
+"id": "dw11304603",
+"file": "data/walk/osm-11304603.json",
+"bike": false
+},
+{
+"id": "dw11378651",
+"file": "data/walk/osm-11378651.json",
+"bike": false
+},
+{
+"id": "dw11514826",
+"file": "data/walk/osm-11514826.json",
+"bike": false
+},
+{
+"id": "dw11589490",
+"file": "data/walk/osm-11589490.json",
+"bike": false
+},
+{
+"id": "dw11606773",
+"file": "data/walk/osm-11606773.json",
+"bike": false
+},
+{
+"id": "dw11627661",
+"file": "data/walk/osm-11627661.json",
+"bike": false
+},
+{
+"id": "dw15861050",
+"file": "data/walk/osm-15861050.json",
+"bike": false
+},
+{
+"id": "dw11484964",
+"file": "data/walk/osm-11484964.json",
+"bike": false
+},
+{
+"id": "dw11484965",
+"file": "data/walk/osm-11484965.json",
+"bike": false
+},
+{
+"id": "dw11485443",
+"file": "data/walk/osm-11485443.json",
+"bike": false
+},
+{
+"id": "dw11485444",
+"file": "data/walk/osm-11485444.json",
+"bike": false
+},
+{
+"id": "dw11485470",
+"file": "data/walk/osm-11485470.json",
+"bike": false
+},
+{
+"id": "dw11485471",
+"file": "data/walk/osm-11485471.json",
+"bike": false
+},
+{
+"id": "dw15635353",
+"file": "data/walk/osm-15635353.json",
+"bike": false
+},
+{
+"id": "dw15662861",
+"file": "data/walk/osm-15662861.json",
+"bike": false
+},
+{
+"id": "dw15663109",
+"file": "data/fix/dw15663109.json",
+"bike": false
+},
+{
+"id": "dw15664838",
+"file": "data/walk/osm-15664838.json",
+"bike": false
+},
+{
+"id": "dw15688853",
+"file": "data/walk/osm-15688853.json",
+"bike": false
+},
+{
+"id": "dw15635568",
+"file": "data/walk/osm-15635568.json",
+"bike": false
+},
+{
+"id": "dw15635696",
+"file": "data/fix/dw15635696.json",
+"bike": false
+},
+{
+"id": "dw15635697",
+"file": "data/walk/osm-15635697.json",
+"bike": false
+},
+{
+"id": "dw15635698",
+"file": "data/fix/dw15635698.json",
+"bike": false
+},
+{
+"id": "dw15662694",
+"file": "data/fix/dw15662694.json",
+"bike": false
+},
+{
+"id": "dw15663108",
+"file": "data/fix/dw15663108.json",
+"bike": false
+},
+{
+"id": "dw15688970",
+"file": "data/walk/osm-15688970.json",
+"bike": false
+},
+{
+"id": "dw15689317",
+"file": "data/walk/osm-15689317.json",
+"bike": false
+},
+{
+"id": "dw15688948",
+"file": "data/fix/dw15688948.json",
+"bike": false
+},
+{
+"id": "dw15691452",
+"file": "data/walk/osm-15691452.json",
+"bike": false
+},
+{
+"id": "dw16162516",
+"file": "data/walk/osm-16162516.json",
+"bike": false
+},
+{
+"id": "dw16629620",
+"file": "data/walk/osm-16629620.json",
+"bike": false
+},
+{
+"id": "dw16630424",
+"file": "data/walk/osm-16630424.json",
+"bike": false
+},
+{
+"id": "dw20689153",
+"file": "data/walk/osm-20689153.json",
+"bike": false
+},
+{
+"id": "dw17412311",
+"file": "data/walk/osm-17412311.json",
+"bike": false
+},
+{
+"id": "dw18078845",
+"file": "data/walk/osm-18078845.json",
+"bike": false
+},
+{
+"id": "dw18183899",
+"file": "data/walk/osm-18183899.json",
+"bike": false
+},
+{
+"id": "dw18183918",
+"file": "data/walk/osm-18183918.json",
+"bike": false
+},
+{
+"id": "dw18184168",
+"file": "data/walk/osm-18184168.json",
+"bike": false
+},
+{
+"id": "dw18184377",
+"file": "data/walk/osm-18184377.json",
+"bike": false
+},
+{
+"id": "kt-dmz-1",
+"file": "data/walk/T_CRS_MNG0000005624.json",
+"bike": false
+},
+{
+"id": "kt-dmz-3",
+"file": "data/walk/T_CRS_MNG0000005626.json",
+"bike": false
+},
+{
+"id": "kt-dmz-3-1",
+"file": "data/walk/T_CRS_MNG0000005675.json",
+"bike": false
+},
+{
+"id": "kt-dmz-4",
+"file": "data/walk/T_CRS_MNG0000005627.json",
+"bike": false
+},
+{
+"id": "kt-dmz-4-1",
+"file": "data/walk/T_CRS_MNG0000005671.json",
+"bike": false
+},
+{
+"id": "kt-dmz-7",
+"file": "data/walk/T_CRS_MNG0000005631.json",
+"bike": false
+},
+{
+"id": "kt-dmz-9",
+"file": "data/walk/T_CRS_MNG0000005633.json",
+"bike": false
+},
+{
+"id": "kt-dmz-10",
+"file": "data/walk/T_CRS_MNG0000005634.json",
+"bike": false
+},
+{
+"id": "kt-dmz-13",
+"file": "data/walk/T_CRS_MNG0000005637.json",
+"bike": false
+},
+{
+"id": "kt-dmz-14",
+"file": "data/walk/T_CRS_MNG0000005638.json",
+"bike": false
+},
+{
+"id": "kt-dmz-20",
+"file": "data/walk/T_CRS_MNG0000005644.json",
+"bike": false
+},
+{
+"id": "kt-dmz-29",
+"file": "data/walk/T_CRS_MNG0000005653.json",
+"bike": false
+},
+{
+"id": "kt-dmz-30",
+"file": "data/walk/T_CRS_MNG0000005654.json",
+"bike": false
+},
+{
+"id": "kt-dmz-31",
+"file": "data/walk/T_CRS_MNG0000005655.json",
+"bike": false
+},
+{
+"id": "kt-dmz-31-1",
+"file": "data/walk/T_CRS_MNG0000005702.json",
+"bike": false
+},
+{
+"id": "kt-dmz-32",
+"file": "data/walk/T_CRS_MNG0000005656.json",
+"bike": false
+},
+{
+"id": "kt-dmz-32-1",
+"file": "data/walk/T_CRS_MNG0000005676.json",
+"bike": false
+},
+{
+"id": "kt-dmz-33",
+"file": "data/walk/T_CRS_MNG0000005657.json",
+"bike": false
+},
+{
+"id": "geumgang-bike",
+"file": "data/route/geumgang-bike-v2.json",
+"bike": true
+},
+{
+"id": "namhangang-bike",
+"file": "data/route/namhangang-bike.json",
+"bike": true
+},
+{
+"id": "tapjeong-road",
+"file": "data/route/tapjeong-road.json",
+"bike": true
+}
+]
