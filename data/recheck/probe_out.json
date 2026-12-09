@@ -1,0 +1,1350 @@
+[
+{
+"id": "sangnim-3k",
+"k": "nofoot",
+"L": 225,
+"at": 475,
+"q": [
+35.52798,
+127.71593
+],
+"ways": [
+[
+2,
+{
+"highway": "footway",
+"name": "필봉산길",
+"access": "no",
+"foot": "yes",
+"wid": 132503262
+}
+]
+]
+},
+{
+"id": "sangnim-3k",
+"k": "nofoot",
+"L": 125,
+"at": 850,
+"q": [
+35.53022,
+127.71387
+],
+"ways": [
+[
+4,
+{
+"highway": "footway",
+"name": "필봉산길",
+"access": "no",
+"foot": "yes",
+"wid": 132503262
+}
+]
+]
+},
+{
+"id": "sangnim-3k",
+"k": "nofoot",
+"L": 50,
+"at": 100,
+"q": [
+35.52474,
+127.7184
+],
+"ways": [
+[
+5,
+{
+"highway": "footway",
+"name": "필봉산길",
+"access": "no",
+"foot": "yes",
+"wid": 132503262
+}
+]
+]
+},
+{
+"id": "sangnim-out",
+"k": "nofoot",
+"L": 75,
+"at": 1700,
+"q": [
+35.53152,
+127.71313
+],
+"ways": [
+[
+4,
+{
+"highway": "footway",
+"name": "필봉산길",
+"access": "no",
+"foot": "yes",
+"wid": 132503262
+}
+]
+]
+},
+{
+"id": "sangnim-out",
+"k": "nofoot",
+"L": 50,
+"at": 1525,
+"q": [
+35.53298,
+127.71187
+],
+"ways": [
+[
+1,
+{
+"highway": "service",
+"name": "필봉산길",
+"access": "no",
+"foot": "yes",
+"wid": 1299452961
+}
+]
+]
+},
+{
+"id": "sangnim-out",
+"k": "nofoot",
+"L": 50,
+"at": 3075,
+"q": [
+35.52385,
+127.71727
+],
+"ways": [
+[
+1,
+{
+"highway": "footway",
+"access": "no",
+"foot": "yes",
+"bicycle": "dismount",
+"bridge": "yes",
+"wid": 471680426
+}
+]
+]
+},
+{
+"id": "kt-hp-06",
+"k": "motor",
+"L": 100,
+"at": 10925,
+"q": [
+35.53391,
+129.27675
+],
+"ways": [
+[
+2,
+{
+"highway": "trunk",
+"name": "이예로",
+"ref": "7",
+"motorroad": "yes",
+"surface": "asphalt",
+"wid": 1251638636
+}
+],
+[
+10,
+{
+"highway": "trunk",
+"name": "이예로",
+"ref": "7",
+"motorroad": "yes",
+"surface": "asphalt",
+"wid": 1251638635
+}
+]
+]
+},
+{
+"id": "kt-hp-16",
+"k": "nofoot",
+"L": 125,
+"at": 5550,
+"q": [
+36.00073,
+129.45709
+],
+"ways": [
+[
+2,
+{
+"highway": "unclassified",
+"access": "no",
+"foot": "yes",
+"wid": 1017725118
+}
+]
+]
+},
+{
+"id": "kt-hp-16",
+"k": "nofoot",
+"L": 50,
+"at": 5425,
+"q": [
+36.002,
+129.45823
+],
+"ways": [
+[
+3,
+{
+"highway": "unclassified",
+"access": "no",
+"foot": "yes",
+"wid": 1017725118
+}
+]
+]
+},
+{
+"id": "kt-hp-17",
+"k": "gone",
+"L": 300,
+"at": 8200,
+"q": [
+36.07433,
+129.41793
+],
+"ways": [
+[
+13,
+{
+"highway": "construction",
+"name": "해안로",
+"surface": "asphalt",
+"wid": 1325578815
+}
+]
+]
+},
+{
+"id": "kt-hp-17",
+"k": "gone",
+"L": 50,
+"at": 8575,
+"q": [
+36.07625,
+129.41935
+],
+"ways": [
+[
+9,
+{
+"highway": "construction",
+"name": "해안로",
+"surface": "asphalt",
+"wid": 1325578815
+}
+]
+]
+},
+{
+"id": "kt-np-01",
+"k": "motor",
+"L": 75,
+"at": 13500,
+"q": [
+35.13765,
+129.04551
+],
+"ways": [
+[
+2,
+{
+"highway": "trunk",
+"name": "수정터널",
+"ref": "33",
+"motorroad": "yes",
+"bicycle": "no",
+"tunnel": "yes",
+"wid": 74859416
+}
+]
+]
+},
+{
+"id": "kt-np-15",
+"k": "trunk",
+"L": 700,
+"at": 8125,
+"q": [
+34.88861,
+128.47924
+],
+"ways": [
+[
+9,
+{
+"highway": "trunk",
+"ref": "14;58",
+"bridge": "yes",
+"wid": 34228118
+}
+],
+[
+16,
+{
+"highway": "trunk",
+"ref": "14;58",
+"bridge": "yes",
+"wid": 34228120
+}
+]
+]
+},
+{
+"id": "kt-np-19",
+"k": "trunk",
+"L": 250,
+"at": 12325,
+"q": [
+34.86346,
+128.70307
+],
+"ways": [
+[
+4,
+{
+"highway": "trunk",
+"name": "거제대로",
+"ref": "14",
+"wid": 320984417
+}
+],
+[
+19,
+{
+"highway": "trunk",
+"name": "거제대로",
+"ref": "14",
+"wid": 399266729
+}
+]
+]
+},
+{
+"id": "kt-np-19",
+"k": "trunk",
+"L": 225,
+"at": 11950,
+"q": [
+34.86508,
+128.69947
+],
+"ways": [
+[
+4,
+{
+"highway": "trunk",
+"name": "거제대로",
+"ref": "14",
+"wid": 320984417
+}
+],
+[
+19,
+{
+"highway": "trunk",
+"name": "거제대로",
+"ref": "14",
+"wid": 399266729
+}
+]
+]
+},
+{
+"id": "kt-np-19",
+"k": "trunk",
+"L": 225,
+"at": 12650,
+"q": [
+34.86206,
+128.7062
+],
+"ways": [
+[
+7,
+{
+"highway": "trunk",
+"name": "거제대로",
+"ref": "14",
+"wid": 473918866
+}
+],
+[
+19,
+{
+"highway": "trunk",
+"name": "국도우회1로",
+"ref": "14",
+"wid": 462061544
+}
+]
+]
+},
+{
+"id": "kt-np-58",
+"k": "nofoot",
+"L": 1400,
+"at": 13300,
+"q": [
+34.7456,
+127.58397
+],
+"ways": [
+[
+7,
+{
+"highway": "path",
+"access": "no",
+"foot": "yes",
+"bicycle": "yes",
+"motor_vehicle": "no",
+"surface": "wood",
+"wid": 1049646730
+}
+]
+]
+},
+{
+"id": "kt-np-58",
+"k": "nofoot",
+"L": 125,
+"at": 13100,
+"q": [
+34.74018,
+127.58431
+],
+"ways": [
+[
+3,
+{
+"highway": "path",
+"access": "no",
+"foot": "yes",
+"bicycle": "yes",
+"motor_vehicle": "no",
+"surface": "wood",
+"wid": 1049646730
+}
+]
+]
+},
+{
+"id": "kt-np-59",
+"k": "gone",
+"L": 100,
+"at": 7550,
+"q": [
+34.77706,
+127.56992
+],
+"ways": [
+[
+11,
+{
+"highway": "track",
+"access": "agricultural",
+"bicycle": "yes",
+"motor_vehicle": "no",
+"tracktype": "grade1",
+"construction": "yes",
+"wid": 144058880
+}
+]
+]
+},
+{
+"id": "kt-np-86",
+"k": "nofoot",
+"L": 100,
+"at": 350,
+"q": [
+34.40166,
+126.62773
+],
+"ways": [
+[
+2,
+{
+"highway": "service",
+"access": "no",
+"bridge": "yes",
+"wid": 262315646
+}
+]
+]
+},
+{
+"id": "kt-np-86",
+"k": "trunk",
+"L": 400,
+"at": 3025,
+"q": [
+34.39408,
+126.64633
+],
+"ways": [
+[
+4,
+{
+"highway": "trunk",
+"name": "완도로",
+"ref": "13;77",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 827009083
+}
+],
+[
+15,
+{
+"highway": "trunk",
+"name": "완도로",
+"ref": "13;77",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 718042070
+}
+]
+]
+},
+{
+"id": "kt-sh-05",
+"k": "trunk",
+"L": 325,
+"at": 11300,
+"q": [
+34.57175,
+126.30523
+],
+"ways": [
+[
+5,
+{
+"highway": "trunk",
+"name": "관광레저로",
+"ref": "18",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 92183497
+}
+],
+[
+26,
+{
+"highway": "trunk",
+"name": "관광레저로",
+"ref": "18",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 111368186
+}
+]
+]
+},
+{
+"id": "kt-sh-12",
+"k": "trunk",
+"L": 325,
+"at": 20600,
+"q": [
+34.57196,
+126.30481
+],
+"ways": [
+[
+18,
+{
+"highway": "trunk",
+"name": "관광레저로",
+"ref": "18",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 111368186
+}
+]
+]
+},
+{
+"id": "kt-sh-15",
+"k": "trunk",
+"L": 200,
+"at": 13075,
+"q": [
+34.71124,
+126.37612
+],
+"ways": [
+[
+12,
+{
+"highway": "trunk",
+"name": "관광레저로",
+"ref": "49",
+"bicycle": "yes",
+"surface": "asphalt",
+"wid": 561756242
+}
+],
+[
+20,
+{
+"highway": "trunk",
+"name": "관광레저로",
+"ref": "49",
+"surface": "asphalt",
+"wid": 1190477827
+}
+]
+]
+},
+{
+"id": "kt-sh-16",
+"k": "gone",
+"L": 550,
+"at": 150,
+"q": [
+34.71333,
+126.38088
+],
+"ways": [
+[
+6,
+{
+"highway": "construction",
+"wid": 1256122548
+}
+]
+]
+},
+{
+"id": "kt-sh-16",
+"k": "trunk",
+"L": 2125,
+"at": 10000,
+"q": [
+34.70943,
+126.46293
+],
+"ways": [
+[
+1,
+{
+"highway": "trunk",
+"name": "솔라시도로",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 686442865
+}
+],
+[
+9,
+{
+"highway": "trunk",
+"name": "솔라시도로",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 1352294858
+}
+]
+]
+},
+{
+"id": "kt-sh-60",
+"k": "rail",
+"L": 200,
+"at": 1350,
+"q": [
+36.32385,
+126.50187
+],
+"ways": [
+[
+15,
+{
+"railway": "narrow_gauge",
+"wid": 1018807418
+}
+]
+]
+},
+{
+"id": "kt-sh-60",
+"k": "rail",
+"L": 125,
+"at": 1200,
+"q": [
+36.32323,
+126.50367
+],
+"ways": [
+[
+13,
+{
+"railway": "narrow_gauge",
+"wid": 1018807418
+}
+]
+]
+},
+{
+"id": "kt-sh-60",
+"k": "rail",
+"L": 100,
+"at": 1625,
+"q": [
+36.32469,
+126.50212
+],
+"ways": [
+[
+11,
+{
+"railway": "narrow_gauge",
+"wid": 1018807418
+}
+]
+]
+},
+{
+"id": "kt-sh-82",
+"k": "trunk",
+"L": 150,
+"at": 13950,
+"q": [
+36.94258,
+126.78607
+],
+"ways": [
+[
+20,
+{
+"highway": "trunk",
+"name": "북부산업로",
+"ref": "38;77",
+"access": "yes",
+"wid": 1120575040
+}
+],
+[
+28,
+{
+"highway": "trunk",
+"name": "북부산업로",
+"ref": "38;77",
+"access": "yes",
+"wid": 1120575042
+}
+]
+]
+},
+{
+"id": "bk-sj-01",
+"k": "nobike",
+"L": 200,
+"at": 23975,
+"q": [
+36.86718,
+127.97171
+],
+"ways": [
+[
+8,
+{
+"highway": "tertiary_link",
+"name": "수안보로",
+"bicycle": "no",
+"wid": 533898469
+}
+],
+[
+10,
+{
+"highway": "trunk",
+"name": "중원대로",
+"ref": "3",
+"bicycle": "no",
+"surface": "asphalt",
+"wid": 533898464
+}
+],
+[
+19,
+{
+"highway": "trunk",
+"name": "중원대로",
+"ref": "3",
+"bicycle": "no",
+"surface": "asphalt",
+"wid": 56023779
+}
+],
+[
+23,
+{
+"highway": "cycleway",
+"name": "새재 자전거길",
+"foot": "yes",
+"surface": "wood",
+"wid": 517052904
+}
+]
+]
+},
+{
+"id": "bk-sj-01",
+"k": "nobike",
+"L": 50,
+"at": 23350,
+"q": [
+36.87269,
+127.96823
+],
+"ways": [
+[
+0,
+{
+"highway": "trunk",
+"name": "중원대로",
+"ref": "3",
+"bicycle": "no",
+"surface": "asphalt",
+"wid": 533898464
+}
+],
+[
+11,
+{
+"highway": "trunk",
+"name": "중원대로",
+"ref": "3",
+"bicycle": "no",
+"surface": "asphalt",
+"wid": 56023779
+}
+],
+[
+29,
+{
+"highway": "service",
+"name": "새재 자전거길",
+"bicycle": "designated",
+"surface": "asphalt",
+"wid": 707366701
+}
+]
+]
+},
+{
+"id": "bk-nd-01",
+"k": "nobike",
+"L": 2250,
+"at": 4925,
+"q": [
+36.54215,
+128.69148
+],
+"ways": [
+[
+2,
+{
+"highway": "cycleway",
+"name": "낙동강 자전거길",
+"access": "no",
+"foot": "designated",
+"bicycle": "designated",
+"surface": "asphalt",
+"wid": 587763683
+}
+]
+]
+},
+{
+"id": "bk-nd-01",
+"k": "nobike",
+"L": 1225,
+"at": 3450,
+"q": [
+36.55199,
+128.70912
+],
+"ways": [
+[
+1,
+{
+"highway": "cycleway",
+"name": "낙동강 자전거길",
+"access": "no",
+"foot": "designated",
+"bicycle": "designated",
+"surface": "asphalt",
+"wid": 587763683
+}
+]
+]
+},
+{
+"id": "bk-nd-01",
+"k": "nobike",
+"L": 600,
+"at": 1700,
+"q": [
+36.5548,
+128.73199
+],
+"ways": [
+[
+5,
+{
+"highway": "cycleway",
+"name": "낙동강 자전거길",
+"access": "no",
+"foot": "designated",
+"bicycle": "designated",
+"surface": "asphalt",
+"wid": 587763683
+}
+]
+]
+},
+{
+"id": "bk-nd-09",
+"k": "trail",
+"L": 1000,
+"at": 23200,
+"q": [
+35.35156,
+128.75405
+],
+"ways": [
+[
+1,
+{
+"highway": "path",
+"wid": 587269586
+}
+]
+]
+},
+{
+"id": "bk-nd-09",
+"k": "trunk",
+"L": 975,
+"at": 18525,
+"q": [
+35.36672,
+128.71478
+],
+"ways": [
+[
+6,
+{
+"highway": "trunk",
+"name": "진산대로",
+"ref": "25",
+"bridge": "yes",
+"wid": 784097963
+}
+],
+[
+14,
+{
+"highway": "trunk",
+"name": "진산대로",
+"ref": "25",
+"bridge": "yes",
+"wid": 784097962
+}
+]
+]
+},
+{
+"id": "bk-nd-10",
+"k": "trail",
+"L": 75,
+"at": 27925,
+"q": [
+35.10827,
+128.94808
+],
+"ways": [
+[
+3,
+{
+"highway": "path",
+"name": "낙동강문화관",
+"surface": "paved",
+"wid": 564358137
+}
+]
+]
+},
+{
+"id": "bk-gg-01",
+"k": "nobike",
+"L": 450,
+"at": 250,
+"q": [
+36.47415,
+127.47869
+],
+"ways": [
+[
+0,
+{
+"highway": "service",
+"name": "대청로",
+"access": "private",
+"bicycle": "yes",
+"wid": 34545716
+}
+]
+]
+},
+{
+"id": "bk-sm-03",
+"k": "gone",
+"L": 500,
+"at": 15075,
+"q": [
+35.31344,
+127.2937
+],
+"ways": [
+[
+4,
+{
+"highway": "cycleway",
+"name": "섬진강 자전거길",
+"foot": "yes",
+"bicycle": "designated",
+"tracktype": "grade1",
+"surface": "asphalt",
+"construction": "yes",
+"wid": 750023062
+}
+]
+]
+},
+{
+"id": "bk-hg-02",
+"k": "motor",
+"L": 50,
+"at": 13175,
+"q": [
+37.51841,
+127.06737
+],
+"ways": [
+[
+1,
+{
+"highway": "construction",
+"name": "한강남자전거길",
+"foot": "designated",
+"bicycle": "designated",
+"surface": "asphalt",
+"bridge": "yes",
+"construction": "cycleway",
+"wid": 633535420
+}
+],
+[
+15,
+{
+"highway": "trunk",
+"name": "올림픽대로",
+"ref": "88",
+"motorroad": "yes",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 46709880
+}
+],
+[
+22,
+{
+"highway": "trunk",
+"name": "올림픽대로",
+"ref": "88",
+"motorroad": "yes",
+"surface": "asphalt",
+"bridge": "yes",
+"wid": 46709878
+}
+]
+]
+},
+{
+"id": "bk-hg-02",
+"k": "nobike",
+"L": 450,
+"at": 13275,
+"q": [
+37.52017,
+127.06843
+],
+"ways": [
+[
+1,
+{
+"highway": "footway",
+"bicycle": "no",
+"wid": 309527380
+}
+]
+]
+},
+{
+"id": "bk-bh-02",
+"k": "trail",
+"L": 225,
+"at": 7125,
+"q": [
+37.71648,
+127.40131
+],
+"ways": [
+[
+3,
+{
+"highway": "path",
+"wid": 585020984
+}
+]
+]
+},
+{
+"id": "bk-ea-09",
+"k": "rail",
+"L": 75,
+"at": 28375,
+"q": [
+37.30629,
+129.28815
+],
+"ways": [
+[
+1,
+{
+"name": "동해선",
+"ref": "206",
+"railway": "rail",
+"wid": 953943342
+}
+]
+]
+},
+{
+"id": "bk-ea-09",
+"k": "rail",
+"L": 50,
+"at": 28300,
+"q": [
+37.30706,
+129.2877
+],
+"ways": [
+[
+17,
+{
+"name": "동해선",
+"ref": "206",
+"railway": "rail",
+"wid": 953943342
+}
+]
+]
+},
+{
+"id": "cheonwang-jungsan",
+"k": "nofoot",
+"L": 150,
+"at": 25,
+"q": [
+35.30458,
+127.74871
+],
+"ways": [
+[
+4,
+{
+"highway": "service",
+"access": "no",
+"foot": "yes",
+"wid": 305379251
+}
+]
+]
+},
+{
+"id": "m100-055",
+"k": "nofoot",
+"L": 775,
+"at": 1525,
+"q": [
+37.94608,
+127.07913
+],
+"ways": [
+[
+6,
+{
+"highway": "service",
+"access": "private",
+"wid": 1095611793
+}
+]
+]
+},
+{
+"id": "m100-069",
+"k": "nofoot",
+"L": 1900,
+"at": 75,
+"q": [
+37.07957,
+129.27314
+],
+"ways": [
+[
+5,
+{
+"highway": "path",
+"access": "no",
+"foot": "yes",
+"bicycle": "no",
+"surface": "dirt",
+"sac_scale": "mountain_hiking",
+"wid": 1453261345
+}
+]
+]
+},
+{
+"id": "m100-069",
+"k": "nofoot",
+"L": 1675,
+"at": 2025,
+"q": [
+37.07633,
+129.25722
+],
+"ways": [
+[
+2,
+{
+"highway": "path",
+"access": "no",
+"foot": "yes",
+"bicycle": "no",
+"surface": "dirt",
+"sac_scale": "mountain_hiking",
+"wid": 1453261345
+}
+]
+]
+},
+{
+"id": "std-428201701",
+"k": "nofoot",
+"L": 1925,
+"at": 225,
+"q": [
+38.22466,
+128.44101
+],
+"ways": [
+[
+4,
+{
+"highway": "path",
+"name": "설악산 등산로 북설악 구간(비법정)",
+"access": "no",
+"surface": "earth",
+"sac_scale": "mountain_hiking",
+"wid": 173101689
+}
+],
+[
+17,
+{
+"highway": "path",
+"name": "비법정탐방로",
+"access": "no",
+"wid": 1093501163
+}
+]
+]
+},
+{
+"id": "std-428201701",
+"k": "nofoot",
+"L": 125,
+"at": 0,
+"q": [
+38.21537,
+128.43832
+],
+"ways": [
+[
+6,
+{
+"highway": "path",
+"access": "no",
+"sac_scale": "mountain_hiking",
+"wid": 173101702
+}
+],
+[
+26,
+{
+"highway": "path",
+"name": "설악산 등산로 북설악 구간(비법정)",
+"access": "no",
+"surface": "earth",
+"sac_scale": "mountain_hiking",
+"wid": 173101689
+}
+]
+]
+},
+{
+"id": "std-483106401",
+"k": "nofoot",
+"L": 375,
+"at": 3625,
+"q": [
+34.71265,
+128.60213
+],
+"ways": [
+[
+0,
+{
+"highway": "path",
+"name": "망산",
+"access": "no",
+"foot": "yes",
+"bicycle": "no",
+"motor_vehicle": "no",
+"surface": "dirt",
+"wid": 1071047686
+}
+]
+]
+}
+]
