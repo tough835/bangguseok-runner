@@ -1,0 +1,479 @@
+{
+"pub-8080-32716735": {
+"km": 13.64,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 40,
+"loop": true
+},
+"pub-8080-46327929": {
+"km": 16.39,
+"rev": 0.1,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 1730,
+"loop": false
+},
+"pub-8080-72560167": {
+"km": 10.49,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3482,
+"loop": false
+},
+"pub-8080-63653982": {
+"km": 10.11,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 4411,
+"loop": false
+},
+"pub-8080-59578886": {
+"km": 2.03,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 2,
+"gap_m": 783,
+"loop": false
+},
+"pub-8080-19748462": {
+"km": 17.39,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 1,
+"gap_m": 62,
+"loop": true
+},
+"pub-8080-66723152": {
+"km": 15.75,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 5,
+"gap_m": 1,
+"loop": true
+},
+"pub-8080-7493912": {
+"km": 5.99,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 2,
+"gap_m": 3950,
+"loop": false
+},
+"pub-8080-57290346": {
+"km": 14.89,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 8371,
+"loop": false
+},
+"pub-8080-76786791": {
+"km": 5.74,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3434,
+"loop": false
+},
+"pub-8080-35608600": {
+"km": 4.18,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3146,
+"loop": false
+},
+"pub-8080-86098077": {
+"km": 13.15,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 11252,
+"loop": false
+},
+"pub-8080-51269257": {
+"km": 11.49,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 8456,
+"loop": false
+},
+"pub-8080-49261802": {
+"km": 8.34,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 5934,
+"loop": false
+},
+"pub-8080-67840412": {
+"km": 8.39,
+"rev": 0.5,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 148,
+"loop": true
+},
+"pub-8080-48024720": {
+"km": 17.24,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 1960,
+"loop": false
+},
+"pub-8080-60420729": {
+"km": 10.28,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 5592,
+"loop": false
+},
+"pub-8080-62498034": {
+"km": 11.04,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6634,
+"loop": false
+},
+"pub-8080-70216232": {
+"km": 11.94,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6648,
+"loop": false
+},
+"pub-8080-95527240": {
+"km": 12.74,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6266,
+"loop": false
+},
+"pub-8080-10029348": {
+"km": 16.1,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 8392,
+"loop": false
+},
+"pub-8080-31652813": {
+"km": 10.46,
+"rev": 0.8,
+"same": 0.0,
+"cross": 0,
+"uturn": 2,
+"gap_m": 5280,
+"loop": false
+},
+"pub-8080-50989984": {
+"km": 18.96,
+"rev": 0.1,
+"same": 0.0,
+"cross": 1,
+"uturn": 1,
+"gap_m": 10379,
+"loop": false
+},
+"pub-8080-9447494": {
+"km": 12.09,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 7892,
+"loop": false
+},
+"pub-8080-48548074": {
+"km": 12.58,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 3,
+"gap_m": 6489,
+"loop": false
+},
+"pub-8080-76015052": {
+"km": 9.65,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 7232,
+"loop": false
+},
+"pub-8080-702379": {
+"km": 11.67,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 1,
+"gap_m": 3182,
+"loop": false
+},
+"pub-8080-65920993": {
+"km": 11.04,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 1,
+"gap_m": 7214,
+"loop": false
+},
+"pub-8080-96690693": {
+"km": 14.73,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 9394,
+"loop": false
+},
+"pub-8080-74732167": {
+"km": 6.73,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3664,
+"loop": false
+},
+"pub-8080-61444129": {
+"km": 9.33,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 5038,
+"loop": false
+},
+"pub-8179-43170361": {
+"km": 13.4,
+"rev": 1.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 1,
+"gap_m": 8107,
+"loop": false
+},
+"pub-8179-36210041": {
+"km": 5.49,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3340,
+"loop": false
+},
+"pub-8179-94702805": {
+"km": 12.94,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 9237,
+"loop": false
+},
+"pub-8179-22598720": {
+"km": 10.12,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6294,
+"loop": false
+},
+"pub-8179-51602140": {
+"km": 13.07,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 5604,
+"loop": false
+},
+"pub-8179-48271065": {
+"km": 10.41,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3638,
+"loop": false
+},
+"pub-8179-25470683": {
+"km": 10.1,
+"rev": 0.2,
+"same": 0.0,
+"cross": 0,
+"uturn": 2,
+"gap_m": 7467,
+"loop": false
+},
+"pub-8179-82544810": {
+"km": 14.16,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6464,
+"loop": false
+},
+"pub-8179-86200460": {
+"km": 6.06,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3503,
+"loop": false
+},
+"pub-8179-70482311": {
+"km": 6.65,
+"rev": 2.3,
+"same": 0.0,
+"cross": 0,
+"uturn": 1,
+"gap_m": 3505,
+"loop": false
+},
+"pub-8179-85719389": {
+"km": 27.8,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 18061,
+"loop": false
+},
+"pub-8179-92522751": {
+"km": 11.13,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 6735,
+"loop": false
+},
+"pub-8179-2032358": {
+"km": 1.42,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 941,
+"loop": false
+},
+"pub-8086-26088601": {
+"km": 4.74,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 2673,
+"loop": false
+},
+"pub-8086-25735876": {
+"km": 7.15,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3798,
+"loop": false
+},
+"pub-8086-33734228": {
+"km": 3.69,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 923,
+"loop": false
+},
+"pub-8086-72986746": {
+"km": 4.65,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 2668,
+"loop": false
+},
+"pub-8086-79967427": {
+"km": 4.84,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 3209,
+"loop": false
+},
+"pub-8086-30453799": {
+"km": 1.08,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 431,
+"loop": false
+},
+"pub-8086-76653902": {
+"km": 5.62,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 1159,
+"loop": false
+},
+"pub-8086-9648857": {
+"km": 3.89,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 1984,
+"loop": false
+},
+"pub-8086-10236314": {
+"km": 6.86,
+"rev": 0.0,
+"same": 0.0,
+"cross": 0,
+"uturn": 0,
+"gap_m": 4088,
+"loop": false
+}
+}
