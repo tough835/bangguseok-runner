@@ -1,0 +1,3688 @@
+{
+"pub-8080-32716735": {
+"id": "pub-8080-32716735",
+"name": "DMZ펀치볼둘레길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 13.65,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+220
+],
+[
+"(path)",
+156
+],
+[
+"(unclassified)",
+79
+],
+[
+"펀치볼로",
+57
+],
+[
+"(residential)",
+10
+]
+]
+},
+"pub-8080-46327929": {
+"id": "pub-8080-46327929",
+"name": "DMZ펀치볼둘레길_0000000003",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 16.4,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+295
+],
+[
+"(path)",
+212
+],
+[
+"(residential)",
+43
+],
+[
+"(service)",
+29
+],
+[
+"해안서화로",
+27
+]
+]
+},
+"pub-8080-72560167": {
+"id": "pub-8080-72560167",
+"name": "DMZ펀치볼둘레길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.5,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+231
+],
+[
+"(track)",
+168
+],
+[
+"(residential)",
+11
+],
+[
+"해안서화로",
+9
+],
+[
+"(unclassified)",
+1
+]
+]
+},
+"pub-8080-63653982": {
+"id": "pub-8080-63653982",
+"name": "내포문화숲길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.12,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(unclassified)",
+151
+],
+[
+"(path)",
+107
+],
+[
+"(track)",
+97
+],
+[
+"삼웅2로",
+19
+],
+[
+"(residential)",
+15
+]
+]
+},
+"pub-8080-59578886": {
+"id": "pub-8080-59578886",
+"name": "대관령숲길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 2.05,
+"off_m": 1875,
+"off_pct": 91.5,
+"off_max": 1875,
+"off_runs": [
+[
+1875,
+[
+37.69112,
+128.77831
+],
+50
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 50,
+"motor_pct": 2.4,
+"motor_max": 50,
+"motor_runs": [
+[
+50,
+[
+37.69146,
+128.77312
+],
+1925
+]
+],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 50,
+"trunk_pct": 2.4,
+"trunk_max": 50,
+"trunk_runs": [
+[
+50,
+[
+37.69146,
+128.77312
+],
+1925
+]
+],
+"names": [
+[
+"영동고속도로",
+5
+],
+[
+"(track)",
+2
+]
+]
+},
+"pub-8080-19748462": {
+"id": "pub-8080-19748462",
+"name": "대관령숲길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 17.4,
+"off_m": 850,
+"off_pct": 4.9,
+"off_max": 575,
+"off_runs": [
+[
+575,
+[
+37.68798,
+128.74812
+],
+11475
+],
+[
+200,
+[
+37.68049,
+128.74579
+],
+14825
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+282
+],
+[
+"백두대간 등산로",
+151
+],
+[
+"(track)",
+89
+],
+[
+"(unclassified)",
+77
+],
+[
+"(service)",
+23
+]
+]
+},
+"pub-8080-66723152": {
+"id": "pub-8080-66723152",
+"name": "대관령숲길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 15.75,
+"off_m": 700,
+"off_pct": 4.4,
+"off_max": 550,
+"off_runs": [
+[
+550,
+[
+37.70726,
+128.80073
+],
+5875
+],
+[
+75,
+[
+37.6968,
+128.75714
+],
+12750
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+472
+],
+[
+"(unclassified)",
+48
+],
+[
+"(track)",
+21
+],
+[
+"백두대간 등산로",
+21
+],
+[
+"(secondary_link)",
+15
+]
+]
+},
+"pub-8080-7493912": {
+"id": "pub-8080-7493912",
+"name": "대관령숲길_0000000008",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 6.0,
+"off_m": 125,
+"off_pct": 2.1,
+"off_max": 75,
+"off_runs": [
+[
+75,
+[
+37.69678,
+128.75715
+],
+325
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+229
+],
+[
+"(service)",
+3
+],
+[
+"영동고속도로",
+2
+],
+[
+"경강로",
+1
+]
+]
+},
+"pub-8080-57290346": {
+"id": "pub-8080-57290346",
+"name": "대관령숲길_0000000010",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 14.9,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"백두대간 등산로",
+573
+],
+[
+"(track)",
+22
+],
+[
+"백두대간",
+1
+]
+]
+},
+"pub-8080-76786791": {
+"id": "pub-8080-76786791",
+"name": "대관령숲길_0000000015",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 5.75,
+"off_m": 100,
+"off_pct": 1.7,
+"off_max": 100,
+"off_runs": [
+[
+100,
+[
+37.70322,
+128.78942
+],
+5625
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+205
+],
+[
+"(track)",
+21
+]
+]
+},
+"pub-8080-35608600": {
+"id": "pub-8080-35608600",
+"name": "대관령숲길_0000000016",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 4.2,
+"off_m": 2000,
+"off_pct": 47.6,
+"off_max": 1450,
+"off_runs": [
+[
+1450,
+[
+37.71966,
+128.76822
+],
+1150
+],
+[
+550,
+[
+37.71551,
+128.77847
+],
+0
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+86
+],
+[
+"(secondary)",
+1
+],
+[
+"경강로",
+1
+]
+]
+},
+"pub-8080-86098077": {
+"id": "pub-8080-86098077",
+"name": "울진금강소나무숲길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 13.18,
+"off_m": 900,
+"off_pct": 6.8,
+"off_max": 300,
+"off_runs": [
+[
+300,
+[
+37.0169,
+129.2468
+],
+5025
+],
+[
+175,
+[
+37.0156,
+129.24393
+],
+5375
+],
+[
+150,
+[
+37.03518,
+129.29011
+],
+75
+],
+[
+100,
+[
+37.01888,
+129.25132
+],
+4650
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+314
+],
+[
+"십이령로",
+167
+],
+[
+"(service)",
+6
+],
+[
+"소광1길",
+3
+],
+[
+"(secondary)",
+1
+]
+]
+},
+"pub-8080-51269257": {
+"id": "pub-8080-51269257",
+"name": "울진금강소나무숲길_0000000002",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.5,
+"off_m": 7200,
+"off_pct": 62.6,
+"off_max": 2250,
+"off_runs": [
+[
+2250,
+[
+36.96587,
+129.10184
+],
+175
+],
+[
+1075,
+[
+36.96103,
+129.13139
+],
+4600
+],
+[
+1025,
+[
+36.95932,
+129.1223
+],
+3500
+],
+[
+750,
+[
+36.97327,
+129.17111
+],
+9500
+],
+[
+625,
+[
+36.96234,
+129.1156
+],
+2775
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+106
+],
+[
+"소광1길",
+45
+],
+[
+"전곡2길",
+7
+],
+[
+"(service)",
+6
+],
+[
+"(residential)",
+4
+]
+]
+},
+"pub-8080-49261802": {
+"id": "pub-8080-49261802",
+"name": "울진금강소나무숲길_0000000003",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 8.35,
+"off_m": 2975,
+"off_pct": 35.6,
+"off_max": 1900,
+"off_runs": [
+[
+1900,
+[
+37.02293,
+129.21782
+],
+6025
+],
+[
+400,
+[
+37.00913,
+129.21303
+],
+4950
+],
+[
+350,
+[
+37.01342,
+129.21512
+],
+5525
+],
+[
+125,
+[
+37.00397,
+129.20923
+],
+4175
+],
+[
+125,
+[
+37.00606,
+129.21076
+],
+4625
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+106
+],
+[
+"십이령로",
+83
+],
+[
+"(track)",
+17
+],
+[
+"(service)",
+6
+],
+[
+"소광1길",
+3
+]
+]
+},
+"pub-8080-67840412": {
+"id": "pub-8080-67840412",
+"name": "울진금강소나무숲길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 8.4,
+"off_m": 3575,
+"off_pct": 42.6,
+"off_max": 3575,
+"off_runs": [
+[
+3575,
+[
+36.99653,
+129.18453
+],
+4175
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+104
+],
+[
+"(track)",
+38
+],
+[
+"(service)",
+32
+],
+[
+"십이령로",
+16
+],
+[
+"소광1길",
+3
+]
+]
+},
+"pub-8080-48024720": {
+"id": "pub-8080-48024720",
+"name": "울진금강소나무숲길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 17.25,
+"off_m": 1700,
+"off_pct": 9.9,
+"off_max": 725,
+"off_runs": [
+[
+725,
+[
+37.00131,
+129.25341
+],
+10375
+],
+[
+300,
+[
+37.0169,
+129.2468
+],
+5025
+],
+[
+175,
+[
+37.0156,
+129.24393
+],
+5375
+],
+[
+150,
+[
+37.03518,
+129.29011
+],
+75
+],
+[
+100,
+[
+37.01888,
+129.25132
+],
+4650
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+263
+],
+[
+"안말래길",
+163
+],
+[
+"십이령로",
+137
+],
+[
+"(track)",
+56
+],
+[
+"(service)",
+2
+]
+]
+},
+"pub-8080-60420729": {
+"id": "pub-8080-60420729",
+"name": "지리산둘레길_0000000001",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.3,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+289
+],
+[
+"(track)",
+38
+],
+[
+"법하길",
+18
+],
+[
+"(tertiary)",
+17
+],
+[
+"(unclassified)",
+15
+]
+]
+},
+"pub-8080-62498034": {
+"id": "pub-8080-62498034",
+"name": "지리산둘레길_0000000004",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.05,
+"off_m": 125,
+"off_pct": 1.1,
+"off_max": 125,
+"off_runs": [
+[
+125,
+[
+35.27562,
+127.83719
+],
+1775
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"송하중태길",
+255
+],
+[
+"(track)",
+44
+],
+[
+"남명로200번길",
+41
+],
+[
+"(path)",
+39
+],
+[
+"(unclassified)",
+28
+]
+]
+},
+"pub-8080-70216232": {
+"id": "pub-8080-70216232",
+"name": "지리산둘레길_0000000005",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.95,
+"off_m": 50,
+"off_pct": 0.4,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+161
+],
+[
+"(track)",
+121
+],
+[
+"(residential)",
+70
+],
+[
+"(unclassified)",
+67
+],
+[
+"화계오봉로",
+35
+]
+]
+},
+"pub-8080-95527240": {
+"id": "pub-8080-95527240",
+"name": "지리산둘레길_0000000006",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 12.75,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+246
+],
+[
+"(path)",
+112
+],
+[
+"(tertiary)",
+62
+],
+[
+"(service)",
+28
+],
+[
+"(residential)",
+27
+]
+]
+},
+"pub-8080-10029348": {
+"id": "pub-8080-10029348",
+"name": "지리산둘레길_0000000007",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 16.12,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+248
+],
+[
+"(path)",
+157
+],
+[
+"(tertiary)",
+45
+],
+[
+"(unclassified)",
+41
+],
+[
+"현천길",
+28
+]
+]
+},
+"pub-8080-31652813": {
+"id": "pub-8080-31652813",
+"name": "지리산둘레길_0000000010",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.47,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+176
+],
+[
+"(track)",
+114
+],
+[
+"(residential)",
+50
+],
+[
+"(service)",
+41
+],
+[
+"단산윗길",
+30
+]
+]
+},
+"pub-8080-50989984": {
+"id": "pub-8080-50989984",
+"name": "지리산둘레길_0000000012",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 18.98,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+253
+],
+[
+"(service)",
+154
+],
+[
+"(residential)",
+145
+],
+[
+"(path)",
+92
+],
+[
+"우리밀체험로",
+75
+]
+]
+},
+"pub-8080-9447494": {
+"id": "pub-8080-9447494",
+"name": "지리산둘레길_0000000013",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 12.1,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+165
+],
+[
+"(track)",
+93
+],
+[
+"(residential)",
+65
+],
+[
+"당몰샘로",
+62
+],
+[
+"(service)",
+49
+]
+]
+},
+"pub-8080-48548074": {
+"id": "pub-8080-48548074",
+"name": "지리산둘레길_0000000014",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 12.6,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"마근담길",
+193
+],
+[
+"(path)",
+166
+],
+[
+"(track)",
+137
+],
+[
+"(residential)",
+4
+],
+[
+"남명로",
+3
+]
+]
+},
+"pub-8080-76015052": {
+"id": "pub-8080-76015052",
+"name": "지리산둘레길_0000000015",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 9.65,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+260
+],
+[
+"(path)",
+46
+],
+[
+"(residential)",
+30
+],
+[
+"(tertiary)",
+25
+],
+[
+"달오름길",
+11
+]
+]
+},
+"pub-8080-702379": {
+"id": "pub-8080-702379",
+"name": "지리산둘레길_0000000016",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.68,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(residential)",
+166
+],
+[
+"(unclassified)",
+117
+],
+[
+"(path)",
+100
+],
+[
+"신촌도심길",
+47
+],
+[
+"(track)",
+29
+]
+]
+},
+"pub-8080-65920993": {
+"id": "pub-8080-65920993",
+"name": "지리산둘레길_0000000017",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.05,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+194
+],
+[
+"(path)",
+154
+],
+[
+"고래실길",
+79
+],
+[
+"(unclassified)",
+11
+],
+[
+"궁항길",
+4
+]
+]
+},
+"pub-8080-96690693": {
+"id": "pub-8080-96690693",
+"name": "지리산둘레길_0000000019",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 14.75,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+167
+],
+[
+"지리산둘레길 1코스",
+79
+],
+[
+"지리산 둘레길 1코스",
+73
+],
+[
+"(unclassified)",
+72
+],
+[
+"(track)",
+44
+]
+]
+},
+"pub-8080-74732167": {
+"id": "pub-8080-74732167",
+"name": "지리산둘레길_0000000020",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 6.75,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+93
+],
+[
+"(residential)",
+53
+],
+[
+"(track)",
+52
+],
+[
+"관동길",
+28
+],
+[
+"상우길",
+26
+]
+]
+},
+"pub-8080-61444129": {
+"id": "pub-8080-61444129",
+"name": "지리산둘레길_0000000021",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 9.35,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+151
+],
+[
+"명사길",
+78
+],
+[
+"(path)",
+43
+],
+[
+"(residential)",
+34
+],
+[
+"동촌길",
+27
+]
+]
+},
+"pub-8179-43170361": {
+"id": "pub-8179-43170361",
+"name": "한라산둘레길 천아숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 13.4,
+"off_m": 250,
+"off_pct": 1.9,
+"off_max": 250,
+"off_runs": [
+[
+250,
+[
+33.37072,
+126.44812
+],
+8650
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"한라산 둘레길 (천아숲길)",
+415
+],
+[
+"한라산둘레길 2구간(돌오름길)",
+82
+],
+[
+"한라산 둘레길 2구간 (돌오름길)",
+29
+]
+]
+},
+"pub-8179-36210041": {
+"id": "pub-8179-36210041",
+"name": "한라산둘레길_돌오름길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 5.5,
+"off_m": 50,
+"off_pct": 0.9,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"한라산둘레길 2구간(돌오름길)",
+187
+],
+[
+"한라산 둘레길 2구간 (돌오름길)",
+31
+]
+]
+},
+"pub-8179-94702805": {
+"id": "pub-8179-94702805",
+"name": "한라산둘레길_동백길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 12.95,
+"off_m": 25,
+"off_pct": 0.2,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"한라산 둘레길 (동백길)",
+475
+],
+[
+"돈내코-남벽분기점 코스 Donaeko Course 3:30",
+33
+],
+[
+"(unclassified)",
+5
+],
+[
+"(path)",
+4
+]
+]
+},
+"pub-8179-22598720": {
+"id": "pub-8179-22598720",
+"name": "한라산둘레길_사려니숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.12,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"한라산둘레길 (사려니숲길)",
+398
+],
+[
+"(path)",
+4
+],
+[
+"비자림로",
+2
+],
+[
+"남조로",
+1
+]
+]
+},
+"pub-8179-51602140": {
+"id": "pub-8179-51602140",
+"name": "내포문화숲길_내포01코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 13.07,
+"off_m": 925,
+"off_pct": 7.1,
+"off_max": 525,
+"off_runs": [
+[
+525,
+[
+36.65573,
+126.61731
+],
+375
+],
+[
+300,
+[
+36.65635,
+126.61279
+],
+1000
+],
+[
+100,
+[
+36.68991,
+126.57343
+],
+12750
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+188
+],
+[
+"(track)",
+130
+],
+[
+"(service)",
+71
+],
+[
+"(residential)",
+44
+],
+[
+"남은들로",
+30
+]
+]
+},
+"pub-8179-48271065": {
+"id": "pub-8179-48271065",
+"name": "내포문화숲길_내포03코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.43,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+322
+],
+[
+"(track)",
+67
+],
+[
+"금북정맥",
+20
+],
+[
+"(steps)",
+7
+],
+[
+"(unclassified)",
+1
+]
+]
+},
+"pub-8179-25470683": {
+"id": "pub-8179-25470683",
+"name": "내포문화숲길_내포04코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 10.1,
+"off_m": 675,
+"off_pct": 6.7,
+"off_max": 675,
+"off_runs": [
+[
+675,
+[
+36.75038,
+126.61022
+],
+3350
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+139
+],
+[
+"(unclassified)",
+133
+],
+[
+"(path)",
+56
+],
+[
+"가야산로",
+45
+],
+[
+"(service)",
+2
+]
+]
+},
+"pub-8179-82544810": {
+"id": "pub-8179-82544810",
+"name": "내포문화숲길_내포05코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 14.18,
+"off_m": 2350,
+"off_pct": 16.6,
+"off_max": 425,
+"off_runs": [
+[
+425,
+[
+36.71141,
+126.6381
+],
+700
+],
+[
+350,
+[
+36.67489,
+126.63953
+],
+9100
+],
+[
+325,
+[
+36.69828,
+126.62226
+],
+4825
+],
+[
+250,
+[
+36.68064,
+126.63259
+],
+7550
+],
+[
+250,
+[
+36.65969,
+126.62982
+],
+13225
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+180
+],
+[
+"(unclassified)",
+103
+],
+[
+"(residential)",
+70
+],
+[
+"(service)",
+36
+],
+[
+"가야산로",
+33
+]
+]
+},
+"pub-8179-86200460": {
+"id": "pub-8179-86200460",
+"name": "내포문화숲길_내포06코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 6.08,
+"off_m": 125,
+"off_pct": 2.1,
+"off_max": 75,
+"off_runs": [
+[
+75,
+[
+36.64272,
+126.66292
+],
+4100
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+105
+],
+[
+"(tertiary)",
+50
+],
+[
+"(track)",
+46
+],
+[
+"(service)",
+17
+],
+[
+"(unclassified)",
+7
+]
+]
+},
+"pub-8179-70482311": {
+"id": "pub-8179-70482311",
+"name": "내포문화숲길_내포07코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 6.67,
+"off_m": 150,
+"off_pct": 2.2,
+"off_max": 100,
+"off_runs": [
+[
+100,
+[
+36.60429,
+126.665
+],
+4075
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(unclassified)",
+76
+],
+[
+"조양로",
+38
+],
+[
+"(residential)",
+31
+],
+[
+"충서로",
+31
+],
+[
+"(service)",
+20
+]
+]
+},
+"pub-8179-85719389": {
+"id": "pub-8179-85719389",
+"name": "내포문화숲길_내포08코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 27.82,
+"off_m": 1200,
+"off_pct": 4.3,
+"off_max": 525,
+"off_runs": [
+[
+525,
+[
+36.5485,
+126.64377
+],
+15900
+],
+[
+125,
+[
+36.54466,
+126.63896
+],
+16750
+],
+[
+100,
+[
+36.57402,
+126.63706
+],
+12025
+],
+[
+100,
+[
+36.5729,
+126.63969
+],
+12300
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 525,
+"rail_pct": 1.9,
+"rail_max": 525,
+"rail_runs": [
+[
+525,
+[
+36.5485,
+126.64377
+],
+15900
+]
+],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+270
+],
+[
+"오서길",
+113
+],
+[
+"(unclassified)",
+99
+],
+[
+"금북정맥",
+99
+],
+[
+"이응노로",
+93
+]
+]
+},
+"pub-8179-92522751": {
+"id": "pub-8179-92522751",
+"name": "내포문화숲길_내포12코스",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 11.15,
+"off_m": 1150,
+"off_pct": 10.3,
+"off_max": 625,
+"off_runs": [
+[
+625,
+[
+36.58306,
+126.79073
+],
+4575
+],
+[
+525,
+[
+36.58635,
+126.79157
+],
+5275
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+125
+],
+[
+"(residential)",
+68
+],
+[
+"광시동로",
+63
+],
+[
+"(track)",
+56
+],
+[
+"(service)",
+35
+]
+]
+},
+"pub-8179-2032358": {
+"id": "pub-8179-2032358",
+"name": "광릉숲길",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 1.43,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"광릉숲길",
+47
+],
+[
+"광릉수목원로",
+9
+],
+[
+"(footway)",
+1
+]
+]
+},
+"pub-8086-26088601": {
+"id": "pub-8086-26088601",
+"name": "거망산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 4.75,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+125
+],
+[
+"(unclassified)",
+36
+],
+[
+"(service)",
+29
+]
+]
+},
+"pub-8086-25735876": {
+"id": "pub-8086-25735876",
+"name": "대봉산(천왕봉)_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 7.15,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+155
+],
+[
+"(track)",
+114
+],
+[
+"(unclassified)",
+12
+],
+[
+"(steps)",
+4
+],
+[
+"통영대전고속도로",
+1
+]
+]
+},
+"pub-8086-33734228": {
+"id": "pub-8086-33734228",
+"name": "삼정산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 3.7,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+79
+],
+[
+"(service)",
+67
+],
+[
+"(footway)",
+2
+]
+]
+},
+"pub-8086-72986746": {
+"id": "pub-8086-72986746",
+"name": "삼정산_0000000002",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 4.65,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(service)",
+74
+],
+[
+"(path)",
+54
+],
+[
+"(secondary)",
+49
+],
+[
+"(residential)",
+8
+],
+[
+"(unclassified)",
+1
+]
+]
+},
+"pub-8086-79967427": {
+"id": "pub-8086-79967427",
+"name": "삼정산_0000000003",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 4.85,
+"off_m": 200,
+"off_pct": 4.1,
+"off_max": 200,
+"off_runs": [
+[
+200,
+[
+35.38386,
+127.62997
+],
+425
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+92
+],
+[
+"(track)",
+47
+],
+[
+"(residential)",
+41
+],
+[
+"(service)",
+6
+]
+]
+},
+"pub-8086-30453799": {
+"id": "pub-8086-30453799",
+"name": "삼정산_0000000004",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 1.1,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+44
+]
+]
+},
+"pub-8086-76653902": {
+"id": "pub-8086-76653902",
+"name": "삼정산_0000000005",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 5.62,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 3000,
+"nofoot_pct": 53.3,
+"nofoot_max": 3000,
+"nofoot_runs": [
+[
+3000,
+[
+35.36285,
+127.61151
+],
+1300
+]
+],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"비법정탐방로",
+123
+],
+[
+"(path)",
+55
+],
+[
+"(service)",
+41
+],
+[
+"(footway)",
+6
+]
+]
+},
+"pub-8086-9648857": {
+"id": "pub-8086-9648857",
+"name": "와불산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 3.9,
+"off_m": 1075,
+"off_pct": 27.6,
+"off_max": 1025,
+"off_runs": [
+[
+1025,
+[
+35.39724,
+127.72794
+],
+175
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 475,
+"nofoot_pct": 12.2,
+"nofoot_max": 400,
+"nofoot_runs": [
+[
+400,
+[
+35.39756,
+127.74771
+],
+3500
+],
+[
+75,
+[
+35.40083,
+127.7266
+],
+100
+]
+],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+91
+],
+[
+"비법정탐방로",
+20
+],
+[
+"(track)",
+2
+]
+]
+},
+"pub-8086-10236314": {
+"id": "pub-8086-10236314",
+"name": "영취산_0000000001",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 6.88,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(track)",
+144
+],
+[
+"백두대간",
+56
+],
+[
+"의암로",
+53
+],
+[
+"(path)",
+13
+],
+[
+"(steps)",
+4
+]
+]
+}
+}
