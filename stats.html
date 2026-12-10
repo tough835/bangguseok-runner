@@ -69,6 +69,7 @@
     · <b>운동 완료율</b> = 7일간 운동 완료 ÷ 운동 시작 — 가장 중요한 활성화 지표<br>
     · <b>다음날 재방문</b> = 처음 쓴 다음날 다시 연 비율 · <b>1주 뒤</b> = 7~13일 사이 다시 연 비율<br>
     · <b>지역 보고</b>: 카드 본 수 = 그 코스를 골라 카드를 본 폰 수 · 🎁 본/누름 = 행사 딱지를 본·누른 폰 수 · 시작 = 그 코스로 운동을 시작한 횟수 · 완주율 = 끝까지 ÷ 시작 · 재방문 = 같은 코스를 다른 날 또 시작한 폰 (12/10 새 앱부터)<br>
+    · <b>바깥 기록</b>(12/10부터): 바깥 운동·현장 QR 기록은 폰 번호 없이 날짜만 와요(위치 보호). 그래서 사용자 수·재방문·시간대에는 안 들어가고 '바깥 N건'처럼 건수로만 따로 보여요<br>
     · <b>5 미만 숨김</b>(지자체용 보기)을 켜면 1~4는 '5 미만'으로 보여요. 적은 숫자는 누군지 짐작될 수 있어서, 바깥에 보여 줄 때는 켜 두세요<br>
     · QR = QR 주소로 연 폰 수 · 방구석 완주 = 길 코스를 끝까지 걸은 횟수 · 진짜로 걸어 보기 = 끝 화면 카드를 누른 폰 수 · 현장 완주 = 현장에서 실제로 완주하고 '보내기'를 켠 사람만 (실제 방문은 이보다 많음) · 12/2부터 쌓임<br>
     · 통계를 끈 사용자, 인터넷이 없을 때 쓴 기록(다음 연결 때 들어옴)은 늦게 반영될 수 있어요
@@ -154,24 +155,24 @@ function rgDraw(){
   if (!RG.city || !by[RG.city]) RG.city = by.hamyang ? 'hamyang' : cities[0];
   const l = by[RG.city], v2 = d.v >= 2, g = (d.cities || []).find(x => x.city === RG.city) || {};
   const st = (i, t, sm, n, hi) => '<div class="st"><i>' + i + '</i><span>' + t + '<small>' + sm + '</small></span><b' + (hi ? ' style="color:var(--vt)"' : '') + '>' + n + '</b></div>';
-  const AR = '<div class="ar">↓</div>';
+  const AR = '<div class="ar">↓</div>', out = n => n ? ' · 바깥 ' + M(n) + '건' : '';   // 12/10: 바깥 기록은 폰 번호 없이 오므로 폰 수가 아니라 건수
   w.innerHTML = '<label class="tg"><span>지자체용 보기 · 5 미만 숨김</span><input type="checkbox" id="rgMask"' + (RG_MASK ? ' checked' : '') + '></label>' +
     '<select id="rgSel">' + cities.map(c => '<option value="' + c + '"' + (c === RG.city ? ' selected' : '') + '>📍 ' + rgCity(c) + '</option>').join('') + '</select>' +
     '<div class="c">' +
-    (v2 ? st('👀', '코스 카드를 봄', '코스를 골라 본 폰 수 (코스마다 따로 셈)', M(sum(l, 'views'))) + AR : '') +
-    st('🔳', 'QR로 들어옴', '안내판·누리집 QR (폰 수)', M(sum(l, 'qr'))) + AR +
-    (v2 ? st('▶️', '방구석·바깥에서 시작', '이 지역 코스로 운동 시작 (횟수)', M(sum(l, 'starts'))) + AR : '') +
+    (v2 ? st('👀', '코스 카드를 봄', '코스를 골라 본 폰 수 (코스마다 따로 셈)' + out(sum(l, 'views_out')), M(sum(l, 'views'))) + AR : '') +
+    st('🔳', 'QR로 들어옴', '안내판·누리집 QR (폰 수)' + out(sum(l, 'qr_out')), M(sum(l, 'qr'))) + AR +
+    (v2 ? st('▶️', '방구석·바깥에서 시작', '이 지역 코스로 운동 시작 (횟수)' + out(sum(l, 'starts_out')).replace(' · 바깥', ' · 그중 바깥'), M(sum(l, 'starts'))) + AR : '') +
     st('🏠', '방구석에서 코스 완주', '끝까지 (횟수)' + (v2 ? ' · 완주율 ' + pct(sum(l, 'fins'), sum(l, 'starts')) : ''), M(sum(l, 'fin_in'))) + AR +
     st('📍', '\'진짜로 걸어 보기\' 누름', '길 찾기 열어 봄 (폰 수)', M(sum(l, 'visit'))) + AR +
     st('🏅', '현장에서 실제 완주', '보내기에 동의한 사람만', M(sum(l, 'site')), 1) + '</div>' +
     (v2 ? '<div class="grid" style="margin-top:8px">' +
-      '<div class="c"><span>🎁 행사 딱지</span><b>' + M(sum(l, 'promo_v')) + '</b><small>본 폰 · 누름 ' + M(sum(l, 'promo_t')) + ' (' + pct(sum(l, 'promo_t'), sum(l, 'promo_v')) + ')</small></div>' +
+      '<div class="c"><span>🎁 행사 딱지</span><b>' + M(sum(l, 'promo_v')) + '</b><small>본 폰 · 누름 ' + M(sum(l, 'promo_t')) + ' (' + pct(sum(l, 'promo_t'), sum(l, 'promo_v')) + ')' + out(sum(l, 'promo_v_out') + sum(l, 'promo_t_out')) + '</small></div>' +
       '<div class="c"><span>🔁 다시 온 폰</span><b>' + pct(g.back, g.users) + '</b><small>다른 날 또 씀 ' + M(g.back) + ' / ' + M(g.users) + '</small></div></div>' +
       '<div class="muted" style="margin:12px 0 0">시간대 (한국 시간)</div><div class="c">' + bars(g.hours, ['0시', '6시', '12시', '18시', '24시']) + '</div>' +
       '<div class="muted" style="margin:12px 0 0">요일</div><div class="c">' + bars(g.dow, ['일', '월', '화', '수', '목', '금', '토']) + '</div>' : '') +
     '<div class="muted" style="margin:12px 0 4px">코스별 (' + d.days + '일)</div><div class="c">' +
     rgList(l.map(c => ({ ...c, n: (c.fin_in || 0) + (c.fin_out || 0) })).filter(c => !RG_MASK || c.n >= 5 || (c.starts || 0) >= 5 || (c.views || 0) >= 5 || (c.qr || 0) >= 5).sort((a, b) => b.n - a.n || (b.starts || 0) - (a.starts || 0) || (b.qr || 0) - (a.qr || 0)),
-      x => rgName(x.course) + '<br><small class="muted">' + (v2 ? '본 ' + M(x.views) + ' · 시작 ' + M(x.starts) + ' · ' : '') + '완주 ' + M(x.fin_in) + (x.fin_out ? ' · 바깥 ' + M(x.fin_out) : '') + (v2 ? ' · 완주율 ' + pct(x.fins, x.starts) + ' · 재방문 ' + M(x.revisit) : '') + ' · 현장 ' + M(x.site) + ' · QR ' + M(x.qr) + '</small>') +
+      x => rgName(x.course) + '<br><small class="muted">' + (v2 ? '본 ' + M(x.views) + ' · 시작 ' + M(x.starts) + ' · ' : '') + '완주 ' + M(x.fin_in) + (x.fin_out ? ' · 바깥 ' + M(x.fin_out) : '') + (v2 ? ' · 완주율 ' + pct(x.fins, x.starts) + ' · 재방문 ' + M(x.revisit) : '') + ' · 현장 ' + M(x.site) + ' · QR ' + M(x.qr) + out(x.qr_out).replace(' · 바깥', ' · 현장 QR') + '</small>') +
     (RG_MASK ? '<div class="muted" style="margin-top:6px">숫자가 모두 5 미만인 코스는 목록에서 뺐어요</div>' : '') + '</div>';
   $('rgSel').onchange = e => { RG.city = e.target.value; rgDraw(); };
   $('rgMask').onchange = e => { RG_MASK = e.target.checked; try { localStorage.setItem('bgr_rg_mask', RG_MASK ? '1' : '0'); } catch(e2){} rgDraw(); };

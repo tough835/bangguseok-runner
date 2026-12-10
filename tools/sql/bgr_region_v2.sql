@@ -4,6 +4,7 @@
 -- 2판에서 늘어난 것
 --   코스별: 시작 수·시작한 폰 수(start_c) · 완주율(fin_c ÷ start_c) · 카드 본 폰 수(view) · 🎁 딱지 본/누른 폰 수(promo_v/promo_t) · 재방문 폰 수(다른 날 또 시작)
 --   지역별: 시간대(0~23시)·요일(일~토) 분포, 재방문 비율 — 한국 시간 기준
+--   바깥 운동 기록(12/10 보스 결정)은 폰 번호 없이(did = 'anon') 날짜만 옴 → '폰 수'에는 안 넣고 '_out' 칸에 건수로 따로 셈 · 시간대에서도 뺌(요일은 셈)
 --   5 미만 숨김은 화면(stats.html)에서 함 (보스는 작은 숫자도 봐야 하므로 서버는 그대로 줌)
 -- 1판과 같은 칸(qr · fin_in · fin_out · visit · site)은 그대로 둠 → 예전 화면도 깨지지 않음
 create or replace function public.bgr_region(key text, days integer default 90)
@@ -28,28 +29,33 @@ begin
     group by course, did having count(distinct kt::date) >= 2
   ), c as (
     select e.city, e.course,
-      count(distinct did) filter (where ev = 'qr') as qr,
+      count(distinct did) filter (where ev = 'qr' and did <> 'anon') as qr,
+      count(*) filter (where ev = 'qr' and did = 'anon') as qr_out,
       count(*) filter (where ev = 'fin_c' and zone = 'in') as fin_in,
       count(*) filter (where ev = 'fin_c' and zone = 'out') as fin_out,
-      count(distinct did) filter (where ev = 'visit_card') as visit,
+      count(distinct did) filter (where ev = 'visit_card' and did <> 'anon') as visit,
       count(*) filter (where ev = 'site_fin') as site,
       count(*) filter (where ev = 'start_c') as starts,
-      count(distinct did) filter (where ev = 'start_c') as users,
+      count(distinct did) filter (where ev = 'start_c' and did <> 'anon') as users,
+      count(*) filter (where ev = 'start_c' and did = 'anon') as starts_out,
       count(*) filter (where ev = 'fin_c') as fins,
-      count(distinct did) filter (where ev = 'view') as views,
-      count(distinct did) filter (where ev = 'promo_v') as promo_v,
-      count(distinct did) filter (where ev = 'promo_t') as promo_t,
+      count(distinct did) filter (where ev = 'view' and did <> 'anon') as views,
+      count(*) filter (where ev = 'view' and did = 'anon') as views_out,
+      count(distinct did) filter (where ev = 'promo_v' and did <> 'anon') as promo_v,
+      count(*) filter (where ev = 'promo_v' and did = 'anon') as promo_v_out,
+      count(distinct did) filter (where ev = 'promo_t' and did <> 'anon') as promo_t,
+      count(*) filter (where ev = 'promo_t' and did = 'anon') as promo_t_out,
       (select count(*) from rv where rv.course = e.course) as revisit
     from e group by e.city, e.course
   ), t as (   -- 시간대·요일: 시각이 실제로 남는 기록만(시작·완주·QR·카드 누름). 날짜만 보내는 view·promo·site_fin 은 뺌
-    select city, kt from e where ev in ('start_c', 'fin_c', 'qr', 'visit_card')
+    select city, kt, did from e where ev in ('start_c', 'fin_c', 'qr', 'visit_card')
   ), act as (   -- 지역 재방문: 그 지역 코스를 서로 다른 날 2번 넘게 쓴 폰 ÷ 그 지역 코스를 쓴 폰
     select city, did, count(distinct kt::date) as d from e
     where ev in ('start_c', 'fin_c', 'qr', 'visit_card') and did <> 'anon' group by city, did
   ), g as (
     select city,
       (select json_agg(coalesce(h.n, 0) order by s.i) from generate_series(0, 23) s(i)
-         left join (select extract(hour from kt)::int as i, count(*) as n from t where t.city = x.city group by 1) h on h.i = s.i) as hours,
+         left join (select extract(hour from kt)::int as i, count(*) as n from t where t.city = x.city and t.did <> 'anon' group by 1) h on h.i = s.i) as hours,
       (select json_agg(coalesce(w.n, 0) order by s.i) from generate_series(0, 6) s(i)
          left join (select extract(dow from kt)::int as i, count(*) as n from t where t.city = x.city group by 1) w on w.i = s.i) as dow,
       (select count(*) from act where act.city = x.city) as users,
@@ -57,7 +63,7 @@ begin
     from (select distinct city from e) x
   )
   select json_build_object(
-    'asof', now(), 'days', n, 'v', 2,
+    'asof', now(), 'days', n, 'v', 3,
     'courses', coalesce((select json_agg(c order by c.fin_in + c.qr + c.site + c.starts desc) from c), '[]'::json),
     'cities', coalesce((select json_agg(g) from g), '[]'::json)
   ) into r;

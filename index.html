@@ -1615,7 +1615,7 @@
 </div>
 
 <script>
-const BUILD = '202612101330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612101410';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5703,6 +5703,9 @@ function tel(ev, o){
   if (!telOk()) return;
   const e = Object.assign({ at: new Date().toISOString(), did: telDid(), ev, plat: CAP ? 'android' : /iPhone|iPad/.test(navigator.userAgent) ? 'ios-web' : /Android/.test(navigator.userAgent) ? 'and-web' : 'pc-web', build: BUILD }, o || {});
   ['course', 'zone', 'act'].forEach(k => { if (e[k] != null) e[k] = String(e[k]).slice(0, k === 'course' ? 60 : 10); });
+  /* 12/10 보스 '반영해'(방침 '위치는 안 보냄'과 맞추기): 바깥에서 코스가 붙은 기록은 '이 폰이 몇 시에 어디 있었다'가 되지 않게
+     · 폰 번호 대신 모든 폰이 같은 'anon' · 시각은 날짜(그날 0시)까지만 → 서버에선 사람 수가 아니라 건수로만 셈 */
+  if (e.course != null && (e.zone || DB.zone) === 'out'){ e.did = 'anon'; e.at = new Date(localYmd(new Date(e.at)) + 'T00:00:00').toISOString(); }
   let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_telq') || '[]'); } catch(e2){}
   q.push(e); q = q.filter(x => Date.now() - Date.parse(x.at) < 6.5 * 864e5).slice(-200);
   try { localStorage.setItem('bgsj_telq', JSON.stringify(q)); } catch(e2){}
