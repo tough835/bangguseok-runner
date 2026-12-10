@@ -34,6 +34,11 @@
   select{width:100%;height:46px;border-radius:12px;border:0;background:var(--ch2);color:#fff;font-size:16px;font-weight:700;padding:0 12px;margin-bottom:8px}
   .st{display:flex;align-items:center;gap:10px;padding:7px 0}.st i{font-style:normal;font-size:22px;width:30px;text-align:center}.st span{flex:1;font-size:14px;color:var(--mut)}.st span small{display:block;font-size:12px}.st b{font-size:24px}
   .ar{color:var(--mut);font-size:12px;padding-left:40px}
+  .tg{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ch2);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  .tg input{width:22px;height:22px;accent-color:var(--vt)}
+  .hb{display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:6px}
+  .hb i{flex:1;background:var(--vt);border-radius:2px 2px 0 0;min-height:1px;opacity:.85}
+  .hl{display:flex;justify-content:space-between;color:var(--mut);font-size:10px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -63,7 +68,9 @@
     · <b>사용자</b> = 앱을 연 폰 수 (같은 폰은 하루 1명) · <b>새 사용자</b> = 처음 연 날 기준<br>
     · <b>운동 완료율</b> = 7일간 운동 완료 ÷ 운동 시작 — 가장 중요한 활성화 지표<br>
     · <b>다음날 재방문</b> = 처음 쓴 다음날 다시 연 비율 · <b>1주 뒤</b> = 7~13일 사이 다시 연 비율<br>
-    · <b>지역 보고</b>: QR = QR 주소로 연 폰 수 · 방구석 완주 = 길 코스를 끝까지 걸은 횟수 · 진짜로 걸어 보기 = 끝 화면 카드를 누른 폰 수 · 현장 완주 = 현장에서 실제로 완주하고 '보내기'를 켠 사람만 (실제 방문은 이보다 많음) · 12/2부터 쌓임<br>
+    · <b>지역 보고</b>: 카드 본 수 = 그 코스를 골라 카드를 본 폰 수 · 🎁 본/누름 = 행사 딱지를 본·누른 폰 수 · 시작 = 그 코스로 운동을 시작한 횟수 · 완주율 = 끝까지 ÷ 시작 · 재방문 = 같은 코스를 다른 날 또 시작한 폰 (12/10 새 앱부터)<br>
+    · <b>5 미만 숨김</b>(지자체용 보기)을 켜면 1~4는 '5 미만'으로 보여요. 적은 숫자는 누군지 짐작될 수 있어서, 바깥에 보여 줄 때는 켜 두세요<br>
+    · QR = QR 주소로 연 폰 수 · 방구석 완주 = 길 코스를 끝까지 걸은 횟수 · 진짜로 걸어 보기 = 끝 화면 카드를 누른 폰 수 · 현장 완주 = 현장에서 실제로 완주하고 '보내기'를 켠 사람만 (실제 방문은 이보다 많음) · 12/2부터 쌓임<br>
     · 통계를 끈 사용자, 인터넷이 없을 때 쓴 기록(다음 연결 때 들어옴)은 늦게 반영될 수 있어요
   </div>
   <button class="ghost" id="reload" style="margin-top:16px">새로고침</button>
@@ -120,6 +127,21 @@ const RG_API = API.replace('bgr_stats', 'bgr_region');
 let RG = { names: null, data: null, city: null };
 function rgName(k){ const n = RG.names && RG.names.courses && RG.names.courses[k]; return n || k.split('/').slice(1).join('/'); }
 function rgCity(c){ return (RG.names && RG.names.cities && RG.names.cities[c]) || c; }
+let RG_MASK = (() => { try { return localStorage.getItem('bgr_rg_mask') !== '0'; } catch(e){ return true; } })();   // 12/10: 바깥에 보여 줄 숫자는 5 미만 숨김 (기본 켬)
+const M = n => n == null ? '–' : (RG_MASK && n > 0 && n < 5) ? '5 미만' : N(n);
+const pct = (a, b) => (b == null || !b || (RG_MASK && (b < 5 || (a > 0 && a < 5)))) ? '–' : Math.min(100, Math.round((a || 0) / b * 100)) + '%';
+function bars(arr, labels){
+  if (!arr || !arr.some(x => x)) return '<div class="muted">아직 기록이 없어요</div>';
+  const tot = arr.reduce((a, b) => a + b, 0);
+  if (RG_MASK && tot < 5) return '<div class="muted">기록이 5건 미만이라 숨겼어요</div>';
+  const mx = Math.max(...arr);
+  return '<div class="hb">' + arr.map(x => '<i style="height:' + Math.max(2, x / mx * 100) + '%"></i>').join('') + '</div><div class="hl">' + labels.map(l => '<span>' + l + '</span>').join('') + '</div>';
+}
+function rgList(arr, nameOf){   // 오른쪽 숫자 = 완주 횟수(5 미만 숨김 따름)
+  if (!arr.length) return '<div class="muted">' + (RG_MASK ? '보여 줄 만큼(5 이상) 쌓인 코스가 아직 없어요' : '아직 기록이 없어요') + '</div>';
+  const mx = Math.max(1, ...arr.map(x => x.n));
+  return arr.map(x => '<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + nameOf(x) + '</span><b style="white-space:nowrap">' + M(x.n) + '</b></div><div class="bar" style="width:' + (RG_MASK && x.n < 5 ? 3 : Math.max(3, x.n / mx * 100)) + '%"></div></div>').join('');
+}
 function rgDraw(){
   const w = $('rgWrap'), d = RG.data;
   if (!d){ w.innerHTML = '<div class="muted">서버 설정이 한 번 필요해요 (지역보고 SQL 붙여넣기). 그 전에는 비어 있어요.</div>'; return; }
@@ -127,19 +149,32 @@ function rgDraw(){
   if (!cs.length){ w.innerHTML = '<div class="muted">아직 기록이 없어요 · 12/2 새 앱부터 쌓여요</div>'; return; }
   const by = {}; cs.forEach(c => { (by[c.city] = by[c.city] || []).push(c); });
   const sum = (l, k) => l.reduce((a, c) => a + (c[k] || 0), 0);
-  const cities = Object.keys(by).sort((a, b) => sum(by[b], 'fin_in') + sum(by[b], 'qr') - sum(by[a], 'fin_in') - sum(by[a], 'qr'));
+  const score = l => sum(l, 'fin_in') + sum(l, 'qr') + sum(l, 'starts') + sum(l, 'views');
+  const cities = Object.keys(by).sort((a, b) => score(by[b]) - score(by[a]));
   if (!RG.city || !by[RG.city]) RG.city = by.hamyang ? 'hamyang' : cities[0];
-  const l = by[RG.city];
-  w.innerHTML = '<select id="rgSel">' + cities.map(c => '<option value="' + c + '"' + (c === RG.city ? ' selected' : '') + '>📍 ' + rgCity(c) + '</option>').join('') + '</select>' +
+  const l = by[RG.city], v2 = d.v >= 2, g = (d.cities || []).find(x => x.city === RG.city) || {};
+  const st = (i, t, sm, n, hi) => '<div class="st"><i>' + i + '</i><span>' + t + '<small>' + sm + '</small></span><b' + (hi ? ' style="color:var(--vt)"' : '') + '>' + n + '</b></div>';
+  const AR = '<div class="ar">↓</div>';
+  w.innerHTML = '<label class="tg"><span>지자체용 보기 · 5 미만 숨김</span><input type="checkbox" id="rgMask"' + (RG_MASK ? ' checked' : '') + '></label>' +
+    '<select id="rgSel">' + cities.map(c => '<option value="' + c + '"' + (c === RG.city ? ' selected' : '') + '>📍 ' + rgCity(c) + '</option>').join('') + '</select>' +
     '<div class="c">' +
-    '<div class="st"><i>🔳</i><span>QR로 들어옴<small>안내판·누리집 QR (폰 수)</small></span><b>' + N(sum(l, 'qr')) + '</b></div><div class="ar">↓</div>' +
-    '<div class="st"><i>🏠</i><span>방구석에서 코스 완주<small>길 코스를 끝까지 (횟수)</small></span><b>' + N(sum(l, 'fin_in')) + '</b></div><div class="ar">↓</div>' +
-    '<div class="st"><i>📍</i><span>\'진짜로 걸어 보기\' 누름<small>길 찾기 열어 봄 (폰 수)</small></span><b>' + N(sum(l, 'visit')) + '</b></div><div class="ar">↓</div>' +
-    '<div class="st"><i>🏅</i><span>현장에서 실제 완주<small>보내기에 동의한 사람만</small></span><b style="color:var(--vt)">' + N(sum(l, 'site')) + '</b></div></div>' +
+    (v2 ? st('👀', '코스 카드를 봄', '코스를 골라 본 폰 수 (코스마다 따로 셈)', M(sum(l, 'views'))) + AR : '') +
+    st('🔳', 'QR로 들어옴', '안내판·누리집 QR (폰 수)', M(sum(l, 'qr'))) + AR +
+    (v2 ? st('▶️', '방구석·바깥에서 시작', '이 지역 코스로 운동 시작 (횟수)', M(sum(l, 'starts'))) + AR : '') +
+    st('🏠', '방구석에서 코스 완주', '끝까지 (횟수)' + (v2 ? ' · 완주율 ' + pct(sum(l, 'fins'), sum(l, 'starts')) : ''), M(sum(l, 'fin_in'))) + AR +
+    st('📍', '\'진짜로 걸어 보기\' 누름', '길 찾기 열어 봄 (폰 수)', M(sum(l, 'visit'))) + AR +
+    st('🏅', '현장에서 실제 완주', '보내기에 동의한 사람만', M(sum(l, 'site')), 1) + '</div>' +
+    (v2 ? '<div class="grid" style="margin-top:8px">' +
+      '<div class="c"><span>🎁 행사 딱지</span><b>' + M(sum(l, 'promo_v')) + '</b><small>본 폰 · 누름 ' + M(sum(l, 'promo_t')) + ' (' + pct(sum(l, 'promo_t'), sum(l, 'promo_v')) + ')</small></div>' +
+      '<div class="c"><span>🔁 다시 온 폰</span><b>' + pct(g.back, g.users) + '</b><small>다른 날 또 씀 ' + M(g.back) + ' / ' + M(g.users) + '</small></div></div>' +
+      '<div class="muted" style="margin:12px 0 0">시간대 (한국 시간)</div><div class="c">' + bars(g.hours, ['0시', '6시', '12시', '18시', '24시']) + '</div>' +
+      '<div class="muted" style="margin:12px 0 0">요일</div><div class="c">' + bars(g.dow, ['일', '월', '화', '수', '목', '금', '토']) + '</div>' : '') +
     '<div class="muted" style="margin:12px 0 4px">코스별 (' + d.days + '일)</div><div class="c">' +
-    list(l.map(c => ({ ...c, n: (c.fin_in || 0) + (c.fin_out || 0) })).sort((a, b) => b.n - a.n || (b.qr || 0) - (a.qr || 0)),
-      x => rgName(x.course) + '<br><small class="muted">완주 ' + N(x.fin_in) + (x.fin_out ? ' · 바깥 ' + N(x.fin_out) : '') + ' · 현장 ' + N(x.site) + ' · QR ' + N(x.qr) + '</small>') + '</div>';
+    rgList(l.map(c => ({ ...c, n: (c.fin_in || 0) + (c.fin_out || 0) })).filter(c => !RG_MASK || c.n >= 5 || (c.starts || 0) >= 5 || (c.views || 0) >= 5 || (c.qr || 0) >= 5).sort((a, b) => b.n - a.n || (b.starts || 0) - (a.starts || 0) || (b.qr || 0) - (a.qr || 0)),
+      x => rgName(x.course) + '<br><small class="muted">' + (v2 ? '본 ' + M(x.views) + ' · 시작 ' + M(x.starts) + ' · ' : '') + '완주 ' + M(x.fin_in) + (x.fin_out ? ' · 바깥 ' + M(x.fin_out) : '') + (v2 ? ' · 완주율 ' + pct(x.fins, x.starts) + ' · 재방문 ' + M(x.revisit) : '') + ' · 현장 ' + M(x.site) + ' · QR ' + M(x.qr) + '</small>') +
+    (RG_MASK ? '<div class="muted" style="margin-top:6px">숫자가 모두 5 미만인 코스는 목록에서 뺐어요</div>' : '') + '</div>';
   $('rgSel').onchange = e => { RG.city = e.target.value; rgDraw(); };
+  $('rgMask').onchange = e => { RG_MASK = e.target.checked; try { localStorage.setItem('bgr_rg_mask', RG_MASK ? '1' : '0'); } catch(e2){} rgDraw(); };
 }
 async function rgLoad(k){
   try { if (!RG.names){ const r0 = await fetch('data/course_names.json'); if (r0.ok) RG.names = await r0.json(); } } catch(e){}

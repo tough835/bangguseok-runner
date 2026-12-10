@@ -1615,7 +1615,7 @@
 </div>
 
 <script>
-const BUILD = '202612101200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612101330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3844,7 +3844,7 @@ function advanceClimb(dm){
   const m = TGT(DB.climb.sel), before = S.startTotal + S.sessionM; S.sessionM += dm;
   if (m.kind === 'tower'){ const fh = m.gain / m.floors, f0 = Math.floor((before % m.gain) / fh) + 1, f1 = Math.floor(((S.startTotal + S.sessionM) % m.gain) / fh) + 1;
     void f0; void f1; }
-  climbPassed(m, before, S.startTotal + S.sessionM).forEach(p => { S.passed.push(p.short || p.name); say(p.photo ? fillT('v_arrive', { s: sayName(p.name) }) : sayName(p.name) + '.'); if (p.short) celebrate(m.kind === 'tower' ? T.w_top : T.w_summit); showPopup((p.photo ? (m.kind === 'tower' ? '🏙 ' : '⛰ ') : p.tw ? '🏢 ' : '🥾 ') + p.name, p.desc, p.photo); });
+  climbPassed(m, before, S.startTotal + S.sessionM).forEach(p => { S.passed.push(p.short || p.name); say(p.photo ? fillT('v_arrive', { s: sayName(p.name) }) : sayName(p.name) + '.'); if (p.short){ S.telTop = true; celebrate(m.kind === 'tower' ? T.w_top : T.w_summit); } showPopup((p.photo ? (m.kind === 'tower' ? '🏙 ' : '⛰ ') : p.tw ? '🏢 ' : '🥾 ') + p.name, p.desc, p.photo); });
 }
 
 /* ---- 운동 기록 저장 (실시간) ---- */
@@ -4903,6 +4903,7 @@ const MARK_KEY = rows => { const k = [['🎬', T.mk_mine || '직접 찍은 영�
 const placeLess = (c, pl) => { const n = tr(c.name); return trPlace(pl).split(' · ').filter(x => x && !n.includes(x) && !n.includes(x.replace(/\s*(구간|sections?)$/i, ''))).join(' · '); };   // 12/2 전체 검수: '섬진강 자전거길 (…) · 섬진강 자전거길 · 전북'처럼 이름에 있는 말을 지역 칸에서 또 쓰지 않음
 const KIND_SHOW = { '도보': '걷기', '해안길': '걷기', '도보·조깅': '걷기·조깅' };   // 12/2 전체 검수: 같은 걷기 코스가 '도보·걷기·해안길'로 제각각 → 화면 글자만 통일 (속 자료·판단은 그대로)
 function roadRow(c, o){
+  if (o.sel && c.id === COURSE.id) telDay('view', c.cityId + '/' + c.id); else if (!o.sel && evMark(c)) telDay('promo_v', c.cityId + '/' + c.id);   // 12/10 B3: 고른 코스 카드 = 본 수 · 목록의 🎁 = 딱지 본 수
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
   const mk = cMarks(c);
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + (mk ? ' <span class="mk">' + mk + '</span>' : '') + '<br><span class="muted"><b class="km">' +
@@ -5025,14 +5026,16 @@ $('rtGpx').onclick = async () => {
 $('rtClose').onclick = () => $('routeBox').classList.add('hidden');
 $('routeBox').onclick = e => { if (e.target.id === 'routeBox') $('routeBox').classList.add('hidden'); };
 /* 11/25 보스 승인 ①: 고른 코스 카드 안 행사 한 줄 (그 지역에 진행 중인 행사가 있을 때만) · 누르면 📣 행사 창 */
-function promoLine(c){ const pr = promoNow(c.cityId)[0], ev = evNear(c);   // 12/1: 근처 행사(공공 자료)도 고른 카드 안에서 한 줄
-  return (pr ? '<div class="pline" onclick="event.stopPropagation();$(\'bPromo\').click()">🎁 ' + esc(pr.title) + '<span>' + (promoDate(pr) ? promoDate(pr) + ' ' : '') + '›</span></div>' : '') +
-    (ev ? '<div class="pline" onclick="event.stopPropagation();evOpenC(\'' + esc(c.id) + '\')">🎁 ' + esc(ev.n) + '<span>' + ev.s.slice(5).replace('-', '.') + '~' + ev.e.slice(5).replace('-', '.') + ' ›</span></div>' : ''); }
+function promoLine(c){ const pr = promoNow(c.cityId)[0], ev = evNear(c), cc = esc(c.cityId + '/' + c.id);   // 12/1: 근처 행사(공공 자료)도 고른 카드 안에서 한 줄
+  if (pr || ev) telDay('promo_v', c.cityId + '/' + c.id);   // 12/10 B3: 🎁 한 줄 본 수 · 누르면 promo_t
+  return (pr ? '<div class="pline" onclick="event.stopPropagation();telDay(\'promo_t\',\'' + cc + '\');$(\'bPromo\').click()">🎁 ' + esc(pr.title) + '<span>' + (promoDate(pr) ? promoDate(pr) + ' ' : '') + '›</span></div>' : '') +
+    (ev ? '<div class="pline" onclick="event.stopPropagation();telDay(\'promo_t\',\'' + cc + '\');evOpenC(\'' + esc(c.id) + '\')">🎁 ' + esc(ev.n) + '<span>' + ev.s.slice(5).replace('-', '.') + '~' + ev.e.slice(5).replace('-', '.') + ' ›</span></div>' : ''); }
 function evMark(c){ return !!(promoNow(c.cityId).length || evNear(c)); }   // 12/1 보스: 목록 카드엔 표시 하나만 · 12/2 보스 '아미 안대로': 행사 그림은 🎁 하나로 (🎉는 완주 축하에만)
 function evOpenC(id){ const c = ALL_ROADS[id], e = c && evNear(c); if (e) evOpen(e); }
 const flTx = (st, f) => st.m.eq ? Math.round(f === undefined ? st.climbed : f / st.m.floors * st.m.gain) + 'm' : (f === undefined ? st.floor : f) + 'F';   // eq 탑은 층 대신 높이
 const towerSize = m => m.eq ? m.summit + 'm' + (m.steps ? ' · 계단 ' + m.steps.toLocaleString() + '개' : '') : m.floors + T.floorUnit + ' · ' + m.summit + 'm';   // eq = 층이 없는 탑(층수는 3m 환산)
 function climbRow(m, o){
+  if (o.sel && m.cityId) telDay('view', m.cityId + '/' + m.id);   // 12/10 B3: 산·빌딩도 고른 카드 = 본 수
   const total = climbTotal(m.id), done = Math.floor(total / m.gain), pct = Math.floor((total % m.gain) / m.gain * 100), real = realOf(m.id);
   const info = (o.place ? trPlace(o.place) + ' · ' : '') + (m.kind === 'tower' ? towerSize(m) : m.summit.toLocaleString() + 'm · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm' + (m.distKm && !o.extra ? ' · ' + m.distKm + 'km' : '')) +
     ' · <b class="km">' + T.approx + ' ' + Math.max(1, Math.round(m.gain / climbMpm())) + T.min + '</b>' + (o.extra ? ' · <span class="nw">' + o.extra + '</span>' : '');   // 11/20 보스 "10분·20분 하는 경우도": 지금 레벨로 걸리는 시간 · 덧붙는 말은 낱말 가운데서 안 끊기게
@@ -5450,7 +5453,7 @@ function showRun(on){
 function clearPopups(){ $('popup').classList.add('hidden'); popupQueue = []; clearTimeout(popupTimer); popupTimer = null; }
 $('bStart').onclick = () => {
   if (!S.running && DB.zone === 'out' && !DB.locOk && gpsUsable() && !(isClimb() && !(hikeGpsOK() || thikeOK()))){ locGate(true).then(() => $('bStart').click(), () => {}); return; }   // 12/3 A안: 바깥 첫 출발 = 위치 안내 한 장 먼저
-  S.goT = Date.now(); S.didFin = false; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
+  S.goT = Date.now(); S.didFin = false; S.telTop = false; S.telCC = null; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
   if (rView === 'cards' && !isFree()){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
   if ($('bStart').classList.contains('need') && !isFree()){ toastMsg(T.j_pickFirst); $('startScreen').scrollTop = 0; return; }
   if (!rsPass && askResume()) return;   // 완주 안 한 코스 → 이어서 / 처음부터 먼저 고르기
@@ -5466,6 +5469,7 @@ $('bStart').onclick = () => {
   S.sessionId = Date.now(); S.lastT = Date.now(); S.lastSave = Date.now();
   S.free = isFree() || !!S.thike; S.runRoute = S.free && DB.zone === 'out' && !S.thike && DB.free && DB.free.route && MINE.some(m => m.id === DB.free.route) ? DB.free.route : null; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
+  try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
   S.goalAt = null; if (!isClimb() && !S.free) startGoal();
   $('bPause').textContent = '⏸ ' + T.pauseBtn; $('pauseBadge').classList.add('hidden');
@@ -5696,7 +5700,7 @@ setInterval(() => { if (!S.running) preNet().then(preTick); }, 5000);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 function tel(ev, o){
-  if (DB.tel === false || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
+  if (!telOk()) return;
   const e = Object.assign({ at: new Date().toISOString(), did: telDid(), ev, plat: CAP ? 'android' : /iPhone|iPad/.test(navigator.userAgent) ? 'ios-web' : /Android/.test(navigator.userAgent) ? 'and-web' : 'pc-web', build: BUILD }, o || {});
   ['course', 'zone', 'act'].forEach(k => { if (e[k] != null) e[k] = String(e[k]).slice(0, k === 'course' ? 60 : 10); });
   let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_telq') || '[]'); } catch(e2){}
@@ -5704,13 +5708,54 @@ function tel(ev, o){
   try { localStorage.setItem('bgsj_telq', JSON.stringify(q)); } catch(e2){}
   telFlush();
 }
-let telBusy = false;
-function telFlush(){
-  if (telBusy || !navigator.onLine) return; let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_telq') || '[]'); } catch(e){} if (!q.length) return;
-  telBusy = true;
-  fetch(TEL.url, { method: 'POST', headers: { apikey: TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(q), keepalive: true })
-    .then(r => { if (r.ok || r.status === 400){ let cur = []; try { cur = JSON.parse(localStorage.getItem('bgsj_telq') || '[]'); } catch(e){} localStorage.setItem('bgsj_telq', JSON.stringify(cur.slice(q.length))); } })   // 400 = 잘못된 묶음 → 버림(계속 막히지 않게)
-    .catch(() => {}).finally(() => { telBusy = false; });
+const telOk = () => !(DB.tel === false || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+/* 12/10 지자체 보고 보완 B1: 예전엔 서버가 묶음 중 하나만 거절해도(400) 묶음 전체를 버림 → 같은 묶음의 앱 열기·시작·완료까지 사라짐
+   · 칸 모양이 같은 것끼리 묶어 보냄(서버는 한 묶음 안 칸 이름이 다르면 거절)
+   · 묶음이 거절되면 하나씩 다시 보냄 → 받아 준 것은 쌓이고, 거절된 것만 남김
+   · 거절된 것은 버리지 않고 하루에 한 번만 다시 시도(서버가 새 기록 종류를 받게 고쳐지면 그때 들어감) · 6.5일 지나면 저절로 버림 */
+function telPost(rows){
+  return fetch(TEL.url, { method: 'POST', headers: { apikey: TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rows.map(x => { const y = Object.assign({}, x); delete y.rj; return y; })), keepalive: true })
+    .then(r => r.ok ? 'ok' : (r.status >= 400 && r.status < 500 && r.status !== 401 && r.status !== 403 && r.status !== 429) ? 'bad' : 'err', () => 'err');
+}
+async function telSend(rows){   // 줄마다 'ok' · 'bad'(서버가 거절) · 'err'(인터넷·서버 문제 → 다음에)
+  const st = rows.map(() => 'err'), grp = {};
+  rows.forEach((x, i) => { const k = Object.keys(x).filter(k => k !== 'rj').sort().join(','); (grp[k] = grp[k] || []).push(i); });
+  for (const idx of Object.values(grp)){
+    const s = await telPost(idx.map(i => rows[i]));
+    if (s === 'bad' && idx.length > 1){ for (const i of idx){ st[i] = await telPost([rows[i]]); if (st[i] === 'err') break; } }
+    else idx.forEach(i => { st[i] = s; });
+    if (s === 'err') break;
+  }
+  return st;
+}
+const telSame = (a, b) => a.at === b.at && a.ev === b.ev && a.did === b.did && (a.course || '') === (b.course || '');
+const TELQ_BUSY = {};
+function qFlush(lsKey, ok){   // lsKey = 폰 안 대기열 이름 · ok = 지금 보내도 되는지
+  if (TELQ_BUSY[lsKey] || !navigator.onLine || !ok()) return; let q = []; try { q = JSON.parse(localStorage.getItem(lsKey) || '[]'); } catch(e){}
+  const now = Date.now(), send = q.filter(x => !x.rj || now - x.rj > 20 * 36e5); if (!send.length) return;
+  TELQ_BUSY[lsKey] = true;
+  telSend(send).then(st => {
+    let cur = []; try { cur = JSON.parse(localStorage.getItem(lsKey) || '[]'); } catch(e){}
+    send.forEach((x, i) => { const j = cur.findIndex(y => telSame(x, y)); if (j < 0) return; if (st[i] === 'ok') cur.splice(j, 1); else if (st[i] === 'bad') cur[j].rj = now; });
+    try { localStorage.setItem(lsKey, JSON.stringify(cur)); } catch(e){}
+  }).catch(() => {}).finally(() => { TELQ_BUSY[lsKey] = false; });
+}
+function telFlush(){ qFlush('bgsj_telq', telOk); }
+/* 12/10 B2·B6: 코스별 이용자 수·완주율 = '도시/코스번호' (화면 언어와 상관없이 같은 값) · 길 코스 + 산·빌딩(정상 도착) · 내 코스·자유 운동은 없음 */
+function telCC(){
+  try {
+    if (S.thike){ const m = TGT(S.thike); return m && m.id === S.thike && m.cityId ? m.cityId + '/' + m.id : null; }
+    if (S.free) return null;
+    if (isClimb()){ const m = TGT(DB.climb.sel); return m && m.id === DB.climb.sel && m.cityId ? m.cityId + '/' + m.id : null; }
+    return COURSE && COURSE.id && CITY && CITY.id && CITY.id !== 'mine' && COURSE.cityId !== 'mine' ? CITY.id + '/' + COURSE.id : null;
+  } catch(e){ return null; }
+}
+/* 12/10 B3: 코스 카드를 본 폰 수 · 🎁 행사 딱지를 본/누른 폰 수 → 같은 폰·같은 코스·같은 날은 한 번만, 시각 없이 날짜만 보냄 */
+function telDay(ev, cc){
+  if (!cc || /^mine\//.test(cc) || !telOk()) return;
+  const d = localYmd(), k = ev + '|' + cc; let m = {}; try { m = JSON.parse(localStorage.getItem('bgsj_teld') || '{}'); } catch(e){}
+  if (m._d !== d) m = { _d: d }; if (m[k]) return; m[k] = 1; try { localStorage.setItem('bgsj_teld', JSON.stringify(m)); } catch(e){}
+  setTimeout(() => { try { tel(ev, { course: cc, at: new Date(d + 'T00:00:00').toISOString() }); } catch(e){} }, 0);
 }
 const telCourse = () => S.free ? '일반' : isClimb() ? tr((TGT(DB.climb.sel) || {}).name || { ko: '' }) : tr(COURSE.short || COURSE.name);
 setTimeout(() => { if (!DB.welOk || DB.telSeen || DB.tel === false) return;   // 12/3 A안: 새로 설치하면 환영 한 장이 통계를 알림
@@ -5726,7 +5771,8 @@ function doEnd(){
   try { vidOffNow(); } catch(e){}
   meterEnd(); try { panReset(); } catch(e){}
   try { if (S.sessionM > 10) tel('finish', { zone: DB.zone, act: S.act, course: telCourse(), km: isClimb() ? null : Math.round(S.sessionM / 10) / 100, up_m: isClimb() ? Math.round(S.sessionM) : null, min: Math.round(S.elapsed / 6) / 10 }); } catch(e){}
-  try { if (S.didFin && !S.free && !isClimb() && COURSE && COURSE.id) tel('fin_c', { zone: DB.zone, act: S.act, course: CITY.id + '/' + COURSE.id }); } catch(e){}   // 12/2 보스 '적용해': 지역 보고(지자체) — 길 코스를 끝까지 걸은 운동 1건 = '도시/코스번호'
+  try { const cc = S.telCC, up = S.thike ? S.thikeTop : isClimb() ? S.telTop : S.didFin && !S.free && !S.hikeGps;   // 12/10 B6: 산·빌딩은 정상에 닿았을 때도 (예전엔 길 코스만)
+    if (cc && up) tel('fin_c', { zone: DB.zone, act: S.act, course: cc }); } catch(e){}   // 12/2 보스 '적용해': 지역 보고(지자체) — 길 코스를 끝까지 걸은 운동 1건 = '도시/코스번호'
   try { bld3dShow(false); } catch(e){}
   S.running = false; S.paused = false; $('pauseBadge').classList.add('hidden'); $('bPause').textContent = '⏸ ' + T.pauseBtn;   // 11/18 보스 폰: 일시정지 중에 종료하면 '일시정지' 표시가 끝 화면에 남아 지워지지 않던 것
   $('bYt').classList.add('hidden'); $('ytBox').classList.add('hidden');
@@ -8596,8 +8642,9 @@ async function siteFinCheck(){
    · 같은 코스·같은 날은 한 번만. 인터넷이 없으면 폰에 모았다가 다음에. 실험실 폰·시험 주소는 안 보냄(통계 오염 방지) */
 /* 12/2 지역 보고: 현장 완주도 '도시/코스번호'로 보냄 (코스 이름표 그대로 · 위치·시각 없음) */
 const finKey = id => { const c = ALL_ROADS[id] || TARGETS.find(t => t.id === id); return c && c.cityId ? c.cityId + '/' + id : id; };
+const finFresh = day => Date.now() - Date.parse(day + 'T00:00:00+09:00') < 6 * 864e5;   // 12/10 B4: 서버는 7일 넘은 날짜를 거절 → 묵은 도장은 안 보냄(예전엔 묶음 통째 거절)
 function finSendOne(course, day){
-  if (!course || !day) return;
+  if (!course || !day || !finFresh(day)) return;
   DB.finSent = DB.finSent || {}; const k = course + '|' + day; if (DB.finSent[k]) return;
   let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_finq') || '[]'); } catch(e){}
   if (!q.some(x => (x.course === course || x.course === finKey(course)) && x.at.slice(0, 10) === day)) q.push({ at: day + 'T00:00:00+09:00', did: 'anon', ev: 'site_fin', plat: '-', build: '-', course: String(finKey(course)).slice(0, 60) });
@@ -8605,10 +8652,8 @@ function finSendOne(course, day){
   DB.finSent[k] = 1; saveDB(); finFlush();
 }
 function finFlush(){
-  if (DB.finSend !== true || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || !navigator.onLine) return;
-  let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_finq') || '[]'); } catch(e){} if (!q.length) return;
-  fetch(TEL.url, { method: 'POST', headers: { apikey: TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(q), keepalive: true })
-    .then(r => { if (r.ok || r.status === 400) localStorage.setItem('bgsj_finq', '[]'); }).catch(() => {});
+  try { const q = JSON.parse(localStorage.getItem('bgsj_finq') || '[]'), f = q.filter(x => finFresh(String(x.at).slice(0, 10))); if (f.length !== q.length) localStorage.setItem('bgsj_finq', JSON.stringify(f)); } catch(e){}
+  qFlush('bgsj_finq', () => DB.finSend === true && !DB.meterShow && !/[?&](debug|notel)/.test(location.search) && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost');   // 12/10 B1: 하나씩 다시 보내기·거절된 것만 남김(telFlush와 같은 방식)
 }
 function finSendBtn(){ const b = $('bFinSend'); if (!b) return; b.classList.add('swrow'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', DB.finSend === true); b.innerHTML = swHtml(T.o_finSendName, DB.finSend === true); try { nickRowFill(); } catch(e){} }
 $('bFinSend').onclick = () => { DB.finSend = DB.finSend !== true; if (DB.finSend) DB.finV = 2; saveDB(); finSendBtn(); try { nickRowFill(); rankFlush(); } catch(e){} if (DB.finSend){ Object.keys(DB.finStamps || {}).forEach(c => (DB.finStamps[c] || []).forEach(d => { try { finSendOne(c, localYmd(new Date(d))); } catch(e){} })); } toastMsg(DB.finSend ? T.o_finYesDone : T.o_finNoDone); };
