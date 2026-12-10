@@ -961,6 +961,24 @@
     #hudBottom:not(.hidden) ~ #toast{bottom:20px;left:calc(50% - 150px)}
     #popup,#cheer{left:calc(50% - 150px)}
   }
+  /* ── 12/10 보스 '날렵하고 세련되게': 공통 값 한 벌 (배치·크기·기능은 그대로, 굵기·선·글자 다듬기만) ──
+     · 굵기 3단계: 큰 숫자 900 / 제목·큰 버튼 800 / 버튼·라벨 700  (전엔 글자마다 900이 섞여 무거워 보였음)
+     · 카드 = 한 색 + 가는 선 1px, 강조 테두리는 얇고 옅게
+     · 한국어 제목은 자간을 살짝 좁혀 단단하게 */
+  :root{--line:rgba(var(--ink),.07);--lineV:rgba(215,245,72,.38)}
+  html[data-skin=light]{--lineV:rgba(93,122,0,.38)}
+  html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+  html:lang(ko) .screen h1,html:lang(ko) .zones b,html:lang(ko) .big,html:lang(ko) .st,html:lang(ko) #welBox h2,html:lang(ko) .mrow b{letter-spacing:-.3px}
+  #homeScreen h1,.zones b,#welBox h2,.big,#ytBox .big{font-weight:800}
+  .stepbtn,.recbtn,.zoneBtn,.seg button.on,.fchips button.on,#edActs button,.wlGo{font-weight:700}
+  #homeScreen h1{letter-spacing:-.6px}
+  .zones i{filter:saturate(.85)}
+  .zones b{letter-spacing:-.5px}
+  .mrToday{border:1px solid var(--lineV)}
+  .card,.sum4 div,.toggle{box-shadow:inset 0 0 0 1px var(--line)}
+  #startScreen .toggle{box-shadow:none}
+  .screen h2{letter-spacing:-.1px}
+  .tag{font-weight:600;opacity:.85}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 </head>
@@ -1597,7 +1615,7 @@
 </div>
 
 <script>
-const BUILD = '202612091240';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612101200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4580,7 +4598,7 @@ function checkConquest(only){   // 새로 정복한 코스가 있으면 축하 �
   const f = fresh[0], l = conqList(f.cid), allDone = l.every(x => x.done), cityNm = tr(WORLD.cities[f.cid].name);
   const cnt = allDone ? '🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length;
   if (!$('endScreen').classList.contains('hidden')){   /* 11/21 검수 A5: 완주 창 → 끝 화면 → 정복 창(3겹)이던 것 → 끝 화면 맨 위 한 줄 */
-    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : ''); e.classList.remove('hidden'); $('endRes').classList.add('hidden'); conqLine(); return; }   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
+    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : ''); e.classList.remove('hidden'); $('endRes').classList.add('hidden'); { const es = $('endSummary'); if (es && T.j_finished) es.innerHTML = es.innerHTML.split(T.j_finished + ' ').join('🏁 '); } conqLine(); return; }   /* 12/10 다듬기: 정복 줄이 뜨면 위 기록 줄의 '완주' 글자는 뺌(🏁만) — 같은 말 한 번만 */   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
   $('cqName').textContent = f.name;
   $('cqSub').textContent = now + ' ' + T.tm_conqW + (allDone ? '\n🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : '\n' + cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length + ' ' + T.tm_conqW) + (fresh.length > 1 ? '\n(' + T.tm_conqMore.replace('{n}', fresh.length - 1) + ')' : '');
   $('conqBox').classList.remove('hidden');
@@ -4888,7 +4906,7 @@ function roadRow(c, o){
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
   const mk = cMarks(c);
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + (mk ? ' <span class="mk">' + mk + '</span>' : '') + '<br><span class="muted"><b class="km">' +
-    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : T.hubsN.replace('{n}', hubs)) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span><span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>' +
+    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : T.hubsN.replace('{n}', hubs)) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span>' + (kindIcon(c) === '🚶 ' && ACTS[S.act] && ACTS[S.act].key === 'aFoot' ? '' : '<span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>') +   /* 12/10 다듬기: 위에서 '걷기·조깅'을 고른 목록이면 줄마다 붙던 '🚶 걷기·조깅' 딱지는 뺌(같은 말 반복) */
     (o.sel ? promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') + (o.sel && c.id === COURSE.id ? (c.cityId === 'mine' ? mineSlot(c) : myRecSlot(c) + rankSlot(c)) : '') +
     '<div class="r">' + (!o.sel && evMark(c) ? '<span class="evm">🎁</span>' + (pct ? '<br>' : '') : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (laps ? '<br>✅ ' + laps + T.times : '') + '</div></div>';
 }
@@ -10390,6 +10408,18 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
 /* 처음 열면 첫 화면(방구석 | 바깥). 코스를 바꿔서 화면을 새로 불러온 경우엔 바로 시작 화면 */
 let fromReload = false; try { fromReload = sessionStorage.getItem('bgsj_inapp') === '1'; } catch(e){}
 if (fromReload && DB.zone){ $('startScreen').classList.remove('hidden'); askResume(); } else showHome();
+/* 12/10 보스 '세련미': 제목·위 버튼·설정 줄 앞의 그림문자(📒 ⚙️ 💾 📉 …)는 화면에서만 뺌 — 글자 표(TEXT 7개 언어)는 그대로.
+   그림문자가 줄마다 붙으면 어수선해 보임 → 글자만 남겨 담백하게. 첫 화면 ⚙ 버튼처럼 그림만 있는 버튼은 손대지 않음 */
+(() => {
+  const RE = /^[\s‍️⃣\p{Extended_Pictographic}←-⇿⌀-⏿☀-➿⬀-⯿]+/u;
+  const strip = el => { if (!el) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())){ const t = n.nodeValue; if (!t.trim()) continue; const v = t.replace(RE, ''); if (v !== t && v.trim()) n.nodeValue = v; break; } };
+  const sel = '#recScreen .titlebar h1,#setTitle,#bRecHome,#bRec,#setBox > .toggle,#setBox > .seg button,#setBox .langrow > span,#setBox .kbasis > summary';
+  const run = () => document.querySelectorAll(sel).forEach(strip);
+  let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; run(); }); };
+  try { run(); const mo = new MutationObserver(later); ['recScreen', 'setScreen', 'homeScreen', 'startScreen', 'setBox'].forEach(id => { const r = document.getElementById(id); const t = r && (id === 'homeScreen' ? r.querySelector('.homeTop') : id === 'startScreen' ? r.querySelector('.titlebar') : id === 'recScreen' ? r.querySelector('.titlebar') : r); if (t) mo.observe(t, { childList: true, subtree: true, characterData: true }); }); /* 운동 화면은 안 봄(매 순간 숫자가 바뀜) */ } catch(e){}
+})();
+
 </script>
 </body>
 </html>
