@@ -1001,11 +1001,11 @@
   .nuHi img{width:50px;height:58px;object-fit:contain;flex:none}
   .nuBub{flex:1;min-width:0;background:var(--ch2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nuHero{position:relative;overflow:hidden;height:248px;margin-top:6px;border-radius:24px;background:var(--ch3) center/cover no-repeat;flex:none}
-  .nuHero .nuMap{position:absolute;right:0;top:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect}
+  .nuHero .nuMap{position:absolute;inset:0;background:#2b3a2a}.nuHero .nuMap svg path+path{stroke:#d7f548;stroke-width:3.5}
   .nuHero .nuMap .mapbg{position:absolute;inset:0;overflow:hidden}.nuHero .nuMap .mapbg img{max-width:none}
   .nuHero .nuMap svg{position:absolute;left:0;top:0}
   .nuHero .nuGr{position:absolute;left:14px;right:14px;top:34px}
-  .nuHero .nuSh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,.66) 100%);pointer-events:none}
+  .nuHero .nuSh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.06) 26%,rgba(0,0,0,.06) 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
   .nuHero.plain .nuSh{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)}
   .nuHero .nuIco{position:absolute;right:22px;top:26px;color:var(--mut)}.nuHero .nuIco svg{width:72px;height:72px;stroke-width:1.2}
   .nuHero .nuT{position:absolute;left:16px;right:16px;bottom:76px;color:#fff}
@@ -1014,8 +1014,8 @@
   .nuHero .nuZb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
   .nuHero .nuZb button{min-width:0;height:52px;border-radius:16px;border:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 10px}
   .nuHero .nuZb button small{font-size:13px;font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis}
-  .nuHero .nuZb .m{flex:1.4;background:var(--vt);color:#121318}
-  .nuHero .nuZb .s{flex:1;background:rgba(18,20,24,.45);color:#fff;border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .nuHero .nuZb button{flex:1 1 0}.nuHero .nuZb .m{background:var(--vt);color:#121318}.nuHero .nuZb small{display:none}
+  .nuHero .nuZb .s{background:rgba(18,20,24,.45);color:#fff;border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   .nuSteps{flex-direction:column;width:100%;border:0;background:none;color:var(--tx);text-align:left;padding:16px 2px 0;font:inherit}
   .nuSteps .r{display:flex;align-items:baseline;gap:6px;width:100%}
   .nuSteps .big2{font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:1;font-variant-numeric:tabular-nums}
@@ -1062,7 +1062,7 @@
   .nuPl{position:relative;flex:none;width:104px;height:88px;border-radius:16px;overflow:hidden;background:var(--ch3) center/cover no-repeat}
   .nuPl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
   .nuPl.art:after{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45))}
-  .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
+  .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl .mapbg{position:absolute;inset:0;overflow:hidden;background:#2b3a2a}.nuPl .mapbg img{max-width:none}.nuPl svg.sat{left:0;top:0;width:104px;height:88px}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
   .nuPl b{position:absolute;left:8px;right:8px;bottom:6px;z-index:1;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nuCheer{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:16px;background:color-mix(in srgb,var(--nuWarm) 14%,var(--ch2));font-size:13px;font-weight:700}
   .nuCheer img{width:36px;height:40px;object-fit:contain;flex:none}
@@ -1722,7 +1722,7 @@
 </div>
 
 <script>
-const BUILD = '202612111310';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5046,23 +5046,24 @@ function roadRow(c, o){
    · 데이터 절약(모바일 데이터)일 때 작은 카드는 지도 없이 선만 */
 const routeEst = () => !(GEO_NOW || COURSE.official || COURSE.pathReal);
 const fmtT = (k, o) => Object.keys(o).reduce((s, x) => s.split('{' + x + '}').join(o[x]), T[k] || '');
-function mapFit(pts, W, H, pad){   // pts = [[위도, 경도]…] → 그 크기 상자에 꼭 맞는 지도 조각 + 좌표 바꾸기
+function mapFit(pts, W, H, pad, o){   // o = { sat: 위성 사진(국내만), pb: 아래 여백(글자 자리) }
+  o = o || {}; const pb = o.pb != null ? o.pb : pad;   // pts = [[위도, 경도]…] → 그 크기 상자에 꼭 맞는 지도 조각 + 좌표 바꾸기
   const gx = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z, gy = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
   const las = pts.map(p => p[0]), los = pts.map(p => p[1]), a = Math.min(...las), b = Math.max(...las), c = Math.min(...los), d = Math.max(...los);
-  let z = 17; while (z > 3 && (gx(d, z) - gx(c, z) > W - 2 * pad || gy(a, z) - gy(b, z) > H - 2 * pad)) z--;
-  const ox = (gx(c, z) + gx(d, z)) / 2 - W / 2, oy = (gy(a, z) + gy(b, z)) / 2 - H / 2, n = 2 ** z;
+  let z = 17; while (z > 3 && (gx(d, z) - gx(c, z) > W - 2 * pad || gy(a, z) - gy(b, z) > H - pad - pb)) z--;
+  const ox = (gx(c, z) + gx(d, z)) / 2 - W / 2, oy = (gy(a, z) + gy(b, z)) / 2 - (pad + H - pb) / 2, n = 2 ** z;
   const kr = tileKR(z, Math.floor((ox + W / 2) / 256), Math.floor((oy + H / 2) / 256));
   let tiles = '';
   for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++){
     if (ty < 0 || ty >= n) continue; const x = ((tx % n) + n) % n, osm = 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + ty + '.png';
-    const src = tileKR(z, x, ty) ? 'https://api.vworld.kr/req/wmts/1.0.0/' + VW_KEY + '/Base/' + z + '/' + ty + '/' + x + '.png' : osm;
+    const src = tileKR(z, x, ty) ? 'https://api.vworld.kr/req/wmts/1.0.0/' + VW_KEY + (o.sat ? '/Satellite/' + z + '/' + ty + '/' + x + '.jpeg' : '/Base/' + z + '/' + ty + '/' + x + '.png') : osm;   // 12/11 표지: 국내는 브이월드 위성(무료·공공누리 1유형), 해외는 그대로 OSM(Esri 위성은 무료 허락 아님)
     tiles += '<img src="' + src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + osm + '\'" style="position:absolute;left:' + Math.round(tx * 256 - ox) + 'px;top:' + Math.round(ty * 256 - oy) + 'px;width:256px;height:256px">';
   }
   return { tiles: '<div class="mapbg">' + tiles + '</div>', xy: (la, lo) => [gx(lo, z) - ox, gy(la, z) - oy], kr };
 }
 const mapCreditT = kr => kr ? T.rt_creditVw : T.rt_creditOsm;
-function routeSvg(W, H, pad, big, noMap){
-  const ll = COURSE.path.filter(p => p && p.length > 1), M = mapFit(ll, W, H, pad), f = v => v.toFixed(1), xy = q => { const g = geoOf(q); return M.xy(g[0], g[1]); };
+function routeSvg(W, H, pad, big, noMap, o){
+  const ll = COURSE.path.filter(p => p && p.length > 1), M = mapFit(ll, W, H, pad, o), f = v => v.toFixed(1), xy = q => { const g = geoOf(q); return M.xy(g[0], g[1]); };
   let g = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><path d="M' + ll.map(p => M.xy(p[0], p[1]).map(f).join(' ')).join(' L') + '" stroke="#fff" stroke-width="' + (big ? 9 : 5) + '" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>' +
     '<path d="M' + ll.map(p => M.xy(p[0], p[1]).map(f).join(' ')).join(' L') + '" stroke="#5d9a1f" stroke-width="' + (big ? 5 : 3) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
   const s0 = xy(pointAt(0)), halo = ' paint-order="stroke" stroke="#fff" stroke-width="4"';
@@ -5109,8 +5110,8 @@ function mtnSvg(m, G, W, H, pad, big){
   }
   return g + '</svg>';
 }
-function mtnMap(m, G, W, H, pad, big, noMap){
-  const ll = G.p.filter((p, i) => i % Math.max(1, Math.floor(G.p.length / 400)) === 0 || i === G.p.length - 1), M = mapFit(ll, W, H, pad), f = v => v.toFixed(1);
+function mtnMap(m, G, W, H, pad, big, noMap, o){
+  const ll = G.p.filter((p, i) => i % Math.max(1, Math.floor(G.p.length / 400)) === 0 || i === G.p.length - 1), M = mapFit(ll, W, H, pad, o), f = v => v.toFixed(1);
   const d = 'M' + ll.map(p => M.xy(p[0], p[1]).map(f).join(' ')).join(' L'), a = M.xy(ll[0][0], ll[0][1]), b = M.xy(ll[ll.length - 1][0], ll[ll.length - 1][1]), halo = ' paint-order="stroke" stroke="#fff" stroke-width="4"';
   let g = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + d + '" stroke="#fff" stroke-width="' + (big ? 9 : 5) + '" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><path d="' + d + '" stroke="#5d9a1f" stroke-width="' + (big ? 5 : 3) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
   if (big){
@@ -7855,7 +7856,7 @@ function nuHome(){
   const el = $('nuHero'), W = el.clientWidth || 324, H = el.clientHeight || 248;
   const key = [ACTIVE.lang, up ? 'c' + (m && m.id) : 'r' + COURSE.id, up && m ? !!MTN_GEO[m.id] : 0, W, isLight()].join('|');
   if (key === NU_KEY) return; NU_KEY = key;
-  const cv = nuCover(el, up, m, W, H, H - 96, H - 140, () => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }), bg = cv.bg, cls = cv.cls;
+  const cv = nuCover(el, up, m, W, H, H - 128, H - 140, () => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }), bg = cv.bg, cls = cv.cls;
   el.className = 'nuHero nuOnly' + cls;
   const meta = nuMeta(up, m);
   el.innerHTML = bg + '<div class="nuSh"></div><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
@@ -7870,8 +7871,10 @@ function nuCover(el, up, m, W, H, mapH, grH, retry){
   else if (m && m.kind === 'mountain') G = mtnGeo(m);
   el.style.backgroundImage = photo ? 'url(' + photo + ')' : '';
   if (photo) return { bg: '', cls: '' };
-  try {
-    if (!up && REAL_PATH && !COURSE.long && P.length > 1){ const w = Math.round(W * 0.68); bg = '<div class="nuMap" style="width:' + w + 'px;height:' + mapH + 'px">' + routeSvg(w, mapH, 18, false).html + '</div>'; }
+  try {   // 12/11 보스 '사진은 꽉 차게, 코스는 위성사진으로': 카드 전체 = 위성 지도, 길은 글자 위쪽 칸 안에 맞춤
+    const o = { sat: true, pb: H - mapH };
+    if (!up && REAL_PATH && !COURSE.long && P.length > 1) bg = '<div class="nuMap">' + routeSvg(W, H, 22, false, false, o).html + '</div>';
+    else if (G && G.p && G.p.length > 1) bg = '<div class="nuMap">' + mtnMap(m, G, W, H, 22, false, false, o).html + '</div>';
     else if (G && G.e && G.e.length > 1) bg = '<div class="nuGr">' + mtnSvg(m, G, W - 28, grH, 4, false) + '</div>';
   } catch(e){ bg = ''; }
   if (bg) return { bg, cls: '' };
@@ -7894,7 +7897,7 @@ function nuStartHero(){
   const W = el.clientWidth || 324, H = el.clientHeight || 196;
   const key = [ACTIVE.lang, up ? 'c' + m.id : 'r' + COURSE.id, up ? !!MTN_GEO[m.id] : 0, W, isLight()].join('|');
   if (key === NU_SKEY) return; NU_SKEY = key;
-  const cv = nuCover(el, up, m, W, H, H - 58, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
+  const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
   el.innerHTML = cv.bg + '<div class="nuSh"></div><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span></div>';
@@ -7921,11 +7924,13 @@ function nuRecFill(){
     const c = v.up ? TGT(v.id) : ALL_ROADS[v.id]; if (!c) return '';
     const ph = !v.up && (c.landmarks || []).filter(l => l.photo).pop();
     let art = '';
-    if (!ph && !v.up && c.path && c.path.length > 1){ const ll = c.path.filter(q => q && q.length > 1), la = ll.map(q => q[0]), lo = ll.map(q => q[1]), cx = Math.cos(la[0] * Math.PI / 180);
+    if (!ph && !v.up && c.path && c.path.length > 1 && !c.long){ try { const ll = c.path.filter(q => q && q.length > 1), M = mapFit(ll, 104, 88, 10, { sat: true, pb: 24 }), f = q => M.xy(q[0], q[1]).map(x => x.toFixed(1)).join(' ');   // 12/11 위성 사진 위 길
+        art = M.tiles + '<svg class="sat" viewBox="0 0 104 88"><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#d7f548" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; } catch(e){ art = ''; } }
+    if (!art && !ph && !v.up && c.path && c.path.length > 1){ const ll = c.path.filter(q => q && q.length > 1), la = ll.map(q => q[0]), lo = ll.map(q => q[1]), cx = Math.cos(la[0] * Math.PI / 180);
       const x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la), sc = Math.min(80 / (((x1 - x0) * cx) || 1e-9), 48 / ((y1 - y0) || 1e-9));
       const ox = (96 - (x1 - x0) * cx * sc) / 2, oy = (60 - (y1 - y0) * sc) / 2;
       art = '<svg viewBox="0 0 96 60"><path d="M' + ll.map(q => ((q[1] - x0) * cx * sc + ox).toFixed(1) + ' ' + ((y1 - q[0]) * sc + oy).toFixed(1)).join(' L') + '" fill="none" stroke="var(--vtx)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-    else if (!ph) art = nuI(v.up ? (c.kind === 'tower' ? 'bld' : 'mtn') : 'map');
+    if (!art && !ph) art = nuI(v.up ? (c.kind === 'tower' ? 'bld' : 'mtn') : 'map');
     return '<div class="nuPl' + (ph ? '' : ' art') + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
   }).join('');
   box.innerHTML = '<div class="nuCal"><div class="h"><span>' + esc(fillT('nu_calT', { m: mName })) + '</span><em>' + esc(fillT('w_calDays', { n })) + '</em></div><div class="g">' + cal + '</div>' +
