@@ -997,9 +997,9 @@
   html.nui #homeScreen .homeTop .stepbtn{margin:0;width:40px;height:40px;padding:0;border-radius:20px;background:var(--ch2);display:grid;place-items:center;font-size:0}
   html.nui #homeScreen .homeTop .stepbtn svg{width:20px;height:20px}
   svg.nuI{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .nuHi{align-items:center;gap:8px;height:58px;margin:0 -2px}
+  .nuHi{align-items:center;gap:8px;min-height:58px;margin:0 -2px;cursor:pointer}
   .nuHi img{width:50px;height:58px;object-fit:contain;flex:none}
-  .nuBub{flex:1;min-width:0;background:var(--ch2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nuBub{flex:1;min-width:0;background:var(--ch2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nuBub b,.nuBub span{display:block;overflow:hidden;text-overflow:ellipsis}.nuBub span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.nuBub b{white-space:nowrap;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:1px}.nuHero{cursor:pointer}
   .nuHero{position:relative;overflow:hidden;height:248px;margin-top:6px;border-radius:24px;background:var(--ch3) center/cover no-repeat;flex:none}
   .nuHero .nuMap{position:absolute;inset:0;background:#2b3a2a}.nuHero .nuMap svg path+path{stroke:#d7f548;stroke-width:3.5}
   .nuHero .nuMap .mapbg{position:absolute;inset:0;overflow:hidden}.nuHero .nuMap .mapbg img{max-width:none}
@@ -1033,7 +1033,7 @@
   /* 12/11 새 화면 2차: 운동 시작 표지 · 내 기록 */
   html.nui .nuHide{display:none!important}
   .nuSHero{height:196px;margin:12px 0 4px}
-  .nuSHero .nuT{bottom:14px}
+  .nuSHero .nuT{bottom:14px}.nuSHero .nuTag{position:absolute;left:12px;top:12px;height:28px;line-height:28px;padding:0 10px;border-radius:14px;font-size:12px;font-weight:800;color:#121318;background:var(--vt);z-index:2}
   .nuSHero .nuChg{position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;color:#fff;background:rgba(18,20,24,.45);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:2}
   html.nui #startScreen .sum{display:none}
   html.nui #speedVal{font-size:44px;font-weight:800;letter-spacing:-1.5px}
@@ -1465,7 +1465,8 @@
   <button id="bSet" data-t="h_settingsOpen" class="toggle" style="margin-top:10px">⚙️ 설정 ▾</button>   <!-- 11/18 A13: 한 줄짜리 버튼 4개를 한 곳에 -->
   <div id="setBox" class="hidden">
   <div id="skinSeg" class="seg" style="margin-top:10px"><button data-skin="dark" data-t="h_dark">🌙 어두운 화면</button><button data-skin="light" data-t="h_light">☀️ 밝은 화면</button></div>
-  <label class="langrow"><span data-t="j_lang">🌐 언어 · Language</span><select id="langSel" aria-label="Language"></select></label>   <!-- 11/25 다국어 -->   <!-- 11/19 보스: 화면 색 고르기 -->
+  <label class="langrow"><span data-t="j_lang">🌐 언어 · Language</span><select id="langSel" aria-label="Language"></select></label>
+  <label class="langrow nuOnly"><span data-t="nu_dong">날씨 동네</span><select id="dongSel" aria-label="weather area"></select></label><div class="muted nuOnly" data-t="nu_wxSrc" style="font-size:11px;margin:4px 4px 0"></div>   <!-- 12/11 첫 화면 날씨 문구 -->   <!-- 11/25 다국어 -->   <!-- 11/19 보스: 화면 색 고르기 -->
   <button id="bBody" class="toggle" style="margin-top:10px"></button>
   <button id="bBackup" class="toggle" data-t="bkBtn" style="margin-top:10px"></button>
   <button id="bSaver" class="toggle" style="margin-top:10px"></button>
@@ -1722,7 +1723,7 @@
 </div>
 
 <script>
-const BUILD = '202612111400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2821,6 +2822,13 @@ Object.assign(TEXT.ja, {"nu_say": "今日は{c}はいかが？", "nu_sayUp": "�
 Object.assign(TEXT.vi, {"nu_say": "Hôm nay đi {c} nhé?", "nu_sayUp": "Hôm nay leo {c} nhé?", "nu_steps": "bước", "nu_kcal": "Calo", "nu_streak": "Liên tiếp", "nu_dayU": " ngày"});
 Object.assign(TEXT.fr, {"nu_say": "Et si on faisait {c} aujourd’hui ?", "nu_sayUp": "On grimpe {c} aujourd’hui ?", "nu_steps": "pas", "nu_kcal": "Calories", "nu_streak": "Série", "nu_dayU": " j"});
 Object.assign(TEXT.es, {"nu_say": "¿Qué tal {c} hoy?", "nu_sayUp": "¿Subimos {c} hoy?", "nu_steps": "pasos", "nu_kcal": "Calorías", "nu_streak": "Racha", "nu_dayU": " d"});
+Object.assign(TEXT.ko, {"nu_nearRec":"내 주변 추천", "nu_wx": "우리 동네 지금 {w} · {t}°", "nu_w_clear": "맑음", "nu_w_pcloud": "구름 조금", "nu_w_cloud": "흐림", "nu_w_rain": "비", "nu_w_snow": "눈", "nu_w_fog": "안개", "nu_go_clear": "햇살 좋은 날, 기분 좋게 {c} 어때요?", "nu_go_cloud": "구름 낀 날, 천천히 {c} 어때요?", "nu_go_night": "하루 끝, 가볍게 {c} 어때요?", "nu_go_rain": "빗소리 들으며 방구석에서 {c} 어때요?", "nu_go_snow": "눈 오는 날엔 따뜻한 방에서 {c} 어때요?", "nu_go_fog": "안개 낀 날, 방구석에서 {c} 어때요?", "nu_go_hot": "더운 날엔 시원한 방에서 {c} 어때요?", "nu_go_cold": "추운 날엔 따뜻한 방에서 {c} 어때요?", "nu_dong": "날씨 동네", "nu_dongAuto": "내 위치 (자동)", "nu_dongNone": "날씨 안 보기", "nu_wxSrc": "날씨 자료: MET Norway (CC BY 4.0) · 위치는 약 10km 단위로만 보내요"});
+Object.assign(TEXT.en, {"nu_nearRec":"Nearby pick", "nu_wx": "My area now: {w} · {t}°", "nu_w_clear": "clear", "nu_w_pcloud": "partly cloudy", "nu_w_cloud": "cloudy", "nu_w_rain": "rain", "nu_w_snow": "snow", "nu_w_fog": "fog", "nu_go_clear": "Sunny day! How about {c}?", "nu_go_cloud": "Cloudy day, take {c} easy?", "nu_go_night": "End of the day, a light {c}?", "nu_go_rain": "Listen to the rain and do {c} indoors?", "nu_go_snow": "Snowy day, {c} in a warm room?", "nu_go_fog": "Foggy day, {c} indoors?", "nu_go_hot": "Hot day, {c} in a cool room?", "nu_go_cold": "Cold day, {c} in a warm room?", "nu_dong": "Weather area", "nu_dongAuto": "My location (auto)", "nu_dongNone": "Hide weather", "nu_wxSrc": "Weather: MET Norway (CC BY 4.0) · location sent only to about 10 km"});
+Object.assign(TEXT.zh, {"nu_nearRec":"附近推荐", "nu_wx": "我这里现在 {w} · {t}°", "nu_w_clear": "晴", "nu_w_pcloud": "少云", "nu_w_cloud": "阴", "nu_w_rain": "雨", "nu_w_snow": "雪", "nu_w_fog": "雾", "nu_go_clear": "阳光正好，来一趟{c}怎么样？", "nu_go_cloud": "多云的日子，慢慢走{c}怎么样？", "nu_go_night": "一天结束了，轻松走{c}怎么样？", "nu_go_rain": "听着雨声，在家走{c}怎么样？", "nu_go_snow": "下雪天，在温暖的房间走{c}怎么样？", "nu_go_fog": "起雾了，在家走{c}怎么样？", "nu_go_hot": "天热，在凉快的房间走{c}怎么样？", "nu_go_cold": "天冷，在温暖的房间走{c}怎么样？", "nu_dong": "天气地区", "nu_dongAuto": "我的位置（自动）", "nu_dongNone": "不显示天气", "nu_wxSrc": "天气数据：MET Norway (CC BY 4.0) · 位置只精确到约10公里"});
+Object.assign(TEXT.ja, {"nu_nearRec":"近くのおすすめ", "nu_wx": "いまの地元 {w} · {t}°", "nu_w_clear": "晴れ", "nu_w_pcloud": "晴れ時々くもり", "nu_w_cloud": "くもり", "nu_w_rain": "雨", "nu_w_snow": "雪", "nu_w_fog": "霧", "nu_go_clear": "いい天気、気持ちよく{c}はいかが？", "nu_go_cloud": "くもりの日、ゆっくり{c}はいかが？", "nu_go_night": "一日の終わりに、軽く{c}はいかが？", "nu_go_rain": "雨音を聞きながら、部屋で{c}はいかが？", "nu_go_snow": "雪の日は暖かい部屋で{c}はいかが？", "nu_go_fog": "霧の日は部屋で{c}はいかが？", "nu_go_hot": "暑い日は涼しい部屋で{c}はいかが？", "nu_go_cold": "寒い日は暖かい部屋で{c}はいかが？", "nu_dong": "天気の地域", "nu_dongAuto": "現在地（自動）", "nu_dongNone": "天気を表示しない", "nu_wxSrc": "天気データ：MET Norway (CC BY 4.0) · 位置は約10km単位だけ送ります"});
+Object.assign(TEXT.vi, {"nu_nearRec":"Gợi ý gần bạn", "nu_wx": "Chỗ tôi lúc này: {w} · {t}°", "nu_w_clear": "trời quang", "nu_w_pcloud": "ít mây", "nu_w_cloud": "nhiều mây", "nu_w_rain": "mưa", "nu_w_snow": "tuyết", "nu_w_fog": "sương mù", "nu_go_clear": "Trời đẹp, đi {c} nhé?", "nu_go_cloud": "Trời nhiều mây, đi {c} chậm rãi nhé?", "nu_go_night": "Cuối ngày rồi, đi {c} nhẹ nhàng nhé?", "nu_go_rain": "Nghe tiếng mưa và đi {c} trong nhà nhé?", "nu_go_snow": "Trời có tuyết, đi {c} trong phòng ấm nhé?", "nu_go_fog": "Trời sương mù, đi {c} trong nhà nhé?", "nu_go_hot": "Trời nóng, đi {c} trong phòng mát nhé?", "nu_go_cold": "Trời lạnh, đi {c} trong phòng ấm nhé?", "nu_dong": "Khu vực thời tiết", "nu_dongAuto": "Vị trí của tôi (tự động)", "nu_dongNone": "Ẩn thời tiết", "nu_wxSrc": "Thời tiết: MET Norway (CC BY 4.0) · chỉ gửi vị trí khoảng 10 km"});
+Object.assign(TEXT.fr, {"nu_nearRec":"Près de chez vous", "nu_wx": "Chez moi : {w} · {t}°", "nu_w_clear": "ciel clair", "nu_w_pcloud": "peu nuageux", "nu_w_cloud": "nuageux", "nu_w_rain": "pluie", "nu_w_snow": "neige", "nu_w_fog": "brouillard", "nu_go_clear": "Beau soleil ! Et si on faisait {c} ?", "nu_go_cloud": "Temps gris, {c} en douceur ?", "nu_go_night": "Fin de journée, {c} tranquillement ?", "nu_go_rain": "Au son de la pluie, {c} à la maison ?", "nu_go_snow": "Il neige, {c} au chaud ?", "nu_go_fog": "Brouillard dehors, {c} à la maison ?", "nu_go_hot": "Il fait chaud, {c} au frais ?", "nu_go_cold": "Il fait froid, {c} au chaud ?", "nu_dong": "Zone météo", "nu_dongAuto": "Ma position (auto)", "nu_dongNone": "Masquer la météo", "nu_wxSrc": "Météo : MET Norway (CC BY 4.0) · position envoyée à environ 10 km près"});
+Object.assign(TEXT.es, {"nu_nearRec":"Cerca de ti", "nu_wx": "Mi zona ahora: {w} · {t}°", "nu_w_clear": "despejado", "nu_w_pcloud": "poco nuboso", "nu_w_cloud": "nublado", "nu_w_rain": "lluvia", "nu_w_snow": "nieve", "nu_w_fog": "niebla", "nu_go_clear": "¡Día soleado! ¿Qué tal {c}?", "nu_go_cloud": "Día nublado, ¿{c} con calma?", "nu_go_night": "Fin del día, ¿{c} suave?", "nu_go_rain": "¿{c} en casa escuchando la lluvia?", "nu_go_snow": "Nieva, ¿{c} en un cuarto cálido?", "nu_go_fog": "Hay niebla, ¿{c} en casa?", "nu_go_hot": "Hace calor, ¿{c} en un cuarto fresco?", "nu_go_cold": "Hace frío, ¿{c} en un cuarto cálido?", "nu_dong": "Zona del tiempo", "nu_dongAuto": "Mi ubicación (auto)", "nu_dongNone": "Ocultar el tiempo", "nu_wxSrc": "Tiempo: MET Norway (CC BY 4.0) · ubicación enviada solo a unos 10 km"});
 Object.assign(TEXT.ko, {"nu_chg": "코스 바꾸기", "nu_calT": "{m} 도장", "nu_places": "이달 다녀온 곳", "nu_wk": "이번 주 {n}일 운동했어요. 오늘도 한 걸음!", "nu_wk0": "이번 주 첫 운동, 오늘 시작해 볼까요?"});
 Object.assign(TEXT.en, {"nu_chg": "Change course", "nu_calT": "{m} stamps", "nu_places": "Places this month", "nu_wk": "{n} workout days this week. Keep going!", "nu_wk0": "Start this week's first workout today?"});
 Object.assign(TEXT.zh, {"nu_chg": "换路线", "nu_calT": "{m}打卡", "nu_places": "本月去过的地方", "nu_wk": "本周已运动{n}天，今天继续！", "nu_wk0": "今天开始本周第一次运动吧？"});
@@ -5229,7 +5237,7 @@ try { const h = JSON.parse(localStorage.getItem('bgsj_here2') || 'null'); if (h 
 function askHere(){
   if (Date.now() - hereT < (HERE && !HERE_OLD ? 600000 : 30000)) return; hereT = Date.now();
   if (!HERE) $('nearNote').textContent = T.nearWait;
-  lpHere().then(ll => { HERE = ll; HERE_OLD = false; HERE_ERR = ''; try { localStorage.setItem('bgsj_here2', JSON.stringify({ ll, t: Date.now() })); } catch(e){} refreshBrowse(); try { nearFamLine(); } catch(e){} },
+  lpHere().then(ll => { HERE = ll; HERE_OLD = false; HERE_ERR = ''; try { localStorage.setItem('bgsj_here2', JSON.stringify({ ll, t: Date.now() })); } catch(e){} refreshBrowse(); try { NU_SKEY = ''; nuStartHero(); } catch(e){} try { nearFamLine(); } catch(e){} },
     e => { HERE_ERR = e && (e.code === 1 || /권한|denied|NOT_AUTHORIZED/i.test(String(e.message || e.code || ''))) ? 'perm' : 'fail'; if (!HERE) refreshBrowse(); });
 }
 const nearBaseCity = () => { const c = DB.region && DB.region.city, rg = c && regionOf(c); return rg && rg.country === 'kr' ? c : 'hamyang'; };
@@ -5360,9 +5368,10 @@ function actNote(){   // 11/17 보스 "자전거 코스인데 산길을 알려 �
 const NEAR_FAM_KM = 20;
 const MTN_PT = {"gamtu":[[35.59702,127.66333],[35.59204,127.66927]],"sambong":[[35.44385,127.70041],[35.44737,127.6694]],"daebong":[[35.59702,127.66333],[35.60337,127.69711]],"baegun":[[35.59652,127.66296],[35.61849,127.63539]],"geumwon":[[35.72764,127.78817],[35.73081,127.76115]],"wolbong":[[35.70512,127.7169],[35.72768,127.72073]],"wabul":[[35.39347,127.70352],[35.39582,127.74832]],"geomang":[[35.68323,127.76667],[35.68308,127.73698]],"samjeong":[[35.3991,127.65045],[35.37715,127.62577]],"hwangseok":[[35.6647,127.78454],[35.65508,127.75553]],"gibaek":[[35.68378,127.76608],[35.70695,127.78158]],"namdeogyu":[[35.74048,127.67992],[35.76736,127.67969]],"cheonwang-jungsan":[[35.30402,127.74911],[35.33697,127.73047]],"cheonwang":[[35.36263,127.68031],[35.33695,127.73064]],"cheonwang-hwaeom":[[35.2431,127.48855],[35.33695,127.73064]]};   // 정상 좌표 칸이 없는 산 = 등산로 파일의 [들머리, 가장 높은 점] (tools 없이 한 번 뽑음)
 const NEAR_KM = { foot: 50, bike: 60, up: 50 };   // 12/1 보스 '함양이면 산은 지리산·덕유산, 걷기는 지리산둘레길까지': 반경 안 전부(가까운 순, 처음 5개 + 더 보기)
+const NU_DONG = { 'seoul-si': [37.6, 127], 'busan-si': [35.2, 129.1], 'daegu-si': [35.9, 128.6], 'incheon-si': [37.5, 126.7], 'gwangju-si': [35.2, 126.9], 'daejeon-si': [36.4, 127.4], 'ulsan-si': [35.5, 129.3], 'sejong-si': [36.5, 127.3], 'gyeonggi-do': [37.3, 127], 'gangwon': [37.9, 127.7], 'chungbuk': [36.6, 127.5], 'chungnam': [36.7, 126.7], 'jeonbuk': [35.8, 127.1], 'jeonnam': [35, 126.7], 'gyeongbuk': [36.6, 128.5], 'gyeongnam': [35.2, 128.7], 'jeju-do': [33.5, 126.5] };
 function nearFams(n){   // 12/1 보스 '등산 고르면 빈 화면': 고른 종목에 맞는 가까운 공식 코스 n개 (걷기·조깅 = 길·걷기길 / 자전거 = 자전거길 / 등산 = 산) · 실험실 코스는 실험실 켰을 때만
   // 위치가 없으면 마지막 한국 지역(없으면 함양) 기준 · 20km 안이 모자라면 거리를 넓혀 가까운 순으로 채움 · 같은 길(80%↑ 겹침)은 한 장만
-  const g = actGrp(S.act), base = HERE || cityCenter(nearBaseCity()) || cityCenter('hamyang'); if (!base) return [];
+  const g = actGrp(S.act), base = HERE || (DB.dong && NU_DONG[DB.dong]) || cityCenter(nearBaseCity()) || cityCenter('hamyang'); if (!base) return [];
   const lab = LAB_ON(), out = [];
   if (g === 'up'){
     for (const m of MOUNTAINS){
@@ -5427,7 +5436,7 @@ function nearFamLine(){
   const on = DB.zone === 'out' && isFree(), g = actGrp(S.act);   // 12/1: 등산도 (전엔 등산이면 줄째 숨겨 빈 화면)
   if (on && !HERE) askHere();
   if (on) evLoad();
-  const L3 = on ? nearFams(60) : [], M = on && g !== 'up' ? nearMine(2) : [];
+  const hid = on ? nuOutRec() : null, L3 = on ? nearFams(60).filter(x => !hid || (x.m ? 'm' + x.m.id : 'r' + x.c.id) !== (hid.m ? 'm' + hid.m.id : 'r' + hid.c.id)) : [], M = on && g !== 'up' ? nearMine(2) : [];   // 12/11 위 추천 표지에 나온 코스는 목록에서 뺌 (두 번 안 보이게)
   if (nfMoreG !== g){ nfMoreG = g; nfMore = false; }
   const shown = nfMore ? L3 : L3.slice(0, 5);
   if (!L3.length && !M.length){ const msg = on && !HERE && HERE_ERR ? T.o_nearOff : ''; el.classList.toggle('hidden', !msg); el.innerHTML = msg ? '<div class="muted" style="font-size:13px;line-height:1.5">' + msg + '</div>' : ''; return; }
@@ -5443,12 +5452,14 @@ function nearFamLine(){
   if ($('nfMore')) $('nfMore').onclick = () => { nfMore = true; nearFamLine(); };
   el.querySelectorAll('[data-nm]').forEach(btn => btn.onclick = () => { const m = M[+btn.dataset.nm].m; if (DB.free && DB.free.route === m.id) return; mineRunOut(m.id); });
   el.querySelectorAll('[data-nmx]').forEach(btn => btn.onclick = e => { e.stopPropagation(); delete DB.free.route; saveDB(); refreshStart(); });
-  el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => { const b = L3[+btn.dataset.nf];   // 고르면 그 코스 길 안내 (현장 코스)
+  el.querySelectorAll('[data-nf]').forEach(btn => btn.onclick = () => nfPick(L3[+btn.dataset.nf]));
+}
+function nfPick(b){   // 고르면 그 코스 길 안내 (현장 코스) · 12/11 바깥 추천 표지도 같이 씀
     if (b.m){   // 산 = 그 산 등산로 따라 실시간 오르기 (정상 인증)
       DB.pick = { type: 'climb', id: b.m.id }; DB.climb.sel = b.m.id; DB.tab = 'mountain'; DB.grp = 'up'; listOpen = false;
       DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.m.cityId); if (r) DB.region = r; saveDB(); setAct('hike'); return; }
     DB.grp = actGrp(S.act); DB.tab = 'road'; listOpen = false;
-    DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id); });
+    DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id);
 }
 function setAct(a){
   if (DB.zone === 'out' && DB.outSite){ const g = actGrp(a === 'tread' ? 'walk' : a === 'stair' ? 'hike' : a), rd = DB.pick.type === 'road' ? ALL_ROADS[DB.pick.id] : null;   // 11/30: 현장 코스와 안 맞는 운동을 고르면 '그냥 기록만'으로 (코스 목록이 열리지 않게)
@@ -7849,20 +7860,98 @@ function nuHome(){
   if (rb && !rb.querySelector('svg')){ rb.setAttribute('aria-label', (T.myRec || '').replace(/^[^\p{L}]+/u, '')); rb.innerHTML = nuI('chart'); }
   if (gb && !gb.querySelector('svg')) gb.innerHTML = nuI('gear');
   nuStepsFill();
-  const up = DB.pick && DB.pick.type === 'climb', m = up ? TGT(DB.climb.sel) : null;
-  const nm = up ? (m ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : '') : tr(COURSE.name);
-  const shortNm = up ? (m ? tr(m.name) : '') : tr(COURSE.short || COURSE.name);
-  $('nuSay').textContent = fillT(up ? 'nu_sayUp' : 'nu_say', { c: shortNm });
+  // 12/11 보스 '추천 코스는 랜덤, 누르면 바로 운동, 그날 날씨 문구와 함께'
+  const R = nuRec(), c = R ? R.c : COURSE, same = !R || (c.id === COURSE.id && R.cid === ACTIVE.city);
+  const nm = tr(c.name), shortNm = tr(c.short || c.name);
+  nuSayFill(shortNm);
   const el = $('nuHero'), W = el.clientWidth || 324, H = el.clientHeight || 248;
-  const key = [ACTIVE.lang, up ? 'c' + (m && m.id) : 'r' + COURSE.id, up && m ? !!MTN_GEO[m.id] : 0, W, isLight()].join('|');
+  const key = [ACTIVE.lang, 'r' + c.id, W, isLight()].join('|');
   if (key === NU_KEY) return; NU_KEY = key;
-  const cv = nuCover(el, up, m, W, H, H - 128, H - 140, () => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }), bg = cv.bg, cls = cv.cls;
+  const cv = same ? nuCover(el, false, null, W, H, H - 128, H - 140) : nuCoverC(el, c, W, H, H - 128), bg = cv.bg, cls = cv.cls;
   el.className = 'nuHero nuOnly' + cls;
-  const meta = nuMeta(up, m);
+  const meta = same ? nuMeta(false, null) : [regionName(c.cityId), (c.lengthM / 1000).toFixed(1) + 'km'].filter(Boolean).join(' · ');
   el.innerHTML = bg + '<div class="nuSh"></div><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
-    '<div class="nuZb"><button class="m" data-nz="in">' + nuI('home') + esc(T.zIn || '') + ' <small>' + esc(T.zInSub || '') + '</small></button><button class="s" data-nz="out">' + nuI('tree') + esc(T.zOut || '') + '</button></div>';
-  el.querySelectorAll('[data-nz]').forEach(b => b.onclick = () => { const z = document.querySelector('.zones [data-zone=' + b.dataset.nz + ']'); if (z) z.click(); });
+    '<div class="nuZb"><button class="m" data-nz="in">' + nuI('home') + esc(T.zIn || '') + '</button><button class="s" data-nz="out">' + nuI('tree') + esc(T.zOut || '') + '</button></div>';
+  el.onclick = e => { const b = e.target.closest('[data-nz]'); if (b && b.dataset.nz === 'out'){ const z = document.querySelector('.zones [data-zone=out]'); if (z) z.click(); return; } nuGo(); };   // 표지·방구석 = 추천 코스로 바로 출발 화면
+  $('nuSay').parentNode.onclick = nuGo;
   nuFit(el.querySelector('.nuT b'));
+}
+/* 12/11 추천 코스: 앱을 열 때마다 하나 뽑음(같은 앱 안 새로 고침에선 그대로) · 열린 국내 길 코스 중 좌표 있는 것 · 바로 앞 추천은 피함 */
+let NU_REC = undefined;
+function nuRec(){
+  if (NU_REC !== undefined) return NU_REC; NU_REC = null;
+  try {
+    const keep = sessionStorage.getItem('bgsj_rec');
+    const ok = (cid, c) => { if (!c || c.mode !== 'distance' || c.long || roadLab(c) || cid === 'mine') return false;
+      const ll = (c.path || []).filter(p => p && p.length > 1); return ll.length >= 4 && ll.every(p => p[0] > 33 && p[0] < 38.7 && p[1] > 124.5 && p[1] < 131); };
+    if (keep){ const [a, b] = keep.split('/'), c = WORLD.cities[a] && WORLD.cities[a].courses[b]; if (ok(a, c)) return NU_REC = { cid: a, c }; }
+    const bike = actGrp(S.act) === 'bike', last = localStorage.getItem('bgsj_recLast'), L = [];
+    Object.keys(WORLD.cities).forEach(cid => Object.values(WORLD.cities[cid].courses || {}).forEach(c => {
+      if (!ok(cid, c) || cid + '/' + c.id === last) return;
+      if (bike ? !bikeList(c) : (cid.indexOf('bk-') === 0 || bikeOnly(c))) return;
+      L.push({ cid, c }); }));
+    if (!L.length) return null;
+    NU_REC = L[Math.floor(Math.random() * L.length)];
+    const k = NU_REC.cid + '/' + NU_REC.c.id; sessionStorage.setItem('bgsj_rec', k); localStorage.setItem('bgsj_recLast', k);
+  } catch(e){ NU_REC = null; }
+  return NU_REC;
+}
+function nuGo(){   // 추천 코스를 고른 채 운동 시작 화면으로 ('출발'만 누르면 됨)
+  const R = nuRec(), zin = () => { const z = document.querySelector('.zones [data-zone=in]'); if (z) z.click(); };
+  if (!R){ zin(); return; }
+  DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'road', id: R.c.id }; DB.tab = 'road'; saveDB();
+  if (R.c.id === COURSE.id && R.cid === ACTIVE.city){ applyPick(); zin(); return; }
+  try { localStorage.setItem('bgsj_course', R.cid + '/' + R.c.id); sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
+  location.reload();
+}
+function nuCoverC(el, c, W, H, mapH){   // 지금 불러온 코스가 아닐 때의 표지: 사진 → 위성 지도 위 길 선 → 그림
+  const ph = (c.landmarks || []).filter(l => l.photo).pop();
+  el.style.backgroundImage = ph ? 'url(' + ph.photo + ')' : ''; if (ph) return { bg: '', cls: '' };
+  try { const ll = nuPts(c), M = mapFit(ll, W, H, 22, { sat: true, pb: H - mapH }), d = 'M' + ll.map(q => M.xy(q[0], q[1]).map(v => v.toFixed(1)).join(' ')).join(' L'), a = M.xy(ll[0][0], ll[0][1]);
+    return { bg: '<div class="nuMap">' + M.tiles + '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + d + '" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><path d="' + d + '" stroke="#5d9a1f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="3.5" fill="#e8574a" stroke="#fff" stroke-width="1.5"/></svg></div>', cls: '' }; } catch(e){}
+  return { bg: '<div class="nuIco">' + nuI('map') + '</div>', cls: ' plain' };
+}
+/* 12/11 보스 '내 동네 날씨로': 날씨 = 사용자 동네 (코스 지역 아님)
+   · 위치: 설정 '날씨 동네'에서 시·도를 골랐으면 그 대표 위치 / 아니면 앱에 이미 있는 마지막 위치(bgsj_here2, 바깥 운동 때 받은 것) — 첫 화면에서 위치 권한을 새로 묻지 않음
+   · 소수 첫째 자리(약 10km)로 뭉개서 폰에서 MET Norway(노르웨이 기상청, CC BY 4.0·상업 이용 가능·키 없음)에 바로 물음, 우리 서버로는 안 보냄 · 1시간 동안 폰에 저장해 다시 안 물음
+   · 못 받으면 날씨 없는 문구 */
+const nuDongs = () => { const kr = WORLD.regions.find(r => r.id === 'kr'); return kr ? kr.children.filter(p => NU_DONG[p.id]) : []; };
+function nuWxLL(){
+  if (DB.dong === 'none') return null;
+  if (DB.dong && NU_DONG[DB.dong]) return NU_DONG[DB.dong];
+  if (HERE && HERE.length > 1) return [Math.round(HERE[0] * 10) / 10, Math.round(HERE[1] * 10) / 10];
+  return null;
+}
+let NU_WX = null, NU_WX_BUSY = 0;
+function nuWx(cb){
+  const ll = nuWxLL(); if (!ll){ NU_WX = null; return; } const k = ll.join(',');
+  try { const c = JSON.parse(localStorage.getItem('bgsj_wx') || 'null'); if (c && c.k === k && Date.now() < c.exp){ NU_WX = c.w; return; } } catch(e){}
+  NU_WX = null; if (NU_WX_BUSY) return; NU_WX_BUSY = 1;
+  fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + ll[0] + '&lon=' + ll[1]).then(r => r.ok ? r.json() : null).then(j => {
+    NU_WX_BUSY = 0; const ts = j && j.properties && j.properties.timeseries; if (!ts || !ts.length) return;
+    const now = Date.now(), t = ts.find(x => Date.parse(x.time) >= now - 3600e3) || ts[0], d = t.data || {}, det = (d.instant || {}).details || {};
+    const sym = ((d.next_1_hours || d.next_6_hours || {}).summary || {}).symbol_code || ''; if (det.air_temperature == null) return;
+    const w = { t: Math.round(det.air_temperature), s: sym };
+    try { localStorage.setItem('bgsj_wx', JSON.stringify({ k, w, exp: now + 3600e3 })); } catch(e){}
+    NU_WX = w; if (cb) cb();
+  }).catch(() => { NU_WX_BUSY = 0; });
+}
+function nuWxCat(s){ s = String(s || '').replace(/_(day|night|polartwilight)$/, '');
+  return /snow|sleet/.test(s) ? 'snow' : /rain|shower|thunder/.test(s) ? 'rain' : s === 'fog' ? 'fog' : s === 'cloudy' ? 'cloud' : s === 'partlycloudy' ? 'pcloud' : (s === 'clearsky' || s === 'fair') ? 'clear' : ''; }
+function nuSayFill(cName){
+  const box = $('nuSay'); if (!box) return;
+  nuWx(() => { if (!$('homeScreen').classList.contains('hidden')) nuSayFill(cName); });
+  const w = NU_WX, cat = w && nuWxCat(w.s);
+  if (!cat){ box.textContent = fillT('nu_say', { c: cName }); return; }
+  const h = new Date().getHours(), night = h >= 19 || h < 6 || /_night$/.test(w.s);
+  const go = /rain|snow|fog/.test(cat) ? cat : w.t >= 28 ? 'hot' : w.t <= 2 ? 'cold' : night ? 'night' : cat === 'clear' ? 'clear' : 'cloud';
+  box.innerHTML = '<b>' + esc(fillT('nu_wx', { w: T['nu_w_' + cat] || '', t: w.t })) + '</b><span>' + esc(fillT('nu_go_' + go, { c: cName })) + '</span>';
+}
+function nuDongInit(){
+  const sel = $('dongSel'); if (!sel) return;
+  sel.innerHTML = '<option value="">' + esc(T.nu_dongAuto || '') + '</option>' + nuDongs().map(p => '<option value="' + p.id + '">' + esc(tr(p.name)) + '</option>').join('') + '<option value="none">' + esc(T.nu_dongNone || '') + '</option>';
+  sel.value = DB.dong || '';
+  sel.onchange = () => { DB.dong = sel.value; saveDB(); try { localStorage.removeItem('bgsj_wx'); } catch(e){} NU_WX = null; NU_KEY = ''; };
 }
 /* 표지 한 칸: 사진 → 없으면 전체 길 그림(지도 위) → 산은 높이 그래프 → 다 없으면 선 그림 하나. 글자와 안 겹치게 길은 오른쪽 위, 그래프는 위쪽 */
 function nuCover(el, up, m, W, H, mapH, grH, retry){
@@ -7892,6 +7981,7 @@ function nuStartHero(){
   const el = $('nuSHero'); if (!el || !document.documentElement.classList.contains('nui')) return;
   let free = false; try { free = isFree(); } catch(e){}
   const up = DB.pick && DB.pick.type === 'climb', m = up ? TGT(DB.climb.sel) : null;
+  if (free && DB.zone === 'out' && nuOutHero(el)) return;
   if (free || (up && !m)){ el.classList.add('nuHide'); NU_SKEY = ''; return; }
   el.classList.remove('nuHide');
   const W = el.clientWidth || 324, H = el.clientHeight || 196;
@@ -7904,6 +7994,36 @@ function nuStartHero(){
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
+}
+/* 12/11 보스 '바깥을 누르면 방구석과 같이 주변 추천 코스': 가까운 공식 코스 5개 중 하나를 뽑아 위 표지로 (같은 종목·같은 위치면 그대로)
+   · 위치 = 이미 받은 위치 또는 설정 '날씨 동네' · 둘 다 없으면 표지 없이 예전 목록만 · 누르면 아래 목록 카드를 누른 것과 같음 */
+let NU_OREC = null;
+const nuPts = c => ((c.path && c.path.length > 1 ? c.path : c.nearPts) || []).filter(q => q && q.length > 1);   // 길 점 (목록 자료에 길이 없으면 대략 점)
+function nuOutRec(){
+  if (!(HERE || (DB.dong && NU_DONG[DB.dong]))) return null;
+  const L = nearFams(5).filter(x => x.m ? x.m.kind === 'mountain' : nuPts(x.c).length >= 2), g = actGrp(S.act) + '|' + (HERE || []).join(',') + '|' + (DB.dong || '');
+  if (!L.length) return null;
+  const L2 = L.filter(x => x.d <= 10); if (L2.length) L.splice(0, L.length, ...L2); else L.splice(3);   // 10km 안이 있으면 그 안에서만, 없으면 가까운 3곳
+  const idOf = x => x.m ? 'm' + x.m.id : 'r' + x.c.id;
+  if (NU_OREC && NU_OREC.g === g){ const k = L.find(x => idOf(x) === NU_OREC.id); if (k) return k; }
+  const x = L[Math.floor(Math.random() * L.length)]; NU_OREC = { g, id: idOf(x) }; return x;
+}
+function nuOutHero(el){
+  const x = nuOutRec(); if (!x) return false;
+  el.classList.remove('nuHide');
+  const W = el.clientWidth || 324, H = el.clientHeight || 196, up = !!x.m;
+  const key = ['o', ACTIVE.lang, up ? 'c' + x.m.id : 'r' + x.c.id, up ? !!MTN_GEO[x.m.id] : 0, W, isLight()].join('|');
+  if (key === NU_SKEY) return true; NU_SKEY = key;
+  const cv = up ? nuCover(el, true, x.m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); }) : nuCoverC(el, x.c, W, H, H - 66);
+  el.className = 'nuHero nuSHero nuOnly' + cv.cls;
+  const nm = up ? tr(x.m.name) + (x.m.trailName ? ' · ' + tr(x.m.trailName) : '') : tr(x.c.name);
+  const far = HERE ? fillT('o_nearFrom', { d: x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km' }) : '';
+  const meta = up ? [nuMeta(true, x.m), far] : [regionName(x.c.cityId), (x.c.lengthM / 1000).toFixed(1) + 'km', far];
+  el.innerHTML = cv.bg + '<div class="nuSh"></div><span class="nuTag">' + esc(T.nu_nearRec || '') + '</span><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta.filter(Boolean).join(' · ')) + '</span></div>';
+  el.onclick = e => { if (e.target.closest('.nuChg')) return; try { nfPick(x); } catch(e2){} };
+  el.querySelector('.nuChg').onclick = () => { const t = $('bNearFam'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
+  nuFit(el.querySelector('.nuT b'));
+  return true;
 }
 /* 2차: 내 기록 — 이달 도장 달력 · 이달 다녀온 곳 · 응원 한 줄 */
 function nuRecFill(){
@@ -10718,6 +10838,7 @@ function nuTabsInit(){
   const mo = new MutationObserver(sync); document.querySelectorAll('.screen').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] })); sync();
 }
 try { nuTabsInit(); } catch(e){ console.warn('nuTabs', e); }
+try { nuDongInit(); } catch(e){ console.warn('nuDong', e); }
 /* 처음 열면 첫 화면(방구석 | 바깥). 코스를 바꿔서 화면을 새로 불러온 경우엔 바로 시작 화면 */
 let fromReload = false; try { fromReload = sessionStorage.getItem('bgsj_inapp') === '1'; } catch(e){}
 if (fromReload && DB.zone){ $('startScreen').classList.remove('hidden'); askResume(); } else showHome();
