@@ -1030,6 +1030,42 @@
   html.nui #homeTrip .tpN{font-size:26px;font-weight:800;letter-spacing:-.8px}html.nui #homeTrip .tpN small{font-size:15px;font-weight:600;color:var(--mut)}html.nui #homeTrip .tpN em{font-size:15px}
   html.nui #homeTrip .tpBar{height:6px;border-radius:3px}
   html.nui #homeTrip .tpS{font-size:11px;font-weight:600}html.nui #homeTrip .tpX{font-size:13px}
+  /* 12/11 새 화면 2차: 운동 시작 표지 · 내 기록 */
+  html.nui .nuHide{display:none!important}
+  .nuSHero{height:196px;margin:12px 0 4px}
+  .nuSHero .nuT{bottom:14px}
+  .nuSHero .nuChg{position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;color:#fff;background:rgba(18,20,24,.45);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:2}
+  html.nui #startScreen .sum{display:none}
+  html.nui #speedVal{font-size:52px;font-weight:800;letter-spacing:-2px}
+  html.nui #recScreen .titlebar{justify-content:flex-start;gap:10px}
+  html.nui #recScreen .titlebar h1{font-size:26px!important;font-weight:800;letter-spacing:-.6px}
+  html.nui .mrToday{background:none;border:0!important;padding:6px 2px 0;border-radius:0;box-shadow:none}
+  html.nui .mrN b{font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:1}
+  html.nui .mrN span{font-size:15px;font-weight:600;color:var(--mut)}
+  html.nui .mr2{display:flex;gap:0;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+  html.nui .mr2 > div{flex:1;background:none;border-radius:0;padding:0 0 0 12px}
+  html.nui .mr2 > div:first-child{padding-left:0}html.nui .mr2 > div+div{border-left:1px solid var(--line)}
+  html.nui .mr2 b{font-size:20px;font-weight:700}
+  html.nui .mrApply{margin-top:12px}
+  #nuRec{flex-direction:column}
+  .nuCal{margin-top:16px;padding:12px 14px;border-radius:20px;background:var(--ch2)}
+  .nuCal .h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800;margin-bottom:6px}.nuCal .h em{font-style:normal;font-size:13px;color:var(--mut);font-weight:600}
+  .nuCal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .nuCal .w{font-size:11px;color:var(--mut);font-weight:700}
+  .nuCal .d{height:30px;border-radius:15px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut)}
+  .nuCal .d.s{color:var(--tx)}.nuCal .d.foot{background:rgba(160,166,176,.3)}.nuCal .d.bike{background:color-mix(in srgb,var(--exc) 30%,transparent)}.nuCal .d.up{background:color-mix(in srgb,var(--mtc) 30%,transparent)}
+  .nuCal .d.t{box-shadow:inset 0 0 0 2px var(--vt);color:var(--tx)}
+  .nuCal .lg{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--mut);font-weight:700}
+  .nuCal .lg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:4px}.nuCal .lg .foot{background:#A0A6B0}.nuCal .lg .bike{background:var(--exc)}.nuCal .lg .up{background:var(--mtc)}
+  .nuPlH{font-size:15px;font-weight:800;margin:16px 2px 8px}
+  .nuPls{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+  .nuPl{position:relative;flex:none;width:104px;height:88px;border-radius:16px;overflow:hidden;background:var(--ch3) center/cover no-repeat}
+  .nuPl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+  .nuPl.art:after{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45))}
+  .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
+  .nuPl b{position:absolute;left:8px;right:8px;bottom:6px;z-index:1;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nuCheer{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:16px;background:color-mix(in srgb,var(--nuWarm) 14%,var(--ch2));font-size:13px;font-weight:700}
+  .nuCheer img{width:36px;height:40px;object-fit:contain;flex:none}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 </head>
@@ -1244,6 +1280,7 @@
 <!-- 시작 화면: 지역 → 코스 → 운동 → 출발 -->
 <div id="startScreen" class="screen">
   <div class="titlebar"><button id="bZone" class="zoneBtn"></button><button class="stepbtn" data-steps></button><button id="bRec" class="recbtn" data-t="myRec">📒 내 기록</button></div>
+  <div class="nuHero nuSHero nuOnly nuHide" id="nuSHero"></div>   <!-- 12/11 새 화면 2차: 고른 코스 표지 -->
   <div class="sum">
     <div><span data-t="sumToday">오늘</span><b id="sumToday">0</b></div>
     <div class="wide"><span id="sumPickName"></span><b id="sumPick"></b></div>
@@ -1387,6 +1424,7 @@
   <div class="recCap" id="recCap"></div>
   <div class="card hidden" id="recCal"></div>   <!-- 11/29 보스: '11월 합계' 옆 📅 누르면 그 달 달력 -->
   <div class="sum4" id="recSum"></div>
+  <div id="nuRec" class="nuOnly"></div>   <!-- 12/11 새 화면 2차: 이달 도장 달력 · 다녀온 곳 · 응원 -->
   <div id="recFin" class="hidden"></div>
   <div id="recTrip" class="hidden"></div>   <!-- 12/3 보스 B안: 완주한 여행(장거리) N개 -->   <!-- 11/30 내 현장 도장 N개 (누르면 코스별 날짜) -->   <!-- 11/17 습관 달력: 운동한 날 · 날짜를 누르면 그날 기록만 -->
   <div class="card hidden" id="meterBox" style="margin-top:10px;font-size:13px;line-height:1.6"></div>   <!-- 11/17 측정 평균 (측정 보기를 켠 폰만) -->
@@ -1669,7 +1707,7 @@
 </div>
 
 <script>
-const BUILD = '202612111110';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111150';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2768,6 +2806,13 @@ Object.assign(TEXT.ja, {"nu_say": "今日は{c}はいかが？", "nu_sayUp": "�
 Object.assign(TEXT.vi, {"nu_say": "Hôm nay đi {c} nhé?", "nu_sayUp": "Hôm nay leo {c} nhé?", "nu_steps": "bước", "nu_kcal": "Calo", "nu_streak": "Liên tiếp", "nu_dayU": " ngày"});
 Object.assign(TEXT.fr, {"nu_say": "Et si on faisait {c} aujourd’hui ?", "nu_sayUp": "On grimpe {c} aujourd’hui ?", "nu_steps": "pas", "nu_kcal": "Calories", "nu_streak": "Série", "nu_dayU": " j"});
 Object.assign(TEXT.es, {"nu_say": "¿Qué tal {c} hoy?", "nu_sayUp": "¿Subimos {c} hoy?", "nu_steps": "pasos", "nu_kcal": "Calorías", "nu_streak": "Racha", "nu_dayU": " d"});
+Object.assign(TEXT.ko, {"nu_chg": "코스 바꾸기", "nu_calT": "{m} 도장", "nu_places": "이달 다녀온 곳", "nu_wk": "이번 주 {n}일 운동했어요. 오늘도 한 걸음!", "nu_wk0": "이번 주 첫 운동, 오늘 시작해 볼까요?"});
+Object.assign(TEXT.en, {"nu_chg": "Change course", "nu_calT": "{m} stamps", "nu_places": "Places this month", "nu_wk": "{n} workout days this week. Keep going!", "nu_wk0": "Start this week's first workout today?"});
+Object.assign(TEXT.zh, {"nu_chg": "换路线", "nu_calT": "{m}打卡", "nu_places": "本月去过的地方", "nu_wk": "本周已运动{n}天，今天继续！", "nu_wk0": "今天开始本周第一次运动吧？"});
+Object.assign(TEXT.ja, {"nu_chg": "コース変更", "nu_calT": "{m}のスタンプ", "nu_places": "今月行った場所", "nu_wk": "今週は{n}日運動しました。今日も一歩！", "nu_wk0": "今週最初の運動、今日始めよう？"});
+Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_places": "Nơi đã đến tháng này", "nu_wk": "Tuần này đã tập {n} ngày. Cố lên!", "nu_wk0": "Bắt đầu buổi tập đầu tiên của tuần hôm nay nhé?"});
+Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
+Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -5966,6 +6011,7 @@ function startLabel(){   // 11/16: 위쪽 '고른 코스' 칸을 없애고 출�
 if (/[?&]debug/.test(location.search)) document.body.classList.add('dbg');   // 개발용 안내(길 받기 실패 등)는 ?debug 일 때만
 function refreshStart(){
   updateAutoUI(); refreshRegion(); setTimeout(freeRouteNote, 0);
+  setTimeout(() => { try { nuStartHero(); } catch(e){ console.warn('nuStartHero', e); } }, 0);   // 12/11 새 화면 2차
   // 요약: 오늘 운동 / 지금 고른 코스
   const today = new Date().toDateString(), tr0 = DB.records.filter(r => new Date(r.date).toDateString() === today);
   const tDist = tr0.reduce((a, r) => a + (r.distM || 0), 0), tUp = tr0.reduce((a, r) => a + (r.upM || 0), 0);
@@ -7162,6 +7208,7 @@ $('hubSheet').onclick = e => { if (e.target.id === 'hubSheet') $('hubSheet').cla
     else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) $('hubSheet').classList.add('hidden'); }, { passive: true }); })();
 function refreshRec(){
   try { refreshSteps(); } catch(e){}
+  try { nuRecFill(); } catch(e){ console.warn('nuRecFill', e); }   // 12/11 새 화면 2차
   if (REC.day){ REC.sv = 'day'; REC.dk = REC.day; REC.day = ''; }   // 11/28: 날짜 팝업 '그날 기록 보기' = 일 탭
   const dayF = REC.sv === 'day' ? (REC.dk || dayKey()) : '';
   refreshStamps(); $('stampBox').classList.toggle('hidden', DB.pick.type === 'climb');
@@ -7784,29 +7831,84 @@ function nuHome(){
   const shortNm = up ? (m ? tr(m.name) : '') : tr(COURSE.short || COURSE.name);
   $('nuSay').textContent = fillT(up ? 'nu_sayUp' : 'nu_say', { c: shortNm });
   const el = $('nuHero'), W = el.clientWidth || 324, H = el.clientHeight || 248;
-  let photo = '', G = null;
-  if (!up){ const ph = (COURSE.landmarks || []).filter(l => l.photo); if (ph.length) photo = ph[ph.length - 1].photo; }
-  else if (m && m.kind === 'mountain') G = mtnGeo(m);
-  const key = [ACTIVE.lang, up ? 'c' + (m && m.id) : 'r' + COURSE.id, !!G, W, isLight()].join('|');
+  const key = [ACTIVE.lang, up ? 'c' + (m && m.id) : 'r' + COURSE.id, up && m ? !!MTN_GEO[m.id] : 0, W, isLight()].join('|');
   if (key === NU_KEY) return; NU_KEY = key;
-  let bg = '', cls = '';
-  if (photo) el.style.backgroundImage = 'url(' + photo + ')';
-  else {
-    el.style.backgroundImage = '';
-    try {
-      if (!up && REAL_PATH && !COURSE.long && P.length > 1){ const w = Math.round(W * 0.68), h = H - 96; bg = '<div class="nuMap" style="width:' + w + 'px;height:' + h + 'px">' + routeSvg(w, h, 18, false).html + '</div>'; }
-      else if (G && G.e && G.e.length > 1){ bg = '<div class="nuGr">' + mtnSvg(m, G, W - 28, H - 140, 4, false) + '</div>'; }
-    } catch(e){ bg = ''; }
-    if (!bg){ cls = ' plain'; bg = '<div class="nuIco">' + nuI(up ? (m && m.kind === 'tower' ? 'bld' : 'mtn') : 'map') + '</div>';
-      if (up && m && m.kind === 'mountain' && !G) setTimeout(() => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }, 1500); }
-  }
+  const cv = nuCover(el, up, m, W, H, H - 96, H - 140, () => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }), bg = cv.bg, cls = cv.cls;
   el.className = 'nuHero nuOnly' + cls;
-  const meta = up ? (m ? [regionName(m.cityId), m.kind === 'tower' ? towerSize(m) : (+m.summit).toLocaleString() + 'm', m.distKm ? m.distKm + 'km' : ''].filter(Boolean).join(' · ') : '')
-    : [regionName(COURSE.cityId), (L / 1000).toFixed(1) + 'km', HUBS.length ? T.hubsN.replace('{n}', HUBS.length) : ''].filter(Boolean).join(' · ');
+  const meta = nuMeta(up, m);
   el.innerHTML = bg + '<div class="nuSh"></div><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
     '<div class="nuZb"><button class="m" data-nz="in">' + nuI('home') + esc(T.zIn || '') + ' <small>' + esc(T.zInSub || '') + '</small></button><button class="s" data-nz="out">' + nuI('tree') + esc(T.zOut || '') + '</button></div>';
   el.querySelectorAll('[data-nz]').forEach(b => b.onclick = () => { const z = document.querySelector('.zones [data-zone=' + b.dataset.nz + ']'); if (z) z.click(); });
-  const t = el.querySelector('.nuT b'); let f = 26; while (t.scrollWidth > t.clientWidth && f > 17) t.style.fontSize = (--f) + 'px';   // 긴 이름은 글자만 줄임 (최소 17)
+  nuFit(el.querySelector('.nuT b'));
+}
+/* 표지 한 칸: 사진 → 없으면 전체 길 그림(지도 위) → 산은 높이 그래프 → 다 없으면 선 그림 하나. 글자와 안 겹치게 길은 오른쪽 위, 그래프는 위쪽 */
+function nuCover(el, up, m, W, H, mapH, grH, retry){
+  let photo = '', G = null, bg = '';
+  if (!up){ const ph = (COURSE.landmarks || []).filter(l => l.photo); if (ph.length) photo = ph[ph.length - 1].photo; }
+  else if (m && m.kind === 'mountain') G = mtnGeo(m);
+  el.style.backgroundImage = photo ? 'url(' + photo + ')' : '';
+  if (photo) return { bg: '', cls: '' };
+  try {
+    if (!up && REAL_PATH && !COURSE.long && P.length > 1){ const w = Math.round(W * 0.68); bg = '<div class="nuMap" style="width:' + w + 'px;height:' + mapH + 'px">' + routeSvg(w, mapH, 18, false).html + '</div>'; }
+    else if (G && G.e && G.e.length > 1) bg = '<div class="nuGr">' + mtnSvg(m, G, W - 28, grH, 4, false) + '</div>';
+  } catch(e){ bg = ''; }
+  if (bg) return { bg, cls: '' };
+  if (up && m && m.kind === 'mountain' && !G && retry) setTimeout(retry, 1500);
+  return { bg: '<div class="nuIco">' + nuI(up ? (m && m.kind === 'tower' ? 'bld' : 'mtn') : 'map') + '</div>', cls: ' plain' };
+}
+function nuMeta(up, m){
+  return up ? (m ? [regionName(m.cityId), m.kind === 'tower' ? towerSize(m) : (+m.summit).toLocaleString() + 'm', m.distKm ? m.distKm + 'km' : ''].filter(Boolean).join(' · ') : '')
+    : [regionName(COURSE.cityId), (L / 1000).toFixed(1) + 'km', HUBS.length ? T.hubsN.replace('{n}', HUBS.length) : ''].filter(Boolean).join(' · ');
+}
+const nuFit = t => { if (!t) return; t.style.fontSize = ''; let f = 26; while (t.scrollWidth > t.clientWidth && f > 17) t.style.fontSize = (--f) + 'px'; };   // 긴 이름은 글자만 줄임 (최소 17)
+/* 2차: 운동 시작 화면 위 표지 (테마 코스를 고른 때만 · 일반/바깥 기록만은 숨김) */
+let NU_SKEY = '';
+function nuStartHero(){
+  const el = $('nuSHero'); if (!el || !document.documentElement.classList.contains('nui')) return;
+  let free = false; try { free = isFree(); } catch(e){}
+  const up = DB.pick && DB.pick.type === 'climb', m = up ? TGT(DB.climb.sel) : null;
+  if (free || (up && !m)){ el.classList.add('nuHide'); NU_SKEY = ''; return; }
+  el.classList.remove('nuHide');
+  const W = el.clientWidth || 324, H = el.clientHeight || 196;
+  const key = [ACTIVE.lang, up ? 'c' + m.id : 'r' + COURSE.id, up ? !!MTN_GEO[m.id] : 0, W, isLight()].join('|');
+  if (key === NU_SKEY) return; NU_SKEY = key;
+  const cv = nuCover(el, up, m, W, H, H - 58, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
+  el.className = 'nuHero nuSHero nuOnly' + cv.cls;
+  const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
+  el.innerHTML = cv.bg + '<div class="nuSh"></div><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span></div>';
+  el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
+  nuFit(el.querySelector('.nuT b'));
+}
+/* 2차: 내 기록 — 이달 도장 달력 · 이달 다녀온 곳 · 응원 한 줄 */
+function nuRecFill(){
+  const box = $('nuRec'); if (!box || !document.documentElement.classList.contains('nui')) return;
+  const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), days = new Date(y, mo + 1, 0).getDate(), first = new Date(y, mo, 1).getDay();
+  const by = {}, seen = {}, wkFrom = new Date(now); wkFrom.setHours(0, 0, 0, 0); wkFrom.setDate(wkFrom.getDate() - ((wkFrom.getDay() + 6) % 7));
+  const wk = new Set();
+  DB.records.forEach(r => { if (r.src === 'legacy' || r.src === 'steps') return; const d = new Date(r.date);
+    if (d >= wkFrom) wk.add(calKey(d));
+    if (d.getFullYear() !== y || d.getMonth() !== mo) return;
+    const g = actGroup(r), k = d.getDate(); if (!by[k] || g !== 'foot') by[k] = g;
+    const c = r.credit, id = c && c.target; if (id && !seen[id]) seen[id] = { up: c.course === 'climb', id, t: d }; });
+  const wd = []; for (let i = 0; i < 7; i++){ const d = new Date(2026, 10, 1 + i); wd[d.getDay()] = d.toLocaleDateString(ACTIVE.lang, { weekday: 'narrow' }); }
+  let cal = wd.map(w => '<span class="w">' + esc(w) + '</span>').join('') + '<span></span>'.repeat(first);
+  for (let d = 1; d <= days; d++) cal += '<span class="d' + (by[d] ? ' s ' + by[d] : '') + (d === now.getDate() ? ' t' : '') + '">' + d + '</span>';
+  const n = Object.keys(by).length, mName = now.toLocaleDateString(ACTIVE.lang, { month: 'long' });
+  const pl = Object.values(seen).sort((a, b) => b.t - a.t).slice(0, 6).map(v => {
+    const c = v.up ? TGT(v.id) : ALL_ROADS[v.id]; if (!c) return '';
+    const ph = !v.up && (c.landmarks || []).filter(l => l.photo).pop();
+    let art = '';
+    if (!ph && !v.up && c.path && c.path.length > 1){ const ll = c.path.filter(q => q && q.length > 1), la = ll.map(q => q[0]), lo = ll.map(q => q[1]), cx = Math.cos(la[0] * Math.PI / 180);
+      const x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la), sc = Math.min(80 / (((x1 - x0) * cx) || 1e-9), 48 / ((y1 - y0) || 1e-9));
+      const ox = (96 - (x1 - x0) * cx * sc) / 2, oy = (60 - (y1 - y0) * sc) / 2;
+      art = '<svg viewBox="0 0 96 60"><path d="M' + ll.map(q => ((q[1] - x0) * cx * sc + ox).toFixed(1) + ' ' + ((y1 - q[0]) * sc + oy).toFixed(1)).join(' L') + '" fill="none" stroke="var(--vtx)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+    else if (!ph) art = nuI(v.up ? (c.kind === 'tower' ? 'bld' : 'mtn') : 'map');
+    return '<div class="nuPl' + (ph ? '' : ' art') + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
+  }).join('');
+  box.innerHTML = '<div class="nuCal"><div class="h"><span>' + esc(fillT('nu_calT', { m: mName })) + '</span><em>' + esc(fillT('w_calDays', { n })) + '</em></div><div class="g">' + cal + '</div>' +
+      '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
+    (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
+    '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
 }
 function nuStepsFill(){
   const b = $('nuSteps'); if (!b) return; let a = { n: 0, km: 0, kc: 0 }; try { a = dayAll(dayKey()); } catch(e){}
@@ -7821,6 +7923,7 @@ document.querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
   try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
   $('homeScreen').classList.add('hidden'); $('startScreen').classList.remove('hidden'); $('startScreen').scrollTop = 0;
   setAct(S.act); askResume();
+  try { NU_SKEY = ''; nuStartHero(); } catch(e){}
 });
 $('bZone').onclick = showHome;
 
