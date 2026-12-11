@@ -1725,7 +1725,7 @@
 </div>
 
 <script>
-const BUILD = '202612120100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612120120';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2375,9 +2375,15 @@ const BIKE_SEG = [["bk-sj","bk-sj-01","새재 자전거길 (충주탄금대 → 
   const BIKE_VIDEO = { 'bk-sm-04': ['oYMi7-Z30XY', 5624], 'bk-sm-05': ['M2xNRG2CX98', 3615], 'bk-sm-06': ['APpbSVAjGr4', 3511], 'bk-sm-07': ['7VALz8fD_kk', 4752],
     /* 12/11 보스 '그런 유튜브 영상이 있는 코스를 더 찾아서 코스에 추가': 맞춤표에서 출발·도착이 같고 영상 1편인 열린 코스 26개 더 (영상 길이 = 채널 재생목록 글자)
        · 뺀 것: 영상 2편(새재 3·낙동강 2·9·제주 9·남한강 4), 비슷·일부(금강 1, 낙동강 8, 남한강 2, 북한강 1), 반대 방향, 삭제·실험실 코스 · 경사 '평지로' 고침은 섬진강만 함 */
-    'bk-sj-01': ['_J5qx7NJ11g', 3356], 'bk-sj-02': ['93IyA-795LQ', 1981], 'bk-sj-04': ['kGrljM1Iu6k', 3095], 'bk-nd-03': ['yy9dNlwJJTE', 1894], 'bk-nd-04': ['jZeCTE4qWq4', 3293], 'bk-nd-05': ['x6bksKyOaIg', 2825], 'bk-nd-06': ['jYvr_9lLHxc', 2292], 'bk-nd-10': ['tXainsLO95c', 3290], 'bk-gg-03': ['RgL8qWnGUQE', 4826], 'bk-gg-04': ['p5nsCKspEmk', 7824], 'bk-ys-02': ['x9XlEcyyRe4', 5016], 'bk-ys-03': ['IcTr82QHpZU', 2120], 'bk-ys-04': ['7ZIxvmGpq_o', 2117], 'bk-ys-05': ['_rIpRfIJAmE', 3511], 'bk-eb-02': ['TvmYQJ2zQvY', 2939], 'bk-eb-03': ['rqvmeaarIdg', 2298], 'bk-eb-04': ['hmAzlqvE-7A', 2705], 'bk-jj-02': ['YsfpKJGNAl0', 4778], 'bk-jj-03': ['Y-3fY6vN4UU', 5470], 'bk-jj-04': ['-EvLHTz_H68', 8134], 'bk-jj-05': ['OrP-7m6SkS4', 3908], 'bk-jj-06': ['YvXe0QXDGf8', 6441], 'bk-jj-07': ['cJy6RTZhBrg', 4159], 'bk-jj-08': ['1FCj0gGOvRk', 5483], 'bk-nh-03': ['NS_WnbtCfXo', 1292], 'bk-nh-05': ['qaJhcufXhPI', 3824] };
-  Object.entries(BIKE_VIDEO).forEach(([id, [yt, sec]]) => { const seg = BIKE_SEG.find(x => x[1] === id), c = seg && WORLD.cities[seg[0]].courses[id]; if (!c) return;
-    c.video = { yt, ok: true, ar: 16 / 9, kmh: +(c.lengthM / sec * 3.6).toFixed(1), sync: true, dist: [[0, 0], [sec, c.lengthM]], ch: '미니벨로국토종주여행', note: '유튜브 미니벨로국토종주여행 채널 · 시간 비례 맞춤' }; });
+    'bk-sj-01': ['_J5qx7NJ11g', 3356], 'bk-sj-02': ['93IyA-795LQ', 1981], 'bk-sj-04': ['kGrljM1Iu6k', 3095], 'bk-nd-03': ['yy9dNlwJJTE', 1894], 'bk-nd-04': ['jZeCTE4qWq4', 3293], 'bk-nd-05': ['x6bksKyOaIg', 2825], 'bk-nd-06': ['jYvr_9lLHxc', 2292], 'bk-nd-10': ['tXainsLO95c', 3290], 'bk-gg-03': ['RgL8qWnGUQE', 4826], 'bk-gg-04': ['p5nsCKspEmk', 7824], 'bk-ys-02': ['x9XlEcyyRe4', 5016], 'bk-ys-03': ['IcTr82QHpZU', 2120], 'bk-ys-04': ['7ZIxvmGpq_o', 2117], 'bk-ys-05': ['_rIpRfIJAmE', 3511], 'bk-eb-02': ['TvmYQJ2zQvY', 2939], 'bk-eb-03': ['rqvmeaarIdg', 2298], 'bk-eb-04': ['hmAzlqvE-7A', 2705], 'bk-jj-02': ['YsfpKJGNAl0', 4778], 'bk-jj-03': ['Y-3fY6vN4UU', 5470], 'bk-jj-04': ['-EvLHTz_H68', 8134], 'bk-jj-05': ['OrP-7m6SkS4', 3908], 'bk-jj-06': ['YvXe0QXDGf8', 6441], 'bk-jj-07': ['cJy6RTZhBrg', 4159], 'bk-jj-08': ['1FCj0gGOvRk', 5483], 'bk-nh-03': ['NS_WnbtCfXo', 1292], 'bk-nh-05': ['qaJhcufXhPI', 3824],
+    /* 12/12 하니온로드 채널(@HaniOnRoad1061 '국토종주 전구간 Cycling Korea', 인증센터 구간마다 1편)에서 미니벨로 영상이 없던 열린 코스 16개 — 제목의 출발~도착이 우리 코스와 같은 방향·같은 인증센터인 것만, 앱 안 재생 허용(oembed) 확인
+       · 뺀 것: 출발이 다름(낙동강 1·2, 남한강 1 능내역, 동해안 강원 3 영금정, 새재 3 이화령), 2편(낙동강 8·9, 남한강 4, 동해안 강원 9, 제주 9), 영상 없음(동해안 경북 1·5, 강원 10, 정읍, 제주 해맞이) */
+    'bk-gg-01': ['mS3MheTb4Sc', 3768, 'h'], 'bk-ara-01': ['9u4xbPMBeus', 2381, 'h'], 'bk-hg-02': ['J5QECo7ESc8', 2601, 'h'], 'bk-nh-02': ['0NR05IyAhSE', 2034, 'h'],
+    'bk-bh-01': ['ruLOtgiEptM', 2287, 'h'], 'bk-bh-02': ['XlQQKm18jDE', 3761, 'h'], 'bk-bh-03': ['aiG3m3dVoHE', 4531, 'h'], 'bk-oc-01': ['RgLAzDZi6xQ', 3130, 'h'],
+    'bk-oc-02': ['ptDepBaeVpU', 3820, 'h'], 'bk-oc-03': ['4fjnmz2M7Mw', 2856, 'h'], 'bk-oc-04': ['B1OpuhqyDGA', 3350, 'h'], 'bk-ea-02': ['HRdQEaNRyuo', 4869, 'h'],
+    'bk-ea-05': ['UnDTrrOv1h0', 2623, 'h'], 'bk-ea-06': ['LA6cQTXjUa4', 3892, 'h'], 'bk-ea-07': ['gQfn7Kjzz_Y', 2266, 'h'], 'bk-ea-08': ['fHtFGneA38k', 3505, 'h'] };
+  Object.entries(BIKE_VIDEO).forEach(([id, [yt, sec, who]]) => { const ch = who === 'h' ? '하니온로드' : '미니벨로국토종주여행'; const seg = BIKE_SEG.find(x => x[1] === id), c = seg && WORLD.cities[seg[0]].courses[id]; if (!c) return;
+    c.video = { yt, ok: true, ar: 16 / 9, kmh: +(c.lengthM / sec * 3.6).toFixed(1), sync: true, dist: [[0, 0], [sec, c.lengthM]], ch, note: '유튜브 ' + ch + ' 채널 · 시간 비례 맞춤' }; });
   /* 제주 환상 한 바퀴(장거리 여정): 손으로 찍은 7점 → 공식 노선 · 거점 = 인증센터 실제 위치 (실험실 → 검증 후 오픈) */
   const jr = WORLD.cities.longkr && WORLD.cities.longkr.courses['jeju-ring-234k'];
   if (jr){ const L = 235047, M = [["용두암", 0], ["다락쉼터", 26744], ["해거름마을공원", 47544], ["송악산", 81616], ["법환바당", 110571], ["쇠소깍", 123825], ["표선해변", 151942], ["성산일출봉", 173535], ["김녕성세기해변", 201577], ["함덕서우봉해변", 211735], ["용두암", 235106]], W = { '용두암': 'ko:용두암', '송악산': 'ko:송악산_(제주)', '성산일출봉': 'ko:성산일출봉', '함덕서우봉해변': 'ko:함덕해수욕장' };
