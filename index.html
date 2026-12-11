@@ -1036,7 +1036,7 @@
   .nuSHero .nuT{bottom:14px}
   .nuSHero .nuChg{position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;color:#fff;background:rgba(18,20,24,.45);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:2}
   html.nui #startScreen .sum{display:none}
-  html.nui #speedVal{font-size:52px;font-weight:800;letter-spacing:-2px}
+  html.nui #speedVal{font-size:44px;font-weight:800;letter-spacing:-1.5px}
   html.nui #recScreen .titlebar{justify-content:flex-start;gap:10px}
   html.nui #recScreen .titlebar h1{font-size:26px!important;font-weight:800;letter-spacing:-.6px}
   html.nui .mrToday{background:none;border:0!important;padding:6px 2px 0;border-radius:0;box-shadow:none}
@@ -1066,6 +1066,14 @@
   .nuPl b{position:absolute;left:8px;right:8px;bottom:6px;z-index:1;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nuCheer{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:16px;background:color-mix(in srgb,var(--nuWarm) 14%,var(--ch2));font-size:13px;font-weight:700}
   .nuCheer img{width:36px;height:40px;object-fit:contain;flex:none}
+  /* 12/11 새 화면 3차: 아래 탭 */
+  .nuTabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--ch2);border-top:1px solid var(--line)}
+  .nuTabs.hidden{display:none}
+  .nuTabs button{flex:1;min-width:0;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+  .nuTabs button svg{width:22px;height:22px}
+  .nuTabs button.on{color:var(--tx)}.nuTabs button.on svg{color:var(--vtx)}
+  html.nui.nuTabOn #homeScreen,html.nui.nuTabOn #recScreen,html.nui.nuTabOn #setScreen{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  html.nui #homeScreen .homeTop #bRecHome,html.nui #homeScreen .homeTop #bSetHome{display:none}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 </head>
@@ -1277,6 +1285,9 @@
   <div id="homeTrip" class="hidden"></div>   <!-- 12/2 보스 '적용해': 걸은 거리로 서울→부산 여행 -->
 </div>
 
+<nav id="nuTabs" class="nuTabs hidden" aria-label="menu">   <!-- 12/11 새 화면 3차: 아래 탭 (홈·코스·기록·설정) — 첫 화면·내 기록·설정에서만 보임 (운동 시작 화면은 출발 바가 맨 아래) -->
+  <button data-nt="home"></button><button data-nt="course"></button><button data-nt="rec"></button><button data-nt="set"></button>
+</nav>
 <!-- 시작 화면: 지역 → 코스 → 운동 → 출발 -->
 <div id="startScreen" class="screen">
   <div class="titlebar"><button id="bZone" class="zoneBtn"></button><button class="stepbtn" data-steps></button><button id="bRec" class="recbtn" data-t="myRec">📒 내 기록</button></div>
@@ -1707,7 +1718,7 @@
 </div>
 
 <script>
-const BUILD = '202612111150';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2813,6 +2824,13 @@ Object.assign(TEXT.ja, {"nu_chg": "コース変更", "nu_calT": "{m}のスタン
 Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_places": "Nơi đã đến tháng này", "nu_wk": "Tuần này đã tập {n} ngày. Cố lên!", "nu_wk0": "Bắt đầu buổi tập đầu tiên của tuần hôm nay nhé?"});
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
+Object.assign(TEXT.ko, {"nu_tHome": "홈", "nu_tCourse": "코스", "nu_tRec": "기록", "nu_tSet": "설정"});
+Object.assign(TEXT.en, {"nu_tHome": "Home", "nu_tCourse": "Courses", "nu_tRec": "Records", "nu_tSet": "Settings"});
+Object.assign(TEXT.zh, {"nu_tHome": "首页", "nu_tCourse": "路线", "nu_tRec": "记录", "nu_tSet": "设置"});
+Object.assign(TEXT.ja, {"nu_tHome": "ホーム", "nu_tCourse": "コース", "nu_tRec": "記録", "nu_tSet": "設定"});
+Object.assign(TEXT.vi, {"nu_tHome": "Trang chủ", "nu_tCourse": "Tuyến", "nu_tRec": "Nhật ký", "nu_tSet": "Cài đặt"});
+Object.assign(TEXT.fr, {"nu_tHome": "Accueil", "nu_tCourse": "Parcours", "nu_tRec": "Activités", "nu_tSet": "Réglages"});
+Object.assign(TEXT.es, {"nu_tHome": "Inicio", "nu_tCourse": "Rutas", "nu_tRec": "Registros", "nu_tSet": "Ajustes"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -10670,6 +10688,26 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
   $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden');
     if (fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500); };
 })();
+/* 12/11 새 화면 3차: 아래 탭 — 홈 · 코스(방구석 시작 화면의 코스 목록) · 기록 · 설정. 보이는 화면에 맞춰 켜고 끔 */
+function nuTabsInit(){
+  const nav = $('nuTabs'); if (!nav || !document.documentElement.classList.contains('nui')) return;
+  const nm = { home: T.nu_tHome, course: T.nu_tCourse, rec: T.nu_tRec, set: T.nu_tSet }, ic = { home: 'home', course: 'map', rec: 'chart', set: 'gear' };
+  nav.querySelectorAll('[data-nt]').forEach(b => { const k = b.dataset.nt; b.innerHTML = nuI(ic[k]) + '<span>' + esc(nm[k] || '') + '</span>'; b.setAttribute('aria-label', nm[k] || k);
+    b.onclick = () => {
+      const vis = id => !$(id).classList.contains('hidden');
+      if (k === 'home'){ if (!vis('homeScreen')) showHome(); else $('homeScreen').scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (k === 'rec'){ if (vis('recScreen')) return; REC.fromHome = true; ['homeScreen', 'setScreen', 'startScreen'].forEach(id => $(id).classList.add('hidden')); openRec(); }
+      else if (k === 'set'){ if (vis('setScreen')) return; ['recScreen', 'startScreen'].forEach(id => $(id).classList.add('hidden')); openSet(); }
+      else if (k === 'course'){ ['recScreen', 'setScreen', 'endScreen'].forEach(id => $(id).classList.add('hidden')); $('homeScreen').classList.remove('hidden');
+        const z = document.querySelector('.zones [data-zone=in]'); if (z) z.click();
+        setTimeout(() => { const t = $('themeBox'); if (t && t.offsetParent) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); }, 250); }
+    }; });
+  const sync = () => { const on = ['homeScreen', 'recScreen', 'setScreen'].find(id => !$(id).classList.contains('hidden'));
+    nav.classList.toggle('hidden', !on); document.documentElement.classList.toggle('nuTabOn', !!on);
+    nav.querySelectorAll('[data-nt]').forEach(b => b.classList.toggle('on', on && ({ homeScreen: 'home', recScreen: 'rec', setScreen: 'set' })[on] === b.dataset.nt)); };
+  const mo = new MutationObserver(sync); document.querySelectorAll('.screen').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] })); sync();
+}
+try { nuTabsInit(); } catch(e){ console.warn('nuTabs', e); }
 /* 처음 열면 첫 화면(방구석 | 바깥). 코스를 바꿔서 화면을 새로 불러온 경우엔 바로 시작 화면 */
 let fromReload = false; try { fromReload = sessionStorage.getItem('bgsj_inapp') === '1'; } catch(e){}
 if (fromReload && DB.zone){ $('startScreen').classList.remove('hidden'); askResume(); } else showHome();
