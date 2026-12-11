@@ -1060,7 +1060,8 @@
   .nuCal .lg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:4px}.nuCal .lg .foot{background:#A0A6B0}.nuCal .lg .bike{background:var(--exc)}.nuCal .lg .up{background:var(--mtc)}
   .nuPlH{font-size:15px;font-weight:800;margin:16px 2px 8px}
   .nuPls{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-  .nuPl{position:relative;flex:none;width:104px;height:88px;border-radius:16px;overflow:hidden;background:var(--ch3) center/cover no-repeat}
+  .nuCrs{display:flex;align-items:center;gap:8px;margin:14px 0 4px;height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--vt);color:#121318;font-size:14px;font-weight:800;max-width:100%}.nuCrs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nuCrs i{font-style:normal;opacity:.7}
+  .nuPl{position:relative;flex:none;cursor:pointer;width:104px;height:88px;border-radius:16px;overflow:hidden;background:var(--ch3) center/cover no-repeat}
   .nuPl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
   .nuPl.art:after{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45))}
   .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl .mapbg{position:absolute;inset:0;overflow:hidden;background:#2b3a2a}.nuPl .mapbg img{max-width:none}.nuPl svg.sat{left:0;top:0;width:104px;height:88px}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
@@ -1724,7 +1725,7 @@
 </div>
 
 <script>
-const BUILD = '202612111600';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111630';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7261,7 +7262,8 @@ function refreshRec(){
   else if (sv === 'week'){ const e = new Date(); e.setHours(0, 0, 0, 0); e.setDate(e.getDate() - 7 * (REC.wk || 0)); pTo = new Date(e); pTo.setDate(e.getDate() + 1); pFrom = new Date(e); pFrom.setDate(e.getDate() - 6); capP = rng(pFrom, e); }
   else { pFrom = new Date(REC.mon[0], REC.mon[1], 1); pTo = new Date(REC.mon[0], REC.mon[1] + 1, 1); capP = ACTIVE.lang === 'ko' ? (yrOf(pFrom) ? REC.mon[0] + '년 ' : '') + (REC.mon[1] + 1) + '월' : calFmt(new Date(REC.mon[0], REC.mon[1], 15), yrOf(pFrom) ? { year: 'numeric', month: 'long' } : { month: 'long' }); }
   const inP = r => { const d = new Date(r.date); return d >= pFrom && d < pTo; };
-  const list = DB.records.filter(r => r.src !== 'legacy' && inP(r) && fOK(r)).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const crsOK = r => !REC.crs || (r.credit && (r.credit.target === REC.crs || (REC.crs === 'sangnim-3k' && r.credit.course === 'sangnim')));   // 12/11 '다녀온 곳' 카드 → 그 코스 기록만
+  const list = DB.records.filter(r => r.src !== 'legacy' && inP(r) && fOK(r) && crsOK(r)).sort((a, b) => new Date(b.date) - new Date(a.date));
   const capTx = fillT('w_total', { p: capP });
   /* 11/29 보스: 'N월 합계' 옆 📅 → 누르면 그 달 날짜별 달력이 바로 아래 (다시 누르면 접힘). 12/4: 월 탭에서만 (주·일은 기간이 달과 달라 헷갈림) */
   $('recCap').innerHTML = '<span>' + esc(capTx) + '</span>' + (sv !== 'month' || dayF ? '' : '<button class="calBtn' + (REC.cal ? ' on' : '') + '" id="calBtn" aria-label="' + T.mr_cal + '" title="' + T.mr_cal + '">📅</button>');
@@ -7288,12 +7290,12 @@ function refreshRec(){
   const pEnd = new Date(Math.min(Date.now(), pTo - 1)); pEnd.setHours(0, 0, 0, 0); const cut7 = new Date(pEnd); cut7.setDate(pEnd.getDate() - 6);
   const moreK = sv + '|' + REC.mon.join('-') + '|' + REC.f;
   let showN = groups.length;
-  if (!dayF && sv === 'month' && REC.moreK !== moreK){ const n7 = groups.filter(g => g.t >= cut7).length; showN = n7 || Math.min(3, groups.length); }
+  if (!dayF && !REC.crs && sv === 'month' && REC.moreK !== moreK){ const n7 = groups.filter(g => g.t >= cut7).length; showN = n7 || Math.min(3, groups.length); }
   if (!REC.days) REC.days = {};
   const TRK = trkAll();
   let html = '';
   groups.slice(0, showN).forEach((g, gi) => {
-    const open = dayF ? true : REC.days[g.key] != null ? REC.days[g.key] : gi === 0;
+    const open = dayF || REC.crs ? true : REC.days[g.key] != null ? REC.days[g.key] : gi === 0;
     const km = g.rs.reduce((a, r) => a + (r.distM || 0), 0), up = g.rs.reduce((a, r) => a + (r.upM || 0) + (r.gainM || 0), 0), mn = Math.round(g.rs.reduce((a, r) => a + (r.sec || 0), 0) / 60);
     html += '<div class="rday rdk' + (open ? ' on' : '') + '" data-dk="' + esc(g.key) + '"><span>' + g.key + '</span><span class="rds">' + g.rs.length + T.cntUnit + (km >= 50 ? ' · ' + (km / 1000).toFixed(1) + 'km' : '') + (up > 0 ? ' · ↑' + up.toLocaleString() + 'm' : '') + (mn ? ' · ' + mn + T.min : '') + ' ' + (open ? '▴' : '▾') + '</span></div>';
     if (!open) return;
@@ -7321,7 +7323,9 @@ function refreshRec(){
     else { const y = d.getFullYear(), m = d.getMonth(), mAgo = (nowD.getFullYear() - y) * 12 + nowD.getMonth() - m;
       lab = ACTIVE.lang === 'ko' ? (yrOf(d) ? y + '년 ' : '') + (m + 1) + '월' : calFmt(new Date(y, m, 15), yrOf(d) ? { year: 'numeric', month: 'long' } : { month: 'long' }); prevGo = () => { REC.mon = [y, m]; REC.mo = Math.floor(mAgo / 6); }; }
     html += '<button class="x2" id="recPrev">‹ ' + fillT('r_prev', { p: lab }) + '</button>'; }
-  $('recList').innerHTML = html || '<div class="muted" style="margin-top:14px">' + T.noRecord + '</div>';
+  const crsC = REC.crs && (ALL_ROADS[REC.crs] || TGT(REC.crs));
+  $('recList').innerHTML = (crsC ? '<button class="nuCrs" id="nuCrsX"><span>' + esc(tr(crsC.short || crsC.name)) + '</span><i>✕</i></button>' : '') + (html || '<div class="muted" style="margin-top:14px">' + T.noRecord + '</div>');
+  if ($('nuCrsX')) $('nuCrsX').onclick = () => { REC.crs = ''; REC.open = null; refreshRec(); };
   if ($('recMore')) $('recMore').onclick = () => { REC.moreK = moreK; refreshRec(); };
   if ($('recPrev')) $('recPrev').onclick = () => { prevGo(); REC.cal = false; refreshRec(); setTimeout(() => $('recCap').scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); };
   document.querySelector('[data-t="recHelp"]').classList.toggle('hidden', !html);   // 11/18 A15
@@ -7491,7 +7495,7 @@ function mrFill(){
   $('mrWeek').classList.remove('hidden'); $('recCal').classList.toggle('hidden', !REC.cal || sv !== 'month');   // 11/29: 달력은 📅 눌렀을 때만   // 11/28 보스 '달력 말고 막대': 일·주·월 모두 막대 그래프 한 칸에
   try { (sv === 'day' ? mrDayFill : sv === 'month' ? mrMonFill : mrWeekFill)(); } catch(e){ console.log(e); }
 }
-document.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { REC.sv = b.dataset.sv; REC.day = ''; REC.wk = 0; REC.mo = 0; if (REC.sv === 'day') REC.dk = dayKey(); if (REC.sv !== 'day'){ const n = new Date(); REC.mon = [n.getFullYear(), n.getMonth()]; } refreshRec(); });
+document.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { REC.sv = b.dataset.sv; REC.crs = ''; REC.day = ''; REC.wk = 0; REC.mo = 0; if (REC.sv === 'day') REC.dk = dayKey(); if (REC.sv !== 'day'){ const n = new Date(); REC.mon = [n.getFullYear(), n.getMonth()]; } refreshRec(); });
 /* 11/28 보스: 일 = 그날 시간대(0~23시) 걸음 막대 · 월 = 한 달 = 막대 하나(6달씩, ‹ › 로 앞뒤) · 요약 칸은 각 단위에 맞게
    시간대 걸음: 폰 걸음 숫자는 하루 합계만 오므로, 앱이 켜져 있을 때 시간마다 남긴 합계(DB.steps[날].hs)의 차이 → 앱을 안 켠 시간은 다음에 켠 시간에 몰림 */
 function hourSteps(k){
@@ -7597,7 +7601,7 @@ $('edClose').onclick = () => $('editBox').classList.add('hidden');
 document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { REC.per = b.dataset.per; REC.day = ''; refreshRec(); });
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { REC.f = b.dataset.f; refreshRec(); });
 $('bSet').onclick = () => { const open = $('setBox').classList.toggle('hidden'); $('bSet').textContent = open ? T.h_settingsOpen || '⚙️ 설정 ▾' : T.j_setClose; if (!open) setTimeout(() => $('bTel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); };
-function openRec(){ REC.sv = 'day';   // 12/3 보스 승인: 내 기록을 열면 '일'(시간대 막대·걷기·운동 색 구분)이 먼저
+function openRec(){ REC.crs = ''; REC.sv = 'day';   // 12/3 보스 승인: 내 기록을 열면 '일'(시간대 막대·걷기·운동 색 구분)이 먼저
   REC.wk = 0; REC.mo = 0; REC.dk = ''; REC.delId = null; REC.day = ''; REC.mon = null; $('startScreen').classList.add('hidden'); $('recScreen').classList.remove('hidden'); $('recScreen').scrollTop = 0; refreshRec(); meterBoxFill(); saverBtn(); }
 $('bRec').onclick = () => { REC.fromHome = false; openRec(); };
 /* 11/28 보스 '설정을 톱니바퀴로 첫 화면 오른쪽 위에': 설정 칸을 따로 화면으로 (내 기록의 '⚙️ 설정 ▾' 접기 버튼은 숨김) */
@@ -7897,8 +7901,10 @@ function nuRec(){
   } catch(e){ NU_REC = null; }
   return NU_REC;
 }
-function nuGo(){   // 추천 코스를 고른 채 운동 시작 화면으로 ('출발'만 누르면 됨)
-  const R = nuRec(), zin = () => { const z = document.querySelector('.zones [data-zone=in]'); if (z) z.click(); };
+function nuGo(R, mtn){   // 추천 코스(또는 내 기록 '다녀온 곳')를 고른 채 운동 시작 화면으로 ('출발'만 누르면 됨)
+  if (!R || R.type) R = nuRec();
+  const zin = () => { ['recScreen', 'setScreen'].forEach(id => { const x = $(id); if (x) x.classList.add('hidden'); }); const z = document.querySelector('.zones [data-zone=in]'); if (z) z.click(); };
+  if (mtn){ DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'climb', id: mtn.id }; DB.climb.sel = mtn.id; DB.tab = mtn.kind === 'tower' ? 'tower' : 'mountain'; saveDB(); applyPick(); zin(); return; }
   if (!R){ zin(); return; }
   DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'road', id: R.c.id }; DB.tab = 'road'; saveDB();
   if (R.c.id === COURSE.id && R.cid === ACTIVE.city){ applyPick(); zin(); return; }
@@ -8045,19 +8051,23 @@ function nuRecFill(){
     const c = v.up ? TGT(v.id) : ALL_ROADS[v.id]; if (!c) return '';
     const ph = !v.up && (c.landmarks || []).filter(l => l.photo).pop();
     let art = '';
-    if (!ph && !v.up && c.path && c.path.length > 1 && !c.long){ try { const ll = c.path.filter(q => q && q.length > 1), M = mapFit(ll, 104, 88, 10, { sat: true, pb: 24 }), f = q => M.xy(q[0], q[1]).map(x => x.toFixed(1)).join(' ');   // 12/11 위성 사진 위 길
+    if (!ph && !v.up && nuPts(c).length > 1 && !c.long){ try { const ll = nuPts(c), M = mapFit(ll, 104, 88, 10, { sat: true, pb: 24 }), f = q => M.xy(q[0], q[1]).map(x => x.toFixed(1)).join(' ');   // 12/11 위성 사진 위 길
         art = M.tiles + '<svg class="sat" viewBox="0 0 104 88"><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#d7f548" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; } catch(e){ art = ''; } }
     if (!art && !ph && !v.up && c.path && c.path.length > 1){ const ll = c.path.filter(q => q && q.length > 1), la = ll.map(q => q[0]), lo = ll.map(q => q[1]), cx = Math.cos(la[0] * Math.PI / 180);
       const x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la), sc = Math.min(80 / (((x1 - x0) * cx) || 1e-9), 48 / ((y1 - y0) || 1e-9));
       const ox = (96 - (x1 - x0) * cx * sc) / 2, oy = (60 - (y1 - y0) * sc) / 2;
       art = '<svg viewBox="0 0 96 60"><path d="M' + ll.map(q => ((q[1] - x0) * cx * sc + ox).toFixed(1) + ' ' + ((y1 - q[0]) * sc + oy).toFixed(1)).join(' L') + '" fill="none" stroke="var(--vtx)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
     if (!art && !ph) art = nuI(v.up ? (c.kind === 'tower' ? 'bld' : 'mtn') : 'map');
-    return '<div class="nuPl' + (ph ? '' : ' art') + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
+    return '<div class="nuPl' + (ph ? '' : ' art') + '" role="button" data-pl="' + (v.up ? 'm:' : 'r:') + esc(v.id) + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
   }).join('');
   box.innerHTML = '<div class="nuCal"><div class="h"><span>' + esc(fillT('nu_calT', { m: mName })) + '</span><em>' + esc(fillT('w_calDays', { n })) + '</em></div><div class="g">' + cal + '</div>' +
       '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
     '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
+  box.querySelectorAll('[data-pl]').forEach(d => d.onclick = () => {   // 12/11 보스 '다녀온 길 탭하면 기록 화면으로 연결': 이달 그 코스 기록만 모아 보이고 가장 최근 기록을 펼침
+    const id = d.dataset.pl.slice(2), n = new Date(), mine = DB.records.filter(r => r.credit && (r.credit.target === id || (id === 'sangnim-3k' && r.credit.course === 'sangnim'))).sort((a, b) => new Date(b.date) - new Date(a.date));
+    REC.crs = id; REC.sv = 'month'; REC.day = ''; REC.mon = [n.getFullYear(), n.getMonth()]; REC.f = 'all'; REC.open = mine.length ? mine[0].id : null; REC.hub = null; refreshRec();
+    setTimeout(() => { const x = $('nuCrsX'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); });
 }
 function nuStepsFill(){
   const b = $('nuSteps'); if (!b) return; let a = { n: 0, km: 0, kc: 0 }; try { a = dayAll(dayKey()); } catch(e){}
