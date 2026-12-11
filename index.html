@@ -44,13 +44,13 @@
   /* 11/27 보스 '영상 중 오른쪽 위 전체 지도를 누르면 다른 지도처럼 서로 교대': 큰 화면 = 전체 코스 지도, 영상 = 오른쪽 위 작은 칸(유튜브 최소 크기 200×200) */
   body.vidOn.vidP.vidSw #view{visibility:visible}
   body.vidOn.vidP.vidSw{background:transparent}
-  body.vidSw #vidBox{left:auto;right:8px;top:var(--vidT,150px);bottom:auto;width:200px;height:200px;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  body.vidSw #vidBox{left:auto;right:8px;top:var(--vidT,150px);bottom:auto;width:200px;height:234px;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.45)}
   body.vidSw #map,body.vidSw #b3d,body.vidSw #infoPanel{display:none!important}   /* 사진·코스 칸 자리에 영상 → 길 그림은 가리지 않게 */
   body.vidSw #vidBox{top:calc(10px + env(safe-area-inset-top))}
   .endRes{word-break:keep-all;margin:-4px 2px 10px;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:800;background:var(--ch2)}
   .endRes.short{color:var(--mut);font-weight:700}
-  #vidTap{display:none;position:absolute;inset:0;z-index:2;cursor:pointer}   /* 11/27 보스: 작은 영상 칸을 누르면 다시 영상이 크게 (투명 덮개 = 누름이 유튜브 재생 조작으로 안 감) */
-  body.vidSw #vidTap{display:block}
+  #vidTap{display:none;flex:none;height:34px;align-items:center;justify-content:center;gap:4px;color:#fff;background:#111;font-size:20px;font-weight:800;cursor:pointer}   /* 11/27 보스: 작은 영상 칸을 누르면 다시 영상이 크게 · 12/11 유튜브 규칙(플레이어 앞 덮개 금지) → 영상 위 투명 덮개 대신 영상 바로 아래 '⤢ 크게' 띠 */
+  body.vidSw #vidTap{display:flex}body.vidSw #vidWrap{flex:none;height:200px}
   body.vidP #vidBox{top:var(--vidT,150px)}body.vidP #vidTop,body.vidP #vidBar{display:none!important}
   /* 11/22 보스 "운동 화면 오른쪽 버튼 → 유튜브에서 고른 영상을 지도 자리에": 버튼·고르는 창·영상 위 띠(코스 이름·정상 — 영상 위에 겹치지 않게 밖에 둠) */
   body.vidOn.vidMine #bYt{display:none}   /* 11/26: 코스 영상 중에도 ▶ 유튜브는 보임 */
@@ -1122,7 +1122,7 @@
   <button class="pill satb hidden" id="bVidOff" data-t="h_vidMap">🗺 지도</button>
   <button class="pill satb hidden" id="bYt" aria-label="유튜브 보며 운동" data-ta="h_ytAria">▶️</button>   <!-- 11/23 15:05 보스 "너저분": 지도 버튼과는 따로, 같은 버튼 줄에 -->   <!-- 11/21 영상 코스 시험 (유튜브) -->   <!-- 11/17 음성 안내 켜기·끄기 -->
 </div>
-<div id="vidBox" class="hidden"><div id="vidTop"></div><div id="vidWrap"><div id="vidFrame"></div></div><div id="vidTap" aria-label="영상 크게"></div><div id="vidBar"><span id="vidTx"></span><span class="vb"><button id="vidPick" data-t="h_vidSwap" class="hidden">🎬 바꾸기</button><button id="vidOff" data-t="h_vidToMap">🗺 지도로</button></span></div></div>
+<div id="vidBox" class="hidden"><div id="vidTop"></div><div id="vidWrap"><div id="vidFrame"></div></div><div id="vidTap" role="button" aria-label="영상 크게">⤢</div><div id="vidBar"><span id="vidTx"></span><span class="vb"><button id="vidPick" data-t="h_vidSwap" class="hidden">🎬 바꾸기</button><button id="vidOff" data-t="h_vidToMap">🗺 지도로</button></span></div></div>
 <div id="ytBox" class="modal hidden">
   <div class="sb">
     <div class="st" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-t="h_ytTitle">🎬 영상으로 달리기</span><button id="ytX" data-ta="close" aria-label="닫기" style="min-width:44px;min-height:44px;border:0;border-radius:22px;background:var(--ch3,#34373c);color:var(--tx,#fff);font-size:18px;font-weight:900">✕</button></div>
@@ -1725,7 +1725,7 @@
 </div>
 
 <script>
-const BUILD = '202612111700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111930';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2368,6 +2368,13 @@ const BIKE_SEG = [["bk-sj","bk-sj-01","새재 자전거길 (충주탄금대 → 
       noElev: true, nearPt: pts[0], nearPts: pts, elev: [[0, 10], [len, 10]], note: '거리 = 행정안전부 자전거길 노선 실제 길이', source: src + ' 노선',
       segments: [{ from: 0, to: len, scene }], landmarks: lm };
   });
+  /* 12/11 보스 '자전거 코스와 거의 일치하는 유튜브 영상(미니벨로국토종주여행 채널, 인증센터 구간마다 1편)이 있으면 붙여': 섬진강 4구간 시험
+     · 보스: 메인 영상이 아니라 자전거 타며 한번 보라는 보조 영상, 있는 그대로 씀(주인 허락 불필요) → 공식 플레이어로만 재생, 자르거나 덮지 않음
+     · 거리표 = 영상 처음 = 출발 인증센터, 끝 = 도착 인증센터, 그 사이는 시간 비례(평균 15~18km/h라 거의 쉬지 않고 찍은 영상으로 봄). 표시점을 더 찾으면 dist에 [영상 초, 코스 m] 줄만 추가
+     · 영상 목록·다른 구간 후보: /mnt/project-files/자전거영상검토_1211/영상_코스_맞춤표.tsv */
+  const BIKE_VIDEO = { 'bk-sm-04': ['oYMi7-Z30XY', 5624], 'bk-sm-05': ['M2xNRG2CX98', 3615], 'bk-sm-06': ['APpbSVAjGr4', 3511], 'bk-sm-07': ['7VALz8fD_kk', 4752] };
+  Object.entries(BIKE_VIDEO).forEach(([id, [yt, sec]]) => { const seg = BIKE_SEG.find(x => x[1] === id), c = seg && WORLD.cities[seg[0]].courses[id]; if (!c) return;
+    c.video = { yt, ok: true, ar: 16 / 9, kmh: +(c.lengthM / sec * 3.6).toFixed(1), sync: true, dist: [[0, 0], [sec, c.lengthM]], ch: '미니벨로국토종주여행', note: '유튜브 미니벨로국토종주여행 채널 · 시간 비례 맞춤' }; });
   /* 제주 환상 한 바퀴(장거리 여정): 손으로 찍은 7점 → 공식 노선 · 거점 = 인증센터 실제 위치 (실험실 → 검증 후 오픈) */
   const jr = WORLD.cities.longkr && WORLD.cities.longkr.courses['jeju-ring-234k'];
   if (jr){ const L = 235047, M = [["용두암", 0], ["다락쉼터", 26744], ["해거름마을공원", 47544], ["송악산", 81616], ["법환바당", 110571], ["쇠소깍", 123825], ["표선해변", 151942], ["성산일출봉", 173535], ["김녕성세기해변", 201577], ["함덕서우봉해변", 211735], ["용두암", 235106]], W = { '용두암': 'ko:용두암', '송악산': 'ko:송악산_(제주)', '성산일출봉': 'ko:성산일출봉', '함덕서우봉해변': 'ko:함덕해수욕장' };
@@ -8667,7 +8674,7 @@ function poly6(str){   // Valhalla 경로 문자열 → [[경도, 위도]...] (O
   }
   return out;
 }
-const EV_VER = 3;   // 노선 파일 높이(e) 판 — 높이를 다시 채우면 올림 (12/9: 자전거 가짜 급경사 12% 상한·걷기 13개 언덕 되살림 → 3)
+const EV_VER = 4;   // 노선 파일 높이(e) 판 — 높이를 다시 채우면 올림 (12/9: 자전거 가짜 급경사 12% 상한·걷기 13개 언덕 되살림 → 3 · 12/11 섬진강 4구간 가짜 혹 평지로 → 4)
 function snapRoads(){
   const needE = !!(GEO_NOW && COURSE.official && (COURSE.noElev || COURSE.elevReal) && GEO_NOW.src === 'official' && (GEO_NOW.ev || 0) < EV_VER);   // 12/5: 다듬은 길 21개 높이를 다시 채움 → 기억한 옛 높이(ev 1)도 한 번 다시 받음   // 12/1 높이(e) 없이 기억한 노선 파일 → 지금 길은 그대로 쓰고 한 번 다시 받음(끊겨도 길은 보임)
   if ((!RAW_PATH && !COURSE.official) || (GEO_NOW && !needE) || S.free) return;
@@ -10035,7 +10042,8 @@ function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.
 function vidFit(){
   const w = $('vidWrap'), f = w.querySelector('iframe') || $('vidFrame'), ar = (COURSE.video && COURSE.video.ar) || 9 / 16;
   const bw = w.clientWidth, bh = w.clientHeight; if (!bw || !bh) return;
-  if (VID.mine || (COURSE.video && COURSE.video.fit === 'top')){   /* 11/23 보스 "꽉 차게": 영상 칸 전부를 플레이어로 → 유튜브가 자르지 않고 비율대로 크게 (쇼츠 = 세로 가득) */
+  /* 12/11 유튜브 규칙(플레이어 일부를 가리거나 바꾸지 않기): 남이 찍은 영상(video.mine 아님)은 자르지 않고 칸 안에 비율 그대로 → 영상 속 길 그림·속도계도 살아 있음. 자르기(cut·vy)는 보스 직접 찍은 영상만 */
+  if (VID.mine || (COURSE.video && (COURSE.video.fit === 'top' || !COURSE.video.mine))){   /* 11/23 보스 "꽉 차게": 영상 칸 전부를 플레이어로 → 유튜브가 자르지 않고 비율대로 크게 (쇼츠 = 세로 가득) */
     Object.assign(f.style, { width: bw + 'px', height: bh + 'px', left: '0px', top: '0px' }); return; }
   const cut = (COURSE.video && COURSE.video.cut) || 0;   // 11/26 보스: 아래(그림자) 띠를 cut 비율만큼 더 잘라냄
   let fw = bw, fh = bw / ar; if (fh * (1 - cut) < bh){ fh = bh / (1 - cut); fw = fh * ar; }
