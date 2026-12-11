@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="nui">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>방구석러너 · 러닝머신·100대명산 가상코스</title>
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1b1c1f">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#121318">
 <style>
   html,body{margin:0;height:100%;background:var(--bg0);overflow:hidden;color:var(--tx);
     font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
@@ -979,6 +979,57 @@
   #startScreen .toggle{box-shadow:none}
   .screen h2{letter-spacing:-.1px}
   .tag{font-weight:600;opacity:.85}
+  /* ===== 12/11 보스 '반영' — 새 화면(시안 D: C 바탕 + B 날렵함 + A 사진) 1차: 색·글자·첫 화면
+     <html class="nui">가 켜짐. 되돌리기 = class="nui" 한 단어 빼기 (옛 화면 규칙은 그대로 남아 있음)
+     글자 크기 7단계: 11 · 13 · 15 · 17 · 20 · 26 · 34 (+ 큰 숫자 52) */
+  html.nui{--ch:#121318;--ch2:#1C1E25;--ch3:#272A33;--bg0:#0D0E12;--mut:#979AA4;--line:rgba(255,255,255,.06);--nuWarm:#FFB84D}
+  html.nui[data-skin=light]{--ch:#FAF6EE;--ch2:#FFFFFF;--ch3:#F0EADF;--bg0:#F1ECE1;--mut:#7A746A;--tx:#201E1B;--tx2:#4A463F;--tx2b:#4A463F;--ink:32,30,27;--line:rgba(60,40,0,.08);--nuWarm:#E89A1C}
+  html.nui .screen{background:var(--ch)}
+  html.nui body{letter-spacing:-.2px}
+  .nuOnly{display:none!important}
+  html.nui .nuOnly{display:flex!important}
+  html.nui #homeScreen h1,html.nui #homeScreen .homeSub,html.nui #homeScreen .zones,html.nui #homeScreen #homeToday,html.nui #homeScreen .homeTop [data-steps]{display:none!important}
+  html.nui #homeScreen{justify-content:flex-start;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  html.nui #homeScreen::before{display:none}
+  html.nui #homeScreen .homeTop{position:static;display:flex;align-items:center;gap:6px;height:52px;margin:0}
+  html.nui #homeScreen .homeTop .nuBrand{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--tx)}
+  html.nui #homeScreen .homeTop .nuDate{white-space:nowrap;font-size:13px;color:var(--mut);font-weight:600;margin-right:4px}
+  html.nui #homeScreen .homeTop .stepbtn{margin:0;width:40px;height:40px;padding:0;border-radius:20px;background:var(--ch2);display:grid;place-items:center;font-size:0}
+  html.nui #homeScreen .homeTop .stepbtn svg{width:20px;height:20px}
+  svg.nuI{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .nuHi{align-items:center;gap:8px;height:58px;margin:0 -2px}
+  .nuHi img{width:50px;height:58px;object-fit:contain;flex:none}
+  .nuBub{flex:1;min-width:0;background:var(--ch2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nuHero{position:relative;overflow:hidden;height:248px;margin-top:6px;border-radius:24px;background:var(--ch3) center/cover no-repeat;flex:none}
+  .nuHero .nuMap{position:absolute;right:0;top:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect}
+  .nuHero .nuMap .mapbg{position:absolute;inset:0;overflow:hidden}.nuHero .nuMap .mapbg img{max-width:none}
+  .nuHero .nuMap svg{position:absolute;left:0;top:0}
+  .nuHero .nuGr{position:absolute;left:14px;right:14px;top:34px}
+  .nuHero .nuSh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,.66) 100%);pointer-events:none}
+  .nuHero.plain .nuSh{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)}
+  .nuHero .nuIco{position:absolute;right:22px;top:26px;color:var(--mut)}.nuHero .nuIco svg{width:72px;height:72px;stroke-width:1.2}
+  .nuHero .nuT{position:absolute;left:16px;right:16px;bottom:76px;color:#fff}
+  .nuHero .nuT b{display:block;font-size:26px;font-weight:800;letter-spacing:-.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .nuHero .nuT span{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .nuHero .nuZb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
+  .nuHero .nuZb button{min-width:0;height:52px;border-radius:16px;border:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 10px}
+  .nuHero .nuZb button small{font-size:13px;font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis}
+  .nuHero .nuZb .m{flex:1.4;background:var(--vt);color:#121318}
+  .nuHero .nuZb .s{flex:1;background:rgba(18,20,24,.45);color:#fff;border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .nuSteps{flex-direction:column;width:100%;border:0;background:none;color:var(--tx);text-align:left;padding:16px 2px 0;font:inherit}
+  .nuSteps .r{display:flex;align-items:baseline;gap:6px;width:100%}
+  .nuSteps .big2{font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:1;font-variant-numeric:tabular-nums}
+  .nuSteps .u{font-size:15px;color:var(--mut);font-weight:600}
+  .nuSteps .bar{height:1px;width:100%;background:var(--line);margin:12px 0 10px}
+  .nuSteps .st{display:flex;width:100%}
+  .nuSteps .st div{flex:1;min-width:0}.nuSteps .st div+div{border-left:1px solid var(--line);padding-left:12px}
+  .nuSteps .st b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.nuSteps .st b em{font-style:normal;font-size:11px;color:var(--mut);margin-left:2px;font-weight:600}
+  .nuSteps .st span{display:block;font-size:11px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.nui #homeScreen #homeTrip{margin:14px 0 0!important;padding:14px 16px;border-radius:20px;box-shadow:none}
+  html.nui #homeTrip .tpH{font-size:13px;font-weight:700}
+  html.nui #homeTrip .tpN{font-size:26px;font-weight:800;letter-spacing:-.8px}html.nui #homeTrip .tpN small{font-size:15px;font-weight:600;color:var(--mut)}html.nui #homeTrip .tpN em{font-size:15px}
+  html.nui #homeTrip .tpBar{height:6px;border-radius:3px}
+  html.nui #homeTrip .tpS{font-size:11px;font-weight:600}html.nui #homeTrip .tpX{font-size:13px}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 </head>
@@ -1176,7 +1227,7 @@
 
 <!-- 첫 화면: 방구석(실내) | 바깥(실외) -->
 <div id="homeScreen" class="screen hidden">
-  <div class="homeTop"><button class="stepbtn" data-steps></button><button class="stepbtn" id="bRecHome" data-t="myRec">📒 내 기록</button><button class="stepbtn gearbtn" id="bSetHome" aria-label="설정">⚙️</button></div>   <!-- 11/28 보스: 첫 화면 오른쪽 위 톱니바퀴 = 설정 -->
+  <div class="homeTop"><span class="nuBrand nuOnly" data-t="appName">방구석러너</span><span class="nuDate nuOnly" id="nuDate"></span><button class="stepbtn" data-steps></button><button class="stepbtn" id="bRecHome" data-t="myRec">📒 내 기록</button><button class="stepbtn gearbtn" id="bSetHome" aria-label="설정">⚙️</button></div>   <!-- 11/28 보스: 첫 화면 오른쪽 위 톱니바퀴 = 설정 -->
   <h1 data-t="appName">방구석러너</h1>
   <div class="homeSub" data-t="homeSub"></div>
   <div class="zones">
@@ -1184,6 +1235,9 @@
     <button class="zout" data-zone="out"><i>🌳</i><b data-t="zOut"></b><em data-t="zOutSub"></em><small data-t="zOutEx"></small></button>
   </div>
   <div class="homeToday" id="homeToday"></div>
+  <div class="nuHi nuOnly"><img src="img/who/ari/hello.webp" alt=""><div class="nuBub" id="nuSay"></div></div>   <!-- 12/11 새 화면: 응원 캐릭터 한 줄 -->
+  <div class="nuHero nuOnly" id="nuHero"></div>   <!-- 12/11 새 화면: 이어서 갈 코스 표지 (사진 → 없으면 전체 길 그림 · 산은 높이 그래프) + 방구석·바깥 -->
+  <button class="nuSteps nuOnly" id="nuSteps"></button>   <!-- 12/11 새 화면: 오늘 걸음 크게 -->
   <div id="homeTrip" class="hidden"></div>   <!-- 12/2 보스 '적용해': 걸은 거리로 서울→부산 여행 -->
 </div>
 
@@ -1615,7 +1669,7 @@
 </div>
 
 <script>
-const BUILD = '202612101410';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111110';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2706,6 +2760,14 @@ Object.assign(TEXT.es, {"an_slope": "Más empinado (subida / bajada)", "an_dist"
 /* 12/3 A안: 환영 한 장·위치 안내·첫 말풍선 */ Object.assign(TEXT.ko, {"wl_tag": "집에서 미리 걷고, 가서 진짜 걸어요", "wl_inT": "방구석 운동", "wl_inS": "걸은 만큼 실제 관광 길을 가요", "wl_outT": "바깥 운동", "wl_outS": "그때만 위치를 써요 · 길은 폰에만 저장", "wl_telT": "익명 사용 통계", "wl_telS": "앱을 고치는 데만 써요 · ⚙️에서 끄기", "wl_go": "시작하기", "wl_fine": "시작하면 <a href=\"terms.html\" target=\"_blank\">이용약관</a>·<a href=\"privacy.html\" target=\"_blank\">개인정보처리방침</a>에 동의해요<br>가입·이름·연락처는 받지 않아요", "wl_tip": "👆 방구석 → '출발', 두 번이면 시작해요", "lc_title": "바깥 운동은 위치를 써요", "lc_aT": "거리 재기·내 주변 코스", "lc_aS": "바깥 운동 거리와 가까운 코스를 찾아요", "lc_bT": "화면이 꺼져도 기록", "lc_bS": "운동을 끝낼 때까지만 · '기록 중' 알림이 떠요", "lc_cT": "길은 폰에만 저장", "lc_cS": "운동한 길은 보내지 않아요", "lc_next": "다음", "lc_step": "다음 화면에서 '위치'와 '알림'을 허용해 주세요", "lc_stepW": "다음 화면에서 '위치'를 허용해 주세요"}); Object.assign(TEXT.en, {"wl_tag": "Walk it at home, then walk it for real", "wl_inT": "Indoor workout", "wl_inS": "Your steps move you along real travel routes", "wl_outT": "Outdoor workout", "wl_outS": "Location only then · routes stay on your phone", "wl_telT": "Anonymous usage stats", "wl_telS": "Only to improve the app · turn off in ⚙️", "wl_go": "Start", "wl_fine": "By starting, you agree to the <a href=\"terms.html\" target=\"_blank\">Terms</a> and <a href=\"privacy.html\" target=\"_blank\">Privacy Policy</a><br>No sign-up, name or contact needed", "wl_tip": "👆 Indoor → 'Go': two taps to start", "lc_title": "Outdoor workouts use location", "lc_aT": "Distance · courses near you", "lc_aS": "Measures outdoor distance and finds nearby courses", "lc_bT": "Records with screen off", "lc_bS": "Only until you finish · a 'recording' notice shows", "lc_cT": "Routes stay on your phone", "lc_cS": "Your workout routes are not sent", "lc_next": "Next", "lc_step": "On the next screens, allow 'Location' and 'Notifications'", "lc_stepW": "On the next screen, allow 'Location'"}); Object.assign(TEXT.zh, {"wl_tag": "在家先走一遍，再去实地走", "wl_inT": "室内运动", "wl_inS": "走多少，就在真实旅游路线上前进多少", "wl_outT": "户外运动", "wl_outS": "仅此时使用位置 · 路线只存在手机里", "wl_telT": "匿名使用统计", "wl_telS": "仅用于改进应用 · 可在⚙️关闭", "wl_go": "开始", "wl_fine": "开始即表示同意<a href=\"terms.html\" target=\"_blank\">使用条款</a>和<a href=\"privacy.html\" target=\"_blank\">隐私政策</a><br>无需注册、姓名或联系方式", "wl_tip": "👆 室内 → '出发'，点两下就开始", "lc_title": "户外运动会使用位置", "lc_aT": "测距离 · 附近路线", "lc_aS": "测量户外距离，查找附近路线", "lc_bT": "锁屏也能记录", "lc_bS": "只到运动结束 · 会显示'记录中'通知", "lc_cT": "路线只存在手机里", "lc_cS": "运动路线不会上传", "lc_next": "下一步", "lc_step": "请在下一个画面允许'位置'和'通知'", "lc_stepW": "请在下一个画面允许'位置'"}); Object.assign(TEXT.ja, {"wl_tag": "家で先に歩いて、現地で本当に歩く", "wl_inT": "室内運動", "wl_inS": "歩いた分だけ実際の観光ルートを進みます", "wl_outT": "屋外運動", "wl_outS": "そのときだけ位置を使用 · ルートはスマホだけに保存", "wl_telT": "匿名の利用統計", "wl_telS": "アプリ改善のためだけ · ⚙️でオフ", "wl_go": "はじめる", "wl_fine": "はじめると<a href=\"terms.html\" target=\"_blank\">利用規約</a>・<a href=\"privacy.html\" target=\"_blank\">プライバシーポリシー</a>に同意したことになります<br>登録・名前・連絡先は不要です", "wl_tip": "👆 室内 → '出発'、2回タップで開始", "lc_title": "屋外運動は位置情報を使います", "lc_aT": "距離 · 近くのコース", "lc_aS": "屋外の距離を測り、近くのコースを探します", "lc_bT": "画面オフでも記録", "lc_bS": "運動を終えるまで · '記録中'の通知が出ます", "lc_cT": "ルートはスマホだけに保存", "lc_cS": "運動したルートは送信しません", "lc_next": "次へ", "lc_step": "次の画面で'位置情報'と'通知'を許可してください", "lc_stepW": "次の画面で'位置情報'を許可してください"}); Object.assign(TEXT.vi, {"wl_tag": "Đi trước ở nhà, rồi đến đi thật", "wl_inT": "Tập trong nhà", "wl_inS": "Bước bao nhiêu, đi bấy nhiêu trên cung đường du lịch thật", "wl_outT": "Tập ngoài trời", "wl_outS": "Chỉ dùng vị trí lúc đó · đường đi chỉ lưu trên điện thoại", "wl_telT": "Thống kê sử dụng ẩn danh", "wl_telS": "Chỉ để cải thiện ứng dụng · tắt trong ⚙️", "wl_go": "Bắt đầu", "wl_fine": "Khi bắt đầu, bạn đồng ý với <a href=\"terms.html\" target=\"_blank\">Điều khoản</a> và <a href=\"privacy.html\" target=\"_blank\">Chính sách quyền riêng tư</a><br>Không cần đăng ký, tên hay liên hệ", "wl_tip": "👆 Trong nhà → 'Xuất phát': chạm hai lần là bắt đầu", "lc_title": "Tập ngoài trời dùng vị trí", "lc_aT": "Đo quãng đường · cung gần bạn", "lc_aS": "Đo quãng đường ngoài trời và tìm cung đường gần", "lc_bT": "Ghi cả khi tắt màn hình", "lc_bS": "Chỉ đến khi tập xong · có thông báo 'đang ghi'", "lc_cT": "Đường đi chỉ lưu trên điện thoại", "lc_cS": "Đường đã tập không được gửi đi", "lc_next": "Tiếp", "lc_step": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí' và 'Thông báo'", "lc_stepW": "Ở màn hình tiếp theo, hãy cho phép 'Vị trí'"}); Object.assign(TEXT.fr, {"wl_tag": "Marchez-le chez vous, puis pour de vrai", "wl_inT": "Séance à la maison", "wl_inS": "Vos pas vous font avancer sur de vrais itinéraires", "wl_outT": "Séance en extérieur", "wl_outS": "Position utilisée seulement alors · trajets gardés sur le téléphone", "wl_telT": "Statistiques anonymes", "wl_telS": "Seulement pour améliorer l'appli · désactivables dans ⚙️", "wl_go": "Commencer", "wl_fine": "En commençant, vous acceptez les <a href=\"terms.html\" target=\"_blank\">Conditions</a> et la <a href=\"privacy.html\" target=\"_blank\">Politique de confidentialité</a><br>Ni inscription, ni nom, ni contact", "wl_tip": "👆 Maison → 'Départ' : deux touches pour commencer", "lc_title": "Les séances en extérieur utilisent la position", "lc_aT": "Distance · parcours proches", "lc_aS": "Mesure la distance et trouve des parcours proches", "lc_bT": "Enregistre écran éteint", "lc_bS": "Jusqu'à la fin de la séance · une notification s'affiche", "lc_cT": "Trajets gardés sur le téléphone", "lc_cS": "Vos trajets ne sont pas envoyés", "lc_next": "Suivant", "lc_step": "À l'écran suivant, autorisez « Position » et « Notifications »", "lc_stepW": "À l'écran suivant, autorisez « Position »"}); Object.assign(TEXT.es, {"wl_tag": "Camínalo en casa y luego de verdad", "wl_inT": "Entreno en casa", "wl_inS": "Tus pasos te llevan por rutas turísticas reales", "wl_outT": "Entreno al aire libre", "wl_outS": "Ubicación solo entonces · rutas guardadas en el móvil", "wl_telT": "Estadísticas anónimas", "wl_telS": "Solo para mejorar la app · desactívalas en ⚙️", "wl_go": "Empezar", "wl_fine": "Al empezar aceptas los <a href=\"terms.html\" target=\"_blank\">Términos</a> y la <a href=\"privacy.html\" target=\"_blank\">Política de privacidad</a><br>Sin registro, nombre ni contacto", "wl_tip": "👆 Casa → 'Salir': dos toques para empezar", "lc_title": "Los entrenos al aire libre usan la ubicación", "lc_aT": "Distancia · rutas cercanas", "lc_aS": "Mide la distancia y busca rutas cercanas", "lc_bT": "Graba con la pantalla apagada", "lc_bS": "Solo hasta terminar · aparece un aviso de 'grabando'", "lc_cT": "Rutas guardadas en el móvil", "lc_cS": "Tus rutas no se envían", "lc_next": "Siguiente", "lc_step": "En las siguientes pantallas, permite 'Ubicación' y 'Notificaciones'", "lc_stepW": "En la siguiente pantalla, permite 'Ubicación'"});
 /* 12/3 유튜브 노래 칸·내 재생목록 */ Object.assign(TEXT.ko, {"yc_jogK": "🏃 조깅 케이팝", "yc_ncs": "🎧 운동 비트", "yc_fun": "웃긴 쇼츠", "yc_show": "예능 레전드", "yc_pet": "귀여운 동물", "yc_moti": "운동 자극", "yc_mine": "⭐ 내 목록", "h_ytHow": "영상이나 <b>내 재생목록</b>에서 <b>공유 → 링크 복사</b> 뒤 돌아오면 떠요. 재생목록은 공개·일부 공개만 돼요.", "yt_private": "'좋아요'·'나중에 볼 동영상'은 비공개라 못 띄워요 · 새 재생목록에 담아 공개나 일부 공개로 바꾼 뒤 링크를 붙여 주세요", "yt_plFail": "목록을 못 불러왔어요 · 비공개 목록이면 공개나 일부 공개로 바꿔 주세요", "yt_playAll": "▶ 목록 통째로 틀기", "yt_myDel": "내 목록 지우기", "yt_mySaved": "⭐ 내 목록에 담았어요"}); Object.assign(TEXT.en, {"yc_jogK": "🏃 Jogging K-pop", "yc_ncs": "🎧 Workout beats", "yc_fun": "Funny shorts", "yc_show": "TV show classics", "yc_pet": "Cute animals", "yc_moti": "Motivation", "yc_mine": "⭐ My list", "h_ytHow": "In a video or <b>your playlist</b>, tap <b>Share → Copy link</b>, then come back and it will appear. Playlists must be public or unlisted.", "yt_private": "'Liked videos' and 'Watch later' are private and can't be played · Add them to a new playlist, set it to public or unlisted, then paste the link", "yt_plFail": "Couldn't load the list · If it's private, set it to public or unlisted", "yt_playAll": "▶ Play the whole list", "yt_myDel": "Remove my lists", "yt_mySaved": "⭐ Saved to My list"}); Object.assign(TEXT.zh, {"yc_jogK": "🏃 慢跑K-pop", "yc_ncs": "🎧 运动节拍", "yc_fun": "搞笑短片", "yc_show": "综艺经典", "yc_pet": "可爱动物", "yc_moti": "运动激励", "yc_mine": "⭐ 我的列表", "h_ytHow": "在视频或<b>我的播放列表</b>中点 <b>分享 → 复制链接</b>，返回后即可显示。播放列表须为公开或不公开(凭链接观看)。", "yt_private": "“赞过的视频”和“稍后观看”是私密的，无法播放 · 请加入新的播放列表并设为公开或不公开后粘贴链接", "yt_plFail": "无法加载列表 · 如果是私密列表，请改为公开或不公开", "yt_playAll": "▶ 播放整个列表", "yt_myDel": "删除我的列表", "yt_mySaved": "⭐ 已存入我的列表"}); Object.assign(TEXT.ja, {"yc_jogK": "🏃 ジョギングK-POP", "yc_ncs": "🎧 運動ビート", "yc_fun": "おもしろショート", "yc_show": "バラエティ名場面", "yc_pet": "かわいい動物", "yc_moti": "やる気動画", "yc_mine": "⭐ マイリスト", "h_ytHow": "動画や<b>自分の再生リスト</b>で <b>共有 → リンクをコピー</b> して戻ると表示されます。再生リストは公開・限定公開のみ。", "yt_private": "「高く評価した動画」「後で見る」は非公開のため再生できません · 新しい再生リストに入れて公開か限定公開にしてからリンクを貼ってください", "yt_plFail": "リストを読み込めませんでした · 非公開なら公開か限定公開にしてください", "yt_playAll": "▶ リストをまるごと再生", "yt_myDel": "マイリストを消す", "yt_mySaved": "⭐ マイリストに入れました"}); Object.assign(TEXT.vi, {"yc_jogK": "🏃 K-pop chạy bộ", "yc_ncs": "🎧 Nhạc tập", "yc_fun": "Video hài ngắn", "yc_show": "Show giải trí", "yc_pet": "Thú cưng dễ thương", "yc_moti": "Động lực tập", "yc_mine": "⭐ Danh sách của tôi", "h_ytHow": "Trong video hoặc <b>danh sách phát của bạn</b>, chạm <b>Chia sẻ → Sao chép liên kết</b>, quay lại là hiện ra. Danh sách phát phải ở chế độ công khai hoặc không công khai.", "yt_private": "'Video đã thích' và 'Xem sau' là riêng tư nên không phát được · Hãy thêm vào danh sách phát mới, đặt công khai hoặc không công khai rồi dán liên kết", "yt_plFail": "Không tải được danh sách · Nếu là riêng tư, hãy đặt công khai hoặc không công khai", "yt_playAll": "▶ Phát cả danh sách", "yt_myDel": "Xóa danh sách của tôi", "yt_mySaved": "⭐ Đã lưu vào danh sách của tôi"}); Object.assign(TEXT.fr, {"yc_jogK": "🏃 K-pop jogging", "yc_ncs": "🎧 Beats sport", "yc_fun": "Shorts drôles", "yc_show": "Émissions cultes", "yc_pet": "Animaux mignons", "yc_moti": "Motivation", "yc_mine": "⭐ Ma liste", "h_ytHow": "Dans une vidéo ou <b>votre playlist</b>, touchez <b>Partager → Copier le lien</b>, puis revenez : elle s'affichera. Playlists publiques ou non répertoriées uniquement.", "yt_private": "« Vidéos J'aime » et « À regarder plus tard » sont privées et ne peuvent pas être lues · Ajoutez-les à une nouvelle playlist publique ou non répertoriée, puis collez le lien", "yt_plFail": "Impossible de charger la liste · Si elle est privée, rendez-la publique ou non répertoriée", "yt_playAll": "▶ Lire toute la liste", "yt_myDel": "Supprimer mes listes", "yt_mySaved": "⭐ Ajoutée à Ma liste"}); Object.assign(TEXT.es, {"yc_jogK": "🏃 K-pop para trotar", "yc_ncs": "🎧 Ritmos para entrenar", "yc_fun": "Shorts graciosos", "yc_show": "Clásicos de TV", "yc_pet": "Animales tiernos", "yc_moti": "Motivación", "yc_mine": "⭐ Mi lista", "h_ytHow": "En un vídeo o <b>tu lista de reproducción</b>, toca <b>Compartir → Copiar enlace</b> y vuelve: aparecerá aquí. Solo listas públicas u ocultas.", "yt_private": "'Videos que me gustan' y 'Ver más tarde' son privados y no se pueden reproducir · Añádelos a una lista nueva pública u oculta y pega el enlace", "yt_plFail": "No se pudo cargar la lista · Si es privada, hazla pública u oculta", "yt_playAll": "▶ Reproducir toda la lista", "yt_myDel": "Borrar mis listas", "yt_mySaved": "⭐ Guardada en Mi lista"});
 /* 12/6 유튜브 코스 검색어 */ Object.assign(TEXT.ko, {"yc_trip": "여행", "yc_hike": "등산", "yt_kwPh": "예: {q}"}); Object.assign(TEXT.en, {"yc_trip": "travel", "yc_hike": "hiking", "yt_kwPh": "e.g. {q}"}); Object.assign(TEXT.zh, {"yc_trip": "旅游", "yc_hike": "登山", "yt_kwPh": "例如：{q}"}); Object.assign(TEXT.ja, {"yc_trip": "旅行", "yc_hike": "登山", "yt_kwPh": "例：{q}"}); Object.assign(TEXT.vi, {"yc_trip": "du lịch", "yc_hike": "leo núi", "yt_kwPh": "VD: {q}"}); Object.assign(TEXT.fr, {"yc_trip": "voyage", "yc_hike": "randonnée", "yt_kwPh": "ex. : {q}"}); Object.assign(TEXT.es, {"yc_trip": "viaje", "yc_hike": "senderismo", "yt_kwPh": "p. ej.: {q}"});
+/* 12/11 새 화면(시안 D) 글자 */
+Object.assign(TEXT.ko, {"nu_say": "오늘 {c} 어때요?", "nu_sayUp": "오늘 {c} 올라 볼까요?", "nu_steps": "걸음", "nu_kcal": "칼로리", "nu_streak": "연속", "nu_dayU": "일"});
+Object.assign(TEXT.en, {"nu_say": "How about {c} today?", "nu_sayUp": "Climb {c} today?", "nu_steps": "steps", "nu_kcal": "Calories", "nu_streak": "Streak", "nu_dayU": "d"});
+Object.assign(TEXT.zh, {"nu_say": "今天走{c}怎么样？", "nu_sayUp": "今天爬{c}吗？", "nu_steps": "步", "nu_kcal": "卡路里", "nu_streak": "连续", "nu_dayU": "天"});
+Object.assign(TEXT.ja, {"nu_say": "今日は{c}はいかが？", "nu_sayUp": "今日は{c}に登ろう？", "nu_steps": "歩", "nu_kcal": "カロリー", "nu_streak": "連続", "nu_dayU": "日"});
+Object.assign(TEXT.vi, {"nu_say": "Hôm nay đi {c} nhé?", "nu_sayUp": "Hôm nay leo {c} nhé?", "nu_steps": "bước", "nu_kcal": "Calo", "nu_streak": "Liên tiếp", "nu_dayU": " ngày"});
+Object.assign(TEXT.fr, {"nu_say": "Et si on faisait {c} aujourd’hui ?", "nu_sayUp": "On grimpe {c} aujourd’hui ?", "nu_steps": "pas", "nu_kcal": "Calories", "nu_streak": "Série", "nu_dayU": " j"});
+Object.assign(TEXT.es, {"nu_say": "¿Qué tal {c} hoy?", "nu_sayUp": "¿Subimos {c} hoy?", "nu_steps": "pasos", "nu_kcal": "Calorías", "nu_streak": "Racha", "nu_dayU": " d"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -5621,7 +5683,7 @@ function setSkin(v){
   const lt = v === 'light';
   if (lt) document.documentElement.dataset.skin = 'light'; else delete document.documentElement.dataset.skin;
   try { if (lt) localStorage.setItem('bgsj_skin', 'light'); else localStorage.removeItem('bgsj_skin'); } catch(e){}
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = lt ? '#eef0ea' : '#1b1c1f';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = lt ? '#FAF6EE' : '#121318';
   skinBtn();
 }
 document.querySelectorAll('#skinSeg button').forEach(b => b.onclick = () => { if ((b.dataset.skin === 'light') === isLight()) return; setSkin(b.dataset.skin); toastMsg(isLight() ? T.h_light || '☀️ 밝은 화면' : T.h_dark || '🌙 어두운 화면'); });
@@ -7701,7 +7763,58 @@ function showHome(){
   try { homeTrip(); } catch(e){ $('homeTrip').classList.add('hidden'); }   // 11/21 검수 A8: 연속일을 첫 화면에도 (2일 이상일 때만)
   ['startScreen', 'recScreen', 'endScreen', 'setScreen'].forEach(id => $(id).classList.add('hidden'));
   $('homeScreen').classList.remove('hidden');
+  try { nuHome(); } catch(e){ console.warn('nuHome', e); }   // 12/11 새 화면 첫 화면 (보인 뒤에 그려야 폭을 잼)
   try { sessionStorage.removeItem('bgsj_inapp'); } catch(e){}
+}
+/* ===== 12/11 보스 '반영' — 새 화면(시안 D) 첫 화면: 캐릭터 한 줄 · 코스 표지 · 오늘 걸음 크게 ===== */
+const NU_IC = { chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/>',
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', tree: '<path d="M12 21v-6"/><path d="M12 15c-4 0-6.5-2.4-6.5-5.5S8.4 3 12 3s6.5 3.4 6.5 6.5S16 15 12 15z"/>',
+  mtn: '<path d="m2.5 19 6.5-11 4 6.5 2.5-3.5 6 8z"/>', bld: '<path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>', map: '<path d="m3 6 6-2.5 6 2.5 6-2.5v15L15 21l-6-2.5L3 21z"/><path d="M9 3.5v15M15 6v15"/>' };
+const nuI = k => '<svg class="nuI" viewBox="0 0 24 24" aria-hidden="true">' + NU_IC[k] + '</svg>';
+let NU_KEY = '';
+function nuHome(){
+  if (!document.documentElement.classList.contains('nui')) return;
+  try { $('nuDate').textContent = new Date().toLocaleDateString(ACTIVE.lang, { month: 'numeric', day: 'numeric', weekday: 'short' }); } catch(e){}
+  const rb = $('bRecHome'), gb = $('bSetHome');
+  if (rb && !rb.querySelector('svg')){ rb.setAttribute('aria-label', (T.myRec || '').replace(/^[^\p{L}]+/u, '')); rb.innerHTML = nuI('chart'); }
+  if (gb && !gb.querySelector('svg')) gb.innerHTML = nuI('gear');
+  nuStepsFill();
+  const up = DB.pick && DB.pick.type === 'climb', m = up ? TGT(DB.climb.sel) : null;
+  const nm = up ? (m ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : '') : tr(COURSE.name);
+  const shortNm = up ? (m ? tr(m.name) : '') : tr(COURSE.short || COURSE.name);
+  $('nuSay').textContent = fillT(up ? 'nu_sayUp' : 'nu_say', { c: shortNm });
+  const el = $('nuHero'), W = el.clientWidth || 324, H = el.clientHeight || 248;
+  let photo = '', G = null;
+  if (!up){ const ph = (COURSE.landmarks || []).filter(l => l.photo); if (ph.length) photo = ph[ph.length - 1].photo; }
+  else if (m && m.kind === 'mountain') G = mtnGeo(m);
+  const key = [ACTIVE.lang, up ? 'c' + (m && m.id) : 'r' + COURSE.id, !!G, W, isLight()].join('|');
+  if (key === NU_KEY) return; NU_KEY = key;
+  let bg = '', cls = '';
+  if (photo) el.style.backgroundImage = 'url(' + photo + ')';
+  else {
+    el.style.backgroundImage = '';
+    try {
+      if (!up && REAL_PATH && !COURSE.long && P.length > 1){ const w = Math.round(W * 0.68), h = H - 96; bg = '<div class="nuMap" style="width:' + w + 'px;height:' + h + 'px">' + routeSvg(w, h, 18, false).html + '</div>'; }
+      else if (G && G.e && G.e.length > 1){ bg = '<div class="nuGr">' + mtnSvg(m, G, W - 28, H - 140, 4, false) + '</div>'; }
+    } catch(e){ bg = ''; }
+    if (!bg){ cls = ' plain'; bg = '<div class="nuIco">' + nuI(up ? (m && m.kind === 'tower' ? 'bld' : 'mtn') : 'map') + '</div>';
+      if (up && m && m.kind === 'mountain' && !G) setTimeout(() => { NU_KEY = ''; if (!$('homeScreen').classList.contains('hidden')) nuHome(); }, 1500); }
+  }
+  el.className = 'nuHero nuOnly' + cls;
+  const meta = up ? (m ? [regionName(m.cityId), m.kind === 'tower' ? towerSize(m) : (+m.summit).toLocaleString() + 'm', m.distKm ? m.distKm + 'km' : ''].filter(Boolean).join(' · ') : '')
+    : [regionName(COURSE.cityId), (L / 1000).toFixed(1) + 'km', HUBS.length ? T.hubsN.replace('{n}', HUBS.length) : ''].filter(Boolean).join(' · ');
+  el.innerHTML = bg + '<div class="nuSh"></div><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
+    '<div class="nuZb"><button class="m" data-nz="in">' + nuI('home') + esc(T.zIn || '') + ' <small>' + esc(T.zInSub || '') + '</small></button><button class="s" data-nz="out">' + nuI('tree') + esc(T.zOut || '') + '</button></div>';
+  el.querySelectorAll('[data-nz]').forEach(b => b.onclick = () => { const z = document.querySelector('.zones [data-zone=' + b.dataset.nz + ']'); if (z) z.click(); });
+  const t = el.querySelector('.nuT b'); let f = 26; while (t.scrollWidth > t.clientWidth && f > 17) t.style.fontSize = (--f) + 'px';   // 긴 이름은 글자만 줄임 (최소 17)
+}
+function nuStepsFill(){
+  const b = $('nuSteps'); if (!b) return; let a = { n: 0, km: 0, kc: 0 }; try { a = dayAll(dayKey()); } catch(e){}
+  let st = 0; try { st = streakDays(); } catch(e){}
+  b.innerHTML = '<div class="r"><span class="big2">' + (a.n || 0).toLocaleString() + '</span><span class="u">' + esc(T.nu_steps) + '</span></div>' +
+    '<div class="bar"></div>' +
+    '<div class="st"><div><b>' + (a.km || 0).toFixed(1) + '<em>km</em></b><span>' + esc(T.an_dist || '') + '</span></div><div><b>' + Math.round(a.kc || 0).toLocaleString() + '<em>kcal</em></b><span>' + esc(T.nu_kcal) + '</span></div><div><b>' + st + '<em>' + esc(T.nu_dayU) + '</em></b><span>' + esc(T.nu_streak) + '</span></div></div>';
+  b.onclick = () => { stepsPermission(); REC.fromHome = true; $('homeScreen').classList.add('hidden'); openRec(); };
 }
 document.querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
   DB.zone = b.dataset.zone; DB.outSite = false; saveDB();   // 11/30: 바깥은 늘 '기록만'으로 시작
@@ -8030,6 +8143,7 @@ var NSTEP = { ok: false, perm: false };
 function refreshSteps(){
   const d = stepDay(), si = stepInfo();
   document.querySelectorAll('[data-steps]').forEach(b => b.textContent = T.stBtn.replace('{n}', si.total.toLocaleString()));
+  try { if (!$('homeScreen').classList.contains('hidden')) nuStepsFill(); } catch(e){}
   if (!$('recScreen').classList.contains('hidden') && $('mrToday').innerHTML) try { mrTodayFill(); } catch(e){}
   if (!$('recScreen').classList.contains('hidden') && REC.sv === 'day' && (REC.dk || dayKey()) === dayKey()) try { mrDayFill(); } catch(e){}   // 11/30 보스 '시간 단위 걸음 미반영': 기록 화면을 켜 둔 채여도 오늘 시간 막대가 새 걸음으로 바로 바뀜
   if ($('stepBox').classList.contains('hidden')) return;
