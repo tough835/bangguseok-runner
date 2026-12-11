@@ -1064,7 +1064,7 @@
   .nuPl{position:relative;flex:none;cursor:pointer;width:104px;height:88px;border-radius:16px;overflow:hidden;background:var(--ch3) center/cover no-repeat}
   .nuPl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
   .nuPl.art:after{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45))}
-  .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl .mapbg{position:absolute;inset:0;overflow:hidden;background:#2b3a2a}.nuPl .mapbg img{max-width:none}.nuPl svg.sat{left:0;top:0;width:104px;height:88px}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
+  .nuPl svg{position:absolute;left:4px;top:4px;width:96px;height:60px}.nuPl .mapbg{position:absolute;inset:0;overflow:hidden;background:#2b3a2a}.nuPl .mapbg img{max-width:none}.nuPl svg.sat{left:0;top:0;width:104px;height:88px}.nuPl svg.sat path+path{stroke:#d7f548}.nuPl svg.nuI{left:36px;top:18px;width:32px;height:32px;color:var(--mut)}
   .nuPl b{position:absolute;left:8px;right:8px;bottom:6px;z-index:1;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nuCheer{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:16px;background:color-mix(in srgb,var(--nuWarm) 14%,var(--ch2));font-size:13px;font-weight:700}
   .nuCheer img{width:36px;height:40px;object-fit:contain;flex:none}
@@ -1725,7 +1725,7 @@
 </div>
 
 <script>
-const BUILD = '202612111630';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -8033,6 +8033,7 @@ function nuOutHero(el){
   return true;
 }
 /* 2차: 내 기록 — 이달 도장 달력 · 이달 다녀온 곳 · 응원 한 줄 */
+const NU_PLW = {};
 function nuRecFill(){
   const box = $('nuRec'); if (!box || !document.documentElement.classList.contains('nui')) return;
   const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), days = new Date(y, mo + 1, 0).getDate(), first = new Date(y, mo, 1).getDay();
@@ -8053,6 +8054,9 @@ function nuRecFill(){
     let art = '';
     if (!ph && !v.up && nuPts(c).length > 1 && !c.long){ try { const ll = nuPts(c), M = mapFit(ll, 104, 88, 10, { sat: true, pb: 24 }), f = q => M.xy(q[0], q[1]).map(x => x.toFixed(1)).join(' ');   // 12/11 위성 사진 위 길
         art = M.tiles + '<svg class="sat" viewBox="0 0 104 88"><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + ll.map(f).join(' L') + '" fill="none" stroke="#d7f548" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; } catch(e){ art = ''; } }
+    if (v.up && c.kind === 'mountain'){ const G = mtnGeo(c);   // 12/11 보스 '산도 바꿔줘': 위성 사진 위 산길 (자료를 아직 못 받았으면 받은 뒤 다시 그림)
+      if (G && G.p && G.p.length > 1){ try { art = mtnMap(c, G, 104, 88, 10, false, false, { sat: true, pb: 24 }).html.replace('<svg ', '<svg class="sat" '); } catch(e){ art = ''; } }
+      else if (!G && c.geo && (NU_PLW[c.id] || 0) < 4){ NU_PLW[c.id] = (NU_PLW[c.id] || 0) + 1; setTimeout(() => { if (!$('recScreen').classList.contains('hidden')) nuRecFill(); }, 1500); } }
     if (!art && !ph && !v.up && c.path && c.path.length > 1){ const ll = c.path.filter(q => q && q.length > 1), la = ll.map(q => q[0]), lo = ll.map(q => q[1]), cx = Math.cos(la[0] * Math.PI / 180);
       const x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la), sc = Math.min(80 / (((x1 - x0) * cx) || 1e-9), 48 / ((y1 - y0) || 1e-9));
       const ox = (96 - (x1 - x0) * cx * sc) / 2, oy = (60 - (y1 - y0) * sc) / 2;
