@@ -1074,6 +1074,10 @@
   .nuTabs button.on{color:var(--tx)}.nuTabs button.on svg{color:var(--vtx)}
   html.nui.nuTabOn #homeScreen,html.nui.nuTabOn #recScreen,html.nui.nuTabOn #setScreen{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   html.nui #homeScreen .homeTop #bRecHome,html.nui #homeScreen .homeTop #bSetHome{display:none}
+  /* 12/11 메인 '같은 것은 한 곳에만': 새 화면에선 고른 코스의 이름·거리·작은 길 그림은 위 표지에만 — 아래 고른 카드는 그 코스에만 있는 것(행사 줄·진행 %·내 기록·랭킹·다른 길)만 남김. 전체 경로 창은 표지를 눌러 열기 */
+  html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > b:first-child,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > .trl,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > br:first-of-type,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > .muted,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel .rthumb{display:none!important}
+  html.nui #courseList:has(> .mrow.sel:only-child):not(:has(.pline,.sibs,.rankBox:not(:empty),.myRec,.mk)){display:none!important}
+  html.nui #startScreen .nuSHero{cursor:pointer}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 </head>
@@ -1718,7 +1722,7 @@
 </div>
 
 <script>
-const BUILD = '202612111230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612111310';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7894,6 +7898,7 @@ function nuStartHero(){
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
   el.innerHTML = cv.bg + '<div class="nuSh"></div><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span></div>';
+  el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
 }
