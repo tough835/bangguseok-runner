@@ -524,9 +524,8 @@
   .lchips button.on{background:#d7f548;color:#1b1c1f}
   .lchips button.lpMore{background:transparent;border:1px dashed rgba(var(--ink),.3)}
   /* 12/12 보스 폰 '상단 버튼 좌우로 꽉 차게 병렬' (실험실 내 코스 만들기) */
-  #mkKind,#mkDest{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #mkKind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#mkDest{display:grid;grid-template-columns:1fr 1fr;gap:6px}   /* 12/12 보스 '공식 코스 거점은 의미 별로' → 목적지 두 칸 */
   #mkKind button,#mkDest button{min-height:54px;padding:6px 4px;text-align:center;line-height:1.25;font-size:15px;word-break:keep-all}
-  #mkHubs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mkHubs button{text-align:center;word-break:keep-all;line-height:1.25}
   #mkLaps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#mkLaps button{text-align:center}
   #loopBox.mk #lpDist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#loopBox.mk #lpDist button{text-align:center;padding:9px 2px}
   .mkZ{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.95);color:#1b1c1f;font-size:22px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -1206,8 +1205,7 @@
       <div class="lbl" data-t="mk_kind">종류</div>
       <div class="lchips" id="mkKind"><button data-k="walk" class="on" data-t="aFoot">걷기·조깅</button><button data-k="bike" data-t="aBike" style="opacity:.45">자전거</button><button data-k="hike" data-t="aHike" style="opacity:.45">등산</button></div>
       <div class="lbl" data-t="mk_dest">목적지</div>
-      <div class="lchips" id="mkDest"><button data-d="here" class="on" data-t="mk_here">📍 지금 위치 (돌아오기)</button><button data-d="hub" data-t="mk_hub">⭐ 공식 코스 거점</button><button data-d="tap" data-t="mk_tap">🗺 지도에서 찍기</button></div>
-      <div id="mkHubs" class="lchips hidden" style="margin-top:6px"></div>
+      <div class="lchips" id="mkDest"><button data-d="here" class="on" data-t="mk_here">📍 지금 위치 (돌아오기)</button><button data-d="tap" data-t="mk_tap">🗺 지도에서 찍기</button></div>
       <div id="mkMapWrap" class="hidden" style="position:relative;margin-top:8px"><canvas id="mkMap" style="display:block;width:100%;height:min(62vh,520px);border-radius:14px;touch-action:none"></canvas>
         <div style="position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px"><button id="mkZin" class="mkZ" aria-label="+">＋</button><button id="mkZout" class="mkZ" aria-label="-">－</button><button id="mkZme" class="mkZ" aria-label="📍">◎</button></div></div>
       <div id="mkDestNote" class="muted" style="margin-top:6px" data-t="mk_destHelp">목적지가 지금 위치면 순환 코스가 돼요</div>
@@ -1743,7 +1741,7 @@
 </div>
 
 <script>
-const BUILD = '202612121117';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612121208';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6903,24 +6901,11 @@ $('lpMore').onclick = () => { const h = $('lpCond2').classList.toggle('hidden');
 
 /* ---- 12/12 보스 '내 코스 만들기' 업그레이드 · 실험실 1단계 (걷기만, 0원 · 같은 공개 길 찾기 서버)
    · 목적지 = 지금 위치(기본) → 지금 순환 그대로 + 바퀴 칸(자동/1/2/3: 한 바퀴 = 원하는 거리 ÷ 바퀴)
-   · 목적지 = 공식 코스 거점 또는 지도에서 찍은 점 → '가는 길': 가장 짧은 길을 먼저 찾고
+   · 목적지 = 지도에서 찍은 점 (12/12 보스: 공식 코스 거점 칸은 뺌) → '가는 길': 가장 짧은 길을 먼저 찾고
      원하는 거리가 그보다 짧으면 그 길 1개만, 길면 ①왼쪽으로 돌아가기 ②오른쪽으로 돌아가기 ③공식 코스 지나기(코스 구간은 우리 검수 선 그대로) 3안
    · 3안끼리 60% 넘게 겹치면 하나 빼고 정직하게 'N안만 찾았어요' · 주소 검색·자전거·등산은 다음 단계 */
 const mkOff = (p, dx, dy) => [p[0] + dy / mPerLat, p[1] + dx / mPerLon(p[0])];   // 미터만큼 옮긴 점 (동 dx, 북 dy)
 function mkPathPt(path, m){ let acc = 0; for (let i = 1; i < path.length; i++){ const d = dM(path[i - 1], path[i]); if (acc + d >= m){ const t = d ? (m - acc) / d : 0; return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t]; } acc += d; } return path[path.length - 1]; }
-function mkHubList(here){   // 지금 위치 10km 안 공식 코스 거점(없으면 코스 출발점) · 가까운 8곳
-  const out = [], seen = new Set();
-  for (const c of Object.values(ALL_ROADS)){
-    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || roadLab(c) || !c.path || c.path.length < 2) continue;
-    const pts = c.path.filter(p => p && p.length > 1); if (pts.length < 2) continue;
-    const L = lpLen(pts), CL = c.lengthM || L, hubs = (c.landmarks || []).filter(l => l.hub && l.at != null);
-    const add = (nm, pt) => { if (!nm || seen.has(nm)) return; const d = dM(here, pt); if (d > 10000) return; seen.add(nm); out.push({ name: nm, pt, d }); };
-    const cn = tr(c.short || c.name), nm = l => { const n = tr(l.name); return n.includes(cn) ? n : cn + ' ' + n; };   // '도착'·'북쪽 반환'처럼 짧은 이름은 코스 이름을 앞에
-    if (hubs.length) hubs.forEach(l => add(nm(l), mkPathPt(pts, l.at / CL * L)));
-    else add(tr(c.short || c.name), pts[0]);
-  }
-  return out.sort((a, b) => a.d - b.d).slice(0, 8);
-}
 function mkOverlap(a, b){ const A = thinPath(a, 300); const B = b.filter((p, i) => i % 3 === 0); return B.filter(p => A.some(q => dM(p, q) < 25)).length / Math.max(1, B.length); }
 async function mkDetour(A, B, side, L){   // 출발→목적지 사이 1/4·3/4 지점을 옆으로 h만큼 밀어 돌아가는 길, 원하는 거리 ±8%까지 최대 4번
   const D = dM(A, B), ux = (B[1] - A[1]) * mPerLon(A[0]) / D, uy = (B[0] - A[0]) * mPerLat / D, nx = -uy * side, ny = ux * side;
@@ -7039,15 +7024,11 @@ function mkLapUI(){ const loop = !LP.dest; $('mkLapWrap').classList.toggle('hidd
   $('mkLaps').querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.n === LP.laps); if (+b.dataset.n) b.textContent = T.mk_lapN.replace('{n}', b.dataset.n); }); }
 async function mkDestPick(k){
   $('mkDest').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.d === k));
-  $('mkHubs').classList.add('hidden'); $('mkMapWrap').classList.add('hidden'); $('mkMap').classList.add('hidden'); LP.dest = null; $('mkDestNote').textContent = T.mk_destHelp; mkLapUI();
+  $('mkMapWrap').classList.add('hidden'); $('mkMap').classList.add('hidden'); LP.dest = null; $('mkDestNote').textContent = T.mk_destHelp; mkLapUI();
   if (k === 'here') return;
   $('mkDestNote').textContent = T.lpLoc;
   try { LP.here = await lpHere(true); } catch(e){ $('mkDestNote').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; return; }
   if (k === 'tap'){ $('mkMapWrap').classList.remove('hidden'); $('mkMap').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_tapHelp; mkDrawMap(); return; }
-  const L = mkHubList(LP.here); if (!L.length){ $('mkDestNote').textContent = T.mk_hubNone; return; }
-  $('mkHubs').innerHTML = L.map((h, i) => '<button data-i="' + i + '">' + h.name + ' · ' + (h.d / 1000).toFixed(1) + 'km</button>').join(''); $('mkHubs').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_hubPick;
-  $('mkHubs').querySelectorAll('button').forEach(b => b.onclick = () => { const h = L[+b.dataset.i]; LP.dest = { pt: h.pt, name: h.name };
-    $('mkHubs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('mkDestNote').textContent = T.mk_destIs.replace('{s}', h.name).replace('{k}', (h.d / 1000).toFixed(1)); mkLapUI(); });
 }
 function mkOpen(){   // 순환 코스 창 열 때: 실험실이면 '🧭 내 코스 만들기' 칸들, 아니면 예전 그대로
   const lab = LAB_ON(); $('mkBox').classList.toggle('hidden', !lab); $('loopBox').classList.toggle('mk', lab); if (!MK.t0) MK.t0 = [$('lpTitle').textContent, $('lpSub').textContent];   // 예전 제목은 처음 그대로(한국어는 표에 없음)
