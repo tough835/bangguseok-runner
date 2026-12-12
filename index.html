@@ -523,6 +523,13 @@
   .lchips button{border:0;border-radius:12px;padding:9px 12px;background:rgba(var(--ink),.12);color:var(--tx);font-size:15px;font-weight:700}
   .lchips button.on{background:#d7f548;color:#1b1c1f}
   .lchips button.lpMore{background:transparent;border:1px dashed rgba(var(--ink),.3)}
+  /* 12/12 보스 폰 '상단 버튼 좌우로 꽉 차게 병렬' (실험실 내 코스 만들기) */
+  #mkKind,#mkDest{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #mkKind button,#mkDest button{min-height:54px;padding:6px 4px;text-align:center;line-height:1.25;font-size:15px;word-break:keep-all}
+  #mkHubs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mkHubs button{text-align:center;word-break:keep-all;line-height:1.25}
+  #mkLaps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#mkLaps button{text-align:center}
+  #loopBox.mk #lpDist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#loopBox.mk #lpDist button{text-align:center;padding:9px 2px}
+  .mkZ{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.95);color:#1b1c1f;font-size:22px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .lpc{margin-top:10px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08)}
   .lpc canvas{display:block;width:100%;height:170px}
   .lpc .row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px}
@@ -1201,7 +1208,8 @@
       <div class="lbl" data-t="mk_dest">목적지</div>
       <div class="lchips" id="mkDest"><button data-d="here" class="on" data-t="mk_here">📍 지금 위치 (돌아오기)</button><button data-d="hub" data-t="mk_hub">⭐ 공식 코스 거점</button><button data-d="tap" data-t="mk_tap">🗺 지도에서 찍기</button></div>
       <div id="mkHubs" class="lchips hidden" style="margin-top:6px"></div>
-      <canvas id="mkMap" class="hidden" width="720" height="480" style="width:100%;border-radius:12px;margin-top:6px;touch-action:manipulation"></canvas>
+      <div id="mkMapWrap" class="hidden" style="position:relative;margin-top:8px"><canvas id="mkMap" style="display:block;width:100%;height:min(62vh,520px);border-radius:14px;touch-action:none"></canvas>
+        <div style="position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px"><button id="mkZin" class="mkZ" aria-label="+">＋</button><button id="mkZout" class="mkZ" aria-label="-">－</button><button id="mkZme" class="mkZ" aria-label="📍">◎</button></div></div>
       <div id="mkDestNote" class="muted" style="margin-top:6px" data-t="mk_destHelp">목적지가 지금 위치면 순환 코스가 돼요</div>
     </div>
     <div class="lbl" data-t="h_distance">거리</div>
@@ -1735,7 +1743,7 @@
 </div>
 
 <script>
-const BUILD = '202612120942';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612121117';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6969,40 +6977,80 @@ async function mkFindDest(){
   } catch(e){ $('lpMsg').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; }
   $('lpGo').disabled = false; $('lpGo').textContent = T.lpAgain;
 }
-const MK = { z: 15, ox: 0, oy: 0 };
-function mkDrawMap(){   // 지금 위치 둘레 지도(위성·그림) · 누르면 목적지
-  const cv = $('mkMap'), g = cv.getContext('2d'), W = cv.width, H = cv.height, c = LP.here; if (!c) return;
-  const X = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z, Y = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
-  const R = Math.max(800, LP.km * 1000 * 0.6), m1 = mPerLon(c[0]) * 360 / 256;   // 화면 반쪽 = R미터쯤
-  let z = 18; while (z > 10 && m1 / 2 ** z * H / 2 < R) z--; MK.z = z; MK.ox = X(c[1], z) - W / 2; MK.oy = Y(c[0], z) - H / 2;
-  const dot = (p, col) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(X(p[1], z) - MK.ox, Y(p[0], z) - MK.oy, 15, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(X(p[1], z) - MK.ox, Y(p[0], z) - MK.oy, 11, 0, 7); g.fill(); };
-  const draw = () => { g.fillStyle = '#21342a'; g.fillRect(0, 0, W, H);
-    for (let tx = Math.floor(MK.ox / 256); tx <= Math.floor((MK.ox + W) / 256); tx++) for (let ty = Math.floor(MK.oy / 256); ty <= Math.floor((MK.oy + H) / 256); ty++){ const im = satTile(z, tx, ty, true); if (im && im.ok) g.drawImage(im, tx * 256 - MK.ox, ty * 256 - MK.oy, 256, 256); }
-    dot(c, '#e8574a'); if (LP.dest && LP.dest.tap) dot(LP.dest.pt, '#2f7df6'); };
-  draw(); clearInterval(MK.t); let n = 0; MK.t = setInterval(() => { draw(); if (++n > 10) clearInterval(MK.t); }, 400);
+/* 12/12 보스 폰 '지도 그림지도로 확대 가능하게, 크기도 더 크게': 그림 지도(국내 브이월드 기본 지도, 해외 오픈스트리트맵) · 한 손가락 끌기 = 이동, 두 손가락 = 확대·축소, 짧게 톡 = 목적지 */
+const MK = { z: 15, cx: 0, cy: 0, cache: new Map(), ptr: new Map() };
+const mkWX = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z, mkWY = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
+function mkTile(z, x, y){
+  const k = z + '/' + x + '/' + y; let im = MK.cache.get(k); if (im) return im;
+  if (MK.cache.size > 300) MK.cache.delete(MK.cache.keys().next().value);
+  im = new Image(); im.onload = () => { im.ok = 1; mkDraw(); };
+  const osm = () => { im.onerror = null; im.crossOrigin = 'anonymous'; im.src = MAPSTY.map.url(z, x, y); };
+  if (tileKR(z, x, y)){ im.onerror = osm; im.src = 'https://api.vworld.kr/req/wmts/1.0.0/' + VW_KEY + '/Base/' + z + '/' + y + '/' + x + '.png'; } else osm();
+  MK.cache.set(k, im); return im;
 }
-$('mkMap').onclick = e => {
-  const cv = $('mkMap'), b = cv.getBoundingClientRect(), px = (e.clientX - b.left) * cv.width / b.width + MK.ox, py = (e.clientY - b.top) * cv.height / b.height + MK.oy, n = 256 * 2 ** MK.z;
-  const lo = px / n * 360 - 180, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * py / n))) * 180 / Math.PI;
+function mkDraw(){
+  if (MK.raf) return; MK.raf = requestAnimationFrame(() => { MK.raf = 0;
+    const cv = $('mkMap'); if (cv.classList.contains('hidden') || !LP.here) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+    const g = cv.getContext('2d'), tz = Math.max(6, Math.min(19, Math.round(MK.z))), sc = 2 ** (MK.z - tz) * dpr, ts = 256 * sc;
+    const ox = MK.cx / 2 ** (MK.z - tz) - W / 2 / sc, oy = MK.cy / 2 ** (MK.z - tz) - H / 2 / sc;   // 조각 좌표(tz) 기준 왼쪽 위
+    g.fillStyle = '#e9e5dc'; g.fillRect(0, 0, W, H);
+    for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W / sc) / 256); tx++) for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H / sc) / 256); ty++){
+      const n = 2 ** tz; if (ty < 0 || ty >= n) continue; const im = mkTile(tz, ((tx % n) + n) % n, ty);
+      if (im.ok) g.drawImage(im, Math.round((tx * 256 - ox) * sc), Math.round((ty * 256 - oy) * sc), Math.ceil(ts) + 1, Math.ceil(ts) + 1); }
+    const dot = (p, col) => { const x = (mkWX(p[1], MK.z) - MK.cx) * dpr + W / 2, y = (mkWY(p[0], MK.z) - MK.cy) * dpr + H / 2;
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 11 * dpr, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(x, y, 8 * dpr, 0, 7); g.fill(); };
+    dot(LP.here, '#e8574a'); if (LP.dest && LP.dest.tap) dot(LP.dest.pt, '#2f7df6');
+    g.font = (11 * dpr) + 'px sans-serif'; g.fillStyle = 'rgba(0,0,0,.55)'; g.fillText(tileKR(tz, Math.floor((ox + W / sc / 2) / 256), Math.floor((oy + H / sc / 2) / 256)) ? '© 브이월드(국토교통부)' : '© OpenStreetMap', 6 * dpr, H - 6 * dpr);
+  });
+}
+function mkDrawMap(){   // 처음 열 때: 지금 위치 가운데, 원하는 거리가 들어오게
+  const c = LP.here; if (!c) return; const cv = $('mkMap'), R = Math.max(700, LP.km * 1000 * 0.6), h = Math.max(200, cv.clientHeight || 400);
+  let z = 18; while (z > 10 && 156543 * Math.cos(c[0] * Math.PI / 180) / 2 ** z * h / 2 < R) z--;
+  MK.z = z; MK.cx = mkWX(c[1], z); MK.cy = mkWY(c[0], z); mkDraw();
+}
+function mkZoom(f, px, py){   // px·py = 화면 가운데 기준 손가락 위치(css px)
+  const z2 = Math.max(6, Math.min(19, MK.z + Math.log2(f))), k = 2 ** (z2 - MK.z);
+  MK.cx = (MK.cx + px) * k - px; MK.cy = (MK.cy + py) * k - py; MK.z = z2; mkDraw();
+}
+function mkPick(e){
+  const cv = $('mkMap'), b = cv.getBoundingClientRect(), wx = MK.cx + (e.clientX - b.left - b.width / 2), wy = MK.cy + (e.clientY - b.top - b.height / 2), n = 256 * 2 ** MK.z;
+  const lo = wx / n * 360 - 180, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * wy / n))) * 180 / Math.PI;
   LP.dest = { pt: [+la.toFixed(5), +lo.toFixed(5)], name: T.mk_pin, tap: true };
-  $('mkDestNote').textContent = T.mk_destIs.replace('{s}', T.mk_pin).replace('{k}', (dM(LP.here, LP.dest.pt) / 1000).toFixed(1)); mkLapUI(); mkDrawMap();
-};
+  $('mkDestNote').textContent = T.mk_destIs.replace('{s}', T.mk_pin).replace('{k}', (dM(LP.here, LP.dest.pt) / 1000).toFixed(1)); mkLapUI(); mkDraw();
+}
+(() => { const cv = $('mkMap'), P = MK.ptr; let tap = null, pinch = null;
+  const mid = () => { const a = [...P.values()]; return [(a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y)]; };
+  cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch(x){} P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    tap = P.size === 1 ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; pinch = P.size === 2 ? mid() : null; e.preventDefault(); });
+  cv.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return;
+    if (P.size === 1){ MK.cx -= e.clientX - o.x; MK.cy -= e.clientY - o.y; if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null; }
+    o.x = e.clientX; o.y = e.clientY;
+    if (P.size === 2 && pinch){ const m = mid(), b = cv.getBoundingClientRect(); MK.cx -= m[0] - pinch[0]; MK.cy -= m[1] - pinch[1];
+      if (pinch[2] > 10) mkZoom(m[2] / pinch[2], m[0] - b.left - b.width / 2, m[1] - b.top - b.height / 2); pinch = m; }
+    mkDraw(); e.preventDefault(); });
+  const up = e => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); if (tap && P.size === 0 && Date.now() - tap.t < 500) mkPick(e); tap = null; pinch = P.size === 2 ? mid() : null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { P.delete(e.pointerId); tap = null; pinch = null; });
+  cv.addEventListener('wheel', e => { const b = cv.getBoundingClientRect(); mkZoom(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2); e.preventDefault(); }, { passive: false });
+  $('mkZin').onclick = () => mkZoom(2, 0, 0); $('mkZout').onclick = () => mkZoom(0.5, 0, 0); $('mkZme').onclick = mkDrawMap;
+})();
 function mkLapUI(){ const loop = !LP.dest; $('mkLapWrap').classList.toggle('hidden', !LAB_ON() || !loop); if (!loop) LP.laps = 0;
   $('mkLaps').querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.n === LP.laps); if (+b.dataset.n) b.textContent = T.mk_lapN.replace('{n}', b.dataset.n); }); }
 async function mkDestPick(k){
   $('mkDest').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.d === k));
-  $('mkHubs').classList.add('hidden'); $('mkMap').classList.add('hidden'); LP.dest = null; $('mkDestNote').textContent = T.mk_destHelp; mkLapUI();
+  $('mkHubs').classList.add('hidden'); $('mkMapWrap').classList.add('hidden'); $('mkMap').classList.add('hidden'); LP.dest = null; $('mkDestNote').textContent = T.mk_destHelp; mkLapUI();
   if (k === 'here') return;
   $('mkDestNote').textContent = T.lpLoc;
   try { LP.here = await lpHere(true); } catch(e){ $('mkDestNote').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; return; }
-  if (k === 'tap'){ $('mkMap').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_tapHelp; mkDrawMap(); return; }
+  if (k === 'tap'){ $('mkMapWrap').classList.remove('hidden'); $('mkMap').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_tapHelp; mkDrawMap(); return; }
   const L = mkHubList(LP.here); if (!L.length){ $('mkDestNote').textContent = T.mk_hubNone; return; }
   $('mkHubs').innerHTML = L.map((h, i) => '<button data-i="' + i + '">' + h.name + ' · ' + (h.d / 1000).toFixed(1) + 'km</button>').join(''); $('mkHubs').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_hubPick;
   $('mkHubs').querySelectorAll('button').forEach(b => b.onclick = () => { const h = L[+b.dataset.i]; LP.dest = { pt: h.pt, name: h.name };
     $('mkHubs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('mkDestNote').textContent = T.mk_destIs.replace('{s}', h.name).replace('{k}', (h.d / 1000).toFixed(1)); mkLapUI(); });
 }
 function mkOpen(){   // 순환 코스 창 열 때: 실험실이면 '🧭 내 코스 만들기' 칸들, 아니면 예전 그대로
-  const lab = LAB_ON(); $('mkBox').classList.toggle('hidden', !lab); if (!MK.t0) MK.t0 = [$('lpTitle').textContent, $('lpSub').textContent];   // 예전 제목은 처음 그대로(한국어는 표에 없음)
+  const lab = LAB_ON(); $('mkBox').classList.toggle('hidden', !lab); $('loopBox').classList.toggle('mk', lab); if (!MK.t0) MK.t0 = [$('lpTitle').textContent, $('lpSub').textContent];   // 예전 제목은 처음 그대로(한국어는 표에 없음)
   $('lpTitle').textContent = lab ? T.mk_title : MK.t0[0]; $('lpSub').textContent = lab ? T.mk_sub : MK.t0[1];
   if (!lab){ LP.dest = null; LP.laps = 0; } mkLapUI();
 }
