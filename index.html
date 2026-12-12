@@ -1193,11 +1193,21 @@
 </div>
 <div id="loopBox" class="modal hidden">
   <div class="sb lb">
-    <div class="st" style="display:flex;align-items:center;justify-content:space-between"><span data-t="h_loopTitle">🔄 내 주변 순환 코스</span> <button id="lpSty" class="frx" style="font-size:14px;padding:6px 10px"></button></div>
-    <div class="muted" style="margin-bottom:10px" data-t="h_loopSub">지금 있는 곳에서 출발해 돌아오는 길을 찾아요</div>
+    <div class="st" style="display:flex;align-items:center;justify-content:space-between"><span id="lpTitle" data-t="h_loopTitle">🔄 내 주변 순환 코스</span> <button id="lpSty" class="frx" style="font-size:14px;padding:6px 10px"></button></div>
+    <div id="lpSub" class="muted" style="margin-bottom:10px" data-t="h_loopSub">지금 있는 곳에서 출발해 돌아오는 길을 찾아요</div>
+    <div id="mkBox" class="hidden">   <!-- 12/12 보스 '내 코스 만들기 업그레이드' 실험실 1단계(걷기): 종류·목적지 칸 · 목적지=지금 위치면 순환 -->
+      <div class="lbl" data-t="mk_kind">종류</div>
+      <div class="lchips" id="mkKind"><button data-k="walk" class="on" data-t="aFoot">걷기·조깅</button><button data-k="bike" data-t="aBike" style="opacity:.45">자전거</button><button data-k="hike" data-t="aHike" style="opacity:.45">등산</button></div>
+      <div class="lbl" data-t="mk_dest">목적지</div>
+      <div class="lchips" id="mkDest"><button data-d="here" class="on" data-t="mk_here">📍 지금 위치 (돌아오기)</button><button data-d="hub" data-t="mk_hub">⭐ 공식 코스 거점</button><button data-d="tap" data-t="mk_tap">🗺 지도에서 찍기</button></div>
+      <div id="mkHubs" class="lchips hidden" style="margin-top:6px"></div>
+      <canvas id="mkMap" class="hidden" width="720" height="480" style="width:100%;border-radius:12px;margin-top:6px;touch-action:manipulation"></canvas>
+      <div id="mkDestNote" class="muted" style="margin-top:6px" data-t="mk_destHelp">목적지가 지금 위치면 순환 코스가 돼요</div>
+    </div>
     <div class="lbl" data-t="h_distance">거리</div>
     <div class="lchips" id="lpDist"><button data-km="1">1km</button><button data-km="2">2km</button><button data-km="3" class="on">3km</button><button data-km="5">5km</button><button data-km="7">7km</button><button data-km="10">10km</button><button data-km="0" data-t="h_custom">✏️ 직접</button></div>
     <div id="lpKmRow" class="hidden" style="display:none;align-items:center;gap:8px;margin-top:8px"><input id="lpKm" type="number" inputmode="decimal" step="0.1" min="0.5" max="42" placeholder="예: 4.2" data-tp="h_egKm" style="flex:1;height:44px;border-radius:12px;border:0;padding:0 12px;font-size:18px;background:var(--ch2);color:var(--tx)"><span>km</span></div>
+    <div id="mkLapWrap" class="hidden"><div class="lbl" data-t="mk_laps">순환 바퀴</div><div class="lchips" id="mkLaps"><button data-n="0" class="on" data-t="mk_auto">자동</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div><div class="muted" style="margin-top:6px" data-t="mk_lapHelp">작은 공원을 여러 바퀴 돌아 거리를 채워요</div></div>
     <div class="lbl" data-t="h_loopCond">조건 (여러 개 가능)</div>
     <div class="lchips" id="lpCond"><button data-c="green" data-t="h_condGreen">🌳 녹지·그늘</button><button data-c="water" data-t="h_condWater">🌊 물가</button><button data-c="flat" data-t="h_condFlat">⛰ 평지</button><button data-c="hill" data-t="h_condHill">⛰ 언덕 훈련</button><button id="lpMore" class="lpMore" data-t="h_condMore">더 보기 ▾</button></div>
     <div class="lchips hidden" id="lpCond2" style="margin-top:6px"><button data-c="quiet" data-t="h_condWalk">🚶 보행로·큰길 피하기</button><button data-c="sig" data-t="h_condSig">🚦 신호등 적게</button><button data-c="amen" data-t="h_condAmen">🚻 화장실·물</button></div>   <!-- 11/30 보스 OK: 조건 3개 추가 · 자주 쓰는 것 위, 나머지 더 보기 -->
@@ -1725,7 +1735,7 @@
 </div>
 
 <script>
-const BUILD = '202612120120';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612120942';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2700,6 +2710,14 @@ Object.assign(TEXT.vi, {"my_again": "↻ Chạy lại tuyến này", "my_onRoute
 Object.assign(TEXT.fr, {"my_again": "↻ Refaire ce parcours", "my_onRoute": "⭐ Vous avez couru « {n} » · déjà dans Mes parcours", "my_sub": "La prochaine fois, refaites ce parcours dehors avec la carte. Vous pouvez le renommer."});
 Object.assign(TEXT.es, {"my_again": "↻ Repetir esta ruta", "my_onRoute": "⭐ Corriste tu ruta «{n}» · guardada en Mis rutas", "my_sub": "La próxima vez, repite esta ruta al aire libre con el mapa. Puedes cambiarle el nombre."});
 /* 11/30 공원 안 순환 */
+// 12/12 내 코스 만들기 업그레이드 (실험실) 글자 7개 언어
+Object.assign(TEXT.ko, {"mk_title": "🧭 내 코스 만들기", "mk_sub": "어디로, 얼마나 갈지 정하면 길 3개를 골라 드려요", "mk_kind": "종류", "mk_dest": "목적지", "mk_here": "📍 지금 위치 (돌아오기)", "mk_hub": "⭐ 공식 코스 거점", "mk_tap": "🗺 지도에서 찍기", "mk_destHelp": "목적지가 지금 위치면 순환 코스가 돼요", "mk_laps": "순환 바퀴", "mk_auto": "자동", "mk_lapN": "{n}바퀴", "mk_lapHelp": "작은 공원을 여러 바퀴 돌아 거리를 채워요", "mk_soon": "지금은 걷기·조깅만 돼요. 자전거·등산은 준비 중이에요", "mk_tapHelp": "지도를 눌러 목적지를 고르세요 (빨간 점 = 지금 위치)", "mk_hubNone": "10km 안에 공식 코스 거점이 없어요. 지도에서 찍어 주세요", "mk_hubPick": "가고 싶은 곳을 고르세요", "mk_destIs": "목적지: {s} (직선 {k}km)", "mk_pin": "찍은 곳", "mk_atDest": "목적지가 너무 가까워요. 지금 위치를 고르면 순환 코스를 찾아요", "mk_shortest": "가장 짧은 길", "mk_short": "가장 짧은 길이 {k}km라서 원하는 거리보다 길어요. 이 길만 보여 드려요", "mk_shortOk": "가장 짧은 길 {k}km · 원하는 {g}km에 맞춰 골랐어요", "mk_left": "왼쪽으로 돌아가기", "mk_right": "오른쪽으로 돌아가기", "mk_via": "⭐ {c} 지나기", "mk_fewer": "{n}안만 찾았어요 (비슷한 길은 뺐어요)"});
+Object.assign(TEXT.en, {"mk_title": "🧭 Make my course", "mk_sub": "Tell us where and how far, and we'll pick 3 routes", "mk_kind": "Type", "mk_dest": "Destination", "mk_here": "📍 Where I am (loop back)", "mk_hub": "⭐ Official course stop", "mk_tap": "🗺 Tap on the map", "mk_destHelp": "If the destination is where you are, it becomes a loop", "mk_laps": "Laps", "mk_auto": "Auto", "mk_lapN": "{n} laps", "mk_lapHelp": "Fills the distance by circling a small park several times", "mk_soon": "Only walk·jog for now. Cycling and hiking are coming", "mk_tapHelp": "Tap the map to choose a destination (red dot = you)", "mk_hubNone": "No official course stops within 10 km. Tap on the map instead", "mk_hubPick": "Choose where you want to go", "mk_destIs": "Destination: {s} ({k} km straight line)", "mk_pin": "Pinned spot", "mk_atDest": "The destination is too close. Choose 'Where I am' for a loop", "mk_shortest": "Shortest route", "mk_short": "The shortest route is {k} km, longer than your distance. Showing only this route", "mk_shortOk": "Shortest route {k} km · picked to match your {g} km", "mk_left": "Detour to the left", "mk_right": "Detour to the right", "mk_via": "Via ⭐ {c}", "mk_fewer": "Only {n} found (similar routes removed)"});
+Object.assign(TEXT.zh, {"mk_title": "🧭 制作我的路线", "mk_sub": "设定去哪里、走多远，为你挑选3条路线", "mk_kind": "类型", "mk_dest": "目的地", "mk_here": "📍 当前位置（绕回）", "mk_hub": "⭐ 官方路线站点", "mk_tap": "🗺 在地图上点选", "mk_destHelp": "目的地是当前位置时即为环形路线", "mk_laps": "圈数", "mk_auto": "自动", "mk_lapN": "{n}圈", "mk_lapHelp": "绕小公园多圈来凑足距离", "mk_soon": "目前仅支持步行·慢跑，骑行和登山准备中", "mk_tapHelp": "点击地图选择目的地（红点 = 当前位置）", "mk_hubNone": "10km内没有官方路线站点，请在地图上点选", "mk_hubPick": "请选择想去的地方", "mk_destIs": "目的地：{s}（直线{k}km）", "mk_pin": "点选位置", "mk_atDest": "目的地太近了。选择当前位置可找环形路线", "mk_shortest": "最短路线", "mk_short": "最短路线为{k}km，比想要的距离长，只显示这条", "mk_shortOk": "最短路线{k}km · 已按想要的{g}km挑选", "mk_left": "向左绕行", "mk_right": "向右绕行", "mk_via": "经过 ⭐ {c}", "mk_fewer": "只找到{n}条（相似路线已去掉）"});
+Object.assign(TEXT.ja, {"mk_title": "🧭 マイコースを作る", "mk_sub": "どこへ、どれくらい行くか決めると3本の道を選びます", "mk_kind": "種類", "mk_dest": "目的地", "mk_here": "📍 現在地（戻ってくる）", "mk_hub": "⭐ 公式コースの拠点", "mk_tap": "🗺 地図でタップ", "mk_destHelp": "目的地が現在地なら周回コースになります", "mk_laps": "周回数", "mk_auto": "自動", "mk_lapN": "{n}周", "mk_lapHelp": "小さな公園を何周かして距離を満たします", "mk_soon": "今は歩く·ジョグのみ。自転車·登山は準備中です", "mk_tapHelp": "地図をタップして目的地を選んでください（赤い点 = 現在地）", "mk_hubNone": "10km以内に公式コースの拠点がありません。地図でタップしてください", "mk_hubPick": "行きたい場所を選んでください", "mk_destIs": "目的地：{s}（直線{k}km）", "mk_pin": "タップした場所", "mk_atDest": "目的地が近すぎます。現在地を選ぶと周回コースを探します", "mk_shortest": "最短ルート", "mk_short": "最短ルートが{k}kmで希望距離より長いので、この道だけ表示します", "mk_shortOk": "最短ルート{k}km · 希望の{g}kmに合わせて選びました", "mk_left": "左に回り道", "mk_right": "右に回り道", "mk_via": "⭐ {c} を通る", "mk_fewer": "{n}本だけ見つかりました（似た道は除外）"});
+Object.assign(TEXT.vi, {"mk_title": "🧭 Tạo lộ trình của tôi", "mk_sub": "Chọn nơi đến và quãng đường, chúng tôi gợi ý 3 tuyến", "mk_kind": "Loại", "mk_dest": "Điểm đến", "mk_here": "📍 Vị trí hiện tại (quay về)", "mk_hub": "⭐ Điểm dừng tuyến chính thức", "mk_tap": "🗺 Chạm trên bản đồ", "mk_destHelp": "Nếu điểm đến là vị trí hiện tại, đó là tuyến vòng", "mk_laps": "Số vòng", "mk_auto": "Tự động", "mk_lapN": "{n} vòng", "mk_lapHelp": "Đi nhiều vòng quanh công viên nhỏ cho đủ quãng đường", "mk_soon": "Hiện chỉ có đi bộ·chạy bộ. Đạp xe và leo núi đang chuẩn bị", "mk_tapHelp": "Chạm bản đồ để chọn điểm đến (chấm đỏ = bạn)", "mk_hubNone": "Không có điểm dừng tuyến chính thức trong 10 km. Hãy chạm trên bản đồ", "mk_hubPick": "Chọn nơi bạn muốn đến", "mk_destIs": "Điểm đến: {s} (đường thẳng {k} km)", "mk_pin": "Điểm đã chọn", "mk_atDest": "Điểm đến quá gần. Chọn vị trí hiện tại để tìm tuyến vòng", "mk_shortest": "Đường ngắn nhất", "mk_short": "Đường ngắn nhất là {k} km, dài hơn quãng đường bạn muốn. Chỉ hiện tuyến này", "mk_shortOk": "Đường ngắn nhất {k} km · đã chọn theo {g} km bạn muốn", "mk_left": "Vòng sang trái", "mk_right": "Vòng sang phải", "mk_via": "Qua ⭐ {c}", "mk_fewer": "Chỉ tìm được {n} tuyến (đã bỏ tuyến giống nhau)"});
+Object.assign(TEXT.fr, {"mk_title": "🧭 Créer mon parcours", "mk_sub": "Dites où et quelle distance, nous proposons 3 itinéraires", "mk_kind": "Type", "mk_dest": "Destination", "mk_here": "📍 Ma position (boucle)", "mk_hub": "⭐ Étape d'un parcours officiel", "mk_tap": "🗺 Toucher la carte", "mk_destHelp": "Si la destination est votre position, c'est une boucle", "mk_laps": "Tours", "mk_auto": "Auto", "mk_lapN": "{n} tours", "mk_lapHelp": "Complète la distance en faisant plusieurs tours d'un petit parc", "mk_soon": "Marche·jogging seulement pour l'instant. Vélo et randonnée arrivent", "mk_tapHelp": "Touchez la carte pour choisir la destination (point rouge = vous)", "mk_hubNone": "Aucune étape officielle à moins de 10 km. Touchez la carte", "mk_hubPick": "Choisissez où aller", "mk_destIs": "Destination : {s} ({k} km à vol d'oiseau)", "mk_pin": "Point choisi", "mk_atDest": "Destination trop proche. Choisissez « Ma position » pour une boucle", "mk_shortest": "Itinéraire le plus court", "mk_short": "Le plus court fait {k} km, plus que votre distance. Seul cet itinéraire est affiché", "mk_shortOk": "Plus court {k} km · choisis pour vos {g} km", "mk_left": "Détour par la gauche", "mk_right": "Détour par la droite", "mk_via": "Par ⭐ {c}", "mk_fewer": "Seulement {n} trouvé(s) (itinéraires similaires retirés)"});
+Object.assign(TEXT.es, {"mk_title": "🧭 Crear mi ruta", "mk_sub": "Indica adónde y cuánto, y elegimos 3 rutas", "mk_kind": "Tipo", "mk_dest": "Destino", "mk_here": "📍 Donde estoy (volver)", "mk_hub": "⭐ Parada de ruta oficial", "mk_tap": "🗺 Tocar en el mapa", "mk_destHelp": "Si el destino es donde estás, será una ruta circular", "mk_laps": "Vueltas", "mk_auto": "Auto", "mk_lapN": "{n} vueltas", "mk_lapHelp": "Completa la distancia dando varias vueltas a un parque pequeño", "mk_soon": "Por ahora solo caminar·trotar. Bici y senderismo, próximamente", "mk_tapHelp": "Toca el mapa para elegir el destino (punto rojo = tú)", "mk_hubNone": "No hay paradas oficiales a menos de 10 km. Toca en el mapa", "mk_hubPick": "Elige adónde quieres ir", "mk_destIs": "Destino: {s} ({k} km en línea recta)", "mk_pin": "Punto marcado", "mk_atDest": "El destino está demasiado cerca. Elige 'Donde estoy' para una ruta circular", "mk_shortest": "Ruta más corta", "mk_short": "La más corta mide {k} km, más que tu distancia. Solo se muestra esta", "mk_shortOk": "Más corta {k} km · elegidas para tus {g} km", "mk_left": "Rodeo por la izquierda", "mk_right": "Rodeo por la derecha", "mk_via": "Por ⭐ {c}", "mk_fewer": "Solo {n} encontrada(s) (se quitaron rutas parecidas)"});
 Object.assign(TEXT.ko, {"lp_laps": "한 바퀴 {k}km × {n}", "lp_inPark": "공원 안 {n}%"});
 Object.assign(TEXT.en, {"lp_laps": "{k} km lap × {n}", "lp_inPark": "In park {n}%"});
 Object.assign(TEXT.zh, {"lp_laps": "一圈 {k}km × {n}", "lp_inPark": "公园内 {n}%"});
@@ -6605,7 +6623,8 @@ function climbNote(st){
      Valhalla(FOSSGIS 무료 공개 서버) 걷기 경로로 실제 길에 붙임. 거리가 15% 넘게 다르면 크기를 고쳐 최대 2번 더
    · 녹지·물가 위치 = Overpass(오픈스트리트맵 검색 서버). 실제 그늘 지도는 없어서 '공원·숲을 지나는 길'로 대신함
    · 고른 코스 = 내 코스(⭐ 내 코스 지역)에 저장 → 그 코스를 걸으면 진행 */
-const LP = { km: 3, cond: new Set(), here: null, feats: null, cands: [] };
+const LP = { km: 3, cond: new Set(), here: null, feats: null, cands: [], laps: 0, dest: null };   // 12/12 laps: 0 = 자동 · dest: 목적지(실험실, null = 지금 위치 → 순환)
+const lpKm1 = () => LP.km / (LP.laps || 1);   // 12/12 바퀴를 고르면 한 바퀴 = 원하는 거리 ÷ 바퀴
 const mPerLat = 111320, mPerLon = la => 111320 * Math.cos(la * Math.PI / 180);
 function lpHere(force){ return locGate(force).then(lpHere0); }   // 12/3 A안: 처음 한 번 위치 안내 뒤에만 폰 위치 창
 function lpHere0(){   // 웹: 브라우저 위치 / 앱: 안 되면 백그라운드 위치 기능으로 한 번만 받기
@@ -6658,7 +6677,7 @@ async function lpAngles(){   /* 11/30 보스 '조건 누르면 반영되나?': �
      → 녹지·물가 조건이 있으면 고리 안에 녹지·물가 점이 가장 많이 들어가는 방향 3개(서로 60° 이상 떨어짐)로 길을 만듦 */
   const a0 = Math.random() * Math.PI * 2, even = [0, 1, 2].map(k => a0 + k * Math.PI * 2 / 3), pool = lpPool(), elv = LP.cond.has('flat') ? -1 : LP.cond.has('hill') ? 1 : 0;
   if (!pool.length && !elv) return even;
-  const r = LP.km * 1000 / 8, sc = [];
+  const r = lpKm1() * 1000 / 8, sc = [];
   for (let k = 0; k < 24; k++){ const ang = k * Math.PI / 12, cx = [LP.here[0] + r * Math.cos(ang) / mPerLat, LP.here[1] + r * Math.sin(ang) / mPerLon(LP.here[0])];
     sc.push({ ang, cx, n: pool.filter(q => dM(cx, q) < r * 1.3).length, rel: 0 }); }
   if (elv){   /* 11/30 평지·언덕: 방향마다 고리 위 8점 높이를 지형 자료로 미리 재서, 오르내림이 적은(평지)·많은(언덕) 방향 고름 */
@@ -6683,7 +6702,7 @@ function lpRoute(pts){
 async function lpOne(ang){
   /* 11/17 보스: 원하는 거리로 안 나옴 → 목표 ±8% 안에 들 때까지 최대 4번 고리 크기 조정 (전엔 ±15%·3번).
      실제 길은 구불어서 같은 반지름이라도 길어짐 → 받은 길이 비율로 반지름을 줄이고 늘림 */
-  const L = LP.km * 1000; let r = L / 8, best = null;
+  const L = lpKm1() * 1000; let r = L / 8, best = null;
   for (let i = 0; i < 4; i++){
     const v = lpPull(lpVerts(LP.here, r, ang), r), rt = await lpRoute([LP.here].concat(v, [LP.here]));
     if (!best || Math.abs(rt.len - L) < Math.abs(best.len - L)) best = rt;
@@ -6753,7 +6772,7 @@ async function lpParkCands(){   // 공원 안 고리 후보 (큰 고리·작은 
   for (const [f, n] of [[0.88, 6], [0.55, 4]]){
     const v = lpRing(pk, f, n); if (!v) continue;
     try { const rt = await lpRoute([LP.here].concat(v, [LP.here])); { const t = lpTrim(rt.path); rt.len *= lpLen(t) / Math.max(1, lpLen(rt.path)); rt.path = t; }
-      rt.laps = Math.max(1, Math.round(LP.km * 1000 / rt.len)); rt.inPark = lpParkPct(rt.path, pk);
+      rt.laps = LP.laps || Math.max(1, Math.round(LP.km * 1000 / rt.len)); rt.inPark = lpParkPct(rt.path, pk);
       if (rt.inPark >= 0.6) out.push(rt); } catch(e){}
     await new Promise(r => setTimeout(r, 400));
   }
@@ -6768,10 +6787,11 @@ function lpOffCand(){   // 출발점 300m 안을 지나는 공식 순환 코스 
   }
   if (!best) return null;
   const len = best.c.lengthM || lpLen(best.pts);
-  return { off: best.c, path: best.pts, len, laps: Math.max(1, Math.round(LP.km * 1000 / len)), inPark: lpParkPct(best.pts, LP.park) };
+  return { off: best.c, path: best.pts, len, laps: LP.laps || Math.max(1, Math.round(LP.km * 1000 / len)), inPark: lpParkPct(best.pts, LP.park) };
 }
 async function lpFind(){
   $('lpList').innerHTML = ''; $('lpGo').disabled = true; LP.cands = [];
+  if (LP.dest && LAB_ON()) return mkFindDest();   // 12/12 목적지가 따로 있으면 '가는 길' 3안
   try {
     $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere(true);
     $('lpMsg').textContent = T.lpMap; LP.feats = await lpFeats(LP.here, LP.km * 1000 * 0.6).catch(() => ({ green: [], water: [] }));
@@ -6781,7 +6801,8 @@ async function lpFind(){
     const angs = await lpAngles();
     for (let k = 0; k < 3 && LP.cands.length < 3; k++){   // 공원 안 후보로 3개가 안 차면 기존 방식으로 채움 (공원 안이면 60% 넘게 공원 안인 것만)
       $('lpMsg').textContent = T.lpRoute.replace('{n}', LP.cands.length + 1);
-      try { const c = await lpOne(angs[k]); { const t = lpTrim(c.path); c.len *= lpLen(t) / Math.max(1, lpLen(c.path)); c.path = t; }   // 꼬리 자른 만큼만 거리 줄임 c.inPark = lpParkPct(c.path, LP.park);
+      try { const c = await lpOne(angs[k]); { const t = lpTrim(c.path); c.len *= lpLen(t) / Math.max(1, lpLen(c.path)); c.path = t; } c.inPark = lpParkPct(c.path, LP.park);   // 꼬리 자른 만큼만 거리 줄임 · 12/12: 공원 비율 계산이 주석 안에 들어가 있어 공원 안에선 새 고리가 늘 빠지던 것 고침
+        if (LP.laps) c.laps = LP.laps;
         if (!LP.park || c.inPark >= 0.6){ LP.cands.push(c); lpCard(c, LP.cands.length - 1); } } catch(e){}
       if (k < 2) await new Promise(r => setTimeout(r, 400));   // 길 찾기 서버 부담 줄이기
     }
@@ -6806,7 +6827,7 @@ function lpCard(c, i){
   if (c.inPark != null) tags.push(T.lp_inPark.replace('{n}', Math.round(c.inPark * 100)));
   if (c.green != null) tags.push('🌳 ' + Math.round(c.green * 100) + '%'); if (c.water != null) tags.push('🌊 ' + Math.round(c.water * 100) + '%');
   if (c.up != null) tags.push(T.lp_up.replace('{n}', c.up)); if (c.sig != null) tags.push(T.lp_sig.replace('{n}', c.sig)); if (c.amen != null) tags.push(T.lp_amen.replace('{n}', c.amen));
-  d.innerHTML = '<canvas width="1280" height="680"></canvas><div class="row"><b>' + T.lpCand.replace('{n}', i + 1) + ' · ' + tags.join(' · ') + '</b><button data-i="' + i + '">' + T.lpUse + '</button></div>';
+  d.innerHTML = '<canvas width="1280" height="680"></canvas><div class="row"><b>' + T.lpCand.replace('{n}', i + 1) + ' · ' + (c.lbl ? c.lbl + ' · ' : '') + tags.join(' · ') + '</b><button data-i="' + i + '">' + T.lpUse + '</button></div>';
   $('lpList').appendChild(d); lpDraw(d.querySelector('canvas'), c.path);
   d.querySelector('button').onclick = () => lpSave(i);
 }
@@ -6845,9 +6866,9 @@ function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, �
     return;
   }
   const d = new Date(), conds = [...LP.cond].map(k => ({ green: '녹지', water: '물가', quiet: '보행로', flat: '평지', hill: '언덕', sig: '신호등 적게', amen: '화장실·물' })[k]).join('·');
-  const pl = placeName(LP.here), name = (pl ? pl + ' ' : '') + '순환 ' + (c.len / 1000).toFixed(1) + 'km' + (conds ? ' · ' + conds : '');   // 11/30 보스: '상림 순환 3.9km'처럼
+  const pl = placeName(LP.here), name = c.dest ? (pl ? pl + ' ' : '') + '→ ' + c.destName + ' ' + (c.len / 1000).toFixed(1) + 'km' : (pl ? pl + ' ' : '') + '순환 ' + (c.len / 1000).toFixed(1) + 'km' + (conds ? ' · ' + conds : '');   // 12/12 가는 길: '상림 → 함화루 5.1km'   // 11/30 보스: '상림 순환 3.9km'처럼
   const id = 'my-' + Date.now().toString(36), L0 = Math.round(c.len);
-  const list = MINE.slice(); list.unshift({ id, name, loop: true, act: S.act, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: '추천일 ' + d.toLocaleDateString('ko-KR') });
+  const list = MINE.slice(); list.unshift({ id, name, loop: !c.dest, act: S.act, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: '추천일 ' + d.toLocaleDateString('ko-KR') });
   MINE = list.slice(0, 30);
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
   DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = true; DB.free.route = id; DB.free.km = Math.round(L0 * (c.laps || 1) / 100) / 10; saveDB();   // 11/30 여러 바퀴면 목표 = 한 바퀴 × 바퀴 수
@@ -6860,7 +6881,7 @@ function freeRouteNote(){
   el.innerHTML = T.lpNow.replace('{n}', r.name.replace(/^내 코스 /, '')) + ' <button id="frOff" class="frx">✕</button>';
   $('frOff').onclick = e => { e.stopPropagation(); delete DB.free.route; saveDB(); refreshStart(); };
 }
-$('bLoop').onclick = () => { lpStyBtn(); $('loopBox').classList.remove('hidden'); $('lpMsg').textContent = ''; $('lpList').innerHTML = ''; $('lpGo').textContent = T.lpFind; };
+$('bLoop').onclick = () => { lpStyBtn(); mkOpen(); $('loopBox').classList.remove('hidden'); $('lpMsg').textContent = ''; $('lpList').innerHTML = ''; $('lpGo').textContent = T.lpFind; };
 $('lpClose').onclick = () => $('loopBox').classList.add('hidden');
 $('lpGo').onclick = lpFind;
 $('lpDist').querySelectorAll('button').forEach(b => b.onclick = () => { $('lpDist').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
@@ -6871,6 +6892,123 @@ document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(b => b.o
   if (LP.cond.has(k) && (k === 'flat' || k === 'hill')) LP.cond.delete(k === 'flat' ? 'hill' : 'flat');   // 평지·언덕은 둘 중 하나
   document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(x => x.classList.toggle('on', LP.cond.has(x.dataset.c))); });
 $('lpMore').onclick = () => { const h = $('lpCond2').classList.toggle('hidden'); $('lpMore').textContent = h ? T.h_condMore : T.h_condLess; };
+
+/* ---- 12/12 보스 '내 코스 만들기' 업그레이드 · 실험실 1단계 (걷기만, 0원 · 같은 공개 길 찾기 서버)
+   · 목적지 = 지금 위치(기본) → 지금 순환 그대로 + 바퀴 칸(자동/1/2/3: 한 바퀴 = 원하는 거리 ÷ 바퀴)
+   · 목적지 = 공식 코스 거점 또는 지도에서 찍은 점 → '가는 길': 가장 짧은 길을 먼저 찾고
+     원하는 거리가 그보다 짧으면 그 길 1개만, 길면 ①왼쪽으로 돌아가기 ②오른쪽으로 돌아가기 ③공식 코스 지나기(코스 구간은 우리 검수 선 그대로) 3안
+   · 3안끼리 60% 넘게 겹치면 하나 빼고 정직하게 'N안만 찾았어요' · 주소 검색·자전거·등산은 다음 단계 */
+const mkOff = (p, dx, dy) => [p[0] + dy / mPerLat, p[1] + dx / mPerLon(p[0])];   // 미터만큼 옮긴 점 (동 dx, 북 dy)
+function mkPathPt(path, m){ let acc = 0; for (let i = 1; i < path.length; i++){ const d = dM(path[i - 1], path[i]); if (acc + d >= m){ const t = d ? (m - acc) / d : 0; return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t]; } acc += d; } return path[path.length - 1]; }
+function mkHubList(here){   // 지금 위치 10km 안 공식 코스 거점(없으면 코스 출발점) · 가까운 8곳
+  const out = [], seen = new Set();
+  for (const c of Object.values(ALL_ROADS)){
+    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || roadLab(c) || !c.path || c.path.length < 2) continue;
+    const pts = c.path.filter(p => p && p.length > 1); if (pts.length < 2) continue;
+    const L = lpLen(pts), CL = c.lengthM || L, hubs = (c.landmarks || []).filter(l => l.hub && l.at != null);
+    const add = (nm, pt) => { if (!nm || seen.has(nm)) return; const d = dM(here, pt); if (d > 10000) return; seen.add(nm); out.push({ name: nm, pt, d }); };
+    const cn = tr(c.short || c.name), nm = l => { const n = tr(l.name); return n.includes(cn) ? n : cn + ' ' + n; };   // '도착'·'북쪽 반환'처럼 짧은 이름은 코스 이름을 앞에
+    if (hubs.length) hubs.forEach(l => add(nm(l), mkPathPt(pts, l.at / CL * L)));
+    else add(tr(c.short || c.name), pts[0]);
+  }
+  return out.sort((a, b) => a.d - b.d).slice(0, 8);
+}
+function mkOverlap(a, b){ const A = thinPath(a, 300); const B = b.filter((p, i) => i % 3 === 0); return B.filter(p => A.some(q => dM(p, q) < 25)).length / Math.max(1, B.length); }
+async function mkDetour(A, B, side, L){   // 출발→목적지 사이 1/4·3/4 지점을 옆으로 h만큼 밀어 돌아가는 길, 원하는 거리 ±8%까지 최대 4번
+  const D = dM(A, B), ux = (B[1] - A[1]) * mPerLon(A[0]) / D, uy = (B[0] - A[0]) * mPerLat / D, nx = -uy * side, ny = ux * side;
+  const Ls = L / 1.25; let h = Math.max(D * 0.15, Math.sqrt(Math.max(0, ((Ls - D / 2) / 2) ** 2 - (D / 4) ** 2))), best = null;
+  for (let i = 0; i < 4; i++){
+    const v = lpPull([0.25, 0.75].map(t => mkOff(A, ux * D * t + nx * h, uy * D * t + ny * h)), h);
+    const rt = await lpRoute([A].concat(v, [B])); { const t = lpTrim(rt.path); rt.len *= lpLen(t) / Math.max(1, lpLen(rt.path)); rt.path = t; }
+    if (!best || Math.abs(rt.len - L) < Math.abs(best.len - L)) best = rt;
+    if (Math.abs(rt.len - L) / L < 0.08) break;
+    h *= Math.max(0.3, Math.min(2.5, Math.pow(L / rt.len, 1.3)));
+    await new Promise(r => setTimeout(r, 400));
+  }
+  return best;
+}
+async function mkViaOfficial(A, B, L){   // 출발·목적지 사이 원하는 거리 안에서 지나갈 수 있는 공식 코스: 들어가는 점 → 코스 선 그대로 → 나오는 점
+  let best = null;
+  for (const c of Object.values(ALL_ROADS)){
+    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || roadLab(c) || !c.path || c.path.length < 3) continue;
+    const pts = c.path.filter(p => p && p.length > 1); if (pts.length < 3) continue;
+    let i = 0, j = 0, di = 1e9, dj = 1e9; pts.forEach((p, k) => { const a = dM(A, p), b = dM(B, p); if (a < di){ di = a; i = k; } if (b < dj){ dj = b; j = k; } });
+    if (di + dj > L * 0.8) continue;
+    const arcs = [i <= j ? pts.slice(i, j + 1) : pts.slice(j, i + 1).reverse()];
+    if (c.loop && i !== j){ const lo = Math.min(i, j), hi = Math.max(i, j), o = pts.slice(hi).concat(pts.slice(0, lo + 1)); arcs.push(i < j ? o.slice().reverse() : o); }
+    arcs.forEach(seg => { const sl = lpLen(seg); if (sl < 300) return; const est = di * 1.3 + sl + dj * 1.3, sc = Math.abs(est - L) / L;
+      if (sc < 0.4 && (!best || sc < best.sc)) best = { sc, c, seg, sl }; });
+  }
+  if (!best) return null;
+  const seg = best.seg, legs = [];
+  if (dM(A, seg[0]) > 30) legs.push(await lpRoute([A, seg[0]]));
+  const tail = dM(seg[seg.length - 1], B) > 30 ? await lpRoute([seg[seg.length - 1], B]) : null;
+  const path = (legs[0] ? legs[0].path : [A]).concat(seg, tail ? tail.path : [B]);
+  return { path, len: (legs[0] ? legs[0].len : 0) + best.sl + (tail ? tail.len : 0), via: best.c, viaM: best.sl };
+}
+async function mkFindDest(){
+  const dst = LP.dest, push = c => { LP.cands.push(c); lpCard(c, LP.cands.length - 1); };
+  try {
+    $('lpMsg').textContent = T.lpLoc; LP.here = await lpHere(true); const A = LP.here, B = dst.pt, L = LP.km * 1000;
+    if (dM(A, B) < 150){ $('lpMsg').textContent = T.mk_atDest; $('lpGo').disabled = false; return; }
+    $('lpMsg').textContent = T.lpMap; LP.feats = await lpFeats(A, Math.max(L * 0.6, dM(A, B))).catch(() => ({ green: [], water: [] })); LP.park = null;
+    $('lpMsg').textContent = T.lpRoute.replace('{n}', 1);
+    const sh = await lpRoute([A, B]); const base = { dest: true, destName: dst.name, laps: 1 };
+    if (L <= sh.len * 1.1){ push(Object.assign(sh, base, { lbl: T.mk_shortest })); $('lpMsg').textContent = T.mk_short.replace('{k}', (sh.len / 1000).toFixed(1)); }
+    else {
+      const out = [], ok = c => c && c.path && c.path.length > 1 && out.every(o => mkOverlap(o.path, c.path) < 0.6);
+      try { const v = await mkViaOfficial(A, B, L); if (ok(v)){ v.lbl = T.mk_via.replace('{c}', tr(v.via.short || v.via.name)); out.push(v); push(Object.assign(v, base)); } } catch(e){}
+      for (const [sd, key] of [[1, 'mk_left'], [-1, 'mk_right']]){
+        $('lpMsg').textContent = T.lpRoute.replace('{n}', out.length + 1);
+        try { const v = await mkDetour(A, B, sd, L); if (ok(v)){ v.lbl = T[key]; out.push(v); push(Object.assign(v, base)); } } catch(e){}
+        await new Promise(r => setTimeout(r, 400));
+      }
+      if (out.length < 3 && ok(sh) && Math.abs(sh.len - L) / L < 0.5){ out.push(sh); push(Object.assign(sh, base, { lbl: T.mk_shortest })); }
+      $('lpMsg').textContent = !LP.cands.length ? T.lpNone : (LP.cands.length < 3 ? T.mk_fewer.replace('{n}', LP.cands.length) + ' · ' : '') + T.mk_shortOk.replace('{k}', (sh.len / 1000).toFixed(1)).replace('{g}', LP.km);
+    }
+  } catch(e){ $('lpMsg').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; }
+  $('lpGo').disabled = false; $('lpGo').textContent = T.lpAgain;
+}
+const MK = { z: 15, ox: 0, oy: 0 };
+function mkDrawMap(){   // 지금 위치 둘레 지도(위성·그림) · 누르면 목적지
+  const cv = $('mkMap'), g = cv.getContext('2d'), W = cv.width, H = cv.height, c = LP.here; if (!c) return;
+  const X = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z, Y = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
+  const R = Math.max(800, LP.km * 1000 * 0.6), m1 = mPerLon(c[0]) * 360 / 256;   // 화면 반쪽 = R미터쯤
+  let z = 18; while (z > 10 && m1 / 2 ** z * H / 2 < R) z--; MK.z = z; MK.ox = X(c[1], z) - W / 2; MK.oy = Y(c[0], z) - H / 2;
+  const dot = (p, col) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(X(p[1], z) - MK.ox, Y(p[0], z) - MK.oy, 15, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(X(p[1], z) - MK.ox, Y(p[0], z) - MK.oy, 11, 0, 7); g.fill(); };
+  const draw = () => { g.fillStyle = '#21342a'; g.fillRect(0, 0, W, H);
+    for (let tx = Math.floor(MK.ox / 256); tx <= Math.floor((MK.ox + W) / 256); tx++) for (let ty = Math.floor(MK.oy / 256); ty <= Math.floor((MK.oy + H) / 256); ty++){ const im = satTile(z, tx, ty, true); if (im && im.ok) g.drawImage(im, tx * 256 - MK.ox, ty * 256 - MK.oy, 256, 256); }
+    dot(c, '#e8574a'); if (LP.dest && LP.dest.tap) dot(LP.dest.pt, '#2f7df6'); };
+  draw(); clearInterval(MK.t); let n = 0; MK.t = setInterval(() => { draw(); if (++n > 10) clearInterval(MK.t); }, 400);
+}
+$('mkMap').onclick = e => {
+  const cv = $('mkMap'), b = cv.getBoundingClientRect(), px = (e.clientX - b.left) * cv.width / b.width + MK.ox, py = (e.clientY - b.top) * cv.height / b.height + MK.oy, n = 256 * 2 ** MK.z;
+  const lo = px / n * 360 - 180, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * py / n))) * 180 / Math.PI;
+  LP.dest = { pt: [+la.toFixed(5), +lo.toFixed(5)], name: T.mk_pin, tap: true };
+  $('mkDestNote').textContent = T.mk_destIs.replace('{s}', T.mk_pin).replace('{k}', (dM(LP.here, LP.dest.pt) / 1000).toFixed(1)); mkLapUI(); mkDrawMap();
+};
+function mkLapUI(){ const loop = !LP.dest; $('mkLapWrap').classList.toggle('hidden', !LAB_ON() || !loop); if (!loop) LP.laps = 0;
+  $('mkLaps').querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.n === LP.laps); if (+b.dataset.n) b.textContent = T.mk_lapN.replace('{n}', b.dataset.n); }); }
+async function mkDestPick(k){
+  $('mkDest').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.d === k));
+  $('mkHubs').classList.add('hidden'); $('mkMap').classList.add('hidden'); LP.dest = null; $('mkDestNote').textContent = T.mk_destHelp; mkLapUI();
+  if (k === 'here') return;
+  $('mkDestNote').textContent = T.lpLoc;
+  try { LP.here = await lpHere(true); } catch(e){ $('mkDestNote').textContent = T.lpErr + ' (' + (e && (e.message || e.code) || '') + ')'; return; }
+  if (k === 'tap'){ $('mkMap').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_tapHelp; mkDrawMap(); return; }
+  const L = mkHubList(LP.here); if (!L.length){ $('mkDestNote').textContent = T.mk_hubNone; return; }
+  $('mkHubs').innerHTML = L.map((h, i) => '<button data-i="' + i + '">' + h.name + ' · ' + (h.d / 1000).toFixed(1) + 'km</button>').join(''); $('mkHubs').classList.remove('hidden'); $('mkDestNote').textContent = T.mk_hubPick;
+  $('mkHubs').querySelectorAll('button').forEach(b => b.onclick = () => { const h = L[+b.dataset.i]; LP.dest = { pt: h.pt, name: h.name };
+    $('mkHubs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('mkDestNote').textContent = T.mk_destIs.replace('{s}', h.name).replace('{k}', (h.d / 1000).toFixed(1)); mkLapUI(); });
+}
+function mkOpen(){   // 순환 코스 창 열 때: 실험실이면 '🧭 내 코스 만들기' 칸들, 아니면 예전 그대로
+  const lab = LAB_ON(); $('mkBox').classList.toggle('hidden', !lab); if (!MK.t0) MK.t0 = [$('lpTitle').textContent, $('lpSub').textContent];   // 예전 제목은 처음 그대로(한국어는 표에 없음)
+  $('lpTitle').textContent = lab ? T.mk_title : MK.t0[0]; $('lpSub').textContent = lab ? T.mk_sub : MK.t0[1];
+  if (!lab){ LP.dest = null; LP.laps = 0; } mkLapUI();
+}
+$('mkDest').querySelectorAll('button').forEach(b => b.onclick = () => mkDestPick(b.dataset.d));
+$('mkLaps').querySelectorAll('button').forEach(b => b.onclick = () => { LP.laps = +b.dataset.n; mkLapUI(); });
+$('mkKind').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.k !== 'walk') toastMsg(T.mk_soon); });
 
 /* ---- 위키 사진 받기 ---- */
 let WIKI = {}; try { WIKI = JSON.parse(localStorage.getItem('bgsj_wiki')) || {}; } catch(e){}
