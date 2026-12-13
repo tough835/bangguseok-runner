@@ -1745,7 +1745,7 @@
 </div>
 
 <script>
-const BUILD = '202612121317';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612131115';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5080,6 +5080,12 @@ Object.values(ALL_ROADS).forEach(c => { if (RECHECK_LAB.has(c.id)) c.lab = true;
 TARGETS.forEach(t => { if (RECHECK_LAB_MTN.has(t.id)) t.lab = true; });
 const LAB_CITY = new Set(['newyork', 'tokyo', 'fuji', 'hongkong', 'dubai', 'paris', 'pisa']);
 Object.entries(WORLD.cities).forEach(([cid, ct]) => Object.values(ct.courses || {}).forEach(c => { if (c && (LAB_CITY.has(cid) || (c.video && /^시험/.test(c.video.note || '')))) { c.lab = true; (c.segments || []).forEach(g => g.lab = true); } }));
+/* 12/13 보스 폰(제주 자전거 다락쉼터→해거름 영상 코스): '지도 탭 누르니 유튜브 영상이 섞여 헷갈려. 영상은 유튜브 눌렀을 때 추천만.
+   속도 맞춤 영상은 내가 직접 가서 검증한 코스(지금은 상림 아웃·인코스)만, 나머지는 올리지 마'
+   → 지도 탭(지도 종류 버튼) = 위성·그림만 (mapModes에서 'vid' 뺌)
+   → 직접 찍은 영상(video.mine)만 코스 영상(속도 맞춤)으로 남김. 남의 채널 영상(자전거 46개·VIDEO_LAB 6개 등)은 ytRec으로 옮겨
+     ▶ 유튜브 칸에서 '이 코스 추천 영상' 한 칸으로만 보여 주고, 누르면 보통 유튜브처럼 재생(속도 맞춤 없음). 코스 목록 📺 표시도 사라짐 */
+Object.values(ALL_ROADS).forEach(c => { const v = c.video || c.videoHold; if (!v || v.mine) return; c.ytRec = { yt: v.yt, ch: v.ch || '' }; delete c.video; delete c.videoHold; });
 /* 11/26 보스 '직접 찍은 곳과 아닌 곳 구분': 보스가 직접 찍은 영상(video.mine) = 🎬, 남의 영상으로 만든 코스 영상 = 📺 · 영상 자료 하나로 판단 → 앞으로 추가될 코스도 저절로 (실험실 전용 영상은 실험실에서만 보이고 표시도 같이) */
 const cMarks = c => (c.video ? (c.video.mine ? '🎬' : '📺') : '') + (c.kind === '내 코스' ? '⭐' : '') + (LAB_ON() && roadLab(c) ? '🧪' : '');
 const MARK_KEY = rows => { const k = [['🎬', T.mk_mine || '직접 찍은 영상'], ['📺', T.mk_vid || '코스 영상'], ['⭐', '내 코스'], ['🧪', '시험 중']].filter(([e]) => rows.includes('class="mk">' + e) || new RegExp('class="mk">[^<]*' + e).test(rows)).map(x => x.join(' ')).join(' · '); return k ? '<div class="muted" style="font-size:13px;padding:10px 0 2px">' + k + '</div>' : ''; };
@@ -10199,7 +10205,7 @@ const MAPL = { '3d': '🏔 3D', toon: T.w_mToon, sat: T.w_mSat, map: T.w_mMap, f
 /* 11/26 보스: 코스 영상(코스와 맞춘 영상)은 지도 바꾸기 탭 안에 — 3D → 위성 → 지도 → 🎬 영상 → 다시 3D. 검색해서 보는 일반 유튜브는 '▶ 유튜브' 버튼으로 따로 */
 const vidMode = () => !!(COURSE.video && !S.free && !isClimb() && S.running && !S.gps);
 const mapCur = m => m.includes('vid') && VID.on && !VID.mine ? 'vid' : mapCur0(m);
-function mapModes(){ const m = mapModes0(); if (vidMode() && !NAV.full) m.push('vid'); return m; }
+function mapModes(){ return mapModes0(); }   // 12/13 보스: 지도 탭엔 영상(🎬) 안 넣음 — 위성·그림만. 코스 영상은 ▶ 유튜브 칸에서
 function mapModes0(){
   const hot = V3D.hot; V3D.hot = false; const c3 = (!V3D_LAB_ONLY || LAB_ON()) && v3dAble() && !NAV.full; V3D.hot = hot;   // 과열로 평면이 됐어도 3D를 다시 고를 수 있게
   const m = c3 ? (V3D_TOON ? ['3d', 'toon'] : ['3d']) : [];   // 11/18 23:38 보스: 그림 3D가 폰에서 끊기면 할 이유 없음 → 종전 3개(3D·위성·지도)
@@ -10367,7 +10373,7 @@ const ytVid = t => { const m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embe
 function ytList(){ try { return JSON.parse(localStorage.getItem('bgsj_yt') || '[]').filter(x => /^[\w-]{11}$/.test(x)).slice(0, 6); } catch(e){ return []; } }
 function ytKeep(id){ try { localStorage.setItem('bgsj_yt', JSON.stringify([id].concat(ytList().filter(x => x !== id)).slice(0, 6))); } catch(e){} }
 function ytBoxOpen(msg){
-  const cv = COURSE.video && !S.free && !isClimb(); $('ytCourse').classList.toggle('hidden', !cv); if (cv) $('ytCourse').textContent = '이 코스 영상 · 내 속도에 맞춰';
+  const cv = (COURSE.video || COURSE.ytRec) && !S.free && !isClimb(); $('ytCourse').classList.toggle('hidden', !cv); if (cv) $('ytCourse').textContent = COURSE.video ? (ACTIVE.lang === 'ko' ? '🎬 이 코스 영상 · 내 속도에 맞춰' : '🎬 Course video · synced to your speed') : (ACTIVE.lang === 'ko' ? '📺 이 코스 추천 영상' : '📺 Suggested video for this course');
   const l = ytList(); $('ytRecentBox').classList.toggle('hidden', !l.length);
   $('ytRecent').innerHTML = l.map(id => '<button data-yt="' + id + '" aria-label="최근 본 영상"><img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt="" loading="lazy"></button>').join('');
   $('ytRecent').querySelectorAll('[data-yt]').forEach(b => b.onclick = () => ytPlay(b.dataset.yt));
@@ -10508,7 +10514,7 @@ $('vidPick').onclick = e => { e.stopPropagation(); ytBoxOpen(''); };
 function ytShut(){ $('ytBox').classList.add('hidden'); }
 $('ytClose').onclick = ytShut;
 $('ytX').onclick = ytShut;
-$('ytCourse').onclick = () => { $('ytBox').classList.add('hidden'); vidOn(); };
+$('ytCourse').onclick = () => { $('ytBox').classList.add('hidden'); if (COURSE.video) vidOn(); else if (COURSE.ytRec) ytPlay(COURSE.ytRec.yt); };
 $('ytOpen').onclick = () => { MYT.wait = Date.now(); try { window.open('https://m.youtube.com/', '_blank'); } catch(e){} };
 $('ytGo').onclick = () => { const v = $('ytIn').value; if (ytPlOf(v)){ MYT.lastPl = ytPlOf(v); ytLinkPl(v); return; } const id = ytVid(v); if (id) ytPlay(id); else ytClip(true); };
 $('ytIn').addEventListener('input', () => { const id = ytVid($('ytIn').value) || ytPlOf($('ytIn').value); $('ytGo').textContent = id ? '띄우기' : '붙여넣기'; });
@@ -10765,10 +10771,10 @@ function rStack(){
 }
 function voiceBtn(on){ const b = $('bVoice'); b.classList.toggle('hidden', !on); b.textContent = DB.voice === false ? '🔇' : '🔊'; try { rStack(); } catch(e){} }
 $('bVoice').onclick = () => { DB.voice = DB.voice === false; saveDB(); voiceBtn(true); if (DB.voice !== false) say(T.j_voiceOnSay); else { try { if (ttsNative()) CAP.Plugins.Tts.stop(); else window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} } toastMsg(DB.voice === false ? T.j_voiceOff : T.j_voiceOn); };
-function vidEnter(){ if (MYT.last) ytPlay(MYT.last); else ytBoxOpen(''); }   // 11/26: '▶ 유튜브' = 일반 유튜브만 (코스 영상은 지도 탭 안)
+function vidEnter(){ if (MYT.last) ytPlay(MYT.last); else ytBoxOpen(''); }   // 11/26: '▶ 유튜브' = 일반 유튜브 · 12/13: 코스 영상(상림 속도 맞춤)·추천 영상도 이 칸 맨 위 한 줄에서
 $('b3d').onclick = e => { e.stopPropagation(); const m = mapModes(); if (m.length < 2) return; const c = mapCur(m), i = m.indexOf(c), n = i < 0 ? m[0] : m[(i + 1) % m.length];
   if (n === 'vid'){ vidOn(); return; }
-  if (c === 'vid') vidOffNow();
+  if (c === 'vid' || (VID.on && !VID.mine)) vidOffNow();
   setMode(n); };
 $('bYt').onclick = e => { e.stopPropagation(); vidEnter(); };
 $('bVidOff').onclick = e => { e.stopPropagation(); vidOffNow(); };
