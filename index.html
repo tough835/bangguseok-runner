@@ -283,6 +283,12 @@
   .tag{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(var(--ink),.14);margin-left:4px;vertical-align:2px}
   .gline{font-size:17px;line-height:1.6}
   .gline small{display:block;font-size:13px;opacity:.7}
+  #pinCard{position:fixed;left:50%;transform:translateX(-50%);width:min(88vw,330px);z-index:24;border-radius:18px;padding:8px;background:var(--ch2,#26302b);color:var(--tx,#f1f3ef);box-shadow:0 8px 26px rgba(0,0,0,.45);animation:pcIn .28s ease-out}
+  @keyframes pcIn{from{opacity:0;transform:translateX(-50%) scale(.55)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+  #pinCard .pcPh{position:relative;height:150px;border-radius:12px;overflow:hidden;background:var(--ch3,#333)}#pinCard .pcPh canvas{width:100%;height:100%;display:block;object-fit:cover}
+  #pinCard .pcTag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
+  #pinCard .pcN{font-size:19px;font-weight:900;margin:8px 4px 2px;word-break:keep-all}#pinCard .pcD{font-size:14px;opacity:.82;margin:0 4px 4px;line-height:1.45;word-break:keep-all}
+  #pinCard .pcBar{height:4px;border-radius:2px;background:rgba(127,127,127,.3);margin:6px 4px 2px;overflow:hidden}#pinCard .pcBar i{display:block;height:100%;width:100%;background:#3f9a52}
   #hubSheet{z-index:31;position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
   #hubSheet .hs{width:min(100vw,480px);background:var(--ch2);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));animation:hsUp .22s ease-out;touch-action:pan-y}
   @keyframes hsUp{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
@@ -1745,7 +1751,7 @@
 </div>
 
 <script>
-const BUILD = '202612131115';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612161130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4017,8 +4023,10 @@ function advance(dm){
     const goalHit = S.running && !S.goalDist && S.goalName === p.name && totalNow() >= S.goalAt;
     const off = p.lm.off || 0;   /* 11/22 보스 "근처라도 거점이 있다면 안내": 길에서 조금 떨어진 명소는 '도착' 대신 '근처' + 얼마나 떨어졌는지 */
     say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : fillT('v_arrive', { s: sayName(p.name) }));
+    const pinM = pinOn() && !S.gps && pinLm(p.lm);   // 12/16 실험실 거점 사진: 70m 앞 말풍선 카드로 이미 보여 줌 → 도착 큰 알림은 목표 도착일 때만(사진 없이)
+    if (pinM && !goalHit) return;
     showPopup((goalHit ? '🎯 ' : '🚩 ') + p.name + ' ' + (off ? T.w_nearTag : T.arrive),
-      (p.lm.at < 100 ? T.w_startPt : (p.lm.at / 1000).toFixed(1) + 'km') + (off ? ' · ' + fillT('w_offRoute', { o: off >= 1000 ? (off / 1000).toFixed(1) + 'km' : off + 'm' }) : '') + (p.desc ? ' · ' + p.desc : '') + (st.length ? '\n🔖 ' + T.passedBy + ': ' + st.join(' · ') : ''), p.photo);
+      (p.lm.at < 100 ? T.w_startPt : (p.lm.at / 1000).toFixed(1) + 'km') + (off ? ' · ' + fillT('w_offRoute', { o: off >= 1000 ? (off / 1000).toFixed(1) + 'km' : off + 'm' }) : '') + (p.desc ? ' · ' + p.desc : '') + (st.length ? '\n🔖 ' + T.passedBy + ': ' + st.join(' · ') : ''), pinM ? false : p.photo);
   });
   if (S.running && S.goalAt != null) checkGoal();
 }
@@ -4228,7 +4236,9 @@ function hubAlerts(){
   [[500, T.ann500], [100, T.ann100]].forEach(([m, txt]) => {
     if (nt.d <= m && nt.d > m * 0.4 && !ANN.has(key + ':' + m)){ ANN.add(key + ':' + m);
       const dd = m === 100 ? 100 : Math.max(100, Math.round(nt.d / 100) * 100);
-      announce(txt.replace('{s}', nt.name).replace('{d}', dd + (ACTIVE.lang === 'ko' ? '미터' : ' ' + T.j_meter)).replace('{c}', tr(COURSE.short || COURSE.name))); }
+      const msg = txt.replace('{s}', nt.name).replace('{d}', dd + (ACTIVE.lang === 'ko' ? '미터' : ' ' + T.j_meter)).replace('{c}', tr(COURSE.short || COURSE.name));
+      if (m === 100 && !nt.fin && nt.lm && !S.gps && pinOn() && pinLm(nt.lm)){ try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch(e){} say(msg.replace(/ · /g, ', ')); }   // 12/16 실험실 거점 사진: 곧 사진 카드가 뜨므로 글자 알림(토스트)은 겹치지 않게 빼고 소리·진동만
+      else announce(msg); }
   });
 }
 function hudWalk(pos){
@@ -9704,6 +9714,120 @@ function navHead(pos){   /* 11/21 보스 "화살표가 길 방향과 다름": �
   if (!isFinite(t) || Math.hypot(b.x - a.x, b.y - a.y) < 5) t = headingAt(pos);
   if (NAV.nh == null || NAV.nhC !== COURSE.id) NAV.nh = t; NAV.nhC = COURSE.id; NAV.nh += wrapA(t - NAV.nh) * 0.12; return NAV.nh;
 }
+/* ===================== 12/16 보스 '영상 대신 거점 사진' (실험실 · 상림만) =====================
+   · 큰 지도(위성·그림 둘 다 같은 그리기)에서 거점 = 동그란 사진 핀. 다음 거점 핀은 크게 + 남은 거리, 지난 핀은 흐리게 + ✓
+   · 거점 70m 앞: 핀에서 말풍선 카드가 커져 나옴(사진·이름·한 줄 설명) → 9초 뒤 또는 누르면 접힘. 옛 거점 알림(#popup)은 이 모드에서 안 띄움
+   · 사진 없는 거점 = 그 지점 위성(또는 그림) 지도 확대로 대신
+   · 길가 전광판 = 공공 행사 자료(data/events.json) 글자만. 50km 안·지금~14일 안 행사 1개, 운동 한 번에 크게 2번까지, 없으면 비움.
+     바깥 GPS·자전거·급경사에선 안 띄움. 지어낸 문구 없음 ('정보·출처' 표시)
+   · 3D 화면엔 아직 없음 (위성·그림에서만) */
+const pinOn = () => LAB_ON() && /^sangnim/.test(COURSE.id || '');
+const pinLm = lm => isHub(lm) || typeof lm.photo === 'string';
+const PIN = { img: {}, sat: {}, card: null, shown: new Set(), bbN: 0, bbKey: new Set(), bbEv: undefined, bbDay: '' };
+function pinImg(src){ let im = PIN.img[src]; if (!im){ im = PIN.img[src] = new Image(); im.onload = () => { im.ok = 1; }; im.src = src; } return im.ok ? im : null; }
+function pinSat(lm, px, R){   // 그 지점 지도 확대 그림 (조각이 늦게 오므로 몇 번 다시)
+  const k = lm.id + '/' + px + '/' + mapSty(); let o = PIN.sat[k];
+  if (o && (o.n >= 8 || performance.now() - o.t < 700)) return o.cv;
+  if (!o) o = PIN.sat[k] = { cv: document.createElement('canvas'), n: 0, t: 0 };
+  o.n++; o.t = performance.now();
+  const cv = o.cv, w = cv.width = px, h = cv.height = Math.round(px * (o.h || 1)), g = cv.getContext('2d'), c = pointAt(lm.at), sc = w / (2 * R);
+  const tf = p => [w / 2 + (p.x - c.x) * sc, h / 2 - (p.y - c.y) * sc];
+  g.fillStyle = '#dfe7d6'; g.fillRect(0, 0, w, h);
+  try { drawSat(g, tf, c, Math.hypot(w, h) / 2 / sc, sc); } catch(e){}
+  g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = Math.max(3, w / 40); g.beginPath();
+  for (let d = Math.max(0, lm.at - R * 1.6), f = 1; d <= Math.min(L - 1, lm.at + R * 1.6); d += 4){ const q = tf(pointAt(d)); f ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); f = 0; } g.stroke();
+  g.strokeStyle = '#e8574a'; g.lineWidth = Math.max(3, w / 45); g.beginPath(); g.arc(w / 2, h / 2, w / 9, 0, 7); g.stroke();
+  return cv;
+}
+function pinAhead(lm, pos){ let d = lm.at - pos; if (COURSE.loop && d < -L / 2) d += L; return d; }
+function drawPins(g, tf, pos, from, to, vw, vh){
+  const pins = LMS.filter(pinLm); if (!pins.length) return;
+  const nx = pins.filter(lm => lm.at > pos).sort((a, b) => a.at - b.at)[0];
+  pins.forEach(lm => { if (lm.at < from || lm.at > to) return;
+    const q = tf(pointAt(lm.at)), done = lm.at <= pos, big = lm === nx, r = (big ? 25 : 17) * DPR, cy = q[1] - r - 10 * DPR;
+    if (q[1] < -80 * DPR || q[1] > vh + 20 * DPR) return;
+    g.save(); g.globalAlpha = done ? 0.6 : 1;
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(q[0] - 7 * DPR, cy + r - 2 * DPR); g.lineTo(q[0], q[1] - 2 * DPR); g.lineTo(q[0] + 7 * DPR, cy + r - 2 * DPR); g.closePath(); g.fill();
+    g.fillStyle = big ? '#f6c445' : '#fff'; g.beginPath(); g.arc(q[0], cy, r + 3 * DPR, 0, 7); g.fill();
+    g.save(); g.beginPath(); g.arc(q[0], cy, r, 0, 7); g.clip();
+    const im = typeof lm.photo === 'string' ? pinImg(lm.photo) : null, src = im || pinSat(lm, 96, 70);
+    if (src){ const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, s = Math.min(sw, sh); g.drawImage(src, (sw - s) / 2, (sh - s) / 2, s, s, q[0] - r, cy - r, r * 2, r * 2); }
+    else { g.fillStyle = '#cfd6cc'; g.fillRect(q[0] - r, cy - r, r * 2, r * 2); }
+    g.restore();
+    if (done){ g.globalAlpha = 1; g.fillStyle = '#3f9a52'; g.beginPath(); g.arc(q[0] + r * 0.8, cy - r * 0.8, 8 * DPR, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 ' + Math.round(11 * DPR) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('✓', q[0] + r * 0.8, cy - r * 0.8 + 4 * DPR); }
+    if (big){ const d = pinAhead(lm, pos), lb = tr(lm.name) + ' ' + (d >= 1000 ? (d / 1000).toFixed(1) + 'km' : Math.round(d) + 'm');
+      g.font = '800 ' + Math.round(13 * DPR) + 'px sans-serif'; g.textAlign = 'center'; const tw = g.measureText(lb).width, by = cy - r - 30 * DPR;
+      let lx = Math.max(tw / 2 + 8 * DPR, Math.min(vw - tw / 2 - 8 * DPR, q[0]));
+      g.fillStyle = 'rgba(0,0,0,.72)'; g.beginPath(); g.roundRect ? g.roundRect(lx - tw / 2 - 9 * DPR, by, tw + 18 * DPR, 22 * DPR, 11 * DPR) : g.rect(lx - tw / 2 - 9 * DPR, by, tw + 18 * DPR, 22 * DPR); g.fill();
+      g.fillStyle = '#fff'; g.fillText(lb, lx, by + 15.5 * DPR); }
+    g.textAlign = 'left'; g.restore();
+    lm._pq = [q[0], cy, r];
+  });
+  pinCardTick(pos, nx, tf);
+  if (PIN.card){ const c = PIN.card, lm = c.lm, q = lm._pq; if (q && lm.at >= from && lm.at <= to){   // 말풍선 꼬리: 카드 가장자리 → 핀
+      const b = c.el.getBoundingClientRect(), below = c.below, ey = (below ? b.top : b.bottom) * DPR, ex = Math.max(b.left * DPR + 24 * DPR, Math.min(b.right * DPR - 24 * DPR, q[0]));
+      g.fillStyle = c.col; g.beginPath(); g.moveTo(ex - 13 * DPR, ey); g.lineTo(q[0], below ? q[1] + q[2] + 2 * DPR : q[1] - q[2] - 2 * DPR); g.lineTo(ex + 13 * DPR, ey); g.closePath(); g.fill(); } }
+}
+function pinCardTick(pos, nx){
+  const c = PIN.card;
+  if (c && (!S.running || Date.now() - c.t > 9000)) return pinCardClose();
+  if (c || !S.running || S.paused || !nx) return;
+  const d = pinAhead(nx, pos), key = Math.floor(totalNow() / L) + ':' + nx.id;
+  if (d > 70 || d <= 0 || PIN.shown.has(key) || !nx._pq) return;
+  PIN.shown.add(key); pinCardOpen(nx);
+}
+function pinCardOpen(lm){
+  let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = () => pinCardClose(); }
+  const ph = typeof lm.photo === 'string';
+  el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(lm.photo, 12) + '</div>' : '<div class="pcPh"><canvas></canvas><span class="pcTag">' + (ACTIVE.lang === 'ko' ? '🛰 이 자리 지도' : '🛰 This spot') + '</span></div>') +
+    '<div class="pcN">📍 ' + esc(tr(lm.name)) + '</div>' + (lm.desc ? '<div class="pcD">' + esc(tr(lm.desc)) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
+  el.classList.remove('hidden');
+  if (!ph){ const cv = el.querySelector('canvas'), draw = n => { if (!PIN.card || PIN.card.lm !== lm) return; const k = lm.id + '/600/' + mapSty(); if (PIN.sat[k]) PIN.sat[k].h = 0.5; else { PIN.sat[k] = { cv: document.createElement('canvas'), n: 0, t: 0, h: 0.5 }; }
+      const s = pinSat(lm, 600, 110); cv.width = s.width; cv.height = s.height; cv.getContext('2d').drawImage(s, 0, 0); if (n < 8) setTimeout(() => draw(n + 1), 750); }; setTimeout(() => draw(0), 0); }
+  const q = lm._pq, ty = q[1] / DPR, vh = innerHeight, top0 = (() => { let t = 8; ['hudTop', 'map'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')){ const b = e.getBoundingClientRect(); if (b.bottom < vh * 0.4) t = Math.max(t, b.bottom + 8); } }); return t; })();
+  const bot = (AREA ? AREA.bot / DPR - 30 : vh * 0.6), ch = el.offsetHeight || 260;
+  let below = ty < (top0 + bot) / 2, top = below ? ty + q[2] / DPR + 22 : ty - q[2] / DPR - 22 - ch;
+  if (below && top + ch > bot){ top = Math.max(top0, bot - ch); }
+  if (!below && top < top0){ top = top0; }
+  el.style.top = Math.round(top) + 'px';
+  PIN.card = { el, lm, t: Date.now(), below: top > ty, col: getComputedStyle(el).backgroundColor };
+  const bar = el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; requestAnimationFrame(() => { bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; });
+  S.lastHub = { title: '📍 ' + tr(lm.name), desc: tr(lm.desc), photo: ph ? lm.photo : true };
+  try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
+}
+function pinCardClose(){ const e = $('pinCard'); if (e) e.classList.add('hidden'); PIN.card = null; }
+/* 전광판: 공공 행사 자료 1개 (없으면 안 그림) */
+function bbEvent(){
+  const t = localYmd(); if (PIN.bbDay === t && PIN.bbEv !== undefined) return PIN.bbEv;
+  if (typeof evLoad === 'function') evLoad(); if (!EVENTS || !EVENTS.items) return null;
+  const until = new Date(Date.now() + 14 * 864e5), u = until.getFullYear() + '-' + String(until.getMonth() + 1).padStart(2, '0') + '-' + String(until.getDate()).padStart(2, '0');
+  const c0 = geoOf(pointAt(0)); let best = null;
+  EVENTS.items.forEach(e => { if (!(e.e >= t && e.s <= u) || !(e.lat && e.lon)) return; const d = kmBetween(c0, [e.lat, e.lon]); if (d > 50) return;
+    const sc = (e.s <= t ? 0 : 1000) + d; if (!best || sc < best.sc) best = { e, d, sc }; });
+  PIN.bbDay = t; return (PIN.bbEv = best);
+}
+function drawBillboard(g, tf, pos, from, to, vw, vh){
+  if (S.gps || S.act === 'bike' || PIN.card || !$('popup').classList.contains('hidden')) return;   // 사진 카드·거점 알림이 떠 있을 땐 안 그림
+  const b = bbEvent(); if (!b) return;
+  if (PIN.bbAt == null || PIN.bbC !== COURSE.id){ const ps = LMS.filter(pinLm).map(l => l.at); let ba = L * 0.5, bs = -1;   // 핀(거점)에서 가장 먼 길 위 자리
+    for (let t = L * 0.15; t <= L * 0.85; t += 25){ const m = ps.length ? Math.min(...ps.map(a => Math.abs(a - t))) : L; if (m > bs){ bs = m; ba = t; } } PIN.bbAt = Math.round(ba); PIN.bbC = COURSE.id; }
+  const at = PIN.bbAt, d = pinAhead({ at }, pos); if (at < from || at > to || d < -40 || d > 260 || Math.abs(gradeAt(pos)) > 6) return;
+  const key = Math.floor(totalNow() / L); if (!PIN.bbKey.has(key)){ if (PIN.bbN >= 2) return; PIN.bbKey.add(key); PIN.bbN++; }
+  const p0 = pointAt(at), hd = headingAt(at), off = 40, q = tf({ x: p0.x + Math.cos(hd) * off, y: p0.y - Math.sin(hd) * off }), pq = tf(p0);
+  const e = b.e, md = s => s.slice(5).replace('-', '.'), ko = ACTIVE.lang === 'ko';
+  const bw = 214 * DPR, bh = 78 * DPR, leg = 26 * DPR; let x = q[0] - bw / 2, y = q[1] - bh - leg;
+  x = Math.max(6 * DPR, Math.min(vw - bw - 62 * DPR, x)); y = Math.max(120 * DPR, Math.min(vh - bh - leg - 10 * DPR, y));
+  g.save(); g.strokeStyle = 'rgba(246,196,69,.9)'; g.setLineDash([4 * DPR, 4 * DPR]); g.lineWidth = 2 * DPR; g.beginPath(); g.moveTo(x + bw / 2, y + bh + leg); g.lineTo(pq[0], pq[1]); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#555'; g.fillRect(x + bw * 0.28, y + bh, 5 * DPR, leg); g.fillRect(x + bw * 0.7, y + bh, 5 * DPR, leg);
+  g.fillStyle = '#151515'; g.fillRect(x, y, bw, bh); g.fillStyle = '#0b2a3a'; g.fillRect(x + 5 * DPR, y + 5 * DPR, bw - 10 * DPR, bh - 10 * DPR);
+  const fit = (s, w) => { if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+  g.textAlign = 'center'; const cx = x + bw / 2, tw = bw - 20 * DPR;
+  g.fillStyle = '#ffd54a'; g.font = '900 ' + Math.round(14 * DPR) + 'px sans-serif'; g.fillText(fit((ko ? '📢 근처 행사 · ' : '📢 Nearby · ') + e.n, tw), cx, y + 26 * DPR);
+  g.fillStyle = '#fff'; g.font = '700 ' + Math.round(12 * DPR) + 'px sans-serif'; g.fillText(fit(md(e.s) + '~' + md(e.e) + (e.place ? ' · ' + e.place : '') + ' · ' + (ko ? '약 ' : '~') + Math.round(b.d) + 'km', tw), cx, y + 46 * DPR);
+  g.fillStyle = '#9cc'; g.font = Math.round(10 * DPR) + 'px sans-serif'; g.fillText(ko ? '정보·출처: 공공 행사 자료 · 주최 측 확인' : 'Info source: public event data', cx, y + 64 * DPR);
+  g.textAlign = 'left'; g.restore();
+}
+setInterval(() => { if (PIN.card && !S.running) pinCardClose(); }, 1000);
 function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
   const sc = vw / viewM, c = pointAt(pos), h = mini ? (NAV.nh != null ? NAV.nh : headingAt(pos)) : navHead(pos), ch = Math.cos(h), sh = Math.sin(h);
   const tf = p => { const vx = (p.x - c.x) * sc, vy = -(p.y - c.y) * sc; return [ax + vx * ch + vy * sh, ay - vx * sh + vy * ch]; };
@@ -9755,7 +9879,8 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
       g.fillStyle = 'rgba(36,51,42,.6)'; g.fillText(t >= 1000 ? (t / 1000).toFixed(1) + 'km' : t + 'm', q[0] - 13 * DPR, q[1] + 4 * DPR); }
     g.textAlign = 'left';
   }
-  LMS.forEach(lm => { if (lm.at < from || lm.at > to) return; const q = tf(pointAt(lm.at)), hub = isHub(lm);
+  const pins = !mini && pinOn();
+  LMS.forEach(lm => { if (lm.at < from || lm.at > to || (pins && pinLm(lm))) return; const q = tf(pointAt(lm.at)), hub = isHub(lm);
     g.fillStyle = lm.at <= pos ? '#3f9a52' : hub ? '#fff' : '#e3e8e1'; g.strokeStyle = hub ? '#7a5a2e' : '#8f998d'; g.lineWidth = 2 * DPR;
     g.beginPath(); g.arc(q[0], q[1], (hub ? 8 : 5) * DPR * (mini ? 0.6 : 1), 0, 7); g.fill(); g.stroke();
     if (mini || q[1] > vh || q[1] < 0) return;
@@ -9771,6 +9896,7 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
       g.font = Math.round(r * 1.2) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('🏁', q[0], q[1] + r * 0.42); g.textAlign = 'left';
       if (!mini && q[1] > 0 && q[1] < vh){ const fs = 14 * DPR, lb = '완주 지점'; g.font = '800 ' + Math.round(fs) + 'px sans-serif'; const tw = g.measureText(lb).width, lx = q[0] + 16 * DPR;
         g.fillStyle = 'rgba(17,17,17,.88)'; g.fillRect(lx - 5 * DPR, q[1] - (fs + 9 * DPR) / 2, tw + 10 * DPR, fs + 9 * DPR); g.fillStyle = '#d7f548'; g.fillText(lb, lx, q[1] + fs * 0.36); } } }
+  if (pins){ try { drawBillboard(g, tf, pos, from, to, vw, vh); drawPins(g, tf, pos, from, to, vw, vh); } catch(e){} }
   if (!mini) fadeBottom(g, vh);
   const pulse = 1 + 0.25 * Math.sin(performance.now() / 300), a = (mini ? 8 : 15) * DPR;
   g.fillStyle = 'rgba(232,87,74,.22)'; g.beginPath(); g.arc(ax, ay, a * 1.7 * pulse, 0, 7); g.fill();
