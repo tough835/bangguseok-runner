@@ -30,7 +30,7 @@ import java.time.Period
  * 걸음 수 '읽기' 하나만 요청. 웹 화면에서 window.Capacitor.Plugins.Health 로 부름.
  *  status()       → { available, update, granted }
  *  request()      → 권한 화면 → { granted }
- *  steps()        → { ok, day, steps(12/5: 삼성 헬스 기록 합 우선, debug.src), history{ "2026-11-23": n, ... 7일 }, hours{ "2026-11-23": [0시..23시 걸음 24개], ... 오늘+7일 } }
+ *  steps()        → { ok, day, steps(12/5: 삼성 헬스 기록 합 우선, debug.src), history{ "2026-11-23": n, ... 7일 }, hours{ "2026-11-23": [0시..23시 걸음 24개], ... 오늘+7일 }, hourGaps{ 날: [[첫 시, 끝 시, 걸음], ...] 70분 넘는 덩어리 기록 } }
  *  openSettings() → 헬스 커넥트 설정 화면
  */
 @CapacitorPlugin(name = "Health")
@@ -93,7 +93,9 @@ class HealthPlugin : Plugin() {
                    그래서 걸음 기록을 직접 읽어 앱별로 더해 둠 → 합계가 0이면 삼성 헬스 것(없으면 가장 많은 앱) 사용 */
                 val zone = ZoneId.systemDefault()
                 val byDay = HashMap<LocalDate, HashMap<String, Long>>()
-                val byHour = HashMap<LocalDate, HashMap<String, LongArray>>()   // 11/28 보스 '일 = 시간대 그래프': 날·앱별 0~23시 걸음 (기록 가운데 시각 기준)
+                val byHour = HashMap<LocalDate, HashMap<String, DoubleArray>>()   // 11/28 보스 '일 = 시간대 그래프': 날·앱별 0~23시 걸음 (12/16: 짧은 기록을 걸친 시간에 비율로)
+                val byGap = HashMap<LocalDate, HashMap<String, ArrayList<DoubleArray>>>()   // 12/16: 70분 넘는 덩어리 기록 [첫 시, 끝 시, 걸음]
+                val nowMs = System.currentTimeMillis()
                 var recN = 0
                 var token: String? = null
                 do {
@@ -117,10 +119,32 @@ class HealthPlugin : Plugin() {
                                 day = day.plusDays(1)
                             }
                         }
-                        val mid = rec.startTime.plusMillis((rec.endTime.toEpochMilli() - rec.startTime.toEpochMilli()) / 2).atZone(zone)
-                        val hm = byHour.getOrPut(mid.toLocalDate()) { HashMap() }
-                        val arr = hm.getOrPut(o) { LongArray(24) }
-                        arr[mid.hour] += rec.count
+                        /* 12/16 보스 '일 걸음 수 비어 있는 시간·정확도 안 맞음': 예전엔 기록 하나를 '가운데 시각' 한 칸에 몰아넣었음.
+                           이제 70분 이하 기록은 걸친 시간 칸에 시간 비율로 나눔. 그보다 긴 기록(삼성 헬스가 몇 시간·하루를 한 덩어리로 넘긴 경우)은
+                           시간별로 모르는 '덩어리'로 따로 보냄 → 웹이 점선으로 그 구간에 고르게 그림. 끝 시각이 지금보다 뒤면 지금까지로 자름 */
+                        val sMs = rec.startTime.toEpochMilli(); val eMs = minOf(rec.endTime.toEpochMilli(), nowMs).coerceAtLeast(sMs)
+                        if (eMs - sMs <= 70L * 60 * 1000) {
+                            if (eMs <= sMs) { val z = rec.startTime.atZone(zone); val hm = byHour.getOrPut(z.toLocalDate()) { HashMap() }; hm.getOrPut(o) { DoubleArray(24) }[z.hour] += rec.count.toDouble() }
+                            else {
+                                var hs = rec.startTime.atZone(zone).withMinute(0).withSecond(0).withNano(0)
+                                while (hs.toInstant().toEpochMilli() < eMs) {
+                                    val he = hs.plusHours(1); val a = maxOf(sMs, hs.toInstant().toEpochMilli()); val b = minOf(eMs, he.toInstant().toEpochMilli())
+                                    if (b > a) { val hm = byHour.getOrPut(hs.toLocalDate()) { HashMap() }; hm.getOrPut(o) { DoubleArray(24) }[hs.hour] += rec.count.toDouble() * (b - a) / (eMs - sMs) }
+                                    hs = he
+                                }
+                            }
+                        } else {   // 덩어리: 날마다 [첫 시, 끝 시, 걸음]
+                            var day = rec.startTime.atZone(zone).toLocalDate(); val lastDay = java.time.Instant.ofEpochMilli(eMs - 1).atZone(zone).toLocalDate()
+                            while (!day.isAfter(lastDay)) {
+                                val a = maxOf(sMs, day.atStartOfDay(zone).toInstant().toEpochMilli()); val b = minOf(eMs, day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli())
+                                if (b > a) {
+                                    val c = rec.count.toDouble() * (b - a) / (eMs - sMs)
+                                    val ha = java.time.Instant.ofEpochMilli(a).atZone(zone).hour; val hb = java.time.Instant.ofEpochMilli(b - 1).atZone(zone).hour
+                                    byGap.getOrPut(day) { HashMap() }.getOrPut(o) { ArrayList() }.add(doubleArrayOf(ha.toDouble(), hb.toDouble(), c))
+                                }
+                                day = day.plusDays(1)
+                            }
+                        }
                     }
                     token = res.pageToken
                 } while (token != null && recN < 60000)
@@ -149,15 +173,20 @@ class HealthPlugin : Plugin() {
                 for (i in 1..7) { val d = today.minusDays(i.toLong()); hist.put(key(d), pick(d)) }
                 val now = pick(today)
                 /* 시간대: 하루 합계와 같은 앱(삼성 헬스 우선, 없으면 가장 많은 앱)의 시간별 걸음 → 하루 합계에 맞춰 비율로 맞춤 */
-                val hours = JSObject()
+                val hours = JSObject(); val hourGaps = JSObject()
                 for (i in 0..7) {
-                    val d = today.minusDays(i.toLong()); val hm = byHour[d] ?: continue
-                    val arr = hm["com.sec.android.app.shealth"] ?: hm.values.maxByOrNull { it.sum() } ?: continue
-                    val sum = arr.sum(); val tot = pick(d); if (sum <= 0L) continue
-                    val ja = JSArray(); for (h in 0..23) ja.put(if (tot > 0) Math.round(arr[h].toDouble() * tot / sum) else arr[h])
+                    val d = today.minusDays(i.toLong()); val hm = byHour[d] ?: HashMap(); val gm = byGap[d] ?: HashMap()
+                    fun all(o: String) = (hm[o]?.sum() ?: 0.0) + (gm[o]?.sumOf { it[2] } ?: 0.0)
+                    val o = if (all(SH) > 0) SH else (hm.keys + gm.keys).maxByOrNull { all(it) } ?: continue
+                    val arr = hm[o] ?: DoubleArray(24); val gs = gm[o] ?: ArrayList()
+                    val sum = all(o); val tot = pick(d); if (sum <= 0.0) continue
+                    val f = if (tot > 0) tot / sum else 1.0
+                    val ja = JSArray(); for (h in 0..23) ja.put(Math.round(arr[h] * f))
                     hours.put(key(d), ja)
+                    val jg = JSArray(); for (g in gs) { val x = JSArray(); x.put(g[0].toInt()); x.put(g[1].toInt()); x.put(Math.round(g[2] * f)); jg.put(x) }
+                    hourGaps.put(key(d), jg)
                 }
-                r.put("hours", hours)
+                r.put("hours", hours); r.put("hourGaps", hourGaps)
                 val dbg = JSObject()   // 실험실 화면용: 오늘 합계 · 기록 수 · 앱별 걸음
                 dbg.put("agg", agg[today] ?: 0L); dbg.put("records", recN); dbg.put("src", pickSrc(today))
                 dbg.put("hourDays", hours.length()); dbg.put("hourOrigins", (byHour[today]?.keys ?: emptySet<String>()).joinToString(",") { it.substringAfterLast('.') })   // 11/30: 시간대 자료가 며칠치 왔는지
