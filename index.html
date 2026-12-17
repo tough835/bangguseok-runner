@@ -1790,7 +1790,7 @@
 </div>
 
 <script>
-const BUILD = '202612171610';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612171700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2536,6 +2536,11 @@ Object.values(WORLD.cities).forEach(ct => Object.keys(ct.courses || {}).forEach(
    길 코스는 마지막 코스(COURSE)를 정하고 기억해 둔 길 모양(GEO_NOW)과 맞춰 보기 전에 바꿔야 함(안 그러면 받을 때마다 새로 고침) · 산은 아래 ROUTE_FIX 칸에서 */
 const ROUTE_FIX = {"bk-bh-01": ["data/fix/bk-bh-01.json", 14.62], "bk-ea-06": ["data/fix/bk-ea-06.json", 24.76], "bk-ea-07": ["data/fix/bk-ea-07.json", 15.35], "bk-ea-08": ["data/fix/bk-ea-08.json", 19.45], "bk-eb-05": ["data/fix/bk-eb-05.json", 15.49], "bk-gg-01": ["data/fix/bk-gg-01.json", 27.25], "bk-jeju-sunrise": ["data/fix/bk-jeju-sunrise.json", 28.02], "cheonhoji-gil": ["data/fix/cheonhoji-gil.json", 2.33], "dw15635696": ["data/fix/dw15635696.json", 10.91], "dw15635698": ["data/fix/dw15635698.json", 12.24], "dw15662694": ["data/fix/dw15662694.json", 11.97], "dw15663108": ["data/fix/dw15663108.json", 9.35], "dw15663109": ["data/fix/dw15663109.json", 15.75], "dw15688948": ["data/fix/dw15688948.json", 9.15], "dw17538301": ["data/fix/dw17538301.json", 7.43], "dw21622745": ["data/fix/dw21622745.json", 6.13], "dw21955834": ["data/fix/dw21955834.json", 5.75], "dw22212862": ["data/fix/dw22212862.json", 9.18], "dw3793143": ["data/fix/dw3793143.json", 19.93], "dw6083165": ["data/fix/dw6083165.json", 4.36], "expo-gil": ["data/fix/expo-gil.json", 4.15], "greenrail-5k": ["data/fix/greenrail-5k.json", 5.11], "kt-sh-06": ["data/fix/kt-sh-06.json", 15.46], "kt-sh-07": ["data/fix/kt-sh-07.json", 12.67], "m100-037": ["data/fix/m100-037.json", 3.59], "m100-048": ["data/fix/m100-048.json", 7.71], "m100-051": ["data/fix/m100-051.json", 14.55], "olle6-11k": ["data/fix/olle6-11k.json", 7.63], "sinjeong-gil": ["data/fix/sinjeong-gil.json", 4.78], "std-277104301": ["data/fix/std-277104301.json", 1.45], "std-416502401": ["data/fix/std-416502401.json", 3.99], "std-421506201": ["data/fix/std-421506201.json", 1.84], "std-421507001": ["data/fix/std-421507001.json", 3.29], "std-421507101": ["data/fix/std-421507101.json", 1.76], "std-422300201": ["data/fix/std-422300201.json", 2.1], "std-427701901": ["data/fix/std-427701901.json", 3.45], "std-431103001": ["data/fix/std-431103001.json", 2.22], "std-437500301": ["data/fix/std-437500301.json", 5.63], "std-457701501": ["data/fix/std-457701501.json", 2.87], "std-468401501": ["data/fix/std-468401501.json", 1.58], "std-471700201": ["data/fix/std-471700201.json", 3.99], "std-472100701": ["data/fix/std-472100701.json", 1.9], "std-472802701": ["data/fix/std-472802701.json", 4.59], "std-478401901": ["data/fix/std-478401901.json", 1.46], "std-488500301": ["data/fix/std-488500301.json", 3.73], "std-488606201": ["data/fix/std-488606201.json", 1.63], "tangeum-bike": ["data/fix/tangeum-bike.json", 17.38], "upo-gil": ["data/fix/upo-gil.json", 7.72], "yeongsan-bike": ["data/fix/yeongsan-bike.json", 20.02]};
 Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { const f = c && c.mode !== 'climb' && ROUTE_FIX[c.id]; if (!f) return; c.official = f[0]; if (c.lengthM && Math.abs(f[1] * 1000 / c.lengthM - 1) > 0.03) c.lengthM = Math.round(f[1] * 1000); }));
+/* 12/17 출시 반복 개선 3회: 길이를 고친 코스에 거점이 길 끝 너머(at > 길이)로 남던 곳 6개 → 마지막 거점 하나만 10% 안으로 넘었으면 끝에 붙임, 그 밖(중간 거점이 넘음·10% 넘게 어긋남)은 애매 → 실험실 (보스 11/27 규칙) */
+Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { if (!c || c.mode === 'climb' || !c.lengthM || !c.landmarks || !c.landmarks.length) return;
+  const out = c.landmarks.filter(l => l.at > c.lengthM); if (!out.length) return;
+  const last = c.landmarks.reduce((a, l) => l.at > a.at ? l : a, c.landmarks[0]);
+  if (out.length === 1 && out[0] === last && last.at <= c.lengthM * 1.1) last.at = c.lengthM - (c.loop ? 1 : 10); else c.lab = true; }));
 /* COURSE_DROP_END */
 try {
   const c = localStorage.getItem('bgsj_course');
