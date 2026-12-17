@@ -1790,7 +1790,7 @@
 </div>
 
 <script>
-const BUILD = '202612171530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612171610';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3529,7 +3529,7 @@ function advance(dm){
   COURSE.landmarks.forEach(lm => {
     const k = Math.floor((after - lm.at) / L);
     const hit = k * L + lm.at;
-    if (hit > before && hit <= after){ S.passed.push(tr(lm.name)); showPopup('📍 ' + tr(lm.name), tr(lm.desc), lm.photo || true); }
+    if (hit > before && hit <= after){ S.passed.push(tr(lm.name)); showPopup('📍 ' + tr(lm.name), hubDesc(lm), lm.photo || true); }
   });
   // 완주
   if (Math.floor(after / L) > Math.floor(before / L))
@@ -3995,7 +3995,7 @@ const stickersBefore = hub => { const i = HUBS.indexOf(hub), from = i > 0 ? HUBS
 function walkPassed(before, after){
   const out = [];
   LMS.forEach(lm => { const k = Math.floor((after - lm.at) / L), hit = k * L + lm.at;
-    if (hit > before && hit <= after) out.push({ lm, hit, name: tr(lm.name), desc: tr(lm.desc), photo: lm.photo || true, hub: isHub(lm) }); });
+    if (hit > before && hit <= after) out.push({ lm, hit, name: tr(lm.name), desc: hubDesc(lm), photo: lm.photo || true, hub: isHub(lm) }); });
   out.sort((a, b) => a.hit - b.hit);
   const laps = Math.floor(after / L) - Math.floor(before / L);
   if (laps > 0) out.push({ name: T.done.replace('{course}', tr(COURSE.short || COURSE.name)), desc: T.doneN.replace('{n}', Math.floor(after / L)), lap: true });
@@ -6437,7 +6437,7 @@ function refreshGoal(){
     $('goalList').querySelectorAll('[data-spot]').forEach(r => r.onclick = () => { DB.goal.spot = r.dataset.spot; saveDB(); refreshGoal(); refreshStamps(); });
   } else {
     const n = nextSpotFrom(wt);
-    $('goalList').innerHTML = '<div class="gline">🚩 <b>' + tr(n.lm.name) + '</b> · ' + fmtM(n.d) + '<small>' + tr(n.lm.desc) + '</small></div>';
+    $('goalList').innerHTML = '<div class="gline">🚩 <b>' + tr(n.lm.name) + '</b> · ' + fmtM(n.d) + '<small>' + hubDesc(n.lm) + '</small></div>';
   }
 }
 document.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { DB.goal.type = b.dataset.goal; saveDB(); refreshGoal(); refreshStamps(); });
@@ -9903,7 +9903,18 @@ function drawPins(g, tf, pos, from, to, vw, vh){
       const b = c.el.getBoundingClientRect(), below = c.below, ey = (below ? b.top : b.bottom) * DPR, ex = Math.max(b.left * DPR + 24 * DPR, Math.min(b.right * DPR - 24 * DPR, q[0]));
       g.fillStyle = c.col; g.beginPath(); g.moveTo(ex - 13 * DPR, ey); g.lineTo(q[0], below ? q[1] + q[2] + 2 * DPR : q[1] - q[2] - 2 * DPR); g.lineTo(ex + 13 * DPR, ey); g.closePath(); g.fill(); } }
 }
+/* 12/17 출시 반복 개선 2회: 설명 없는 거점 = 한국관광공사 관광지 자료(data/spots)에서 300m 안 가장 가까운 곳 한 줄 (지어낸 글 없음, 출처 표시) */
+const hubDesc = lm => (lm.desc && tr(lm.desc)) || lm._near || '';
+function hubNear(lm){
+  if ((lm.desc && tr(lm.desc)) || lm._nearQ) return; lm._nearQ = 1;
+  try { const g = geoOf(pointAt(lm.at)); spotCell(spotKey(g[0], g[1])).then(a => { let b = null, bd = 0.3;
+    (a || []).forEach(s => { const d = kmBetween(g, [s[2], s[3]]); if (d < bd){ bd = d; b = s; } });
+    if (!b) return; const ko = ACTIVE.lang === 'ko', n = (lm.name && lm.name.ko) || tr(lm.name), same = n.includes(b[1]) || b[1].includes(n.replace(/\s*\(.*\)$/, ''));
+    lm._near = same ? (ko ? '한국관광공사가 소개하는 관광지예요' : 'A sight listed by the Korea Tourism Organization')
+      : (ko ? '근처 볼거리 ' + b[1] + ' (' + Math.round(bd * 1000 / 10) * 10 + 'm) · 정보: 한국관광공사' : 'Nearby: ' + b[1] + ' (' + Math.round(bd * 1000 / 10) * 10 + ' m) · Korea Tourism Organization'); }); } catch(e){}
+}
 function pinCardTick(pos, nx){
+  if (REAL_PATH && PIN.nearC !== COURSE.id){ PIN.nearC = COURSE.id; HUBS.forEach(hubNear); }
   const c = PIN.card;
   if (c && (!S.running || Date.now() - c.t > 9000)) return pinCardClose();
   if (c || !S.running || S.paused || S.gps || !nx) return;   // 12/17: 바깥 GPS 운동은 화면을 안 보므로 카드 없음(거점 알림·소리만)
@@ -9915,7 +9926,7 @@ function pinCardOpen(lm){
   let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = e => { if (e.target.closest('.pcAsk')) toastMsg(ACTIVE.lang === 'ko' ? '📷 바깥 운동으로 이 거점에 가면 사진을 올릴 수 있어요' : '📷 Visit this spot on an outdoor workout to add a photo', 4000); pinCardClose(); }; }
   const phs = pinPh(lm), ph = !!phs, up = UPH[lm.id], ko = ACTIVE.lang === 'ko';
   el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(phs, 12) + (up && phs === up.src ? '<span class="pcTag">📷 ' + esc(up.nick) + '</span>' : '') + '</div>' : '<div class="pcPh"><canvas></canvas><span class="pcTag">' + (ko ? '🛰 이 자리 지도' : '🛰 This spot') + '</span><span class="pcTag pcAsk">' + (ko ? '📷 첫 사진 주인을 찾아요' : '📷 Be the first to photograph') + '</span></div>') +
-    '<div class="pcN">📍 ' + esc(tr(lm.name)) + '</div>' + (lm.desc ? '<div class="pcD">' + esc(tr(lm.desc)) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
+    '<div class="pcN">📍 ' + esc(tr(lm.name)) + '</div>' + (hubDesc(lm) ? '<div class="pcD">' + esc(hubDesc(lm)) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
   el.classList.remove('hidden');
   if (!ph){ const cv = el.querySelector('canvas'), draw = n => { if (!PIN.card || PIN.card.lm !== lm) return; const k = lm.id + '/600/' + mapSty(); if (PIN.sat[k]) PIN.sat[k].h = 0.5; else { PIN.sat[k] = { cv: document.createElement('canvas'), n: 0, t: 0, h: 0.5 }; }
       const s = pinSat(lm, 600, 110); cv.width = s.width; cv.height = s.height; cv.getContext('2d').drawImage(s, 0, 0); if (n < 8) setTimeout(() => draw(n + 1), 750); }; setTimeout(() => draw(0), 0); }
@@ -9927,7 +9938,7 @@ function pinCardOpen(lm){
   el.style.top = Math.round(top) + 'px';
   PIN.card = { el, lm, t: Date.now(), below: top > ty, col: getComputedStyle(el).backgroundColor };
   const bar = el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; requestAnimationFrame(() => { bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; });
-  S.lastHub = { title: '📍 ' + tr(lm.name), desc: tr(lm.desc), photo: ph ? phs : true };
+  S.lastHub = { title: '📍 ' + tr(lm.name), desc: hubDesc(lm), photo: ph ? phs : true };
   try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
 }
 function pinCardClose(){ const e = $('pinCard'); if (e) e.classList.add('hidden'); PIN.card = null; }
