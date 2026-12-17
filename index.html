@@ -1790,7 +1790,7 @@
 </div>
 
 <script>
-const BUILD = '202612171700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612171800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2535,7 +2535,9 @@ Object.values(WORLD.cities).forEach(ct => Object.keys(ct.courses || {}).forEach(
 /* 12/2 실험실 정비로 살린 코스: 노선을 오픈스트리트맵 길 위로 다시 맞추고 곁가지를 자른 새 노선 파일 [파일, km] (길이가 3% 넘게 달라졌으면 코스 길이도 새 노선 길이로)
    길 코스는 마지막 코스(COURSE)를 정하고 기억해 둔 길 모양(GEO_NOW)과 맞춰 보기 전에 바꿔야 함(안 그러면 받을 때마다 새로 고침) · 산은 아래 ROUTE_FIX 칸에서 */
 const ROUTE_FIX = {"bk-bh-01": ["data/fix/bk-bh-01.json", 14.62], "bk-ea-06": ["data/fix/bk-ea-06.json", 24.76], "bk-ea-07": ["data/fix/bk-ea-07.json", 15.35], "bk-ea-08": ["data/fix/bk-ea-08.json", 19.45], "bk-eb-05": ["data/fix/bk-eb-05.json", 15.49], "bk-gg-01": ["data/fix/bk-gg-01.json", 27.25], "bk-jeju-sunrise": ["data/fix/bk-jeju-sunrise.json", 28.02], "cheonhoji-gil": ["data/fix/cheonhoji-gil.json", 2.33], "dw15635696": ["data/fix/dw15635696.json", 10.91], "dw15635698": ["data/fix/dw15635698.json", 12.24], "dw15662694": ["data/fix/dw15662694.json", 11.97], "dw15663108": ["data/fix/dw15663108.json", 9.35], "dw15663109": ["data/fix/dw15663109.json", 15.75], "dw15688948": ["data/fix/dw15688948.json", 9.15], "dw17538301": ["data/fix/dw17538301.json", 7.43], "dw21622745": ["data/fix/dw21622745.json", 6.13], "dw21955834": ["data/fix/dw21955834.json", 5.75], "dw22212862": ["data/fix/dw22212862.json", 9.18], "dw3793143": ["data/fix/dw3793143.json", 19.93], "dw6083165": ["data/fix/dw6083165.json", 4.36], "expo-gil": ["data/fix/expo-gil.json", 4.15], "greenrail-5k": ["data/fix/greenrail-5k.json", 5.11], "kt-sh-06": ["data/fix/kt-sh-06.json", 15.46], "kt-sh-07": ["data/fix/kt-sh-07.json", 12.67], "m100-037": ["data/fix/m100-037.json", 3.59], "m100-048": ["data/fix/m100-048.json", 7.71], "m100-051": ["data/fix/m100-051.json", 14.55], "olle6-11k": ["data/fix/olle6-11k.json", 7.63], "sinjeong-gil": ["data/fix/sinjeong-gil.json", 4.78], "std-277104301": ["data/fix/std-277104301.json", 1.45], "std-416502401": ["data/fix/std-416502401.json", 3.99], "std-421506201": ["data/fix/std-421506201.json", 1.84], "std-421507001": ["data/fix/std-421507001.json", 3.29], "std-421507101": ["data/fix/std-421507101.json", 1.76], "std-422300201": ["data/fix/std-422300201.json", 2.1], "std-427701901": ["data/fix/std-427701901.json", 3.45], "std-431103001": ["data/fix/std-431103001.json", 2.22], "std-437500301": ["data/fix/std-437500301.json", 5.63], "std-457701501": ["data/fix/std-457701501.json", 2.87], "std-468401501": ["data/fix/std-468401501.json", 1.58], "std-471700201": ["data/fix/std-471700201.json", 3.99], "std-472100701": ["data/fix/std-472100701.json", 1.9], "std-472802701": ["data/fix/std-472802701.json", 4.59], "std-478401901": ["data/fix/std-478401901.json", 1.46], "std-488500301": ["data/fix/std-488500301.json", 3.73], "std-488606201": ["data/fix/std-488606201.json", 1.63], "tangeum-bike": ["data/fix/tangeum-bike.json", 17.38], "upo-gil": ["data/fix/upo-gil.json", 7.72], "yeongsan-bike": ["data/fix/yeongsan-bike.json", 20.02]};
-Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { const f = c && c.mode !== 'climb' && ROUTE_FIX[c.id]; if (!f) return; c.official = f[0]; if (c.lengthM && Math.abs(f[1] * 1000 / c.lengthM - 1) > 0.03) c.lengthM = Math.round(f[1] * 1000); }));
+Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { const f = c && c.mode !== 'climb' && ROUTE_FIX[c.id]; if (!f) return; c.official = f[0]; if (c.lengthM && Math.abs(f[1] * 1000 / c.lengthM - 1) > 0.03){ const k = f[1] * 1000 / c.lengthM; c.lengthM = Math.round(f[1] * 1000); (c.landmarks || []).forEach(l => { if (l.at > 0) l.at = Math.round(l.at * k); }); } }));   // 12/17 검수: 길이만 바꾸고 거점은 그대로 → 그린레일웨이 거점이 19~306m 앞으로 밀림. 거점도 같은 비율로 (옛 비율 유지)
+/* 12/17 검수 뒤: 거점을 같은 비율로 옮겨도 관광공사 좌표와 400m~1.3km 어긋나는 2곳 → 애매하니 실험실 (올레 6코스는 노선 11→7.6km로 짧아짐, 탄금호 자전거는 거점 위치 추정) */
+Object.values(WORLD.cities).forEach(ct => ['olle6-11k', 'tangeum-bike'].forEach(id => { const c = ct.courses && ct.courses[id]; if (c) c.lab = true; }));
 /* 12/17 출시 반복 개선 3회: 길이를 고친 코스에 거점이 길 끝 너머(at > 길이)로 남던 곳 6개 → 마지막 거점 하나만 10% 안으로 넘었으면 끝에 붙임, 그 밖(중간 거점이 넘음·10% 넘게 어긋남)은 애매 → 실험실 (보스 11/27 규칙) */
 Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEach(c => { if (!c || c.mode === 'climb' || !c.lengthM || !c.landmarks || !c.landmarks.length) return;
   const out = c.landmarks.filter(l => l.at > c.lengthM); if (!out.length) return;
@@ -5168,7 +5170,10 @@ function roadFacts(c){
   const v = S.speed > 0 && S.speed < (bk ? 60 : 25) ? S.speed : (bk ? 15 : 5);
   return { up: s[0], min: Math.max(1, Math.round(km / v * 60 + s[0] / 100 * (bk ? 6 : 10))), lv, steep: s[1] >= (bk ? 8 : 15) };
 }
-const mtnLv = m => { const e = (+m.distKm || 0) + (m.gain || 0) / 100; return e <= 6 ? 0 : e <= 12 ? 1 : 2; };
+/* 12/17 검수: distKm 없는 열린 산 11곳은 난이도가 거리 0으로 낮게 나옴 → 등산로 설명의 '(N km)' 또는 등산로 파일 길이(다랑쉬오름 0.64km)로 셈. 표시·기록 거리(distKm)는 안 바꿈 */
+const MTN_KM0 = { darangswi: 0.64 };
+const mtnKm = m => +m.distKm || (m.trail && +((/\(([\d.]+)\s*km/.exec(m.trail.ko || '') || [])[1])) || MTN_KM0[m.id] || 0;
+const mtnLv = m => { const e = mtnKm(m) + (m.gain || 0) / 100; return e <= 6 ? 0 : e <= 12 ? 1 : 2; };
 const lvTag = lv => '<span class="lv ' + LV_CLS[lv] + '">' + T['lv' + lv] + '</span>';
 function roadFactTxt(c){ const f = roadFacts(c); if (!f) return ''; return (f.up >= 5 ? '↗' + f.up + 'm · ' : '') + T.approx + ' ' + (f.min >= 120 ? fmtT('hrMin', { h: Math.floor(f.min / 60), m: Math.round(f.min % 60 / 10) * 10 }).replace(/ 0분| 0 min|0分$/, '') : f.min + T.min) + ' · ' + lvTag(f.lv) + (f.steep ? ' · <span class="stp">' + T.steepTag + '</span>' : ''); }
 function roadRow(c, o){
