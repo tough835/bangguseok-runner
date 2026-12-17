@@ -8,21 +8,28 @@ import json, os, sys, glob, math, urllib.parse, urllib.request
 KEY = urllib.parse.quote(os.environ.get('TOUR_KEY', '').strip(), safe='')
 OUT = 'data/spots'
 UA = {'User-Agent': 'bangguseok-runner-spots/1.0'}
+ROWS = 300
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-        return json.loads(r.read())
+    import time
+    for n in range(5):   # 관광공사 서버가 가끔 연결을 끊음 → 쉬었다가 다시
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                return json.loads(r.read())
+        except Exception as e:
+            print('다시 시도', n + 1, type(e).__name__); time.sleep(5 * (n + 1))
+    raise RuntimeError('5번 실패')
 
 def fetch(ct):
     out, page = [], 1
-    while page <= 40:
-        q = urllib.parse.urlencode({'MobileOS': 'ETC', 'MobileApp': 'bangguseok', '_type': 'json', 'contentTypeId': ct, 'numOfRows': 1000, 'pageNo': page, 'arrange': 'A'})
+    while page <= 200:
+        q = urllib.parse.urlencode({'MobileOS': 'ETC', 'MobileApp': 'bangguseok', '_type': 'json', 'contentTypeId': ct, 'numOfRows': ROWS, 'pageNo': page, 'arrange': 'A'})
         j = get('https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=' + KEY + '&' + q)
         body = j['response']['body']; items = body.get('items') or {}
         items = items.get('item', []) if isinstance(items, dict) else []
         if isinstance(items, dict): items = [items]
         out += items
-        if page * 1000 >= int(body.get('totalCount') or 0): break
+        if page * ROWS >= int(body.get('totalCount') or 0): break
         page += 1
     return out
 
