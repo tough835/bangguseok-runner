@@ -99,6 +99,19 @@
   body.vidP #hudTop{right:100px}
   body.vidP #hudTop #namePill{max-width:calc(100% - 92px)}   /* 이름이 길면 줄임표(…) → 고도 칸과 한 줄 */
   body.vidP #hudTop #notePill{display:none}   /* '곧 ○○'은 아래 숫자판에도 있어 영상 중엔 뺌 */
+  /* 12/17 보스 '코스 주행 중 맨 위 목적지는 아래 오른쪽 범례와 나란히, 오르막 그래프·경고는 왼쪽 맨 위로, 유튜브는 더 위로, 거점 사진은 길 왼쪽에 코스를 가리지 않게'
+     · 지도 화면(세로): 코스 이름 칸(#namePill) = 아래 숫자판 바로 위, 범례(오르막·급오르막·내리막)와 같은 줄 오른쪽 (--hbH·--legW는 viewArea·drawMap이 잼)
+     · 위 칸이 비어 오르막 카드(#gCard)·알림(곧 ○○)이 왼쪽 맨 위에 붙음
+     · 영상 중: 오르막 카드가 이름 줄 자리에 한 줄로 들어감(영상이 밀려 내려가지 않음) · 버튼 줄·작은 지도 조금 낮춰 영상 위로 넓힘 */
+  body.rcol #hudTop .brk{display:none}
+  body.rcol #hudTop #namePill{position:fixed;left:auto;right:10px;top:auto;bottom:calc(var(--hbH,300px) - 13px);max-width:calc(100% - var(--legW,0px) - 28px);z-index:3;font-size:13px;font-weight:800;padding:5px 10px}
+  html[data-skin=light] body.rcol #hudTop #namePill{background:rgba(255,255,255,.9);color:#1b1c1f;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  body.vidP.gcOn #hudTop #namePill,body.vidP.gcOn #hudTop #vAlt{display:none}
+  body.vidP #hudTop #gCard{order:0;flex-basis:auto;width:100%;max-width:none;display:flex;align-items:center;gap:8px;padding:3px 10px;border-radius:16px}
+  body.vidP #gcT{flex:1;min-width:0;font-size:14px;line-height:1.2}body.vidP #gcT small{display:inline;font-size:12px;margin-left:4px}
+  body.vidP #gcC{flex:none;width:84px;height:26px;margin-top:0}
+  body.vidP #hudTop .satb{min-height:36px}
+  body.vidP #map{width:72px;height:72px}
   .pill{background:rgba(0,0,0,.45);padding:6px 11px;border-radius:999px;font-size:14px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pill.alt{font-size:24px;font-weight:900;padding:7px 14px}
   #hudBottom{position:fixed;left:0;right:0;bottom:0;padding:44px 10px calc(10px + env(safe-area-inset-bottom));
@@ -283,11 +296,11 @@
   .tag{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(var(--ink),.14);margin-left:4px;vertical-align:2px}
   .gline{font-size:17px;line-height:1.6}
   .gline small{display:block;font-size:13px;opacity:.7}
-  #pinCard{position:fixed;left:50%;transform:translateX(-50%);width:min(88vw,330px);z-index:24;border-radius:18px;padding:8px;background:var(--ch2,#26302b);color:var(--tx,#f1f3ef);box-shadow:0 8px 26px rgba(0,0,0,.45);animation:pcIn .28s ease-out}
-  @keyframes pcIn{from{opacity:0;transform:translateX(-50%) scale(.55)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+  #pinCard{position:fixed;left:10px;width:200px;box-sizing:border-box;z-index:24;border-radius:16px;padding:6px;transform-origin:right center;background:var(--ch2,#26302b);color:var(--tx,#f1f3ef);box-shadow:0 8px 26px rgba(0,0,0,.45);animation:pcIn .28s ease-out}
+  @keyframes pcIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}   /* 12/17 보스: 가운데 큰 카드 → 길 왼쪽 작은 카드(자리·폭은 pinCardOpen이 잼) */
   #pinCard .pcPh{position:relative;height:150px;border-radius:12px;overflow:hidden;background:var(--ch3,#333)}#pinCard .pcPh canvas{width:100%;height:100%;display:block;object-fit:cover}
   #pinCard .pcTag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
-  #pinCard .pcN{font-size:19px;font-weight:900;margin:8px 4px 2px;word-break:keep-all}#pinCard .pcD{font-size:14px;opacity:.82;margin:0 4px 4px;line-height:1.45;word-break:keep-all}
+  #pinCard .pcN{font-size:16px;font-weight:900;margin:6px 2px 2px;line-height:1.25;word-break:keep-all}#pinCard .pcD{font-size:12.5px;opacity:.82;margin:0 2px 2px;line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   #pinCard .pcBar{height:4px;border-radius:2px;background:rgba(127,127,127,.3);margin:6px 4px 2px;overflow:hidden}#pinCard .pcBar i{display:block;height:100%;width:100%;background:#3f9a52}
   #hubSheet{z-index:31;position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
   #hubSheet .hs{width:min(100vw,480px);background:var(--ch2);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));animation:hsUp .22s ease-out;touch-action:pan-y}
@@ -1790,7 +1803,7 @@
 </div>
 
 <script>
-const BUILD = '202612171940';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612171945';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -8984,8 +8997,10 @@ function gpsStop(){ try { if (GPS.id != null){ if (BG) BG.removeWatcher({ id: GP
    ===================================================================== */
 var NAV = { full: false, zoom: 1, alt: false, fz: 1, fx: 0, fy: 0, fa: 0, px: 0, py: 0, pt: 0, drag: false }   /* fz = 전체 경로 확대 배율, fx·fy = 끌어 옮긴 양, fa = 확대 중심(진행 거리) */, AREA = null;
 const landUI = () => matchMedia('(orientation: landscape) and (max-height: 560px)').matches;   // 11/21 검수 B5
+let VAR_HB = 0, VAR_LEG = -1, LEG_X = 0;
 function viewArea(){   // 지도를 그릴 세로 범위: 위 정보칸 아래 ~ 아래 조작판 위 (가로 화면은 숫자가 오른쪽이라 끝까지)
   const hb = landUI() ? 36 : ($('hudBottom').offsetHeight || innerHeight * 0.4), ip = NAV.full ? $('infoPanel').offsetHeight + 16 : 0;
+  if (VAR_HB !== hb){ VAR_HB = hb; document.documentElement.style.setProperty('--hbH', hb + 'px'); }   // 12/17: 코스 이름 칸을 범례 줄에 맞춤
   return { top: Math.round(ip * DPR), bot: Math.round((innerHeight - hb + 36) * DPR) };
 }
 function fadeBottom(g, vh){
@@ -9916,10 +9931,10 @@ function drawPins(g, tf, pos, from, to, vw, vh){
     g.textAlign = 'left'; g.restore();
     lm._pq = [q[0], cy, r];
   });
-  pinCardTick(pos, nx, tf);
+  PIN.tf = tf; PIN.rng = [from, to]; pinCardTick(pos, nx, tf);
   if (PIN.card){ const c = PIN.card, lm = c.lm, q = lm._pq; if (q && lm.at >= from && lm.at <= to){   // 말풍선 꼬리: 카드 가장자리 → 핀
-      const b = c.el.getBoundingClientRect(), below = c.below, ey = (below ? b.top : b.bottom) * DPR, ex = Math.max(b.left * DPR + 24 * DPR, Math.min(b.right * DPR - 24 * DPR, q[0]));
-      g.fillStyle = c.col; g.beginPath(); g.moveTo(ex - 13 * DPR, ey); g.lineTo(q[0], below ? q[1] + q[2] + 2 * DPR : q[1] - q[2] - 2 * DPR); g.lineTo(ex + 13 * DPR, ey); g.closePath(); g.fill(); } }
+      const b = c.el.getBoundingClientRect(), L0 = c.side === 'L', ex = (L0 ? b.right : b.left) * DPR, ey = Math.max(b.top * DPR + 22 * DPR, Math.min(b.bottom * DPR - 22 * DPR, q[1]));   // 12/17: 카드는 길 옆 → 꼬리는 카드 옆 가장자리에서 핀으로
+      g.fillStyle = c.col; g.beginPath(); g.moveTo(ex, ey - 12 * DPR); g.lineTo(L0 ? q[0] - q[2] - 2 * DPR : q[0] + q[2] + 2 * DPR, q[1]); g.lineTo(ex, ey + 12 * DPR); g.closePath(); g.fill(); } }
 }
 /* 12/17 출시 반복 개선 2회: 설명 없는 거점 = 한국관광공사 관광지 자료(data/spots)에서 300m 안 가장 가까운 곳 한 줄 (지어낸 글 없음, 출처 표시) */
 const hubDesc = lm => (lm.desc && tr(lm.desc)) || lm._near || '';
@@ -9948,13 +9963,19 @@ function pinCardOpen(lm){
   el.classList.remove('hidden');
   if (!ph){ const cv = el.querySelector('canvas'), draw = n => { if (!PIN.card || PIN.card.lm !== lm) return; const k = lm.id + '/600/' + mapSty(); if (PIN.sat[k]) PIN.sat[k].h = 0.5; else { PIN.sat[k] = { cv: document.createElement('canvas'), n: 0, t: 0, h: 0.5 }; }
       const s = pinSat(lm, 600, 110); cv.width = s.width; cv.height = s.height; cv.getContext('2d').drawImage(s, 0, 0); if (n < 8) setTimeout(() => draw(n + 1), 750); }; setTimeout(() => draw(0), 0); }
-  const q = lm._pq, ty = q[1] / DPR, vh = innerHeight, top0 = (() => { let t = 8; ['hudTop', 'map'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')){ const b = e.getBoundingClientRect(); if (b.bottom < vh * 0.4) t = Math.max(t, b.bottom + 8); } }); return t; })();
-  const bot = (AREA ? AREA.bot / DPR - 30 : vh * 0.6), ch = el.offsetHeight || 260;
-  let below = ty < (top0 + bot) / 2, top = below ? ty + q[2] / DPR + 22 : ty - q[2] / DPR - 22 - ch;
-  if (below && top + ch > bot){ top = Math.max(top0, bot - ch); }
-  if (!below && top < top0){ top = top0; }
-  el.style.top = Math.round(top) + 'px';
-  PIN.card = { el, lm, t: Date.now(), below: top > ty, col: getComputedStyle(el).backgroundColor };
+  /* 12/17 보스 '거점 사진은 경로 왼쪽, 코스를 가리지 않는 범위에서': 핀 높이에 맞춰 길 왼쪽 빈 곳에 작은 카드 (왼쪽이 좁으면 오른쪽, 둘 다 좁으면 넓은 쪽에 작게) */
+  const q = lm._pq, ty = q[1] / DPR, vw = innerWidth, vh = innerHeight, top0 = (() => { let t = 8; ['hudTop', 'map'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')){ const b = e.getBoundingClientRect(); if (b.height && b.bottom < vh * 0.4) t = Math.max(t, b.bottom + 8); } }); return t; })();
+  const bot = (AREA ? AREA.bot / DPR - 30 : vh * 0.6), rl = (() => { let x = vw; if (document.body.classList.contains('rcol')) ['altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')){ const b = e.getBoundingClientRect(); if (b.height) x = Math.min(x, b.left); } }); return x; })();
+  const pts = []; if (PIN.tf && PIN.rng) for (let d = PIN.rng[0]; d <= PIN.rng[1]; d += Math.max(4, (PIN.rng[1] - PIN.rng[0]) / 300)){ const p = PIN.tf(pointAt(d)); pts.push([p[0] / DPR, p[1] / DPR]); }
+  pts.push([q[0] / DPR - q[2] / DPR - 6, ty], [q[0] / DPR + q[2] / DPR + 6, ty]);   // 핀 동그라미도 피함
+  const ph0 = el.querySelector('.pcPh'), fit = w => { el.style.width = w + 'px'; ph0.style.height = Math.round(w * 0.6) + 'px'; const ch = el.offsetHeight || 200; const top = Math.max(top0, Math.min(bot - ch, ty - ch / 2)); return { ch, top: Math.round(top) }; };
+  const room = (top, ch) => { let mn = vw, mx = 0; pts.forEach(p => { if (p[1] >= top - 10 && p[1] <= top + ch + 10){ mn = Math.min(mn, p[0]); mx = Math.max(mx, p[0]); } }); return { L: mn - 14 - 10, R: Math.min(rl - 8, vw - 10) - mx - 14, mn, mx }; };
+  let w = 200, f = fit(w), r = room(f.top, f.ch);
+  for (let k = 0; k < 3; k++){ const best = Math.max(r.L >= 140 ? r.L : 0, r.R >= 140 ? r.R : 0) || Math.max(r.L, r.R); const nw = Math.max(130, Math.min(210, Math.floor(best))); if (nw === w) break; w = nw; f = fit(w); r = room(f.top, f.ch); }
+  const side = (r.L >= Math.min(w, 140) || r.L >= r.R) ? 'L' : 'R';
+  el.style.top = f.top + 'px'; el.style.left = (side === 'L' ? 10 : Math.round(r.mx + 14)) + 'px'; el.style.transformOrigin = side === 'L' ? 'right center' : 'left center';
+  const top = f.top;
+  PIN.card = { el, lm, t: Date.now(), below: top > ty, side, col: getComputedStyle(el).backgroundColor };
   const bar = el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; requestAnimationFrame(() => { bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; });
   S.lastHub = { title: '📍 ' + tr(lm.name), desc: hubDesc(lm), photo: ph ? phs : true };
   try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
@@ -10190,7 +10211,9 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
     const y = vh - 32 * DPR; let x = 10 * DPR; g.font = '700 ' + Math.round(11 * DPR) + 'px sans-serif';
     [['#f0a03c', T.legUp], ['#d9534a', T.legSteep], ['#4a8fd9', T.legDown]].forEach(([c, t]) => {
       g.fillStyle = c; g.fillRect(x, y - 9 * DPR, 12 * DPR, 9 * DPR); g.fillStyle = 'rgba(36,51,42,.7)'; g.fillText(t, x + 16 * DPR, y); x += 24 * DPR + g.measureText(t).width; });
+    LEG_X = Math.round(x / DPR);
   }
+  if (!mini){ const lw = COURSE.noElev ? 0 : LEG_X; if (lw !== VAR_LEG){ VAR_LEG = lw; document.documentElement.style.setProperty('--legW', lw + 'px'); } }   // 12/17: 범례 오른쪽 = 코스 이름 칸
   if (sat){ g.font = (10 * DPR) + 'px sans-serif'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText(mapCredit(), 8 * DPR, vh - 12 * DPR); }
 }
 /* 작은 칸 글자: 왼쪽 위 이름표(누르면 바뀐다는 표시) + 아래 진행 숫자 */
@@ -10635,7 +10658,7 @@ function vidApi(){
   return VID.api;
 }
 /* 11/29 보스 '영상 중 위 버튼 글자 잘림': 버튼(소리·바꾸기·지도)이 오른쪽 줄(rcol)에 떠 있는 채로 재서 영상이 버튼 줄을 덮었음 → 버튼을 먼저 제자리로 돌린 뒤, 버튼들 아래 끝까지 재서 영상을 그 밑에 둠 */
-function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 8); }
+function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 6); }
 function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (hb.offsetHeight - 36) + 'px');
   try { altChip(); } catch(e){}
   if (P) document.documentElement.style.setProperty('--vidT', vidBand() + 'px'); vidFit(); }
