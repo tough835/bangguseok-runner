@@ -719,6 +719,37 @@
   /* 11/25 보스 승인 '앱 안 홍보 자리': ③ 끝 화면 '진짜로 걸어 보기' 카드 · ① 고른 코스 카드 안 행사 한 줄 */
   #visitCard{display:block;margin:10px 0 6px;background:var(--ch2);border:1px solid rgba(var(--ink),.08);border-radius:16px;overflow:hidden;color:var(--tx);text-decoration:none}
   #visitCard .vph{height:118px;position:relative}
+  #nearGo{margin:4px 0 8px;background:var(--ch2);border:1px solid rgba(var(--ink),.08);border-radius:16px;padding:10px 12px 8px}
+  #nearGo .ngH{font-size:15px;font-weight:900;margin-bottom:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  #nearGo .ngH em{font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
+  #nearGo .ngI{display:flex;align-items:center;gap:10px;padding:6px 0;color:var(--tx);text-decoration:none;border-top:1px solid rgba(var(--ink),.06)}
+  #nearGo .ngI:first-of-type{border-top:0}
+  #nearGo .ngT{flex:none;width:64px;height:48px;border-radius:10px;overflow:hidden;background:var(--ch3)}
+  #nearGo .ngT img,#nearGo .ngT canvas{width:100%;height:100%;object-fit:cover;display:block}
+  #nearGo .ngT.lock img{filter:blur(6px);transform:scale(1.15)}
+  #nearGo .ngB{flex:1;min-width:0}
+  #nearGo .ngB b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #nearGo .ngB span{font-size:12px;color:var(--mut)}
+  #nearGo .ngI i{font-style:normal;color:var(--mut);font-size:18px}
+  #nearGo .ngC{font-size:10.5px;color:var(--mut);margin-top:4px}
+  #uphBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:24px;padding:11px 18px;font-size:15px;font-weight:800;background:#f6c445;color:#222;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #uphSheet{z-index:90}
+  #uphSheet .sb{max-height:92vh;overflow:auto;width:min(92vw,400px)}
+  #uphSheet .st{font-size:17px;font-weight:900;margin-bottom:8px}
+  #uphSheet .uphPv{width:100%;max-height:34vh;object-fit:contain;border-radius:12px;background:#111}
+  #uphSheet .uphN{margin:8px 0;padding-left:18px;font-size:12.5px;color:var(--mut);line-height:1.5}
+  #uphSheet .uphL{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+  #uphSheet .uphL input{flex:1;font-size:15px;padding:8px;border-radius:10px;border:1px solid rgba(var(--ink),.2);background:var(--ch2);color:var(--tx)}
+  #uphSheet .uphC{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0;line-height:1.4}
+  #uphSheet .uphC input{flex:none;width:20px;height:20px;margin:0}#uphSheet .uphC span{flex:1;min-width:0}
+  #uphSheet .uphMsg{min-height:18px;font-size:12.5px;margin:4px 0;color:#e8574a}
+  #uphSheet .mbtn{display:flex;gap:8px}#uphSheet .mbtn button{flex:1;padding:12px;border-radius:12px;font-size:15px;font-weight:800}
+  #uphSheet.hidden{display:none}
+  #pinCard .pcTag.pcAsk{left:auto;right:8px;top:8px;bottom:auto;cursor:pointer;background:#f6c445;color:#222}
+  .nuPl.gold{box-shadow:0 0 0 3px #e6b84a inset}
+  .nuPl .pcB{position:absolute;top:5px;right:5px;font-style:normal;font-size:10.5px;font-weight:800;background:rgba(0,0,0,.62);color:#fff;border-radius:8px;padding:1px 6px;z-index:2}
+  .nuPl .pcB.g{background:#e6b84a;color:#222}
+  .nuPcH{font-size:12px;color:var(--mut);margin:2px 2px 6px}
   #visitCard .vov{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px}
   #visitCard .vbd{padding:10px 14px 12px}
   #visitCard .vt1{font-size:16px;font-weight:900}
@@ -1715,7 +1746,9 @@
   <div id="endRes" class="endRes"></div>   <!-- 11/27 보스 결정: 저장은 끝낼 때 저절로 → 버튼은 '닫기', 결과는 맨 위 한 줄 -->
   <div class="card" id="endSummary"></div>
   <div id="endConq" class="hidden"></div>
-  <a id="visitCard" class="hidden" target="_blank" rel="noopener"></a>   <!-- 11/25 보스 승인: 방구석 운동 끝 → 진짜 그곳 가 보기 (현장 도장 · 방문 혜택) -->   <!-- 11/21 검수 A5: 새로 정복하면 창 대신 끝 화면 한 줄 -->
+  <a id="visitCard" class="hidden" target="_blank" rel="noopener"></a>
+  <div id="nearGo" class="hidden"></div>   <!-- 12/17 보스 승인: 코스 밖 명소는 끝 화면에만 (최대 3곳) -->
+   <!-- 11/25 보스 승인: 방구석 운동 끝 → 진짜 그곳 가 보기 (현장 도장 · 방문 혜택) -->   <!-- 11/21 검수 A5: 새로 정복하면 창 대신 끝 화면 한 줄 -->
   <div class="muted hidden" id="endMeter" style="font-size:12px;margin:-4px 2px 8px"></div>   <!-- 11/17 측정 (측정 보기를 켠 폰만) -->
   <button id="fixOpen" data-t="h_fixOpen" class="toggle" style="margin-top:4px">✏️ 기계 숫자와 달라요?</button>   <!-- 11/23 보스: 평소엔 접어 둠 · 실내 운동만 -->
   <div id="fixWrap" class="hidden">
@@ -1755,7 +1788,7 @@
 </div>
 
 <script>
-const BUILD = '202612171130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612171200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5671,6 +5704,7 @@ $('bStart').onclick = () => {
   if (DB.zone === 'out' && ((isClimb() && !hikeGps) || !gpsUsable())){ addAct = S.act; openAdd(); return; }   // 바깥인데 GPS를 못 쓰면 다녀온 기록 넣기
   S.hikeGps = hikeGps; if (hikeGps) S.act = 'walk';   // 달리는 동안은 거리 운동으로 기록, 끝나면 등산으로 바꿈(fillHike)
   S.gps = DB.zone === 'out'; GPS.track = []; GPS.tt = []; GPS.t0 = 0;
+  try { PIN.bbN = 0; PIN.bbKey.clear(); PIN.shown.clear(); } catch(e){}   // 12/17: 운동마다 홍보 횟수 새로
   S.running = true; S.paused = false; S.sessionM = 0; S.elapsed = 0; S.passed = []; S.siteHubs = []; CLIMB_SLOW = false; NAV.px = NAV.py = 0; NAV.drag = false; S.door = null; S.doorAt = null; try { doorPre(); } catch(e){}
   $('bYt').classList.toggle('hidden', !!S.gps);   // 11/22: ▶ 유튜브 버튼은 시작하자마자 (지도 다시 그릴 때까지 안 보이던 것)
   $('bVid').classList.toggle('hidden', !!S.gps);   // 11/23 🎬 영상 버튼은 시작하자마자
@@ -5990,7 +6024,7 @@ function doEnd(){
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
   try { wakeLock && wakeLock.release(); } catch(e){}
   showRun(false); clearPopups(); mtnClear(); $('fixMsg').textContent = ''; $('fixIn').value = ''; $('endConq').classList.add('hidden');
-  fillEnd(); endResLine(); try { visitCard(); } catch(e){ $('visitCard').classList.add('hidden'); } $('endScreen').classList.remove('hidden');
+  fillEnd(); endResLine(); try { visitCard(); } catch(e){ $('visitCard').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
 }
 /* 11/25 보스 승인 ③ '앱 안 홍보 자리': 방구석(실내)에서 국내 테마 길을 걸은 뒤 끝 화면에 '진짜 그곳' 카드 한 장
    · 사진(거점 사진) · 완주 횟수 · 현장 도장(GPS로 거점 80m 안에 실제로 간 곳) · 방문 혜택(PROMO perk, 있을 때만) · 누르면 지도에서 출발점 */
@@ -8311,7 +8345,7 @@ function nuRecFill(){
   let cal = wd.map(w => '<span class="w">' + esc(w) + '</span>').join('') + '<span></span>'.repeat(first);
   for (let d = 1; d <= days; d++) cal += '<span class="d' + (by[d] ? ' s ' + by[d] : '') + (d === now.getDate() ? ' t' : '') + '">' + d + '</span>';
   const n = Object.keys(by).length, mName = now.toLocaleDateString(ACTIVE.lang, { month: 'long' });
-  const pl = Object.values(seen).sort((a, b) => b.t - a.t).slice(0, 6).map(v => {
+  const nuTile = (v, xc, bd) => {
     const c = v.up ? TGT(v.id) : ALL_ROADS[v.id]; if (!c) return '';
     const ph = !v.up && (c.landmarks || []).filter(l => l.photo).pop();
     let art = '';
@@ -8325,11 +8359,20 @@ function nuRecFill(){
       const ox = (96 - (x1 - x0) * cx * sc) / 2, oy = (60 - (y1 - y0) * sc) / 2;
       art = '<svg viewBox="0 0 96 60"><path d="M' + ll.map(q => ((q[1] - x0) * cx * sc + ox).toFixed(1) + ' ' + ((y1 - q[0]) * sc + oy).toFixed(1)).join(' L') + '" fill="none" stroke="var(--vtx)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
     if (!art && !ph) art = nuI(v.up ? (c.kind === 'tower' ? 'bld' : 'mtn') : 'map');
-    return '<div class="nuPl' + (ph ? '' : ' art') + '" role="button" data-pl="' + (v.up ? 'm:' : 'r:') + esc(v.id) + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
-  }).join('');
+    return '<div class="nuPl' + (ph ? '' : ' art') + (xc || '') + '" role="button" data-pl="' + (v.up ? 'm:' : 'r:') + esc(v.id) + '"' + (ph ? ' style="background-image:url(' + ph.photo + ')"' : '') + '>' + (bd || '') + art + '<b>' + esc(tr(c.short || c.name)) + '</b></div>';
+  };
+  const pl = Object.values(seen).sort((a, b) => b.t - a.t).slice(0, 6).map(v => nuTile(v)).join('');
+  /* 12/17 보스 승인 작은 보상: 엽서첩 = 완주한 길 코스마다 엽서 1장 · 그 코스 거점에 실제로 간 적 있으면 금박 · 발견 도장 · 채택된 사진 */
+  const ko = ACTIVE.lang === 'ko', pcIds = new Set(), last = {};
+  DB.records.forEach(r => { const c = r.credit; if (!c || c.course === 'climb') return; const id = c.course === 'sangnim' ? 'sangnim-3k' : c.target; if (id && ALL_ROADS[id]){ pcIds.add(id); const t = new Date(r.date); if (!last[id] || t > last[id]) last[id] = t; } });
+  const pcs = [...pcIds].map(id => ALL_ROADS[id]).filter(c => (c.lengthM || c.L) > 0 && posTotal(c) >= (c.lengthM || c.L)).map(c => ({ c, gold: DB.records.some(r => creditOf(r, c) && ((r.siteHubs && r.siteHubs.length) || r.site)), t: last[c.id] })).sort((a, b) => (b.gold - a.gold) || (b.t - a.t));
+  const fdN = Object.keys(DB.found || {}).length, upN = uphMine(), gN = pcs.filter(x => x.gold).length;
+  const pc = pcs.slice(0, 12).map(x => nuTile({ up: false, id: x.c.id, t: x.t }, x.gold ? ' gold' : '', '<i class="pcB' + (x.gold ? ' g' : '') + '">' + (x.gold ? (ko ? '✉ 현장' : '✉ On-site') : '✉') + '</i>')).join('');
+  const pcHead = '✉ ' + (ko ? '엽서첩 ' + pcs.length + '장' : 'Postcards ' + pcs.length) + (gN ? ' · ' + (ko ? '현장 금박 ' : 'on-site ') + gN : '') + (fdN ? ' · 🔎 ' + (ko ? '발견 도장 ' : 'discoveries ') + fdN : '') + (upN ? ' · 📷 ' + (ko ? '사진가 ' : 'photos accepted ') + upN : '');
   box.innerHTML = '<div class="nuCal"><div class="h"><span>' + esc(fillT('nu_calT', { m: mName })) + '</span><em>' + esc(fillT('w_calDays', { n })) + '</em></div><div class="g">' + cal + '</div>' +
       '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
+    '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>') +
     '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
   { const lg = box.querySelector('.nuCal .lg'); if (lg){ let f = 11; while (f > 8 && lg.scrollWidth > lg.clientWidth + 1){ f -= .5; lg.style.fontSize = f + 'px'; } } }   // 12/16 글자 큰 폰·긴 언어도 한 줄: 넘치면 글자만 조금 줄임
   box.querySelectorAll('[data-pl]').forEach(d => d.onclick = () => {   // 12/11 보스 '다녀온 길 탭하면 기록 화면으로 연결': 이달 그 코스 기록만 모아 보이고 가장 최근 기록을 펼침
@@ -8841,6 +8884,7 @@ function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·�
   $('gpsPill').textContent = (acc <= 20 ? T.gpsOk : T.gpsWeak).replace('{a}', acc);
   if (acc > 35 || !S.running) return;
   if (!S.paused) siteCheck(lat, lon);   // 11/22: 거점에 실제로 왔는지 (서 있어도 확인)
+  if (!S.paused){ try { uphNear(lat, lon); foundCheck(lat, lon); } catch(e){} }   // 12/17: 거점 사진 올리기 버튼 · 관광지 발견 도장
   if (!S.paused && S.thike) try { thikeCheck(lat, lon); } catch(e){}
   if (!GPS.last){ GPS.last = now; return; }
   const d = gpsDist(GPS.last, now), dt = Math.max(0.5, (now.t - GPS.last.t) / 1000), v = d / dt;
@@ -9771,15 +9815,21 @@ function navHead(pos){   /* 11/21 보스 "화살표가 길 방향과 다름": �
   if (!isFinite(t) || Math.hypot(b.x - a.x, b.y - a.y) < 5) t = headingAt(pos);
   if (NAV.nh == null || NAV.nhC !== COURSE.id) NAV.nh = t; NAV.nhC = COURSE.id; NAV.nh += wrapA(t - NAV.nh) * 0.12; return NAV.nh;
 }
-/* ===================== 12/16 보스 '영상 대신 거점 사진' (실험실 · 상림만) =====================
+/* ===================== 12/16 보스 '영상 대신 거점 사진' → 12/17 모든 길 코스 (실험실 아님) =====================
    · 큰 지도(위성·그림 둘 다 같은 그리기)에서 거점 = 동그란 사진 핀. 다음 거점 핀은 크게 + 남은 거리, 지난 핀은 흐리게 + ✓
    · 거점 70m 앞: 핀에서 말풍선 카드가 커져 나옴(사진·이름·한 줄 설명) → 9초 뒤 또는 누르면 접힘. 옛 거점 알림(#popup)은 이 모드에서 안 띄움
    · 사진 없는 거점 = 그 지점 위성(또는 그림) 지도 확대로 대신
    · 길가 전광판 = 공공 행사 자료(data/events.json) 글자만. 50km 안·지금~14일 안 행사 1개, 운동 한 번에 크게 2번까지, 없으면 비움.
      바깥 GPS·자전거·급경사에선 안 띄움. 지어낸 문구 없음 ('정보·출처' 표시)
    · 3D 화면엔 아직 없음 (위성·그림에서만) */
-const pinOn = () => LAB_ON() && /^sangnim/.test(COURSE.id || '');
-const pinLm = lm => isHub(lm) || typeof lm.photo === 'string';
+const pinOn = () => !isClimb();   // 12/17 보스 '실험실 말고 바로': 모든 길 코스에 사진 핀 (사진 없으면 그 자리 위성 확대)
+const PIN_PH_MAX = 3;   // 12/17 보스 승인: 코스 하나에 거점 사진 최대 3장 (더 좋은 사진은 '추가' 말고 '교체')
+function pinPh(lm){
+  if (PIN.phC !== COURSE.id){ PIN.phC = COURSE.id; const ok = l => typeof l.photo === 'string' || !!UPH[l.id];
+    PIN.ph = new Set(LMS.filter(ok).sort((a, b) => (isHub(b) - isHub(a)) || (!!UPH[b.id] - !!UPH[a.id]) || a.at - b.at).slice(0, PIN_PH_MAX)); }
+  if (!PIN.ph.has(lm)) return null; return typeof lm.photo === 'string' ? lm.photo : UPH[lm.id].src;
+}
+const pinLm = lm => isHub(lm) || !!pinPh(lm);
 const PIN = { img: {}, sat: {}, card: null, shown: new Set(), bbN: 0, bbKey: new Set(), bbEv: undefined, bbDay: '' };
 function pinImg(src){ let im = PIN.img[src]; if (!im){ im = PIN.img[src] = new Image(); im.onload = () => { im.ok = 1; }; im.src = src; } return im.ok ? im : null; }
 function pinSat(lm, px, R){   // 그 지점 지도 확대 그림 (조각이 늦게 오므로 몇 번 다시)
@@ -9807,7 +9857,7 @@ function drawPins(g, tf, pos, from, to, vw, vh){
     g.fillStyle = '#fff'; g.beginPath(); g.moveTo(q[0] - 7 * DPR, cy + r - 2 * DPR); g.lineTo(q[0], q[1] - 2 * DPR); g.lineTo(q[0] + 7 * DPR, cy + r - 2 * DPR); g.closePath(); g.fill();
     g.fillStyle = big ? '#f6c445' : '#fff'; g.beginPath(); g.arc(q[0], cy, r + 3 * DPR, 0, 7); g.fill();
     g.save(); g.beginPath(); g.arc(q[0], cy, r, 0, 7); g.clip();
-    const im = typeof lm.photo === 'string' ? pinImg(lm.photo) : null, src = im || pinSat(lm, 96, 70);
+    const pp = pinPh(lm), im = pp ? pinImg(pp) : null, src = im || pinSat(lm, 96, 70);
     if (src){ const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, s = Math.min(sw, sh); g.drawImage(src, (sw - s) / 2, (sh - s) / 2, s, s, q[0] - r, cy - r, r * 2, r * 2); }
     else { g.fillStyle = '#cfd6cc'; g.fillRect(q[0] - r, cy - r, r * 2, r * 2); }
     g.restore();
@@ -9828,15 +9878,15 @@ function drawPins(g, tf, pos, from, to, vw, vh){
 function pinCardTick(pos, nx){
   const c = PIN.card;
   if (c && (!S.running || Date.now() - c.t > 9000)) return pinCardClose();
-  if (c || !S.running || S.paused || !nx) return;
+  if (c || !S.running || S.paused || S.gps || !nx) return;   // 12/17: 바깥 GPS 운동은 화면을 안 보므로 카드 없음(거점 알림·소리만)
   const d = pinAhead(nx, pos), key = Math.floor(totalNow() / L) + ':' + nx.id;
   if (d > 70 || d <= 0 || PIN.shown.has(key) || !nx._pq) return;
   PIN.shown.add(key); pinCardOpen(nx);
 }
 function pinCardOpen(lm){
-  let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = () => pinCardClose(); }
-  const ph = typeof lm.photo === 'string';
-  el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(lm.photo, 12) + '</div>' : '<div class="pcPh"><canvas></canvas><span class="pcTag">' + (ACTIVE.lang === 'ko' ? '🛰 이 자리 지도' : '🛰 This spot') + '</span></div>') +
+  let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = e => { if (e.target.closest('.pcAsk')) toastMsg(ACTIVE.lang === 'ko' ? '📷 바깥 운동으로 이 거점에 가면 사진을 올릴 수 있어요' : '📷 Visit this spot on an outdoor workout to add a photo', 4000); pinCardClose(); }; }
+  const phs = pinPh(lm), ph = !!phs, up = UPH[lm.id], ko = ACTIVE.lang === 'ko';
+  el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(phs, 12) + (up && phs === up.src ? '<span class="pcTag">📷 ' + esc(up.nick) + '</span>' : '') + '</div>' : '<div class="pcPh"><canvas></canvas><span class="pcTag">' + (ko ? '🛰 이 자리 지도' : '🛰 This spot') + '</span><span class="pcTag pcAsk">' + (ko ? '📷 첫 사진 주인을 찾아요' : '📷 Be the first to photograph') + '</span></div>') +
     '<div class="pcN">📍 ' + esc(tr(lm.name)) + '</div>' + (lm.desc ? '<div class="pcD">' + esc(tr(lm.desc)) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
   el.classList.remove('hidden');
   if (!ph){ const cv = el.querySelector('canvas'), draw = n => { if (!PIN.card || PIN.card.lm !== lm) return; const k = lm.id + '/600/' + mapSty(); if (PIN.sat[k]) PIN.sat[k].h = 0.5; else { PIN.sat[k] = { cv: document.createElement('canvas'), n: 0, t: 0, h: 0.5 }; }
@@ -9849,10 +9899,130 @@ function pinCardOpen(lm){
   el.style.top = Math.round(top) + 'px';
   PIN.card = { el, lm, t: Date.now(), below: top > ty, col: getComputedStyle(el).backgroundColor };
   const bar = el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; requestAnimationFrame(() => { bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; });
-  S.lastHub = { title: '📍 ' + tr(lm.name), desc: tr(lm.desc), photo: ph ? lm.photo : true };
+  S.lastHub = { title: '📍 ' + tr(lm.name), desc: tr(lm.desc), photo: ph ? phs : true };
   try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
 }
 function pinCardClose(){ const e = $('pinCard'); if (e) e.classList.add('hidden'); PIN.card = null; }
+/* ===================== 12/17 보스 승인: 지역 홍보·사진 확장 (모두에게 바로) =====================
+   ① 근처 가볼 곳: 운동 끝 화면에 최대 3곳 (코스 밖 명소는 운동 중엔 안 보임)
+      · 자료 = 한국관광공사 관광지·문화시설 (data/spots/칸.json, 주 1회 GitHub 작업 tools/spots_fetch.py) · 사진은 공공누리 1유형만
+      · 걷기 2km·자전거 5km 안 · 사진 있는 곳 먼저 · 오늘 열리는 공공 행사 1개 (20km 안)
+      · 그 코스를 아직 한 번도 완주 못 했으면 사진은 흐리게 → 완주하면 선명 (작은 보상)
+   ② 발견 도장: 바깥 GPS 운동 중 관광지 100m 안에 실제로 가면 DB.found 에 도장 (폰 안에만)
+   ③ 엽서첩: 내 기록에 완주한 코스마다 엽서 1장, 그 코스 거점에 실제로 간 적 있으면 금박
+   ④ 사용자 거점 사진: 바깥 GPS 운동 중 거점 80m 안 → '📷 사진 올리기' → 폰에서 줄이고(숨은 정보 지워짐) 서버 대기열(bgr_photo, 넣기만)
+      → 검수 뒤 채택분만 img/up/ + data/uph.json 으로 앱에 들어감 (사진 아래 '📷 별명') */
+var UPH = {}, UPH_ALL = {};
+fetch('data/uph.json?b=' + BUILD).then(r => r.ok ? r.json() : {}).then(j => { UPH_ALL = j || {}; UPH = UPH_ALL[COURSE.id] || {}; PIN.phC = ''; }).catch(() => {});
+const SPOTS = {};
+const spotKey = (la, lo) => Math.floor(la * 2) + '_' + Math.floor(lo * 2);
+function spotCell(k){ if (!SPOTS[k]) SPOTS[k] = fetch('data/spots/' + k + '.json').then(r => r.ok ? r.json() : []).catch(() => []); return SPOTS[k]; }
+function geoThumb(cv, la, lo, n){   // 위도·경도 자리 위성(또는 그림) 지도 조각 4장 → 작은 그림 (조각이 늦게 오므로 몇 번 다시)
+  n = n || 0; if (!cv.isConnected && n > 0) return;
+  const z = 16, N = 2 ** z, fx = (lo + 180) / 360 * N, r = la * Math.PI / 180, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * N;
+  const W = cv.width, H = cv.height, g = cv.getContext('2d'), s = 256, x0 = Math.floor(fx - W / 2 / s), y0 = Math.floor(fy - H / 2 / s); let miss = 0;
+  g.fillStyle = '#dfe7d6'; g.fillRect(0, 0, W, H);
+  for (let x = x0; x <= Math.floor(fx + W / 2 / s); x++) for (let y = y0; y <= Math.floor(fy + H / 2 / s); y++){
+    const im = satTile(z, x, y, true); if (im && im.ok) { try { g.drawImage(im, W / 2 + (x - fx) * s, H / 2 + (y - fy) * s, s, s); } catch(e){} } else miss++; }
+  g.strokeStyle = '#e8574a'; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, H / 2, 9, 0, 7); g.stroke();
+  if (miss && n < 8) setTimeout(() => geoThumb(cv, la, lo, n + 1), 700);
+}
+function nearGo(){
+  const el = $('nearGo'); if (!el) return; el.classList.add('hidden'); el.innerHTML = '';
+  if (S.free || isClimb() || !REAL_PATH || COURSE.long || !(S.sessionM > 0)) return;
+  const rg = regionOf(CITY.id); if (CITY.id !== 'mine' && (!rg || rg.country !== 'kr')) return;
+  const ko = ACTIVE.lang === 'ko', R = S.act === 'bike' ? 5 : 2, pts = [];
+  for (let d = 0; d < L; d += Math.max(40, L / 250)) pts.push(geoOf(pointAt(d))); pts.push(geoOf(pointAt(L - 1)));
+  if (!(pts[0][0] > 32 && pts[0][0] < 39.5)) return;
+  const m = R / 100 + 0.01, keys = new Set(); pts.forEach(p => [-m, m].forEach(a => [-m, m].forEach(b => keys.add(spotKey(p[0] + a, p[1] + b)))));
+  const la = pts.map(p => p[0]), lo = pts.map(p => p[1]), bb = [Math.min(...la) - m, Math.max(...la) + m, Math.min(...lo) - m * 1.3, Math.max(...lo) + m * 1.3];
+  const hubN = new Set(LMS.map(l => tr(l.name).replace(/\s/g, ''))), laps = Math.floor(walkTotal() / L), open = laps >= 1 || S.didFin, cid = COURSE.id;
+  Promise.all([...keys].map(spotCell)).then(cells => {
+    if (COURSE.id !== cid || $('endScreen').classList.contains('hidden')) return;
+    const seen = new Set(), cand = [];
+    cells.flat().forEach(s => { if (!s || seen.has(s[0])) return; seen.add(s[0]);
+      if (s[2] < bb[0] || s[2] > bb[1] || s[3] < bb[2] || s[3] > bb[3] || hubN.has(String(s[1]).replace(/\s/g, ''))) return;
+      let d = 1e9; for (const p of pts){ const k = kmBetween(p, [s[2], s[3]]); if (k < d) d = k; } if (d > R) return;
+      cand.push({ id: s[0], n: s[1], la: s[2], lo: s[3], ph: s[4] || '', d }); });
+    cand.sort((a, b) => (!!b.ph - !!a.ph) || a.d - b.d);
+    let ev = null; try { if (typeof evLoad === 'function') evLoad(); const t = localYmd();
+      (EVENTS && EVENTS.items || []).forEach(e => { if (!(e.s <= t && e.e >= t) || !(e.lat && e.lon)) return; let d = 1e9; for (const p of pts){ const k = kmBetween(p, [e.lat, e.lon]); if (k < d) d = k; }
+        if (d <= 20 && (!ev || d < ev.d)) ev = { n: e.n, la: e.lat, lo: e.lon, d, ev: e }; }); } catch(e){}
+    const list = cand.slice(0, ev ? 2 : 3); if (ev) list.push(ev); if (!list.length) return;
+    const dist = d => d < 0.15 ? (ko ? '코스 바로 옆' : 'Right by the course') : (ko ? '코스에서 ' : '') + (d < 1 ? Math.round(d * 1000) + 'm' : d.toFixed(1) + 'km') + (ko ? '' : ' from the course');
+    const md = s => s.slice(5).replace('-', '.');
+    el.innerHTML = '<div class="ngH">📍 ' + (ko ? '근처 가볼 곳' : 'Places nearby') + (open ? '' : '<em>🔒 ' + (ko ? '완주하면 사진이 선명해져요' : 'Finish the course to unblur') + '</em>') + '</div>' +
+      list.map((x, i) => '<a class="ngI" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + encodeURIComponent(x.n) + ',' + x.la + ',' + x.lo + '">' +
+        '<div class="ngT' + (x.ph && !open ? ' lock' : '') + '">' + (x.ph ? '<img src="' + esc(x.ph) + '" alt="" loading="lazy" onerror="this.remove()">' : '<canvas width="96" height="72" data-ng="' + i + '"></canvas>') + '</div>' +
+        '<div class="ngB"><b>' + (x.ev ? '📢 ' : '') + esc(x.n) + '</b><span>' + (x.ev ? md(x.ev.s) + '~' + md(x.ev.e) + ' · ' : '') + dist(x.d) + '</span></div><i>›</i></a>').join('') +
+      '<div class="ngC">' + (ko ? '정보' + (list.some(x => x.ph) ? '·사진' : '') + ': 한국관광공사' + (list.some(x => x.ph) ? '(공공누리 1유형)' : '') + (ev ? ' · 공공 행사 자료' : '') + ' · 지도는 카카오맵에서 열려요'
+        : 'Info' + (list.some(x => x.ph) ? '/photos' : '') + ': Korea Tourism Organization' + (ev ? ' · public event data' : '')) + '</div>';
+    el.querySelectorAll('canvas[data-ng]').forEach(cv => { const x = list[+cv.dataset.ng]; geoThumb(cv, x.la, x.lo); });
+    el.classList.remove('hidden');
+  });
+}
+function foundCheck(lat, lon){   // 발견 도장: 관광지 100m 안 (15초마다 한 번만 확인)
+  const t = Date.now(); if (t - (PIN.fdT || 0) < 15000) return; PIN.fdT = t;
+  spotCell(spotKey(lat, lon)).then(a => { DB.found = DB.found || {};
+    (a || []).forEach(s => { if (DB.found[s[0]] || kmBetween([lat, lon], [s[2], s[3]]) > 0.1) return;
+      DB.found[s[0]] = { n: s[1], d: localYmd(), ll: [s[2], s[3]] }; saveDB();
+      toastMsg('🔎 ' + s[1] + ' · ' + (ACTIVE.lang === 'ko' ? '발견 도장!' : 'Discovery stamp!'), 5000); }); });
+}
+/* ④ 사용자 거점 사진 올리기 */
+const PHOTO_URL = TEL.url.replace('/bgr_event', '/bgr_photo');
+function uphNear(lat, lon){
+  const ok = S.running && S.gps && !S.free && !isClimb() && REAL_PATH; let hit = null;
+  if (ok) for (const h of HUBS){ const g = hubLL(h); if (gpsDist({ lat, lon }, { lat: g[0], lon: g[1] }) <= SITE_R){ hit = h; break; } }
+  S.uphHub = hit; let b = $('uphBtn');
+  if (!b){ if (!hit) return; b = document.createElement('button'); b.id = 'uphBtn'; b.className = 'hidden'; document.body.append(b); b.onclick = uphShoot; }
+  b.classList.toggle('hidden', !hit);
+  if (hit) b.textContent = '📷 ' + (ACTIVE.lang === 'ko' ? tr(hit.name) + (pinPh(hit) ? ' 사진 올리기' : ' 첫 사진 주인 되기') : 'Photograph ' + tr(hit.name));
+}
+function uphHide(){ const b = $('uphBtn'); if (b) b.classList.add('hidden'); S.uphHub = null; }
+function uphToday(){ const t = localYmd(); return (DB.uphSent || []).filter(x => x.at === t).length; }
+function uphShoot(){
+  const h = S.uphHub, ko = ACTIVE.lang === 'ko'; if (!h) return;
+  if (uphToday() >= 3) return toastMsg(ko ? '오늘은 3장까지 올릴 수 있어요' : 'Up to 3 photos a day', 3500);
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return;
+    if (f.lastModified && Date.now() - f.lastModified > 10 * 60000) return toastMsg(ko ? '방금 앱 카메라로 찍은 사진만 올릴 수 있어요' : 'Only photos just taken with the camera', 4000);
+    const im = new Image(), u = URL.createObjectURL(f);
+    im.onload = () => { URL.revokeObjectURL(u); const k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), hh = Math.round(im.naturalHeight * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = hh; cv.getContext('2d').drawImage(im, 0, 0, w, hh);   // 다시 그리면 사진 속 위치·기기 정보(EXIF)는 남지 않음
+      let q = 0.8, data = cv.toDataURL('image/webp', q); if (!/^data:image\/webp/.test(data)) data = cv.toDataURL('image/jpeg', q);
+      while (data.length > 560000 && q > 0.35){ q -= 0.12; data = cv.toDataURL(/webp/.test(data.slice(0, 20)) ? 'image/webp' : 'image/jpeg', q); }
+      uphSheet(h, data, w, hh); };
+    im.onerror = () => { URL.revokeObjectURL(u); toastMsg(ko ? '사진을 읽지 못했어요' : 'Could not read the photo'); };
+    im.src = u; };
+  inp.click();
+}
+function uphSheet(h, data, w, hh){
+  const ko = ACTIVE.lang === 'ko'; let el = $('uphSheet'); if (!el){ el = document.createElement('div'); el.id = 'uphSheet'; el.className = 'modal'; document.body.append(el); }
+  el.innerHTML = '<div class="sb"><div class="st">📷 ' + esc(tr(h.name)) + '</div><img class="uphPv" src="' + data + '" alt="">' +
+    '<ul class="uphN">' + (ko ? '<li>사람 얼굴·자동차 번호판이 크게 나온 사진은 채택하지 않아요</li><li>사진 속 위치·기기 정보는 지우고 보내요</li><li>검수 뒤 채택되면 사진 아래 별명이 보여요</li>'
+      : '<li>Photos with clear faces or licence plates are not accepted</li><li>Location and device info are removed before sending</li><li>If accepted after review, your nickname appears under the photo</li>') + '</ul>' +
+    '<label class="uphL">' + (ko ? '별명' : 'Nickname') + '<input id="uphNick" maxlength="12" value="' + esc(DB.nick || '') + '"></label>' +
+    '<label class="uphC"><input type="checkbox" id="uphA1"><span>' + (ko ? '제가 지금 직접 찍은 사진이에요' : 'I took this photo myself, just now') + '</span></label>' +
+    '<label class="uphC"><input type="checkbox" id="uphA2"><span>' + (ko ? '방구석러너 앱과 지역 홍보에 무료로 쓰는 것에 동의해요 (<a href="terms.html" target="_blank">이용약관</a>·<a href="privacy.html" target="_blank">개인정보</a>, 언제든 삭제 요청 가능)' : 'I allow free use in the app and regional promotion (<a href="terms.html" target="_blank">Terms</a>·<a href="privacy.html" target="_blank">Privacy</a>, removal on request)') + '</span></label>' +
+    '<div class="uphMsg muted"></div><div class="mbtn"><button id="uphNo">' + (ko ? '취소' : 'Cancel') + '</button><button id="uphGo" class="go">' + (ko ? '보내기' : 'Send') + '</button></div></div>';
+  el.classList.remove('hidden');
+  const msg = el.querySelector('.uphMsg');
+  $('uphNo').onclick = () => el.classList.add('hidden');
+  $('uphGo').onclick = () => {
+    const nk = $('uphNick').value.trim(), bad = nickBad(nk);
+    if (bad) { msg.textContent = bad; return; }
+    if (!$('uphA1').checked || !$('uphA2').checked){ msg.textContent = ko ? '두 칸에 모두 체크해 주세요' : 'Please tick both boxes'; return; }
+    const sid = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 36);
+    $('uphGo').disabled = true; msg.textContent = ko ? '보내는 중…' : 'Sending…';
+    fetch(PHOTO_URL, { method: 'POST', headers: { apikey: TEL.key, Authorization: 'Bearer ' + TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ sid, course: COURSE.id, lm: String(h.id || tr(h.name)).slice(0, 80), lm_name: tr(h.name).slice(0, 120), nick: nk, img: data, w, h: hh, agree: true, build: BUILD }) })
+      .then(r => { if (!r.ok) throw new Error(r.status);
+        DB.nick = DB.nick || nk; DB.uphSent = (DB.uphSent || []).concat([{ sid, course: COURSE.id, lm: h.id, at: localYmd() }]).slice(-200); saveDB();
+        el.classList.add('hidden'); toastMsg(ko ? '📷 보냈어요! 검수 뒤 채택되면 사진 아래 별명이 나와요' : '📷 Sent! If accepted, your nickname appears under the photo', 5000); })
+      .catch(e => { $('uphGo').disabled = false; msg.textContent = (ko ? '보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요' : 'Could not send. Check the connection and try again') + ' (' + e.message + ')'; });
+  };
+}
+function uphMine(){ const sids = new Set((DB.uphSent || []).map(x => x.sid)); let n = 0; Object.values(UPH_ALL).forEach(c => Object.values(c || {}).forEach(p => { if (p && sids.has(p.sid)) n++; })); return n; }
 /* 전광판: 공공 행사 자료 1개 (없으면 안 그림) */
 function bbEvent(){
   const t = localYmd(); if (PIN.bbDay === t && PIN.bbEv !== undefined) return PIN.bbEv;
@@ -9868,8 +10038,8 @@ function drawBillboard(g, tf, pos, from, to, vw, vh){
   const b = bbEvent(); if (!b) return;
   if (PIN.bbAt == null || PIN.bbC !== COURSE.id){ const ps = LMS.filter(pinLm).map(l => l.at); let ba = L * 0.5, bs = -1;   // 핀(거점)에서 가장 먼 길 위 자리
     for (let t = L * 0.15; t <= L * 0.85; t += 25){ const m = ps.length ? Math.min(...ps.map(a => Math.abs(a - t))) : L; if (m > bs){ bs = m; ba = t; } } PIN.bbAt = Math.round(ba); PIN.bbC = COURSE.id; }
-  const at = PIN.bbAt, d = pinAhead({ at }, pos); if (at < from || at > to || d < -40 || d > 260 || Math.abs(gradeAt(pos)) > 6) return;
-  const key = Math.floor(totalNow() / L); if (!PIN.bbKey.has(key)){ if (PIN.bbN >= 2) return; PIN.bbKey.add(key); PIN.bbN++; }
+  const at = PIN.bbAt, d = pinAhead({ at }, pos); if (at < from || at > to || d < -40 || d > 260 || gradeAt(pos) > 3 || gradeAt(pos) < -6 || !(S.elapsed >= 180)) return;   // 12/17: 처음 3분·오르막엔 안 띄움
+  const key = Math.floor(totalNow() / L); if (!PIN.bbKey.has(key)){ if (PIN.bbN >= 2 || (PIN.bbN >= 1 && !(S.elapsed >= 1800))) return; PIN.bbKey.add(key); PIN.bbN++; }   // 12/17: 한 운동에 2번까지, 30분 안 된 운동은 1번
   const p0 = pointAt(at), hd = headingAt(at), off = 40, q = tf({ x: p0.x + Math.cos(hd) * off, y: p0.y - Math.sin(hd) * off }), pq = tf(p0);
   const e = b.e, md = s => s.slice(5).replace('-', '.'), ko = ACTIVE.lang === 'ko';
   const bw = 214 * DPR, bh = 78 * DPR, leg = 26 * DPR; let x = q[0] - bw / 2, y = q[1] - bh - leg;
