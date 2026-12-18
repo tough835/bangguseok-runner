@@ -965,7 +965,7 @@
   .mrDays{display:flex;gap:6px;margin-top:6px;padding:0 2px}
   .mrDays span{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
   .mrDays span.td{color:var(--vtx);font-weight:900}
-  .mrBars.hrs .e .c{background:rgba(var(--ink),.06);border:1.5px dashed rgba(var(--ink),.42);border-bottom:0;min-height:4px}.mrBars.hrs .e.td .c{border-color:var(--vt)}.mrGapN{font-size:12px;margin:8px 2px 0;line-height:1.4;display:flex;gap:6px;align-items:flex-start}.mrGapN i{flex:none;width:14px;height:12px;margin-top:2px;border:1.5px dashed rgba(var(--ink),.5);border-bottom:0;border-radius:2px}
+  .mrBars.hrs .e .c{background:rgba(var(--ink),.12)}.mrBars.hrs .e.td .c{background:var(--vt);opacity:.5}.mrGapN{font-size:12px;margin:8px 2px 0;line-height:1.4}
   .mrBars.hrs,.mrDays.hrs{gap:2px}.mrBars.hrs .c{border-radius:3px 3px 1px 1px}.mrBars.hrs .r{font-size:13px;margin-left:-3px;margin-right:-3px}
   .ki{display:inline-flex;vertical-align:-4px;width:18px;height:18px;margin-right:3px;flex:none}.ki svg{width:100%;height:100%;display:block}.ki-foot{color:var(--tx2)}.ki-bike{color:var(--exc)}.ki-up{color:var(--mtc)}
   .mrBars .r .ki{width:18px;height:18px;margin:0}.mrBars.hrs .r .ki{width:16px;height:16px}.kcL .ki{width:16px;height:16px;margin-right:1px}.kl .ki{margin-right:5px}.mrBars.hrs .v{overflow:visible;font-size:10px}.mrDays.hrs span{overflow:visible;text-align:left;font-size:11px}   /* 11/28 일 = 24칸 */
@@ -1811,7 +1811,7 @@
 </div>
 
 <script>
-const BUILD = '202612181150';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612181540';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2777,13 +2777,13 @@ Object.assign(TEXT.vi, {"j_saverName": "📉 Tiết kiệm dữ liệu", "j_telN
 Object.assign(TEXT.fr, {"j_saverName": "📉 Économie de données", "j_telName": "📊 Statistiques anonymes"});
 Object.assign(TEXT.es, {"j_saverName": "📉 Ahorro de datos", "j_telName": "📊 Estadísticas anónimas"});
 /* 11/28 보스 '일·주·월': 일 = 시간대 막대 */
-Object.assign(TEXT.ko, {"mr_day": "일", "mr_hrNote": "점선 = 이 구간은 합계만 알아요. 숫자는 구간 합계, 막대는 고르게 나눠 그렸어요"});
-Object.assign(TEXT.en, {"mr_day": "Day", "mr_hrNote": "Dashed = only the total for that span is known (no hourly detail). The number is the span total, spread evenly"});
-Object.assign(TEXT.zh, {"mr_day": "日", "mr_hrNote": "虚线 = 只知道这段时间的合计（没有逐小时数据）。数字为该段合计，平均分配显示"});
-Object.assign(TEXT.ja, {"mr_day": "日", "mr_hrNote": "点線 = その時間帯は合計だけ分かります（時間ごとの記録なし）。数字は区間の合計で、均等に分けて表示"});
-Object.assign(TEXT.vi, {"mr_day": "Ngày", "mr_hrNote": "Nét đứt = chỉ biết tổng của khoảng đó (không có số theo giờ). Con số là tổng khoảng, chia đều để vẽ"});
-Object.assign(TEXT.fr, {"mr_day": "Jour", "mr_hrNote": "Pointillés = seul le total de cette période est connu (pas de détail par heure). Le nombre est ce total, réparti également"});
-Object.assign(TEXT.es, {"mr_day": "Día", "mr_hrNote": "Discontinuo = solo se conoce el total de ese tramo (sin detalle por hora). El número es ese total, repartido por igual"});
+Object.assign(TEXT.ko, {"mr_day": "일", "mr_hrNote": "옅은 막대는 몇 시간 합계를 나눠 그렸어요 (밤 0~6시 빼고)"});
+Object.assign(TEXT.en, {"mr_day": "Day", "mr_hrNote": "Light bars split a total across several hours (never into 0–6 am)"});
+Object.assign(TEXT.zh, {"mr_day": "日", "mr_hrNote": "浅色柱为几小时合计的平均分配（不分到凌晨0~6点）"});
+Object.assign(TEXT.ja, {"mr_day": "日", "mr_hrNote": "薄い棒は数時間分の合計を分けて表示（深夜0〜6時には分けません）"});
+Object.assign(TEXT.vi, {"mr_day": "Ngày", "mr_hrNote": "Cột nhạt là tổng của vài giờ được chia ra (không chia vào 0–6 giờ sáng)"});
+Object.assign(TEXT.fr, {"mr_day": "Jour", "mr_hrNote": "Barres claires : total de plusieurs heures réparti (jamais entre 0 h et 6 h)"});
+Object.assign(TEXT.es, {"mr_day": "Día", "mr_hrNote": "Barras claras: total de varias horas repartido (nunca entre las 0 y las 6)"});
 /* 11/30 GPX로 내 코스 추가 · 길 점검 · 공개 신청 '직접 다닌 기록' 동의 (다국어 표) */
 Object.assign(TEXT.ko, {"g_add": "📂 GPX 파일로 내 코스 추가", "g_help": "바깥 운동을 마치면 그 길을 내 코스로 저장할 수 있어요 · 트랭글·램블러·가민·스트라바 등에서 내보낸 GPX 파일도 돼요 (폰 안에서만 읽어요)", "g_title": "📂 GPX 내 코스", "g_sum": "{k}km · 오른 높이 {g}m", "g_sumNoEle": "{k}km · 높이 자료 없음", "g_walk": "🚶 걷기·조깅", "g_bike": "🚲 자전거", "g_mtn": "⛰ 산", "g_auto": "종류는 자동으로 골랐어요 · 눌러서 바꿀 수 있어요", "g_ok": "✅ 길 점검 통과 · 공개 신청도 할 수 있어요", "g_mid": "🟡 길 점검: 되짚은 곳이 조금 있어요 ({r}%) · 공개 신청은 확인 후 올라가요", "g_solo": "⚠ 같은 길을 되짚은 곳이 많아요 (되돌림·겹침 {r}%, 엉킴 {x}곳) · 나만 쓰는 코스로 저장돼요", "g_soloPub": "같은 길을 되짚은 곳이 많아 나만 쓰는 코스예요 (되돌림·겹침 {r}%, 엉킴 {x}곳)", "g_save": "⭐ 저장", "g_bad": "GPX 파일을 읽지 못했어요 · 길 기록이 든 .gpx 파일인지 확인해 주세요", "g_short": "길이 너무 짧아요 (1km 이상)", "g_noUp": "산으로 저장하려면 100m 이상 오른 기록이어야 해요", "g_reading": "높이 자료 읽는 중…", "g_saved": "⭐ 「{n}」 저장했어요", "g_defName": "내 길 {k}km ({md})", "h_pubAgree": "<a href=\"terms.html\" target=\"_blank\">이용약관</a>에 동의하고, 내가 직접 다닌 기록이에요"});
 Object.assign(TEXT.en, {"g_add": "📂 Add my course from a GPX file", "g_help": "After an outdoor workout you can save the route as your course · GPX files exported from other apps (Strava, Garmin, etc.) work too (read only on your phone)", "g_title": "📂 GPX course", "g_sum": "{k} km · climbed {g} m", "g_sumNoEle": "{k} km · no elevation data", "g_walk": "🚶 Walk·Jog", "g_bike": "🚲 Bike", "g_mtn": "⛰ Mountain", "g_auto": "Type picked automatically · tap to change", "g_ok": "✅ Route check passed · you can also submit it to share", "g_mid": "🟡 Route check: a little doubling back ({r}%) · sharing needs review", "g_solo": "⚠ Lots of doubling back (back-and-forth {r}%, tangles {x}) · saved as a private course", "g_soloPub": "Lots of doubling back, so this stays a private course (back-and-forth {r}%, tangles {x})", "g_save": "⭐ Save", "g_bad": "Couldn't read the GPX file · check it is a .gpx file with a track", "g_short": "Too short (1 km or more)", "g_noUp": "To save as a mountain, the record must climb 100 m or more", "g_reading": "Reading elevation…", "g_saved": "⭐ Saved “{n}”", "g_defName": "My route {k} km ({md})", "h_pubAgree": "I agree to the <a href=\"terms.html\" target=\"_blank\">Terms of use</a>, and this is a route I actually took"});
@@ -7817,8 +7817,12 @@ function hourSteps(k){
      삼성 헬스가 몇 시간을 한 덩어리로 넘긴 기록)은 한 칸에 몰아 그리지 않고 그 시간들에 고르게 나눠 점선으로 그림 (est) + 그 구간 합계 숫자.
      자료가 여럿이면 '모르는 몫'이 적은 쪽을 고름: 삼성(헬스 커넥트) → 폰 15분 칸(sh) → 앱 켜둔 때(hs) */
   const t = (DB.steps || {})[k] || {}, tot = stepsOn(k).n, td = k === dayKey(), lastH = td ? new Date().getHours() : 23;
+  /* 12/18 보스 '점선이 어색하고 심야 자는 동안에도 걸음수가 체크됨': 점선 없앰(옅은 막대) · 덩어리를 밤(0~5시)에는 나누지 않음, 6·23시는 반만, 구간이 다 밤이면 끝 시간 한 칸에 */
+  const HW = h => h < 6 ? 0 : h === 6 || h === 23 ? 0.5 : 1;
   const fin = (out, gaps) => { const est = new Array(24).fill(false), o = out.slice();
-    gaps.forEach(g => { const per = g.n / (g.b - g.a + 1); for (let h = g.a; h <= g.b; h++){ o[h] += per; est[h] = true; } });
+    gaps.forEach(g => { let w = 0; for (let h = g.a; h <= g.b; h++) w += HW(h);
+      if (!(w > 0)){ o[g.b] += g.n; est[g.b] = true; return; }
+      for (let h = g.a; h <= g.b; h++) if (HW(h) > 0){ o[h] += g.n * HW(h) / w; est[h] = true; } });
     return { out: o.map(v => Math.max(0, Math.round(v))), est, gaps }; };
   const cum = c => {   // c[h] = 그 시각(그 시간 칸)까지 하루 합계, 모르면 null → 시간마다 차이, 빈 시간 뒤 첫 칸은 '그사이 합계'(gap)
     const out = new Array(24).fill(0), gaps = []; let p = 0, ph = -1;
@@ -7847,12 +7851,11 @@ function hourSteps(k){
 function mrDayFill(){
   const k = REC.dk || dayKey(), [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d, 12), td = k === dayKey(), x = dayAll(k), hsx = hourSteps(k), exB = hourExAll(k, hsx.out, x.recs.filter(r => actGroup(r) === 'bike')), exM = hourExAll(k, hsx.out, x.recs.filter(r => actGroup(r) === 'up'));
   const runH = new Array(24).fill(''); x.recs.forEach(r => { const h = new Date(r.date).getHours(); if (!runH[h]) runH[h] = kI(actGroup(r)); });   // 12/2: 🏃 대신 실제 운동 그림(🚲 등)
-  const nowH = td ? new Date().getHours() : 99, mx = Math.max(500, ...hsx.out) * 1.08, H = 128, kn = hsx.out.map((v, h) => hsx.est[h] ? 0 : v), top = kn.indexOf(Math.max(...kn));
-  const gl = new Array(24).fill(''); hsx.gaps.forEach(g => { const h = Math.floor((g.a + g.b) / 2); gl[h] = Math.round(g.n).toLocaleString(); });   // 12/16 점선 구간 = 그 구간 합계를 가운데에
+  const nowH = td ? new Date().getHours() : 99, mx = Math.max(500, ...hsx.out) * 1.08, H = 128, top = hsx.out.indexOf(Math.max(...hsx.out));
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + mrDate(dt, true) + ' · ' + x.n.toLocaleString() + mrSU() + '</span><button id="wkNext" aria-label="&rsaquo;"' + (td ? ' style="opacity:.25"' : '') + '>›</button></div>' +
-    '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + (hsx.est[h] ? ' e' : '') + '">' + (runH[h] ? '<span class="r">' + runH[h] + '</span>' : '') + '<span class="v">' + (gl[h] || (v && h === top ? v.toLocaleString() : '')) + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px">' + exSeg({ b: exB[h], m: Math.min(v - exB[h], exM[h]) }, v) + '</div></div>').join('') + '</div>' +
+    '<div class="mrBars hrs">' + hsx.out.map((v, h) => '<div class="' + (h === nowH ? 'td' : '') + (hsx.est[h] ? ' e' : '') + '">' + (runH[h] ? '<span class="r">' + runH[h] + '</span>' : '') + '<span class="v">' + (v && h === top ? v.toLocaleString() : '') + '</span><div class="c" style="height:' + Math.round(v / mx * H) + 'px">' + exSeg({ b: exB[h], m: Math.min(v - exB[h], exM[h]) }, v) + '</div></div>').join('') + '</div>' +
     '<div class="mrDays hrs">' + hsx.out.map((v, h) => '<span>' + (h % 6 === 0 ? h + (ACTIVE.lang === 'ko' ? '시' : 'h') : '') + '</span>').join('') + '</div>' +
-    (x.n > 0 && hsx.gaps.length ? '<div class="muted mrGapN"><i></i>' + T.mr_hrNote + '</div>' : '') +   // 12/16: 점선(그사이 합계만 아는 구간)이 있을 때만 안내
+    (x.n > 0 && hsx.gaps.length ? '<div class="muted mrGapN">' + T.mr_hrNote + '</div>' : '') +   // 12/16: 점선(그사이 합계만 아는 구간)이 있을 때만 안내
     (LAB_ON() ? '<div class="muted" style="font-size:11px;margin:4px 2px 0">🧪 시간 자료 ' + ({ hc: '삼성(헬스 커넥트)', sh: '폰 15분 칸', hs: '앱 켜둔 때', none: '없음' }[hsx.src] || '-') + ' · 모름 ' + Math.round((hsx.u || 0) * 100) + '%' + (HC.apk ? ' · APK ' + HC.apk : '') + '</div>' : '') +
 
     (td ? '' : '<div class="mrSum"><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div><div><small>' + T.mr_kcSum + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(x.kt) + '</div></div>');   // 12/2 보스 승인(아미 추천 '같은 숫자 하나 줄이기'): 일 칸 아래 줄 — 오늘이면 위 '오늘' 카드와 같은 걸은 거리·칼로리라 뺌, '앱 운동 N번'은 바로 아래 'N일 합계'의 운동 N번과 같아 늘 뺌
