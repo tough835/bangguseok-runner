@@ -1811,7 +1811,7 @@
 </div>
 
 <script>
-const BUILD = '202612181540';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612181900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3573,6 +3573,8 @@ function advance(dm){
    · 흐름: 지역 → 코스 → 운동 → (지금 운동 | 기록만 입력).  실내·실외 구분은 없앴습니다.
    ===================================================================== */
 const STEP_M = 0.2, FLOOR_M = 3;
+/* 12/18 보스 폰(롯데타워 114층인데 '기계 171층'): 오른 높이(m)는 그대로, 빌딩 코스의 층수는 그 빌딩 실제 한 층 높이(정상 높이 ÷ 층수, 롯데 약 4.5m)로 셈. 층 없는 탑(eq)·산·기본 운동은 3m 환산 그대로 */
+const upFloors = (m, meters) => m && m.kind === 'tower' && !m.eq && m.floors && m.gain > 0 ? Math.max(0, Math.round(meters / (m.gain / m.floors))) : Math.floor(meters / FLOOR_M);
 const LV_MIN_SPM = 24, LV_MAX_SPM = 162, LV_MAX = 20, LV_TOP = 15;   // 레벨 1~20 → 분당 24~162칸 (추정, 기계마다 다름) · 11/23 보스: 고를 수 있는 최고 = 15 (분당 약 126칸 · 시간당 약 1,500m)
 const levelToSpm = lv => LV_MIN_SPM + (Math.max(1, lv) - 1) * (LV_MAX_SPM - LV_MIN_SPM) / (LV_MAX - 1);
 const ACTS = {
@@ -4360,7 +4362,7 @@ function hudClimb(st){
   /* 11/19 보스 폰 "좌우 정보 산만 · 오른쪽은 시간을 크게": 왼쪽 = 남은 높이(줄어듦) / 오른쪽 = 운동 시간(크게) + 오늘 오른 높이(작게) */
   $('sTodayLabel').textContent = T.runTime;
   $('sToday').textContent = fmtTime(S.elapsed);
-  $('sTime').textContent = '↑ ' + Math.round(S.sessionM).toLocaleString() + 'm · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : tower ? T.machineLv.replace('{n}', Math.floor(S.sessionM / FLOOR_M)) : '🏢 ' + Math.floor(S.sessionM / FLOOR_M) + T.floorUnit);
+  $('sTime').textContent = '↑ ' + Math.round(S.sessionM).toLocaleString() + 'm · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : '🏢 ' + upFloors(st.m, S.sessionM) + T.floorUnit);   // 12/18 보스 '기계 층수하고 실제 타워 층수 일치': 빌딩은 '기계 171층'(3m 환산) 대신 그 빌딩 한 층 높이로 센 층수 → 왼쪽 위 'N층'과 같은 잣대
   $('progBar').style.width = (st.ratio * 100).toFixed(1) + '%';
   const cn = climbNote(st); $('notePill').textContent = cn[0]; $('notePill').classList.toggle('hidden', cn[1]);
   if (!tower) ALT.st = st; altChip(); mtnTick(st);
@@ -5820,7 +5822,7 @@ function fillEnd(){
   }
   if (isClimb()){
     const st = climbState(), tower = st.m.kind === 'tower';
-    $('endSummary').innerHTML = T.todayUp + ' <b>' + Math.round(S.sessionM) + ' m</b> · ' + fmtTime(S.elapsed) + '<br>' +
+    $('endSummary').innerHTML = T.todayUp + ' <b>' + Math.round(S.sessionM) + ' m' + (tower && !st.m.eq ? ' (' + upFloors(st.m, S.sessionM) + T.floorUnit + ')' : '') + '</b> · ' + fmtTime(S.elapsed) + '<br>' +
       (tower ? '🏙 ' : '⛰ ') + tr(st.m.name) + ' <b>' + Math.floor(st.ratio * 100) + '%</b>' + (st.done ? ' · ✅ ' + st.done + T.times : '');
     $('fixLabel').textContent = T.fixFloors; $('fixIn').placeholder = T.floorUnit;
   } else {
@@ -6151,7 +6153,7 @@ $('bFix').onclick = () => {   // 기계에 찍힌 숫자로 맞추기
     if (isClimb()) DB.stride.stair *= k; else { DB.stride.walk *= k; DB.stride.run *= k; DB.strideCal = true; }   // 맞춘 뒤로는 키 추정을 덮어쓰지 않음
     saveDB(); cal = true; SENS.sessDist = 0;
   }
-  autosave(true); fillEnd(); endResLine(); $('fixMsg').textContent = '✅ ' + (cal ? T.calibrated : T.fixOk);
+  autosave(true); fillEnd(); endResLine(); $('fixMsg').textContent = '✅ ' + (cal ? T.calibrated : T.fixOk) + (isClimb() && !S.free && (() => { const m = TGT(DB.climb.sel); return m.kind === 'tower' && !m.eq; })() ? ' · ' + Math.round(S.sessionM) + 'm = 🏢 ' + upFloors(TGT(DB.climb.sel), S.sessionM) + T.floorUnit : '');   // 12/18: 기계 층수 → 이 빌딩 층수로 바뀌었음을 한 줄로
 };
 let cfWasPaused = false;
 function openConfirm(){
@@ -7586,7 +7588,7 @@ function refreshRec(){
   const dist = list.reduce((a, r) => a + (r.distM || 0), 0), up = list.reduce((a, r) => a + (r.upM || 0) + (r.gainM || 0), 0), sec = list.reduce((a, r) => a + (r.sec || 0), 0);
   const cnt = list.filter(r => r.src !== 'legacy').length;
   $('recSum').innerHTML =
-    (dist < 50 && up > 0 ? '<div><span>오른 층수</span><b>' + Math.floor(up / FLOOR_M).toLocaleString() + T.floorUnit + '</b></div>'   // 11/19 보스 폰: 계단만 한 날 '거리 0.0km'가 고장처럼 보임
+    (dist < 50 && up > 0 ? '<div><span>오른 층수</span><b>' + list.reduce((a, r) => a + upFloors(r.credit && TARGETS.find(t => t.id === r.credit.target), (r.upM || 0) + (r.gainM || 0)), 0).toLocaleString() + T.floorUnit + '</b></div>'   // 11/19 보스 폰: 계단만 한 날 '거리 0.0km'가 고장처럼 보임
       : '<div><span>' + T.sDist + '</span><b>' + (dist / 1000).toFixed(1) + 'km</b></div>') +
     (up > 0 ? '<div><span>' + T.sUp + '</span><b>' + up.toLocaleString() + 'm</b></div>'   // 12/4 보스 폰 '자전거인데 오른 높이 0m': 높이 자료 없는 기록뿐이면 0m 대신 운동한 날 수
       : dayF ? '<div><span>' + T.r_spd + '</span><b>' + (dist >= 50 && sec >= 60 ? (dist / sec * 3.6).toFixed(1) : '0') + 'km/h</b></div>'   // 일 탭: 하루 운동한 날 수는 뜻이 없어 평균 속도
