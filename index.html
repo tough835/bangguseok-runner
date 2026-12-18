@@ -1155,6 +1155,41 @@
   html.nui #startScreen .nuSHero{cursor:pointer}
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
+<style>
+/* 12/18 보스 '유튜브 영상 크기를 위아래로 더 늘려 달랬는데 체감이 안 됨' → 영상 중(세로)만:
+   위 = 한 줄(아이콘 버튼 3개 + 오르막 카드 또는 높이), 코스 이름 칸은 뺌(아래 숫자판에 다음 거점이 있음), 작은 지도 52px
+   아래 = 숫자판 작게 + 속도(− 6.0 +)와 일시정지·종료를 한 줄로 (버튼 높이 56) → 영상 칸 위아래로 크게 */
+body.vidOn.vidP #hudTop{right:66px;flex-wrap:nowrap;gap:6px}
+body.vidP #hudTop .brk,body.vidP #hudTop #namePill,body.vidP #hudTop #altiPill,body.vidP #hudTop #gpsPill{display:none}
+body.vidP #hudTop .satb{order:1;flex:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;justify-content:center;font-size:0}
+body.vidP #hudTop #bVoice{font-size:18px}
+body.vidP #hudTop #bVid::before{content:'⇄';font-size:19px;font-weight:900}
+body.vidP #hudTop #bVidOff::before{content:'🗺';font-size:17px}
+body.vidP #hudTop #bYt{font-size:17px}
+body.vidP #hudTop #vAlt{order:2;flex:0 1 auto;min-width:0;height:36px;box-sizing:border-box;display:flex;align-items:center}
+body.vidP.gcOn #hudTop #vAlt{display:none}
+body.vidOn.vidP #hudTop #gCard{order:2;flex:1 1 auto;flex-basis:auto;width:auto;max-width:none;min-width:0;height:36px;padding:0 6px;gap:4px;display:flex;align-items:center}
+body.vidOn.vidP #hudTop #gCard.hidden{display:none}
+body.vidP #gcT{font-size:12.5px;letter-spacing:-.3px}body.vidP #gcT small{display:none}
+body.vidP #gcC{width:36px;height:24px;flex:none}
+body.vidP #map{width:52px;height:52px;border-radius:10px}
+body.vidP #hudBottom{padding-top:6px;background:var(--ch,#141619)}
+body.vidP #hudBottom .stats{gap:6px}
+body.vidP #hudBottom .stat{padding:5px 10px 6px;border-radius:12px}
+body.vidP #hudBottom .stat span{font-size:11.5px;line-height:15px;height:15px}
+body.vidP #hudBottom .stat b{font-size:22px;line-height:26px;height:26px}
+body.vidP #hudBottom .stat small{font-size:12.5px;line-height:17px;height:17px}
+body.vidP #sCourseLeft{bottom:6px;font-size:12px}
+body.vidP #hudBottom .bar{height:5px;margin-top:6px}
+body.vidP #hudBottom .spdRow{float:left;width:calc(60% - 4px);margin-top:6px;gap:6px}
+body.vidP #hudBottom .spdRow button{width:48px;height:56px;font-size:28px;border-radius:14px}
+body.vidP #hudBottom .spdBox{min-height:56px;height:56px}
+body.vidP #hudBottom .spdBox span{font-size:30px}
+body.vidP #hudBottom .ctrl{float:right;width:40%;margin-top:6px;gap:6px}
+body.vidP #hudBottom .ctrl button{height:56px;min-height:56px;font-size:13px;padding:0 3px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.vidP #hudBottom .ctrl #bPause{flex:1.6}
+body.vidP #hudBottom::after{content:'';display:block;clear:both}
+</style>
 </head>
 <body>
 <!-- 11/17 보스: 열 때 예전 화면이 잠깐 보였다 바뀌던 문제 → 새 버전 확인이 끝날 때까지 앱 표식 화면(안드로이드 첫 화면과 같은 그림)으로 가림 -->
@@ -1811,7 +1846,7 @@
 </div>
 
 <script>
-const BUILD = '202612181900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612182015';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -10683,7 +10718,7 @@ function vidApi(){
 }
 /* 11/29 보스 '영상 중 위 버튼 글자 잘림': 버튼(소리·바꾸기·지도)이 오른쪽 줄(rcol)에 떠 있는 채로 재서 영상이 버튼 줄을 덮었음 → 버튼을 먼저 제자리로 돌린 뒤, 버튼들 아래 끝까지 재서 영상을 그 밑에 둠 */
 function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 6); }
-function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (hb.offsetHeight - 36) + 'px');
+function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (P ? Math.round(innerHeight - hb.getBoundingClientRect().top - 2) : hb.offsetHeight - 36) + 'px');   // 12/18: 영상 중엔 숫자판 바로 위까지
   try { altChip(); } catch(e){}
   if (P) document.documentElement.style.setProperty('--vidT', vidBand() + 'px'); vidFit(); }
 /* 11/21 보스 "세로 영상 양옆 검은 여백 → 꽉 채우기": 영상 칸을 덮도록 키우고(가로세로 비율 유지) 넘치는 위·아래만 잘라 보임 */
