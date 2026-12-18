@@ -1189,6 +1189,28 @@ body.vidP #hudBottom .ctrl{float:right;width:40%;margin-top:6px;gap:6px}
 body.vidP #hudBottom .ctrl button{height:56px;min-height:56px;font-size:13px;padding:0 3px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.vidP #hudBottom .ctrl #bPause{flex:1.6}
 body.vidP #hudBottom::after{content:'';display:block;clear:both}
+/* 12/19 보스 '유튜브 그림은 안 커짐' → 메인 판단: 남의 영상은 자르지 않고(유튜브 규칙) 폰을 가로로 돌리면 크게.
+   예전엔 가로 화면에서 영상 칸 아래 끝이 세로용 값(--vidB)을 따라가 36px로 찌그러졌음 → 가로 영상 중 = 왼쪽 전체 높이가 영상, 오른쪽 숫자판 200px로 좁게, 영상 아래 띠 얇게 */
+@media (orientation: landscape) and (max-height: 560px){
+  body.vidOn:not(.vidSw) #vidBox{top:0;bottom:0;left:env(safe-area-inset-left);right:200px}
+  body.vidOn:not(.vidSw) #vidTop{display:none!important}
+  body.vidOn:not(.vidSw) #vidBar{padding:3px 8px;font-size:12px}
+  body.vidOn:not(.vidSw) #vidBar button{min-height:32px;padding:0 12px;font-size:13px}
+  body.vidOn #hudBottom{width:200px;padding-left:8px;padding-right:calc(8px + env(safe-area-inset-right));background:var(--ch,#141619)}
+  body.vidOn #hudBottom .stats{gap:5px}
+  body.vidOn #hudBottom .stat{padding:5px 9px 6px;border-radius:12px}
+  body.vidOn #hudBottom .stat span{font-size:11px;line-height:14px;height:14px}
+  body.vidOn #hudBottom .stat b{font-size:22px;line-height:26px;height:26px}
+  body.vidOn #hudBottom .stat small{font-size:12px;line-height:16px;height:16px}
+  body.vidOn #sCourseLeft{bottom:5px;font-size:11px}
+  body.vidOn #hudBottom .bar{height:5px;margin-top:6px}
+  body.vidOn #hudBottom .spdRow{margin-top:6px;gap:5px}
+  body.vidOn #hudBottom .spdRow button{width:46px;height:50px;font-size:26px;border-radius:13px}
+  body.vidOn #hudBottom .spdBox{min-height:50px;height:50px}
+  body.vidOn #hudBottom .spdBox span{font-size:26px}
+  body.vidOn #hudBottom .ctrl{margin-top:6px;gap:5px}
+  body.vidOn #hudBottom .ctrl button{height:46px;min-height:46px;font-size:13px;padding:0 3px;border-radius:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -1846,7 +1868,7 @@ body.vidP #hudBottom::after{content:'';display:block;clear:both}
 </div>
 
 <script>
-const BUILD = '202612182015';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612190015';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
