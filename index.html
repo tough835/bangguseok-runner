@@ -1156,41 +1156,23 @@
 </style>
 <script>/* 11/19 화면 색: 그리기 전에 먼저 맞춤 (밝은 모드를 고른 폰만) */try{if(localStorage.getItem('bgsj_skin')==='light'){document.documentElement.dataset.skin='light';document.querySelector('meta[name=theme-color]').content='#eef0ea'}}catch(e){}</script>
 <style>
-/* 12/18 보스 '유튜브 영상 크기를 위아래로 더 늘려 달랬는데 체감이 안 됨' → 영상 중(세로)만:
-   위 = 한 줄(아이콘 버튼 3개 + 오르막 카드 또는 높이), 코스 이름 칸은 뺌(아래 숫자판에 다음 거점이 있음), 작은 지도 52px
-   아래 = 숫자판 작게 + 속도(− 6.0 +)와 일시정지·종료를 한 줄로 (버튼 높이 56) → 영상 칸 위아래로 크게 */
-body.vidOn.vidP #hudTop{right:66px;flex-wrap:nowrap;gap:6px}
-body.vidP #hudTop .brk,body.vidP #hudTop #namePill,body.vidP #hudTop #altiPill,body.vidP #hudTop #gpsPill{display:none}
-body.vidP #hudTop .satb{order:1;flex:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;justify-content:center;font-size:0}
-body.vidP #hudTop #bVoice{font-size:18px}
-body.vidP #hudTop #bVid::before{content:'⇄';font-size:19px;font-weight:900}
-body.vidP #hudTop #bVidOff::before{content:'🗺';font-size:17px}
-body.vidP #hudTop #bYt{font-size:17px}
-body.vidP #hudTop #vAlt{order:2;flex:0 1 auto;min-width:0;height:36px;box-sizing:border-box;display:flex;align-items:center}
-body.vidP.gcOn #hudTop #vAlt{display:none}
-body.vidOn.vidP #hudTop #gCard{order:2;flex:1 1 auto;flex-basis:auto;width:auto;max-width:none;min-width:0;height:36px;padding:0 6px;gap:4px;display:flex;align-items:center}
-body.vidOn.vidP #hudTop #gCard.hidden{display:none}
-body.vidP #gcT{font-size:12.5px;letter-spacing:-.3px}body.vidP #gcT small{display:none}
-body.vidP #gcC{width:36px;height:24px;flex:none}
-body.vidP #map{width:52px;height:52px;border-radius:10px}
-body.vidP #hudBottom{padding-top:6px;background:var(--ch,#141619)}
-body.vidP #hudBottom .stats{gap:6px}
-body.vidP #hudBottom .stat{padding:5px 10px 6px;border-radius:12px}
-body.vidP #hudBottom .stat span{font-size:11.5px;line-height:15px;height:15px}
-body.vidP #hudBottom .stat b{font-size:22px;line-height:26px;height:26px}
-body.vidP #hudBottom .stat small{font-size:12.5px;line-height:17px;height:17px}
-body.vidP #sCourseLeft{bottom:6px;font-size:12px}
-body.vidP #hudBottom .bar{height:5px;margin-top:6px}
-body.vidP #hudBottom .spdRow{float:left;width:calc(60% - 4px);margin-top:6px;gap:6px}
-body.vidP #hudBottom .spdRow button{width:48px;height:56px;font-size:28px;border-radius:14px}
-body.vidP #hudBottom .spdBox{min-height:56px;height:56px}
-body.vidP #hudBottom .spdBox span{font-size:30px}
-body.vidP #hudBottom .ctrl{float:right;width:40%;margin-top:6px;gap:6px}
-body.vidP #hudBottom .ctrl button{height:56px;min-height:56px;font-size:13px;padding:0 3px;border-radius:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-body.vidP #hudBottom .ctrl #bPause{flex:1.6}
-body.vidP #hudBottom::after{content:'';display:block;clear:both}
 /* 12/19 보스 '유튜브 그림은 안 커짐' → 메인 판단: 남의 영상은 자르지 않고(유튜브 규칙) 폰을 가로로 돌리면 크게.
    예전엔 가로 화면에서 영상 칸 아래 끝이 세로용 값(--vidB)을 따라가 36px로 찌그러졌음 → 가로 영상 중 = 왼쪽 전체 높이가 영상, 오른쪽 숫자판 200px로 좁게, 영상 아래 띠 얇게 */
+/* 12/19 보스 '원상태로 돌리고 전체 화면 누르면 가로로 영상 꽉': ⛶ → 가로(전체 화면+방향 고정, 안 되면 화면을 90도 돌려 그림) · 영상은 자르지 않고 16:9 칸 그대로 · 옆 띠(영상 밖)에 속도·시간·나가기 */
+#bFs{font-size:18px}
+body.vidP #hudTop #bFs{order:0;flex:none;width:40px;min-width:40px;min-height:30px;height:30px;padding:0;justify-content:center;font-size:17px}   /* 영상 중 세로: 이름·높이 줄 끝에 (버튼 줄이 두 줄로 넘치지 않게) */
+body.vidP #hudTop #namePill{max-width:calc(100% - 138px)}
+body.vidFull #hudTop,body.vidFull #map,body.vidFull #altChip,body.vidFull #hudBottom,body.vidFull #view,body.vidFull #map3d,body.vidFull #pinCard,body.vidFull #cheer{visibility:hidden!important}
+body.vidFull{background:#000}
+body.vidFull #vidTop,body.vidFull #vidBar,body.vidFull #vidTap{display:none!important}
+body.vidFull #vidBox{border-radius:0;box-shadow:none;z-index:40}
+#vfStrip{display:none}
+body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:8px 6px;transform-origin:0 0}
+#vfStrip .vfX{width:48px;height:48px;border:0;border-radius:24px;background:#34373c;color:#fff;font-size:20px;font-weight:900}
+#vfStrip .vfS{font-size:30px;font-weight:900;line-height:1}#vfStrip .vfS small{display:block;font-size:12px;font-weight:700;opacity:.7;text-align:center;margin-top:2px}
+#vfStrip .vfT{font-size:14px;font-weight:800;opacity:.85}
+#vfStrip .vfR{display:flex;gap:8px}#vfStrip .vfR button{width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.94);color:#1b1c1f;font-size:26px;font-weight:900}
+#vidBar #vidFs{min-width:40px;padding:0 10px;font-size:16px}
 @media (orientation: landscape) and (max-height: 560px){
   body.vidOn:not(.vidSw) #vidBox{top:0;bottom:0;left:env(safe-area-inset-left);right:200px}
   body.vidOn:not(.vidSw) #vidTop{display:none!important}
@@ -1250,9 +1232,11 @@ body.vidP #hudBottom::after{content:'';display:block;clear:both}
   <button class="pill satb hidden" id="bVoice" aria-label="음성 안내" data-ta="h_voice"></button>
   <button class="pill satb hidden" id="bVid" data-t="h_vidSwap">▶ 바꾸기</button>
   <button class="pill satb hidden" id="bVidOff" data-t="h_vidMap">🗺 지도</button>
+  <button class="pill satb hidden" id="bFs" aria-label="전체 화면">⛶</button>   <!-- 12/19 보스: 누르면 가로로 돌려 영상만 화면 가득 -->
   <button class="pill satb hidden" id="bYt" aria-label="유튜브 보며 운동" data-ta="h_ytAria">▶️</button>   <!-- 11/23 15:05 보스 "너저분": 지도 버튼과는 따로, 같은 버튼 줄에 -->   <!-- 11/21 영상 코스 시험 (유튜브) -->   <!-- 11/17 음성 안내 켜기·끄기 -->
 </div>
-<div id="vidBox" class="hidden"><div id="vidTop"></div><div id="vidWrap"><div id="vidFrame"></div></div><div id="vidTap" role="button" aria-label="영상 크게">⤢</div><div id="vidBar"><span id="vidTx"></span><span class="vb"><button id="vidPick" data-t="h_vidSwap" class="hidden">🎬 바꾸기</button><button id="vidOff" data-t="h_vidToMap">🗺 지도로</button></span></div></div>
+<div id="vidBox" class="hidden"><div id="vidTop"></div><div id="vidWrap"><div id="vidFrame"></div></div><div id="vidTap" role="button" aria-label="영상 크게">⤢</div><div id="vidBar"><span id="vidTx"></span><span class="vb"><button id="vidFs" aria-label="전체 화면">⛶</button><button id="vidPick" data-t="h_vidSwap" class="hidden">🎬 바꾸기</button><button id="vidOff" data-t="h_vidToMap">🗺 지도로</button></span></div></div>
+<div id="vfStrip" aria-hidden="true"><button class="vfX" id="vfX" aria-label="전체 화면 나가기">✕</button><div class="vfS"><span id="vfSpd">6.0</span><small id="vfU">km/h</small></div><div class="vfR"><button id="vfDn">−</button><button id="vfUp">+</button></div><div class="vfT" id="vfT">00:00</div></div>
 <div id="ytBox" class="modal hidden">
   <div class="sb">
     <div class="st" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-t="h_ytTitle">🎬 영상으로 달리기</span><button id="ytX" data-ta="close" aria-label="닫기" style="min-width:44px;min-height:44px;border:0;border-radius:22px;background:var(--ch3,#34373c);color:var(--tx,#fff);font-size:18px;font-weight:900">✕</button></div>
@@ -1868,7 +1852,7 @@ body.vidP #hudBottom::after{content:'';display:block;clear:both}
 </div>
 
 <script>
-const BUILD = '202612190015';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612190040';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -10740,9 +10724,9 @@ function vidApi(){
 }
 /* 11/29 보스 '영상 중 위 버튼 글자 잘림': 버튼(소리·바꾸기·지도)이 오른쪽 줄(rcol)에 떠 있는 채로 재서 영상이 버튼 줄을 덮었음 → 버튼을 먼저 제자리로 돌린 뒤, 버튼들 아래 끝까지 재서 영상을 그 밑에 둠 */
 function vidBand(){ let b = 0; ['hudTop', 'map', 'altChip', 'b3d', 'bYt', 'bVoice'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden')) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.4) b = Math.max(b, r.bottom); }); return Math.round(b + 6); }
-function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (P ? Math.round(innerHeight - hb.getBoundingClientRect().top - 2) : hb.offsetHeight - 36) + 'px');   // 12/18: 영상 중엔 숫자판 바로 위까지
+function vidLay(){ const hb = $('hudBottom'), P = VID.on && !landUI(); document.body.classList.toggle('vidP', P); try { rStack(); } catch(e){} document.documentElement.style.setProperty('--vidB', (hb.offsetHeight - 36) + 'px');
   try { altChip(); } catch(e){}
-  if (P) document.documentElement.style.setProperty('--vidT', vidBand() + 'px'); vidFit(); }
+  if (P) document.documentElement.style.setProperty('--vidT', vidBand() + 'px'); vidFit(); if (VFS && VFS.on) vfLay(); }
 /* 11/21 보스 "세로 영상 양옆 검은 여백 → 꽉 채우기": 영상 칸을 덮도록 키우고(가로세로 비율 유지) 넘치는 위·아래만 잘라 보임 */
 function vidFit(){
   const w = $('vidWrap'), f = w.querySelector('iframe') || $('vidFrame'), ar = (COURSE.video && COURSE.video.ar) || 9 / 16;
@@ -10826,7 +10810,7 @@ function vidSwap(on){   // 11/27 큰 화면 = 전체 코스 지도 ↔ 영상
     else $('vidBox').style.top = ''; vidFit(); window.dispatchEvent(new Event('resize')); }, 60);
 }
 $('vidTap').onclick = e => { e.stopPropagation(); vidSwap(false); };
-function vidOff0(){ if (VID.sw) vidSwap(false); if (VID.mine){ VID.mine = null; vidDrop(); $('vidBox').classList.remove('mine'); document.body.classList.remove('vidMine'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
+function vidOff0(){ vfOff(); if (VID.sw) vidSwap(false); if (VID.mine){ VID.mine = null; vidDrop(); $('vidBox').classList.remove('mine'); document.body.classList.remove('vidMine'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
   VID.on = false; document.body.classList.remove('vidOn', 'vidMine'); $('vidBox').classList.add('hidden'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); try { if (VID.ready){ vSelf(); VID.P.pauseVideo(); } } catch(e){} }
 /* 12/5 거리 기준 맞춤 (sync 영상): 1초마다 '지금 m의 장면'과 영상이 몇 초 차이인지 재서
    · 기본 재생 속도 = 내 속도 ÷ 그 장면 찍을 때 속도 (구간마다 다름) + 차이를 4초 안에 메우는 만큼 더하고 뺌
@@ -11259,6 +11243,7 @@ function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 �
   $('bYt').classList.toggle('hidden', !vOK || mine); ytTop();
   $('bVid').classList.toggle('hidden', !(vOK && mine)); $('bVid').textContent = T.h_vidSwap || '▶ 바꾸기';
   $('bVidOff').classList.toggle('hidden', !(vOK && mine));
+  $('bFs').classList.toggle('hidden', !(vOK && VID.on));   // 12/19 전체 화면
   const m = mapModes(), b = $('b3d'); $('bSat').classList.add('hidden');
   b.classList.toggle('hidden', m.length < 2 || mine); vidBtnPos(); if (m.length < 2) return;
   const c = mapCur(m), lb = isClimb() && c === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : MAPL[c];
@@ -11266,6 +11251,37 @@ function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 �
   if (c === '3d' || c === 'toon'){ v3dLoad(); if (V3D.ready && V3D.sty !== c) v3dStyle(c); }
 }
 function vidBtnPos(){ rStack(); }
+/* 12/19 보스 '전체 화면으로 했을 때 가로로 꽉': ⛶ = 영상만 화면 가득(가로). 폰이 세로면 전체 화면+가로 고정을 먼저 해 보고, 안 되면(설치형 앱 웹뷰 등) 영상 칸을 90도 돌려 그림.
+   영상은 자르지 않음(유튜브 규칙): 영상 칸 = 화면 높이 × 16:9, 남는 옆 띠에 나가기·속도·시간 (영상 위에는 아무것도 안 겹침) */
+var VFS = { on: false, fs: false, iv: null };
+function vfLay(){
+  if (!VFS.on) return; const sw = innerWidth, sh = innerHeight, rot = sh > sw, W = rot ? sh : sw, H = rot ? sw : sh;
+  const strip = Math.max(110, Math.min(Math.round(W * 0.3), Math.round(W - H * 16 / 9))), vw = W - strip;
+  const put = (el, x, y, w, h) => Object.assign(el.style, { left: '0px', top: '0px', right: 'auto', bottom: 'auto', width: w + 'px', height: h + 'px', transformOrigin: '0 0',
+    transform: rot ? 'translate(' + (sw - y) + 'px,' + x + 'px) rotate(90deg)' : 'translate(' + x + 'px,' + y + 'px)' });
+  put($('vidBox'), 0, 0, vw, H); put($('vfStrip'), vw, 0, strip, H);
+  document.body.classList.toggle('vfRot', rot); try { vidFit(); } catch(e){}
+}
+function vfTick(){ $('vfSpd').textContent = $('spdVal').textContent; $('vfU').textContent = $('spdUnit').textContent; $('vfT').textContent = $('sToday').textContent; }
+async function vfOn(){
+  if (VFS.on || !VID.on) return; if (VID.sw) vidSwap(false);
+  VFS.on = true; document.body.classList.add('vidFull'); vfTick(); clearInterval(VFS.iv); VFS.iv = setInterval(vfTick, 500); vfLay();
+  try { if (document.documentElement.requestFullscreen && !document.fullscreenElement){ await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); VFS.fs = true; } } catch(e){}
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch(e){}
+  setTimeout(vfLay, 350); setTimeout(vfLay, 900);
+}
+function vfOff(){
+  if (!VFS || !VFS.on) return; VFS.on = false; clearInterval(VFS.iv); document.body.classList.remove('vidFull', 'vfRot');
+  ['vidBox', 'vfStrip'].forEach(id => { const e = $(id); ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform', 'transformOrigin'].forEach(k => e.style[k] = ''); });
+  try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch(e){}
+  try { if (VFS.fs && document.fullscreenElement) document.exitFullscreen(); } catch(e){} VFS.fs = false;
+  setTimeout(() => { try { vidLay(); } catch(e){} }, 60);
+}
+$('bFs').onclick = e => { e.stopPropagation(); vfOn(); }; $('vidFs').onclick = e => { e.stopPropagation(); vfOn(); };
+$('vfX').onclick = e => { e.stopPropagation(); vfOff(); };
+$('vfDn').onclick = e => { e.stopPropagation(); $('bDown').click(); vfTick(); }; $('vfUp').onclick = e => { e.stopPropagation(); $('bUp').click(); vfTick(); };
+document.addEventListener('fullscreenchange', () => { if (VFS.on && VFS.fs && !document.fullscreenElement) vfOff(); });
+window.addEventListener('resize', () => { if (VFS.on) setTimeout(vfLay, 30); });
 /* 11/28 보스: 세로 운동 화면(영상 아닐 때) 오른쪽 한 줄 = 작은 지도 아래로 지도 종류 → 고도 → 유튜브 → 소리. 위 셋은 같은 폭(가장 넓은 것·작은 지도 폭 중 큰 값), 소리는 그대로 40px.
    영상 중·가로 화면은 예전처럼 왼쪽 버튼 줄 */
 let RCOL_B = 0;
