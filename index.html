@@ -90,6 +90,15 @@
   #gcC{display:block;width:100%;height:56px;margin-top:4px}
   body.gcOn #popup{top:calc(196px + env(safe-area-inset-top))}
   html[data-skin=light] #hudTop #gCard{background:#fff;color:#1b1c1f;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  /* 12/19 코스 길 안내 카드: 꺾이는 곳·벗어남·출발점 방향 = 큰 화살표 + 한 줄 */
+  #hudTop #rgCard{order:5;flex-basis:100%;max-width:200px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 6px;border-radius:14px;background:rgba(20,22,25,.92);color:#fff;pointer-events:none}
+  #hudTop #rgCard.hidden{display:none}
+  #rgA{flex:none;width:40px;height:40px;transition:transform .35s}#rgA path{fill:#3fbf7f}#rgA.abs path{fill:#4a8fd9}
+  #rgCard span{min-width:0}#rgT{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rgS{display:block;font-size:14px;font-weight:700;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-skin=light] #hudTop #rgCard{background:#fff;color:#1b1c1f;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  html[data-skin=light] #rgA path{fill:#1f9a5f}
+  body.rgOn #popup{top:calc(196px + env(safe-area-inset-top))}
   #conqLine{display:none!important}   /* 11/25 A안 1단계: 시작 화면 정복 줄 = 지역 카드 🏴 숫자와 중복 → 숨김 (코드는 남김) */
   /* 11/23 15:37 보스 "오른쪽 고도 표시를 위로 올려 영상을 더 크게": 영상 중엔 고도 칸을 코스 이름 옆 작은 칸으로, 전체 지도도 작게 → 위 띠가 두 줄(이름·버튼)로 끝남 */
   #hudTop #vAlt{order:0;font-weight:800;flex:none;font-size:13px;padding:6px 9px}
@@ -1226,6 +1235,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
   <div class="pill alt hidden" id="altiPill"></div>
   <div class="pill note hidden" id="notePill"></div>
   <div id="gCard" class="hidden" aria-live="polite"><b id="gcT"></b><canvas id="gcC"></canvas></div>   <!-- 12/1 오르막·내리막 잠깐 카드 -->
+  <div id="rgCard" class="hidden" aria-live="polite"><svg id="rgA" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L33 30 L20 23 L7 30 Z"/></svg><span><b id="rgT"></b><small id="rgS"></small></span></div>   <!-- 12/19 코스 길 안내 화살표 -->
   <div class="pill hidden" id="gpsPill"></div>
   <button class="pill satb hidden" id="bSat"></button>
   <button class="pill satb hidden" id="b3d"></button>
@@ -1852,7 +1862,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612190045';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612190130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2744,6 +2754,14 @@ Object.assign(TEXT.ja, {"v_finish": "完走しました。{d}、{t}。", "v_near
 Object.assign(TEXT.vi, {"v_finish": "Hoàn thành cung đường. {d}, {t}.", "v_near": "Gần {s}. Cách đường {o}.", "v_arrive": "Đã đến {s}.", "v_stop": "điểm dừng tiếp theo", "v_km": "{k}. {t}.", "v_avgKmh": " Tốc độ trung bình {v} một giờ.", "v_lap": " Kilômét vừa rồi {t}.", "v_toGoal": " Còn {d} đến mục tiêu.", "v_toFin": " Còn {d} đến đích.", "v_toNext": " Còn {d} đến điểm dừng {s}.", "v_up100": "Đã leo {m}. {t}.", "v_floor": " Tầng {f}.", "v_toTop": " Còn {m} đến nóc.", "v_toSummit": " Còn {m} đến đỉnh.", "v_upEndBike": "Hết dốc lên. Hãy giảm lực cản.", "v_upEnd": "Hết dốc lên. Hãy đưa độ dốc máy về 0.", "v_upAhead": "Phía trước dốc lên {d}, độ dốc trung bình {g} phần trăm.", "v_upNow": "Từ đây dốc lên {d}, độ dốc trung bình {g} phần trăm.", "v_upBike": " Hãy thử tăng lực cản.", "v_upTread": " Hãy thử tăng độ dốc máy lên {g}.", "v_slow": " Có thể giảm tốc độ một chút.", "v_dnAhead": "Phía trước dốc xuống {d}.", "v_dnNow": "Từ đây dốc xuống {d}.", "v_dnBike": " Hãy giảm lực cản.", "v_dnTread": " Giữ độ dốc ở 0 và tăng tốc một chút.", "v_freeGoal": "Đã đạt mục tiêu {g}.", "v_siteHub": "Đã đóng dấu tại chỗ ở {s}.", "v_pause": "Tạm dừng.", "v_resume": "Tiếp tục.", "v_mtnTrail": "{m}: đã đến {s}.", "v_summitOk": "Đã lên đỉnh {m}. Xác nhận tại chỗ xong.", "v_bang": "Rầm!", "u_h": "{n} giờ", "u_h1": "1 giờ", "u_m": "{n} phút", "u_m1": "1 phút", "u_s": "{n} giây", "u_s1": "1 giây", "u_km": "{n} ki-lô-mét", "u_km1": "1 ki-lô-mét", "u_mt": "{n} mét", "w_lapGo": "Bắt đầu vòng {n}", "w_startPt": "Điểm đầu", "w_offRoute": "Cách đường khoảng {o}", "w_nearTag": "gần đây", "w_tooShort": "Dưới 1 phút hoặc {d} nên không lưu", "w_base": "Điểm xuất phát", "w_summitM": "đỉnh {h}m", "w_trailKm": "đường núi {k}km", "w_resumeAt": "Tiếp từ {h}m", "w_todayGoal": "🎯 Hôm nay {g} phút · cả tuyến khoảng {a} phút", "w_aboutMin": "Khoảng {n} phút", "w_split": " · Dừng giữa chừng vẫn nối tiếp được", "w_upToEnd": "Leo khoảng {n}m là xong", "w_allMin": " · cả tuyến khoảng {a} phút", "w_toEndMin": "Cả tuyến khoảng {a} phút", "w_min": "{n} phút", "w_toEnd": "Hết tuyến", "w_trailPos": "Đường {a}/{b}km", "w_restMore": " · phần còn lại để lần sau", "w_goalDone": "Đạt mục tiêu!", "w_hNow": "Độ cao hiện tại", "w_gain": "leo {g}m", "w_nextHub": "🚩 Điểm tiếp theo {s} · khoảng {n} phút", "w_summitMin": "⏱ Với mức này, khoảng {n} phút tới đỉnh", "w_cooler": "🌡 Mát hơn chân núi khoảng {t}℃", "w_restFoot": "Dừng bây giờ, lần sau tiếp từ {h}m", "w_more": "Xem thêm ›", "w_top": "🏙 Lên đỉnh!", "w_summit": "⛰ Đỉnh núi!", "w_finish": "🏁 Về đích!", "w_freeGoal": "🎯 Đạt mục tiêu!", "w_mToon": "🎨 3D vẽ", "w_mSat": "🛰 Vệ tinh", "w_mMap": "🗺 Bản đồ", "w_mFlat": "▦ Phẳng", "w_mMtn": "⛰ Hình núi", "w_calDays": "Số ngày tập: {n}", "w_streak": " · 🔥 {n} ngày liên tiếp", "w_total": "Tổng {p}", "w_dayOnly": "Chỉ xem {p}", "w_showAll": "Xem tất cả ✕"});
 Object.assign(TEXT.fr, {"v_finish": "Parcours terminé. {d}, {t}.", "v_near": "Près de {s}, à {o} du parcours.", "v_arrive": "Arrivée à {s}.", "v_stop": "la prochaine étape", "v_km": "{k}. {t}.", "v_avgKmh": " Vitesse moyenne {v} à l'heure.", "v_lap": " Dernier kilomètre en {t}.", "v_toGoal": " Plus que {d} avant l'objectif.", "v_toFin": " Plus que {d} avant l'arrivée.", "v_toNext": " Plus que {d} avant {s}.", "v_up100": "Vous avez gravi {m}. {t}.", "v_floor": " Étage {f}.", "v_toTop": " Plus que {m} jusqu'en haut.", "v_toSummit": " Plus que {m} jusqu'au sommet.", "v_upEndBike": "Fin de la montée. Baissez la résistance.", "v_upEnd": "Fin de la montée. Remettez l'inclinaison à 0.", "v_upAhead": "Montée de {d} devant, pente moyenne {g} pour cent.", "v_upNow": "Montée de {d} à partir d'ici, pente moyenne {g} pour cent.", "v_upBike": " Essayez d'augmenter la résistance.", "v_upTread": " Essayez de régler l'inclinaison sur {g}.", "v_slow": " Vous pouvez ralentir un peu.", "v_dnAhead": "Descente de {d} devant.", "v_dnNow": "Descente de {d} à partir d'ici.", "v_dnBike": " Baissez la résistance.", "v_dnTread": " Gardez l'inclinaison à 0 et accélérez un peu.", "v_freeGoal": "Objectif de {g} atteint.", "v_siteHub": "Tampon sur place obtenu à {s}.", "v_pause": "Pause.", "v_resume": "Reprise.", "v_mtnTrail": "{m} : vous êtes à {s}.", "v_summitOk": "Sommet du {m} atteint. Validation sur place faite.", "v_bang": "Bam !", "u_h": "{n} heures", "u_h1": "1 heure", "u_m": "{n} minutes", "u_m1": "1 minute", "u_s": "{n} secondes", "u_s1": "1 seconde", "u_km": "{n} kilomètres", "u_km1": "1 kilomètre", "u_mt": "{n} mètres", "w_lapGo": "Tour {n} lancé", "w_startPt": "Départ", "w_offRoute": "À env. {o} du parcours", "w_nearTag": "à proximité", "w_tooShort": "Moins de 1 min ou {d} : non enregistré", "w_base": "Départ", "w_summitM": "sommet {h}m", "w_trailKm": "sentier {k}km", "w_resumeAt": "Reprise à {h}m", "w_todayGoal": "🎯 Aujourd'hui {g} min · env. {a} min en tout", "w_aboutMin": "Env. {n} min", "w_split": " · Reprise possible plus tard", "w_upToEnd": "Fini après env. {n}m de montée", "w_allMin": " · env. {a} min en tout", "w_toEndMin": "Env. {a} min en tout", "w_min": "{n} min", "w_toEnd": "Jusqu'au bout", "w_trailPos": "Sentier {a}/{b}km", "w_restMore": " · la suite la prochaine fois", "w_goalDone": "Objectif atteint !", "w_hNow": "Altitude", "w_gain": "montée {g}m", "w_nextHub": "🚩 Prochaine étape {s} · env. {n} min", "w_summitMin": "⏱ Env. {n} min jusqu'au sommet à ce niveau", "w_cooler": "🌡 Env. {t}℃ plus frais qu'en bas", "w_restFoot": "Si vous arrêtez, reprise à {h}m la prochaine fois", "w_more": "En savoir plus ›", "w_top": "🏙 Au sommet !", "w_summit": "⛰ Sommet !", "w_finish": "🏁 Terminé !", "w_freeGoal": "🎯 Objectif atteint !", "w_mToon": "🎨 3D dessin", "w_mSat": "🛰 Satellite", "w_mMap": "🗺 Carte", "w_mFlat": "▦ Plat", "w_mMtn": "⛰ Dessin", "w_calDays": "Jours d'entraînement : {n}", "w_streak": " · 🔥 {n} jours d'affilée", "w_total": "Total {p}", "w_dayOnly": "Seulement le {p}", "w_showAll": "Tout voir ✕"});
 Object.assign(TEXT.es, {"v_finish": "Ruta completada. {d}, {t}.", "v_near": "Cerca de {s}, a {o} de la ruta.", "v_arrive": "Llegada a {s}.", "v_stop": "la próxima parada", "v_km": "{k}. {t}.", "v_avgKmh": " Velocidad media {v} por hora.", "v_lap": " Último kilómetro en {t}.", "v_toGoal": " Faltan {d} para la meta.", "v_toFin": " Faltan {d} para la llegada.", "v_toNext": " Faltan {d} para {s}.", "v_up100": "Has subido {m}. {t}.", "v_floor": " Piso {f}.", "v_toTop": " Faltan {m} para arriba.", "v_toSummit": " Faltan {m} para la cima.", "v_upEndBike": "Fin de la subida. Baja la resistencia.", "v_upEnd": "Fin de la subida. Pon la inclinación en 0.", "v_upAhead": "Subida de {d} por delante, pendiente media del {g} por ciento.", "v_upNow": "Subida de {d} desde aquí, pendiente media del {g} por ciento.", "v_upBike": " Prueba a subir la resistencia.", "v_upTread": " Prueba a poner la inclinación en {g}.", "v_slow": " Puedes bajar un poco el ritmo.", "v_dnAhead": "Bajada de {d} por delante.", "v_dnNow": "Bajada de {d} desde aquí.", "v_dnBike": " Baja la resistencia.", "v_dnTread": " Deja la inclinación en 0 y acelera un poco.", "v_freeGoal": "Meta de {g} lograda.", "v_siteHub": "Sello en el lugar conseguido en {s}.", "v_pause": "En pausa.", "v_resume": "Seguimos.", "v_mtnTrail": "{m}: has llegado a {s}.", "v_summitOk": "Cima de {m} alcanzada. Verificación hecha.", "v_bang": "¡Pum!", "u_h": "{n} horas", "u_h1": "1 hora", "u_m": "{n} minutos", "u_m1": "1 minuto", "u_s": "{n} segundos", "u_s1": "1 segundo", "u_km": "{n} kilómetros", "u_km1": "1 kilómetro", "u_mt": "{n} metros", "w_lapGo": "Vuelta {n}", "w_startPt": "Inicio", "w_offRoute": "A unos {o} de la ruta", "w_nearTag": "cerca", "w_tooShort": "Menos de 1 min o {d}: no se guardó", "w_base": "Salida", "w_summitM": "cima {h}m", "w_trailKm": "sendero {k}km", "w_resumeAt": "Sigue desde {h}m", "w_todayGoal": "🎯 Hoy {g} min · unos {a} min en total", "w_aboutMin": "Unos {n} min", "w_split": " · Puedes seguir otro día", "w_upToEnd": "Terminas tras unos {n}m de subida", "w_allMin": " · unos {a} min en total", "w_toEndMin": "Unos {a} min en total", "w_min": "{n} min", "w_toEnd": "Hasta el final", "w_trailPos": "Sendero {a}/{b}km", "w_restMore": " · el resto otro día", "w_goalDone": "¡Meta lograda!", "w_hNow": "Altura actual", "w_gain": "subida {g}m", "w_nextHub": "🚩 Próxima parada {s} · unos {n} min", "w_summitMin": "⏱ Unos {n} min a la cima a este nivel", "w_cooler": "🌡 Unos {t}℃ más fresco que abajo", "w_restFoot": "Si paras ahora, seguirás desde {h}m", "w_more": "Más ›", "w_top": "🏙 ¡Arriba!", "w_summit": "⛰ ¡Cima!", "w_finish": "🏁 ¡Meta!", "w_freeGoal": "🎯 ¡Meta lograda!", "w_mToon": "🎨 3D dibujo", "w_mSat": "🛰 Satélite", "w_mMap": "🗺 Mapa", "w_mFlat": "▦ Plano", "w_mMtn": "⛰ Dibujo", "w_calDays": "Días de ejercicio: {n}", "w_streak": " · 🔥 {n} días seguidos", "w_total": "Total {p}", "w_dayOnly": "Solo {p}", "w_showAll": "Ver todo ✕"});
+/* 12/19 코스 길 안내(간단 내비) 글자 */
+Object.assign(TEXT.ko, {"rg_turnL": "왼쪽", "rg_turnR": "오른쪽", "rg_slightL": "살짝 왼쪽", "rg_slightR": "살짝 오른쪽", "rg_uturn": "되돌아가기", "rg_now": "지금", "v_rgAhead": "{d} 앞에서 {t}.", "v_rgNow": "지금 {t}.", "v_rgOff": "코스에서 {d} 벗어났어요. 코스는 {dir}이에요.", "v_rgBack": "코스로 돌아왔어요.", "v_rgFar": "출발점까지 {d}, {dir}이에요.", "v_rgStart": "출발점이에요. 코스를 따라가세요.", "v_rgJoin": "코스에 들어왔어요.", "w_rgOff": "코스까지 {d}", "w_rgFar": "출발점까지 {d}", "rg_d0": "앞쪽", "rg_d1": "오른쪽 앞쪽", "rg_d2": "오른쪽", "rg_d3": "오른쪽 뒤쪽", "rg_d4": "뒤쪽", "rg_d5": "왼쪽 뒤쪽", "rg_d6": "왼쪽", "rg_d7": "왼쪽 앞쪽", "rg_c0": "북쪽", "rg_c1": "북동쪽", "rg_c2": "동쪽", "rg_c3": "남동쪽", "rg_c4": "남쪽", "rg_c5": "남서쪽", "rg_c6": "서쪽", "rg_c7": "북서쪽"});
+Object.assign(TEXT.en, {"rg_turnL": "Turn left", "rg_turnR": "Turn right", "rg_slightL": "Bear left", "rg_slightR": "Bear right", "rg_uturn": "Turn back", "rg_now": "now", "v_rgAhead": "In {d}, {t}.", "v_rgNow": "{t} now.", "v_rgOff": "You are {d} off the route. The route is {dir}.", "v_rgBack": "Back on the route.", "v_rgFar": "{d} to the start, {dir}.", "v_rgStart": "You're at the start. Follow the route.", "v_rgJoin": "You're on the route.", "w_rgOff": "{d} to route", "w_rgFar": "{d} to start", "rg_d0": "ahead", "rg_d1": "ahead on your right", "rg_d2": "to your right", "rg_d3": "behind on your right", "rg_d4": "behind you", "rg_d5": "behind on your left", "rg_d6": "to your left", "rg_d7": "ahead on your left", "rg_c0": "to the north", "rg_c1": "to the northeast", "rg_c2": "to the east", "rg_c3": "to the southeast", "rg_c4": "to the south", "rg_c5": "to the southwest", "rg_c6": "to the west", "rg_c7": "to the northwest"});
+Object.assign(TEXT.zh, {"rg_turnL": "左转", "rg_turnR": "右转", "rg_slightL": "稍向左", "rg_slightR": "稍向右", "rg_uturn": "掉头", "rg_now": "现在", "v_rgAhead": "前方{d}，{t}。", "v_rgNow": "现在{t}。", "v_rgOff": "已偏离路线{d}。路线在{dir}。", "v_rgBack": "已回到路线。", "v_rgFar": "距起点{d}，在{dir}。", "v_rgStart": "已到起点，请沿路线前进。", "v_rgJoin": "已进入路线。", "w_rgOff": "距路线{d}", "w_rgFar": "距起点{d}", "rg_d0": "前方", "rg_d1": "右前方", "rg_d2": "右侧", "rg_d3": "右后方", "rg_d4": "后方", "rg_d5": "左后方", "rg_d6": "左侧", "rg_d7": "左前方", "rg_c0": "北边", "rg_c1": "东北边", "rg_c2": "东边", "rg_c3": "东南边", "rg_c4": "南边", "rg_c5": "西南边", "rg_c6": "西边", "rg_c7": "西北边"});
+Object.assign(TEXT.ja, {"rg_turnL": "左へ", "rg_turnR": "右へ", "rg_slightL": "やや左へ", "rg_slightR": "やや右へ", "rg_uturn": "引き返す", "rg_now": "すぐ", "v_rgAhead": "{d}先、{t}。", "v_rgNow": "すぐ{t}。", "v_rgOff": "コースから{d}外れています。コースは{dir}です。", "v_rgBack": "コースに戻りました。", "v_rgFar": "出発点まで{d}、{dir}です。", "v_rgStart": "出発点です。コースに沿って進んでください。", "v_rgJoin": "コースに入りました。", "w_rgOff": "コースまで{d}", "w_rgFar": "出発点まで{d}", "rg_d0": "前", "rg_d1": "右前", "rg_d2": "右", "rg_d3": "右後ろ", "rg_d4": "後ろ", "rg_d5": "左後ろ", "rg_d6": "左", "rg_d7": "左前", "rg_c0": "北", "rg_c1": "北東", "rg_c2": "東", "rg_c3": "南東", "rg_c4": "南", "rg_c5": "南西", "rg_c6": "西", "rg_c7": "北西"});
+Object.assign(TEXT.vi, {"rg_turnL": "Rẽ trái", "rg_turnR": "Rẽ phải", "rg_slightL": "Chếch trái", "rg_slightR": "Chếch phải", "rg_uturn": "Quay lại", "rg_now": "ngay", "v_rgAhead": "{d} nữa, {t}.", "v_rgNow": "{t} ngay.", "v_rgOff": "Bạn đã lệch tuyến {d}. Tuyến ở {dir}.", "v_rgBack": "Đã trở lại tuyến.", "v_rgFar": "Còn {d} đến điểm đầu, ở {dir}.", "v_rgStart": "Đây là điểm đầu. Hãy đi theo tuyến.", "v_rgJoin": "Đã vào tuyến.", "w_rgOff": "{d} đến tuyến", "w_rgFar": "{d} đến điểm đầu", "rg_d0": "phía trước", "rg_d1": "phía trước bên phải", "rg_d2": "bên phải", "rg_d3": "phía sau bên phải", "rg_d4": "phía sau", "rg_d5": "phía sau bên trái", "rg_d6": "bên trái", "rg_d7": "phía trước bên trái", "rg_c0": "hướng bắc", "rg_c1": "hướng đông bắc", "rg_c2": "hướng đông", "rg_c3": "hướng đông nam", "rg_c4": "hướng nam", "rg_c5": "hướng tây nam", "rg_c6": "hướng tây", "rg_c7": "hướng tây bắc"});
+Object.assign(TEXT.fr, {"rg_turnL": "Tournez à gauche", "rg_turnR": "Tournez à droite", "rg_slightL": "Légèrement à gauche", "rg_slightR": "Légèrement à droite", "rg_uturn": "Faites demi-tour", "rg_now": "maintenant", "v_rgAhead": "Dans {d}, {t}.", "v_rgNow": "{t} maintenant.", "v_rgOff": "Vous êtes à {d} du parcours. Le parcours est {dir}.", "v_rgBack": "De retour sur le parcours.", "v_rgFar": "Départ à {d}, {dir}.", "v_rgStart": "Vous êtes au départ. Suivez le parcours.", "v_rgJoin": "Vous êtes sur le parcours.", "w_rgOff": "Parcours à {d}", "w_rgFar": "Départ à {d}", "rg_d0": "devant", "rg_d1": "devant à droite", "rg_d2": "à droite", "rg_d3": "derrière à droite", "rg_d4": "derrière", "rg_d5": "derrière à gauche", "rg_d6": "à gauche", "rg_d7": "devant à gauche", "rg_c0": "au nord", "rg_c1": "au nord-est", "rg_c2": "à l'est", "rg_c3": "au sud-est", "rg_c4": "au sud", "rg_c5": "au sud-ouest", "rg_c6": "à l'ouest", "rg_c7": "au nord-ouest"});
+Object.assign(TEXT.es, {"rg_turnL": "Gira a la izquierda", "rg_turnR": "Gira a la derecha", "rg_slightL": "Ligeramente a la izquierda", "rg_slightR": "Ligeramente a la derecha", "rg_uturn": "Da la vuelta", "rg_now": "ahora", "v_rgAhead": "En {d}, {t}.", "v_rgNow": "{t} ahora.", "v_rgOff": "Estás a {d} de la ruta. La ruta está {dir}.", "v_rgBack": "De vuelta en la ruta.", "v_rgFar": "Salida a {d}, {dir}.", "v_rgStart": "Estás en la salida. Sigue la ruta.", "v_rgJoin": "Ya estás en la ruta.", "w_rgOff": "Ruta a {d}", "w_rgFar": "Salida a {d}", "rg_d0": "delante", "rg_d1": "delante a la derecha", "rg_d2": "a la derecha", "rg_d3": "detrás a la derecha", "rg_d4": "detrás", "rg_d5": "detrás a la izquierda", "rg_d6": "a la izquierda", "rg_d7": "delante a la izquierda", "rg_c0": "al norte", "rg_c1": "al noreste", "rg_c2": "al este", "rg_c3": "al sureste", "rg_c4": "al sur", "rg_c5": "al suroeste", "rg_c6": "al oeste", "rg_c7": "al noroeste"});
 /* 11/26 보스: 코스 영상 = 지도 탭 안 '영상', 일반 유튜브 = '▶ 유튜브' 따로 */
 Object.assign(TEXT.ko, {"w_mVid": "🎬 영상", "h_ytBtn": "▶ 유튜브", "h_ytAria": "유튜브 보며 운동", "h_vidSwap": "▶ 바꾸기"});
 Object.assign(TEXT.en, {"w_mVid": "🎬 Video", "h_ytBtn": "▶ YouTube", "h_ytAria": "Work out with YouTube", "h_vidSwap": "▶ Change"});
@@ -5819,6 +5837,7 @@ $('bStart').onclick = () => {
   $('bVid').classList.toggle('hidden', !!S.gps);   // 11/23 🎬 영상 버튼은 시작하자마자
   S.sessionId = Date.now(); S.lastT = Date.now(); S.lastSave = Date.now();
   S.free = isFree() || !!S.thike; S.runRoute = S.free && DB.zone === 'out' && !S.thike && DB.free && DB.free.route && MINE.some(m => m.id === DB.free.route) ? DB.free.route : null; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
+  try { rgStart(); } catch(e){ RG.on = false; }   // 12/19 바깥 코스 길 안내
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
@@ -6124,6 +6143,7 @@ function endResLine(){ const e = $('endRes'), k = S.endRes || 'short';
   e.className = 'endRes ' + k; e.textContent = k === 'short' ? fillT('er_short', { d: isClimb() ? '5m' : '100m' }) : T.er_saved; }   // 12/3 재검수(메인 지시): 끝 화면 '완주'가 네 번 → 위 띠는 저장 결과만, 완주는 기록 줄·정복 줄에서
 function doEnd(){
   try { vidOffNow(); } catch(e){}
+  try { rgStop(); } catch(e){}
   meterEnd(); try { panReset(); } catch(e){}
   try { if (S.sessionM > 10) tel('finish', { zone: DB.zone, act: S.act, course: telCourse(), km: isClimb() ? null : Math.round(S.sessionM / 10) / 100, up_m: isClimb() ? Math.round(S.sessionM) : null, min: Math.round(S.elapsed / 6) / 10 }); } catch(e){}
   try { const cc = S.telCC, up = S.thike ? S.thikeTop : isClimb() ? S.telTop : S.didFin && !S.free && !S.hikeGps;   // 12/10 B6: 산·빌딩은 정상에 닿았을 때도 (예전엔 길 코스만)
@@ -9003,6 +9023,115 @@ function siteCheck(lat, lon){   // 밖에서 운동: 거점 80m 안에 실제로
     const g = hubLL(h); if (gpsDist({ lat, lon }, { lat: g[0], lon: g[1] }) > SITE_R) return;
     S.siteHubs.push(nm); toastMsg('📍 ' + nm + ' ' + T.siteHub, 5000); say(fillT('v_siteHub', { s: sayName(nm) })); autosave(false); });
 }
+/* ===== 12/19 보스 '바깥에서 코스 길 안내(간단 내비)' =====
+   · 바깥 현장 코스·↻ 내 코스 다시 뛰기·테마 산(실시간 오르기)에서 GPS 위치를 코스 선에 맞춰 봄
+   · 꺾이는 곳 앞: "50미터 앞에서 왼쪽" 음성 + 화살표 카드 (산 등산로는 굽이가 많아 꺾임 안내 없음, 벗어남·출발점만)
+   · 코스에서 50m(산 60m) 넘게 벗어나면: 거리 + 코스 쪽 방향(내가 가는 쪽 기준 왼쪽·오른쪽, 서 있으면 동서남북). 25m 안으로 오면 '돌아왔어요'
+   · 시작할 때 코스에서 150m 넘게 떨어져 있으면: 출발점까지 거리·방향을 안내, 코스에 들어오면 끝
+   · 갈림길 자료는 없음 → 코스 선이 꺾이는 곳만 안내(곧게 지나는 갈림길은 말하지 않음). 길 따라 돌아오는 경로(길 찾기)는 아님, 곧은 방향만
+   · 화면이 꺼져도: 폰 앱은 GPS 신호 때마다(gpsFix) 이 안내가 돌고 폰 음성으로 말함 */
+const RG = { on: false };
+function rgSrc(){
+  if (!S.gps || DB.zone !== 'out') return null;
+  if (S.thike){ const m = TGT(S.thike), G = MTN_GEO[S.thike] || mtnGeo(m); return G && G.p && G.p.length > 1 ? { p: G.p, mtn: true } : null; }
+  if (S.runRoute){ const m = MINE.find(x => x.id === S.runRoute); return m && m.path && m.path.length > 1 ? { p: m.path, loop: !!m.loop } : null; }
+  if (!S.free && !isClimb() && REAL_PATH && COURSE.path && COURSE.path.length > 1) return { p: COURSE.path, loop: !!COURSE.loop };
+  return null;
+}
+function rgStart(){
+  RG.on = false; rgCard(null);
+  const s = rgSrc(); if (!s){ if (S.thike) RG.retry = Date.now(); return; }   // 산 길 자료가 아직 안 왔으면 GPS 때 다시 해 봄
+  const p = s.p.map(q => [+q[0], +q[1]]), la0 = p[0][0], lo0 = p[0][1], kx = 111320 * Math.cos(la0 * Math.PI / 180), ky = 110540;
+  const X = p.map(q => ({ x: (q[1] - lo0) * kx, y: (q[0] - la0) * ky })), C = [0];
+  for (let i = 1; i < X.length; i++) C.push(C[i - 1] + Math.hypot(X[i].x - X[i - 1].x, X[i].y - X[i - 1].y));
+  const len = C[C.length - 1];
+  Object.assign(RG, { on: true, mtn: !!s.mtn, loop: !!s.loop, la0, lo0, kx, ky, X, C, len, prog: -1, off: false, offN: 0, offT: 0, offD: 0, far: null, farT: 0, farD: 0, hist: [], said: new Set(), retry: 0, bike: S.act === 'bike' });
+  RG.turns = RG.mtn || len / Math.max(1, X.length - 1) > 150 ? [] : rgTurns();   // 점이 성긴 길(150m 넘게 띄엄)은 꺾임을 믿기 어려워 뺌
+}
+function rgStop(){ RG.on = false; rgCard(null); }
+function rgAt(d){   // 코스 선 위 d(m) 지점의 x·y
+  const C = RG.C, X = RG.X; d = Math.max(0, Math.min(RG.len, d));
+  let lo = 0, hi = C.length - 1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (C[m] <= d) lo = m; else hi = m; }
+  const t = (d - C[lo]) / ((C[hi] - C[lo]) || 1); return { x: X[lo].x + (X[hi].x - X[lo].x) * t, y: X[lo].y + (X[hi].y - X[lo].y) * t };
+}
+const rgBrg = (a, b) => Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI;   // 북 = 0, 동 = 90
+const rgDiff = (a, b) => { let d = b - a; while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+function rgTurns(){   // 5m마다 앞뒤 25m 방향 차이 → 50도 넘게 꺾이는 곳(40m 안 여러 개는 가장 큰 것 하나)
+  const out = [], W = 25, end = RG.len - (RG.loop ? 30 : 10); let best = null;
+  for (let d = 30; d < end; d += 5){
+    const a = rgAt(d - W), b = rgAt(d), c = rgAt(d + W); if (Math.hypot(b.x - a.x, b.y - a.y) < 8 || Math.hypot(c.x - b.x, c.y - b.y) < 8) continue;
+    const t = rgDiff(rgBrg(a, b), rgBrg(b, c));
+    if (Math.abs(t) >= 50){ if (!best || Math.abs(t) > Math.abs(best.t)) best = { at: d, t }; }
+    else if (best && d - best.at > 40){ out.push(best); best = null; }
+  }
+  if (best) out.push(best);
+  return out.map((q, i) => ({ at: q.at, t: q.t, i, k: Math.abs(q.t) > 150 ? 'rg_uturn' : Math.abs(q.t) < 70 ? (q.t < 0 ? 'rg_slightL' : 'rg_slightR') : (q.t < 0 ? 'rg_turnL' : 'rg_turnR') }));
+}
+function rgMatch(q){   // 내 위치 → 코스 선 위 가장 가까운 곳 (지난번 자리 근처 먼저 = 엇갈리는 길에서 엉뚱한 쪽에 붙지 않게)
+  const X = RG.X, C = RG.C, near = (lo, hi) => { let bd = 1e12, bp = 0;
+    for (let i = 1; i < X.length; i++){ if (C[i] < lo || C[i - 1] > hi) continue;
+      const a = X[i - 1], b = X[i], vx = b.x - a.x, vy = b.y - a.y, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * vx + (q.y - a.y) * vy) / L2));
+      const dx = a.x + vx * t - q.x, dy = a.y + vy * t - q.y, dd = dx * dx + dy * dy; if (dd < bd){ bd = dd; bp = C[i - 1] + (C[i] - C[i - 1]) * t; } }
+    return { d: Math.sqrt(bd), at: bp }; };
+  if (RG.prog >= 0){ const w = near(RG.prog - 150, RG.prog + (RG.bike ? 900 : 400)); if (w.d < 40) return w; }
+  return near(-1, 1e12);
+}
+function rgHead(){   // 내가 가는 방향(최근 20m 넘게 움직인 방향), 서 있으면 null
+  const h = RG.hist, n = h.length; if (n < 2) return null; const b = h[n - 1];
+  for (let i = n - 2; i >= 0; i--){ if (Math.hypot(b.x - h[i].x, b.y - h[i].y) >= 20) return b.t - h[i].t < 60000 ? rgBrg(h[i], b) : null; }
+  return null;
+}
+function rgDir(from, to){   // 말·화살표용 방향: 가는 쪽 기준 8방향(앞·오른쪽 앞…), 모르면 동서남북
+  const br = rgBrg(from, to), hd = rgHead();
+  if (hd == null) return { rot: br, txt: T['rg_c' + (Math.round((br + 360) % 360 / 45) % 8)], abs: true };
+  const r = rgDiff(hd, br); return { rot: r, txt: T['rg_d' + (Math.round((r + 360) % 360 / 45) % 8)], abs: false };
+}
+const rgM = m => m >= 1000 ? (m / 1000).toFixed(1) + 'km' : Math.max(10, Math.round(m / 10) * 10) + 'm';
+function rgCard(st){   // st = { rot(도), txt, sub, abs } 또는 null(숨김)
+  const c = $('rgCard'); if (!c) return;
+  if (!st){ if (!c.classList.contains('hidden')){ c.classList.add('hidden'); document.body.classList.remove('rgOn'); } RG.cardK = ''; return; }
+  const k = st.rot + '|' + st.txt + '|' + st.sub; if (k === RG.cardK) return; RG.cardK = k;
+  $('rgA').style.transform = 'rotate(' + Math.round(st.rot) + 'deg)'; $('rgA').classList.toggle('abs', !!st.abs);
+  $('rgT').textContent = st.txt; $('rgS').textContent = st.sub || '';
+  c.classList.remove('hidden'); document.body.classList.add('rgOn');
+}
+function rgSay(t){ if (S.paused) return; say(t); try { if (!document.hidden && navigator.vibrate) navigator.vibrate([120, 70, 120]); } catch(e){} }
+function rgFix(lat, lon){   // GPS 한 번마다 (gpsFix에서, 화면이 꺼져도 앱은 옴)
+  if (!S.running) return;
+  if (!RG.on){ if (RG.retry && Date.now() - RG.retry > 5000){ RG.retry = 0; rgStart(); } if (!RG.on) return; }
+  const q = { x: (lon - RG.lo0) * RG.kx, y: (lat - RG.la0) * RG.ky, t: Date.now() };
+  const h = RG.hist, l = h[h.length - 1]; if (!l || Math.hypot(q.x - l.x, q.y - l.y) >= 4){ h.push(q); if (h.length > 30) h.shift(); }
+  const m = rgMatch(q), now = Date.now();
+  /* ① 처음 위치가 코스에서 멀면: 출발점 쪽 안내 (코스 선에 25m 안으로 들어오면 끝) */
+  if (RG.far === null) RG.far = m.d > 150 && S.sessionM < 300;
+  if (RG.far){
+    const st = rgAt(0), dS = Math.hypot(q.x - st.x, q.y - st.y);
+    if (m.d <= 25 || dS <= 30){ RG.far = false; RG.prog = m.at; rgSay(dS <= 30 ? T.v_rgStart : T.v_rgJoin); rgCard(null); return; }
+    const dr = rgDir(q, st); rgCard({ rot: dr.rot, txt: fillT('w_rgFar', { d: rgM(dS) }), sub: dr.txt, abs: dr.abs });
+    if (now - RG.farT > 120000 || (dS < RG.farD * 0.5 && dS > 60)){ RG.farT = now; RG.farD = dS; rgSay(fillT('v_rgFar', { d: sayM(dS), dir: dr.txt })); }
+    return;
+  }
+  /* ② 코스 벗어남 */
+  const OFF = RG.mtn ? 60 : 50;
+  if (!RG.off){
+    if (m.d > OFF){ if (++RG.offN >= 2){ RG.off = true; RG.offT = now; RG.offD = m.d; const dr = rgDir(q, rgAt(m.at)); rgSay(fillT('v_rgOff', { d: sayM(m.d), dir: dr.txt })); } }
+    else RG.offN = 0;
+  } else if (m.d <= 25){ RG.off = false; RG.offN = 0; rgSay(T.v_rgBack); }
+  if (RG.off){
+    const dr = rgDir(q, rgAt(m.at)); rgCard({ rot: dr.rot, txt: fillT('w_rgOff', { d: rgM(m.d) }), sub: dr.txt, abs: dr.abs });
+    if (now - RG.offT > 90000 || m.d > RG.offD * 1.8){ RG.offT = now; RG.offD = m.d; rgSay(fillT('v_rgOff', { d: sayM(m.d), dir: dr.txt })); }
+    return;
+  }
+  if (m.d <= 30) RG.prog = m.at;
+  /* ③ 꺾이는 곳 앞 */
+  const nt = RG.turns.find(t => t.at > RG.prog - 8 && t.at - RG.prog < (RG.bike ? 260 : 120));
+  if (nt){
+    const left = Math.max(0, nt.at - RG.prog), cue = RG.bike ? Math.max(120, (S.speed || 15) / 3.6 * 12) : 50, ico = nt.k === 'rg_uturn' ? 180 : Math.max(-120, Math.min(120, nt.t));
+    rgCard({ rot: ico, txt: T[nt.k], sub: left < 8 ? T.rg_now : rgM(left), abs: false });
+    if (left <= cue && !RG.said.has(nt.i + 'p')){ RG.said.add(nt.i + 'p'); if (left < 40) RG.said.add(nt.i + 'n'); rgSay(left < 20 ? fillT('v_rgNow', { t: T[nt.k] }) : fillT('v_rgAhead', { d: sayU('u_mt', Math.round(left / 10) * 10), t: T[nt.k] })); }
+    else if (RG.bike && left <= 30 && left > 0 && !RG.said.has(nt.i + 'n')){ RG.said.add(nt.i + 'n'); RG.said.add(nt.i + 'p'); rgSay(fillT('v_rgNow', { t: T[nt.k] })); }
+  } else rgCard(null);
+}
 function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·앱 공통)
   acc = Math.round(acc || 99); const now = { lat, lon, t: t || Date.now() };
   $('gpsPill').textContent = (acc <= 20 ? T.gpsOk : T.gpsWeak).replace('{a}', acc);
@@ -9010,6 +9139,7 @@ function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·�
   if (!S.paused) siteCheck(lat, lon);   // 11/22: 거점에 실제로 왔는지 (서 있어도 확인)
   if (!S.paused){ try { uphNear(lat, lon); foundCheck(lat, lon); } catch(e){} }   // 12/17: 거점 사진 올리기 버튼 · 관광지 발견 도장
   if (!S.paused && S.thike) try { thikeCheck(lat, lon); } catch(e){}
+  if (!S.paused) try { rgFix(lat, lon); } catch(e){}   // 12/19 코스 길 안내 (화면 꺼져도 GPS 신호 때마다)
   if (!GPS.last){ GPS.last = now; return; }
   const d = gpsDist(GPS.last, now), dt = Math.max(0.5, (now.t - GPS.last.t) / 1000), v = d / dt;
   if (v > (S.act === 'bike' ? 25 : 12)){ GPS.last = now; return; }   // 튀는 값
