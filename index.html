@@ -1852,7 +1852,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612190040';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612190045';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -10886,7 +10886,7 @@ async function ytPlay(id, pl){   // pl = 재생목록 (있으면 그 곡 뒤로 
   try { await vidApi(); } catch(e){ $('vidTx').textContent = '영상을 못 불러왔어요 (인터넷 확인)'; return; }
   if (VID.mine !== (id || pl)) return;
   vidDrop();
-  const pv = Object.assign({ playsinline: 1, autoplay: 1, rel: 0 }, pl ? { listType: 'playlist', list: pl } : {});
+  const pv = Object.assign({ playsinline: 1, autoplay: 1, rel: 0, fs: 0 }, pl ? { listType: 'playlist', list: pl } : {});
   VID.P = new window.YT.Player('vidFrame', Object.assign(id ? { videoId: id } : {}, { playerVars: pv,
     events: { onReady: () => { VID.ready = true; vidFit(); try { vSelf(); VID.P.playVideo(); } catch(e){} $('vidTx').textContent = '▶ 내 영상'; },
               onStateChange: e => vidUser(e.data),
@@ -11280,7 +11280,11 @@ function vfOff(){
 $('bFs').onclick = e => { e.stopPropagation(); vfOn(); }; $('vidFs').onclick = e => { e.stopPropagation(); vfOn(); };
 $('vfX').onclick = e => { e.stopPropagation(); vfOff(); };
 $('vfDn').onclick = e => { e.stopPropagation(); $('bDown').click(); vfTick(); }; $('vfUp').onclick = e => { e.stopPropagation(); $('bUp').click(); vfTick(); };
-document.addEventListener('fullscreenchange', () => { if (VFS.on && VFS.fs && !document.fullscreenElement) vfOff(); });
+document.addEventListener('fullscreenchange', () => { const fe = document.fullscreenElement;
+  if (VFS.on && VFS.fs && !fe) vfOff();
+  /* 12/19 보스 폰 '가로로 안 돌려짐': 유튜브 플레이어 자체 전체 화면(세로 그대로, 우리 ✕·속도 띠 없음)을 누른 것 → 유튜브 전체 화면 버튼은 숨기고(fs 0), 그래도 들어가면 빠져나와 우리 ⛶ 전체 화면으로 */
+  if (fe && fe.tagName === 'IFRAME' && VID.on){ try { document.exitFullscreen(); } catch(e){} setTimeout(vfOn, 250); } });
+document.addEventListener('webkitfullscreenchange', () => { const fe = document.webkitFullscreenElement; if (fe && fe.tagName === 'IFRAME' && VID.on){ try { document.webkitExitFullscreen(); } catch(e){} setTimeout(vfOn, 250); } });
 window.addEventListener('resize', () => { if (VFS.on) setTimeout(vfLay, 30); });
 /* 11/28 보스: 세로 운동 화면(영상 아닐 때) 오른쪽 한 줄 = 작은 지도 아래로 지도 종류 → 고도 → 유튜브 → 소리. 위 셋은 같은 폭(가장 넓은 것·작은 지도 폭 중 큰 값), 소리는 그대로 40px.
    영상 중·가로 화면은 예전처럼 왼쪽 버튼 줄 */
