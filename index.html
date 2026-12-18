@@ -91,10 +91,10 @@
   body.gcOn #popup{top:calc(196px + env(safe-area-inset-top))}
   html[data-skin=light] #hudTop #gCard{background:#fff;color:#1b1c1f;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   /* 12/19 코스 길 안내 카드: 꺾이는 곳·벗어남·출발점 방향 = 큰 화살표 + 한 줄 */
-  #hudTop #rgCard{order:5;flex-basis:100%;max-width:200px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 6px;border-radius:14px;background:rgba(20,22,25,.92);color:#fff;pointer-events:none}
+  #hudTop #rgCard{order:5;flex-basis:100%;max-width:min(236px,calc(100vw - 132px));box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 6px;border-radius:14px;background:rgba(20,22,25,.92);color:#fff;pointer-events:none}
   #hudTop #rgCard.hidden{display:none}
   #rgA{flex:none;width:40px;height:40px;transition:transform .35s}#rgA path{fill:#3fbf7f}#rgA.abs path{fill:#4a8fd9}
-  #rgCard span{min-width:0}#rgT{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rgCard span{min-width:0}#rgT{display:block;font-size:17px;font-weight:900;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
   #rgS{display:block;font-size:14px;font-weight:700;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html[data-skin=light] #hudTop #rgCard{background:#fff;color:#1b1c1f;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   html[data-skin=light] #rgA path{fill:#1f9a5f}
@@ -1862,7 +1862,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612190130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612190145';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4249,7 +4249,7 @@ function loop(now){
         drawNav(ctx, W, AREA.bot, W / 2 + NAV.px * DPR, AREA.bot * 0.66 + NAV.py * DPR, (far ? 600 : 220) * (NAV.zoom || 1), pos, false);
         drawMiniOverview(pos);
       } else {
-        drawRealMap(null, false);
+        drawRealMap(!S.free && REAL_PATH ? { path: COURSE.path, start: true } : null, false);   // 12/19 보스 폰 '지도에 경로 표시 없음' → 현장 코스 선(회색)·출발점·안내 점선
         drawNav(mctx, mapCv.width, mapCv.height, mapCv.width / 2, mapCv.height * 0.62, far ? 420 : 160, pos, true);
         miniTag(T.tagTheme, (pos / 1000).toFixed(1) + ' / ' + (L / 1000).toFixed(L % 1000 ? 1 : 0) + 'km');
       }
@@ -8658,10 +8658,13 @@ function drawRealMap(rt, ring){
   ctx.fillStyle = isLight() ? '#dfe5db' : '#1b2d23'; ctx.fillRect(0, 0, W, H);
   const tk = GPS.track || [], here = GPS.last ? [GPS.last.lat, GPS.last.lon] : tk.length ? tk[tk.length - 1] : rt ? rt.path[0] : null;
   if (!here){ ctx.fillStyle = isLight() ? 'rgba(27,28,31,.75)' : 'rgba(255,255,255,.8)'; ctx.textAlign = 'center'; ctx.font = '700 ' + (16 * DPR) + 'px sans-serif'; ctx.fillText(T.gpsWait, W / 2, bot / 2); ctx.textAlign = 'left'; return; }
-  const viewM = 420 * (NAV.zoom || 1), pxPerM = W / viewM, cl = Math.cos(here[0] * Math.PI / 180);
+  const rgT = RG.on && RG.tgt && (RG.far || RG.off) ? RG.tgt : null;   // 12/19 길 안내: 코스 밖이면 출발점(또는 가까운 코스 점)까지 함께 보이게 넓힘 (손으로 확대·옮겼으면 그대로)
+  let viewM = 420 * (NAV.zoom || 1); if (rgT && (NAV.zoom || 1) === 1 && !NAV.px && !NAV.py) viewM = Math.min(20000, Math.max(viewM, gpsDist({ lat: here[0], lon: here[1] }, { lat: rgT[0], lon: rgT[1] }) * 1.9));
+  const pxPerM = W / viewM, cl = Math.cos(here[0] * Math.PI / 180);
   const z = Math.max(3, Math.min(MAPSTY[mapSty()].max, Math.ceil(Math.log2(156543.03 * cl * pxPerM) - 0.2)) - saverZ()), n = 256 * 2 ** z, k = pxPerM * 156543.03 * cl / 2 ** z;   // k = 화면 px / 타일 px
   const X = lo => (lo + 180) / 360 * n, Y = la => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n; };
-  const cx = W / 2 + NAV.px * DPR, cy = bot * 0.55 + NAV.py * DPR, hx = X(here[1]), hy = Y(here[0]);
+  let cx = W / 2 + NAV.px * DPR, cy = bot * 0.55 + NAV.py * DPR; const hx = X(here[1]), hy = Y(here[0]);
+  if (rgT && viewM > 420){ cx -= (X(rgT[1]) - hx) * k / 2; cy -= (Y(rgT[0]) - hy) * k / 2; }   // 내 위치와 목표의 가운데를 화면 가운데로
   const sx = lo => cx + (X(lo) - hx) * k, sy = la => cy + (Y(la) - hy) * k;
   {
     const t0x = Math.floor((hx - cx / k) / 256), t1x = Math.floor((hx + (W - cx) / k) / 256), t0y = Math.floor((hy - cy / k) / 256), t1y = Math.floor((hy + (H - cy) / k) / 256);
@@ -8675,6 +8678,12 @@ function drawRealMap(rt, ring){
     ctx.strokeStyle = '#fff'; ctx.lineWidth = (w + 3) * DPR; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = w * DPR; ctx.stroke(); };
   if (rt) line(rt.path, '#8a9590', 7);
   line(tk, '#3fae5a', 6);
+  if (rgT){ ctx.save(); ctx.setLineDash([10 * DPR, 8 * DPR]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(sx(rgT[1]), sy(rgT[0]));
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 7 * DPR; ctx.stroke(); ctx.strokeStyle = RG.far ? '#4a8fd9' : '#3fbf7f'; ctx.lineWidth = 4 * DPR; ctx.stroke(); ctx.restore(); }
+  if (rt && rt.start && rt.path.length){ const p0 = rt.path[0], qx = sx(p0[1]), qy = sy(p0[0]), lb = T.w_startPt;   // 출발점 표시
+    ctx.fillStyle = '#111'; ctx.strokeStyle = '#d7f548'; ctx.lineWidth = 3 * DPR; ctx.beginPath(); ctx.arc(qx, qy, 10 * DPR, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.font = '800 ' + Math.round(13 * DPR) + 'px sans-serif'; const tw = ctx.measureText(lb).width;
+    ctx.fillStyle = 'rgba(17,17,17,.85)'; ctx.fillRect(qx + 14 * DPR, qy - 11 * DPR, tw + 12 * DPR, 22 * DPR); ctx.fillStyle = '#d7f548'; ctx.textAlign = 'left'; ctx.fillText(lb, qx + 20 * DPR, qy + 5 * DPR); }
   ctx.fillStyle = 'rgba(232,87,74,.25)'; ctx.beginPath(); ctx.arc(cx, cy, 22 * DPR, 0, 7); ctx.fill();
   ctx.fillStyle = '#e8574a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * DPR; ctx.beginPath(); ctx.arc(cx, cy, 9 * DPR, 0, 7); ctx.fill(); ctx.stroke();
   ctx.font = (10 * DPR) + 'px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.75)';
@@ -9045,7 +9054,7 @@ function rgStart(){
   const X = p.map(q => ({ x: (q[1] - lo0) * kx, y: (q[0] - la0) * ky })), C = [0];
   for (let i = 1; i < X.length; i++) C.push(C[i - 1] + Math.hypot(X[i].x - X[i - 1].x, X[i].y - X[i - 1].y));
   const len = C[C.length - 1];
-  Object.assign(RG, { on: true, mtn: !!s.mtn, loop: !!s.loop, la0, lo0, kx, ky, X, C, len, prog: -1, off: false, offN: 0, offT: 0, offD: 0, far: null, farT: 0, farD: 0, hist: [], said: new Set(), retry: 0, bike: S.act === 'bike' });
+  Object.assign(RG, { on: true, mtn: !!s.mtn, loop: !!s.loop, la0, lo0, kx, ky, X, C, len, prog: -1, tgt: null, off: false, offN: 0, offT: 0, offD: 0, far: null, farT: 0, farD: 0, hist: [], said: new Set(), retry: 0, bike: S.act === 'bike' });
   RG.turns = RG.mtn || len / Math.max(1, X.length - 1) > 150 ? [] : rgTurns();   // 점이 성긴 길(150m 넘게 띄엄)은 꺾임을 믿기 어려워 뺌
 }
 function rgStop(){ RG.on = false; rgCard(null); }
@@ -9054,6 +9063,7 @@ function rgAt(d){   // 코스 선 위 d(m) 지점의 x·y
   let lo = 0, hi = C.length - 1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (C[m] <= d) lo = m; else hi = m; }
   const t = (d - C[lo]) / ((C[hi] - C[lo]) || 1); return { x: X[lo].x + (X[hi].x - X[lo].x) * t, y: X[lo].y + (X[hi].y - X[lo].y) * t };
 }
+const rgLL = p => [RG.la0 + p.y / RG.ky, RG.lo0 + p.x / RG.kx];
 const rgBrg = (a, b) => Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI;   // 북 = 0, 동 = 90
 const rgDiff = (a, b) => { let d = b - a; while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
 function rgTurns(){   // 5m마다 앞뒤 25m 방향 차이 → 50도 넘게 꺾이는 곳(40m 안 여러 개는 가장 큰 것 하나)
@@ -9107,7 +9117,7 @@ function rgFix(lat, lon){   // GPS 한 번마다 (gpsFix에서, 화면이 꺼져
   if (RG.far){
     const st = rgAt(0), dS = Math.hypot(q.x - st.x, q.y - st.y);
     if (m.d <= 25 || dS <= 30){ RG.far = false; RG.prog = m.at; rgSay(dS <= 30 ? T.v_rgStart : T.v_rgJoin); rgCard(null); return; }
-    const dr = rgDir(q, st); rgCard({ rot: dr.rot, txt: fillT('w_rgFar', { d: rgM(dS) }), sub: dr.txt, abs: dr.abs });
+    RG.tgt = rgLL(st); const dr = rgDir(q, st); rgCard({ rot: dr.rot, txt: fillT('w_rgFar', { d: rgM(dS) }), sub: dr.txt, abs: dr.abs });
     if (now - RG.farT > 120000 || (dS < RG.farD * 0.5 && dS > 60)){ RG.farT = now; RG.farD = dS; rgSay(fillT('v_rgFar', { d: sayM(dS), dir: dr.txt })); }
     return;
   }
@@ -9118,7 +9128,7 @@ function rgFix(lat, lon){   // GPS 한 번마다 (gpsFix에서, 화면이 꺼져
     else RG.offN = 0;
   } else if (m.d <= 25){ RG.off = false; RG.offN = 0; rgSay(T.v_rgBack); }
   if (RG.off){
-    const dr = rgDir(q, rgAt(m.at)); rgCard({ rot: dr.rot, txt: fillT('w_rgOff', { d: rgM(m.d) }), sub: dr.txt, abs: dr.abs });
+    RG.tgt = rgLL(rgAt(m.at)); const dr = rgDir(q, rgAt(m.at)); rgCard({ rot: dr.rot, txt: fillT('w_rgOff', { d: rgM(m.d) }), sub: dr.txt, abs: dr.abs });
     if (now - RG.offT > 90000 || m.d > RG.offD * 1.8){ RG.offT = now; RG.offD = m.d; rgSay(fillT('v_rgOff', { d: sayM(m.d), dir: dr.txt })); }
     return;
   }
