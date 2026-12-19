@@ -1867,7 +1867,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612191205';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612191210';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -10991,6 +10991,10 @@ function vidTab(v){
   if (!t){ const ps = v.kmh / 3.6, c = v.clips || [[0, 0]]; t = [];
     c.forEach((x, i) => { const n = c[i + 1]; t.push([x[0], x[1]]);
       t.push(n ? [n[0], Math.min(n[1], x[1] + (n[0] - x[0]) * ps)] : [x[0] + Math.max(1, (L - x[1]) / ps), Math.max(L, x[1] + 1)]); }); }
+  /* 12/19 보스 폰 '영상이 중간에 멈추고 진행되고 그러네': 상림 표엔 안 찍힌 길이 20곳(합 491m, 가장 긴 곳 88m = 시속 6에서 53초 멈춤) → 영상이 그 길만큼 멈춰 기다렸음.
+     이제 안 찍힌 길은 앞뒤 찍힌 구간에 반씩 나눠 붙여(가운데 한 점) 영상이 멈추지 않고 이어짐. 대신 그 근처에선 영상 장면과 실제 위치가 최대 44m(그 길의 반) 어긋날 수 있음. v.gapStop = true 면 예전처럼 멈춤 */
+  if (!v.gapStop){ const u = []; for (let i = 0; i < t.length; i++){ const c = t[i], n = t[i + 1];
+      if (n && n[0] <= c[0] && i > 0 && i + 2 < t.length){ u.push([c[0], (c[1] + n[1]) / 2]); i++; } else u.push([c[0], c[1]]); } t = u; }
   return (v._tab = t);
 }
 function vidAt(v, m){   // 코스 m → { t: 영상 초, gap: 안 찍힌 길 남은 m }
@@ -11054,7 +11058,7 @@ function vidSync(v, kmh){
   if (VID.snap){ const av = (P.getAvailablePlaybackRates && P.getAvailablePlaybackRates()) || [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
     r = av.reduce((b, x) => Math.abs(x - r) < Math.abs(b - r) ? x : b, 1); }
   else r = Math.round(r * 20) / 20;
-  if (r !== VID.rate){ P.setPlaybackRate(r); VID.rate = r; D.set = r; }
+  if (r !== VID.rate && (!VID.rate || Math.abs(r - VID.rate) >= 0.1 || Math.abs(VID.err || 0) > 2)){ P.setPlaybackRate(r); VID.rate = r; D.set = r; }   // 12/19: 배속을 0.05씩 자주 바꾸면 폰 유튜브가 그때마다 잠깐 멈칫 → 0.1 넘게 다를 때만 (차이 2초 넘으면 바로)
   if (!playing){ vSelf(); P.playVideo(); }
   $('vidTx').textContent = '🎬 ' + r.toFixed(2).replace(/0$/, '') + '배속' + (my / vidSpd(v, cur) > 2 ? ' · ' + T.tm_vidMax : '') + (DB.meterShow ? ' · 차이 ' + (e >= 0 ? '+' : '') + e.toFixed(1) + '초' : '');
 }
