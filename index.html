@@ -1867,7 +1867,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612191200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612191205';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2760,6 +2760,13 @@ Object.assign(TEXT.vi, {"v_finish": "Hoàn thành cung đường. {d}, {t}.", "v
 Object.assign(TEXT.fr, {"v_finish": "Parcours terminé. {d}, {t}.", "v_near": "Près de {s}, à {o} du parcours.", "v_arrive": "Arrivée à {s}.", "v_stop": "la prochaine étape", "v_km": "{k}. {t}.", "v_avgKmh": " Vitesse moyenne {v} à l'heure.", "v_lap": " Dernier kilomètre en {t}.", "v_toGoal": " Plus que {d} avant l'objectif.", "v_toFin": " Plus que {d} avant l'arrivée.", "v_toNext": " Plus que {d} avant {s}.", "v_up100": "Vous avez gravi {m}. {t}.", "v_floor": " Étage {f}.", "v_toTop": " Plus que {m} jusqu'en haut.", "v_toSummit": " Plus que {m} jusqu'au sommet.", "v_upEndBike": "Fin de la montée. Baissez la résistance.", "v_upEnd": "Fin de la montée. Remettez l'inclinaison à 0.", "v_upAhead": "Montée de {d} devant, pente moyenne {g} pour cent.", "v_upNow": "Montée de {d} à partir d'ici, pente moyenne {g} pour cent.", "v_upBike": " Essayez d'augmenter la résistance.", "v_upTread": " Essayez de régler l'inclinaison sur {g}.", "v_slow": " Vous pouvez ralentir un peu.", "v_dnAhead": "Descente de {d} devant.", "v_dnNow": "Descente de {d} à partir d'ici.", "v_dnBike": " Baissez la résistance.", "v_dnTread": " Gardez l'inclinaison à 0 et accélérez un peu.", "v_freeGoal": "Objectif de {g} atteint.", "v_siteHub": "Tampon sur place obtenu à {s}.", "v_pause": "Pause.", "v_resume": "Reprise.", "v_mtnTrail": "{m} : vous êtes à {s}.", "v_summitOk": "Sommet du {m} atteint. Validation sur place faite.", "v_bang": "Bam !", "u_h": "{n} heures", "u_h1": "1 heure", "u_m": "{n} minutes", "u_m1": "1 minute", "u_s": "{n} secondes", "u_s1": "1 seconde", "u_km": "{n} kilomètres", "u_km1": "1 kilomètre", "u_mt": "{n} mètres", "w_lapGo": "Tour {n} lancé", "w_startPt": "Départ", "w_offRoute": "À env. {o} du parcours", "w_nearTag": "à proximité", "w_tooShort": "Moins de 1 min ou {d} : non enregistré", "w_base": "Départ", "w_summitM": "sommet {h}m", "w_trailKm": "sentier {k}km", "w_resumeAt": "Reprise à {h}m", "w_todayGoal": "🎯 Aujourd'hui {g} min · env. {a} min en tout", "w_aboutMin": "Env. {n} min", "w_split": " · Reprise possible plus tard", "w_upToEnd": "Fini après env. {n}m de montée", "w_allMin": " · env. {a} min en tout", "w_toEndMin": "Env. {a} min en tout", "w_min": "{n} min", "w_toEnd": "Jusqu'au bout", "w_trailPos": "Sentier {a}/{b}km", "w_restMore": " · la suite la prochaine fois", "w_goalDone": "Objectif atteint !", "w_hNow": "Altitude", "w_gain": "montée {g}m", "w_nextHub": "🚩 Prochaine étape {s} · env. {n} min", "w_summitMin": "⏱ Env. {n} min jusqu'au sommet à ce niveau", "w_cooler": "🌡 Env. {t}℃ plus frais qu'en bas", "w_restFoot": "Si vous arrêtez, reprise à {h}m la prochaine fois", "w_more": "En savoir plus ›", "w_top": "🏙 Au sommet !", "w_summit": "⛰ Sommet !", "w_finish": "🏁 Terminé !", "w_freeGoal": "🎯 Objectif atteint !", "w_mToon": "🎨 3D dessin", "w_mSat": "🛰 Satellite", "w_mMap": "🗺 Carte", "w_mFlat": "▦ Plat", "w_mMtn": "⛰ Dessin", "w_calDays": "Jours d'entraînement : {n}", "w_streak": " · 🔥 {n} jours d'affilée", "w_total": "Total {p}", "w_dayOnly": "Seulement le {p}", "w_showAll": "Tout voir ✕"});
 Object.assign(TEXT.es, {"v_finish": "Ruta completada. {d}, {t}.", "v_near": "Cerca de {s}, a {o} de la ruta.", "v_arrive": "Llegada a {s}.", "v_stop": "la próxima parada", "v_km": "{k}. {t}.", "v_avgKmh": " Velocidad media {v} por hora.", "v_lap": " Último kilómetro en {t}.", "v_toGoal": " Faltan {d} para la meta.", "v_toFin": " Faltan {d} para la llegada.", "v_toNext": " Faltan {d} para {s}.", "v_up100": "Has subido {m}. {t}.", "v_floor": " Piso {f}.", "v_toTop": " Faltan {m} para arriba.", "v_toSummit": " Faltan {m} para la cima.", "v_upEndBike": "Fin de la subida. Baja la resistencia.", "v_upEnd": "Fin de la subida. Pon la inclinación en 0.", "v_upAhead": "Subida de {d} por delante, pendiente media del {g} por ciento.", "v_upNow": "Subida de {d} desde aquí, pendiente media del {g} por ciento.", "v_upBike": " Prueba a subir la resistencia.", "v_upTread": " Prueba a poner la inclinación en {g}.", "v_slow": " Puedes bajar un poco el ritmo.", "v_dnAhead": "Bajada de {d} por delante.", "v_dnNow": "Bajada de {d} desde aquí.", "v_dnBike": " Baja la resistencia.", "v_dnTread": " Deja la inclinación en 0 y acelera un poco.", "v_freeGoal": "Meta de {g} lograda.", "v_siteHub": "Sello en el lugar conseguido en {s}.", "v_pause": "En pausa.", "v_resume": "Seguimos.", "v_mtnTrail": "{m}: has llegado a {s}.", "v_summitOk": "Cima de {m} alcanzada. Verificación hecha.", "v_bang": "¡Pum!", "u_h": "{n} horas", "u_h1": "1 hora", "u_m": "{n} minutos", "u_m1": "1 minuto", "u_s": "{n} segundos", "u_s1": "1 segundo", "u_km": "{n} kilómetros", "u_km1": "1 kilómetro", "u_mt": "{n} metros", "w_lapGo": "Vuelta {n}", "w_startPt": "Inicio", "w_offRoute": "A unos {o} de la ruta", "w_nearTag": "cerca", "w_tooShort": "Menos de 1 min o {d}: no se guardó", "w_base": "Salida", "w_summitM": "cima {h}m", "w_trailKm": "sendero {k}km", "w_resumeAt": "Sigue desde {h}m", "w_todayGoal": "🎯 Hoy {g} min · unos {a} min en total", "w_aboutMin": "Unos {n} min", "w_split": " · Puedes seguir otro día", "w_upToEnd": "Terminas tras unos {n}m de subida", "w_allMin": " · unos {a} min en total", "w_toEndMin": "Unos {a} min en total", "w_min": "{n} min", "w_toEnd": "Hasta el final", "w_trailPos": "Sendero {a}/{b}km", "w_restMore": " · el resto otro día", "w_goalDone": "¡Meta lograda!", "w_hNow": "Altura actual", "w_gain": "subida {g}m", "w_nextHub": "🚩 Próxima parada {s} · unos {n} min", "w_summitMin": "⏱ Unos {n} min a la cima a este nivel", "w_cooler": "🌡 Unos {t}℃ más fresco que abajo", "w_restFoot": "Si paras ahora, seguirás desde {h}m", "w_more": "Más ›", "w_top": "🏙 ¡Arriba!", "w_summit": "⛰ ¡Cima!", "w_finish": "🏁 ¡Meta!", "w_freeGoal": "🎯 ¡Meta lograda!", "w_mToon": "🎨 3D dibujo", "w_mSat": "🛰 Satélite", "w_mMap": "🗺 Mapa", "w_mFlat": "▦ Plano", "w_mMtn": "⛰ Dibujo", "w_calDays": "Días de ejercicio: {n}", "w_streak": " · 🔥 {n} días seguidos", "w_total": "Total {p}", "w_dayOnly": "Solo {p}", "w_showAll": "Ver todo ✕"});
 /* 12/19 코스 길 안내(간단 내비) 글자 */
+Object.assign(TEXT.ko, {"j_nearNone": "{r}km 안에는 아직 코스가 없어요", "j_nearFar": "더 멀리 보기 ▾ ({r}km 밖 {n}곳)"});
+Object.assign(TEXT.en, {"j_nearNone": "No courses within {r} km yet", "j_nearFar": "Show farther ▾ ({n} beyond {r} km)"});
+Object.assign(TEXT.zh, {"j_nearNone": "{r}公里内还没有路线", "j_nearFar": "查看更远 ▾（{r}公里外{n}条）"});
+Object.assign(TEXT.ja, {"j_nearNone": "{r}km以内にはまだコースがありません", "j_nearFar": "もっと遠くを見る ▾（{r}km外 {n}件）"});
+Object.assign(TEXT.vi, {"j_nearNone": "Chưa có tuyến nào trong {r} km", "j_nearFar": "Xem xa hơn ▾ ({n} tuyến ngoài {r} km)"});
+Object.assign(TEXT.fr, {"j_nearNone": "Aucun parcours à moins de {r} km", "j_nearFar": "Voir plus loin ▾ ({n} au-delà de {r} km)"});
+Object.assign(TEXT.es, {"j_nearNone": "Aún no hay rutas a menos de {r} km", "j_nearFar": "Ver más lejos ▾ ({n} a más de {r} km)"});
 Object.assign(TEXT.ko, {"rg_kakao": "카카오맵", "rg_naver": "네이버 지도", "v_rgFarLoop": "코스까지 {d}, {dir}이에요. 가까운 곳에서 바로 시작하면 돼요."});
 Object.assign(TEXT.en, {"rg_kakao": "KakaoMap", "rg_naver": "Naver Map", "v_rgFarLoop": "{d} to the route, {dir}. Start from the nearest point."});
 Object.assign(TEXT.zh, {"rg_kakao": "Kakao地图", "rg_naver": "Naver地图", "v_rgFarLoop": "距路线{d}，在{dir}。从最近的地方开始即可。"});
@@ -5433,7 +5440,7 @@ function climbRow(m, o){
    · 지역별 = 기존 나라 → 시·도 → 시·군
    · 주제별 = 코스 성격(길 풍경·종류)으로 자동 분류 — 코스를 새로 넣어도 따로 손댈 것 없음
    · 내 주변 = 폰 위치에서 가까운 순 (장거리는 길 중 가장 가까운 지점 기준) */
-const MF = { rq: '', bq: '', zone: 'all', rMore: false, bMore: false, nMore: false, aMore: false, rKey: '' }, MF_N = 8;
+const MF = { rq: '', bq: '', zone: 'all', rMore: false, bMore: false, nMore: false, nFar: false, aMore: false, rKey: '' }, MF_N = 8;
 const MF_ZONES = [['all', T.fAll], ['sudo', T.z_sudo], ['gangwon', T.z_gangwon], ['chung', T.z_chung], ['jeolla', T.z_jeolla], ['gyeong', T.z_gyeong], ['jeju', T.z_jeju], ['abroad', T.j_abroad]];
 const mtnZone = m => m.cityId.indexOf('m100-') === 0 ? m.cityId.slice(5) : ({ hamyang: 'gyeong', sancheong: 'gyeong', gurye: 'jeolla', jeju: 'jeju', seoul: 'sudo', busan: 'gyeong', daegu: 'gyeong', gyeongju: 'gyeong' })[m.cityId] || 'abroad';
 $('rFind').oninput = () => { MF.rq = $('rFind').value; refreshCourses(); };
@@ -5535,11 +5542,15 @@ function refreshBrowse0(){
       : HERE_ERR ? T.j_nearErr.replace('{s}', bn) : T.nearWait;
     const list = items.filter(it => it.pts.length && it.cid !== 'mine').map(it => ({ it, d: Math.min(...it.pts.filter((p, i) => it.pts.length < 400 || i % 5 === 0).map(p => kmBetween(base, p))) }))
       .sort((a, b) => a.d - b.d).slice(0, 25);
+    /* 12/19 보스 폰 '내 주변 목록이 너무 먼 곳까지': 걷기·조깅 30km, 자전거·등산 50km 안만 먼저. 더 먼 곳은 '더 멀리 보기' 한 줄로 (가까운 코스가 없어도 빈 화면 안 됨) */
+    const nearR = S.act === 'bike' || S.act === 'hike' || S.act === 'stair' ? 50 : 30, inR = list.filter(x => x.d <= nearR || bSel(x.it)), farN = list.length - inR.length;
+    if (!MF.nFar){ list.length = 0; list.push(...inR); }
     const nrow = (x, folded) => browseRow(x.it, HERE ? '📍 ' + (x.it.approx ? T.nearApprox + ' ' : '') + (x.d < 10 ? x.d.toFixed(1) : Math.round(x.d).toLocaleString()) + 'km' + (x.it.c && x.it.c.long ? ' ' + T.nearPass : '') : '', folded === true);   // 11/18 A8: 위치를 못 받았으면 거리 숫자를 안 보임(전부 0.0km라 뜻 없음)
     const selX = list.find(x => bSel(x.it));
     if (selX && !bOpen){ fold(nrow(selX, true), list.length); return; }
     const shownN = MF.nMore ? list : list.slice(0, MF_N);   // 8곳만 먼저
-    rows = shownN.map(x => nrow(x)).join('') + (shownN.length < list.length ? '<button class="morebtn" id="nMore">' + T.j_moreNear.replace('{n}', list.length - shownN.length) + '</button>' : '');
+    rows = (inR.length ? '' : '<div class="muted" style="padding:10px 12px">' + esc(fillT('j_nearNone', { r: nearR })) + '</div>') + shownN.map(x => nrow(x)).join('') + (shownN.length < list.length ? '<button class="morebtn" id="nMore">' + T.j_moreNear.replace('{n}', list.length - shownN.length) + '</button>' : '')
+      + (!MF.nFar && farN > 0 ? '<button class="morebtn" id="nFar">' + esc(fillT('j_nearFar', { r: nearR, n: farN })) + '</button>' : '');
   }
   const hasSel = br === 'topic' ? items.some(it => tpHit(it) && bSel(it)) : /class="mrow sel"/.test(rows);
   $('browseList').innerHTML = rows ? rows + MARK_KEY(rows) : '<div class="muted" style="padding:12px">' + T.noCourse + '</div>';
@@ -5548,6 +5559,7 @@ function refreshBrowse0(){
   if ($('bMore')) $('bMore').onclick = () => { MF.bMore = true; refreshBrowse(); };
   if ($('aMore')) $('aMore').onclick = () => { MF.aMore = true; refreshBrowse(); };
   if ($('nMore')) $('nMore').onclick = () => { MF.nMore = true; refreshBrowse(); };
+  if ($('nFar')) $('nFar').onclick = () => { MF.nFar = true; refreshBrowse(); };
   browsePick();
   $('browseList').querySelectorAll('[data-jump]').forEach(b => b.onclick = e => { e.stopPropagation(); bOpen = false; jumpTrail(b.dataset.jump); });
 }
@@ -5568,7 +5580,7 @@ function browsePick(){
     saveDB(); applyPick(); refreshStart(); askResume();
   });
 }
-$('browseSeg').querySelectorAll('[data-br]').forEach(b => b.onclick = () => { DB.browse = b.dataset.br; bOpen = true; MF.nMore = false; rView = 'city'; saveDB(); refreshBrowse(); refreshCourses(); });
+$('browseSeg').querySelectorAll('[data-br]').forEach(b => b.onclick = () => { DB.browse = b.dataset.br; bOpen = true; MF.nMore = false; MF.nFar = false; rView = 'city'; saveDB(); refreshBrowse(); refreshCourses(); });
 function pickRoad(cid, id){
   DB.pick = { type: 'road', id }; saveDB();
   if (id === COURSE.id && cid === ACTIVE.city){ applyPick(); return; }
