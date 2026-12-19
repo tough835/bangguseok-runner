@@ -1867,7 +1867,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612190955';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612191200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5857,6 +5857,8 @@ $('bStart').onclick = () => {
   S.sessionId = Date.now(); S.lastT = Date.now(); S.lastSave = Date.now();
   S.free = isFree() || !!S.thike; S.runRoute = S.free && DB.zone === 'out' && !S.thike && DB.free && DB.free.route && MINE.some(m => m.id === DB.free.route) ? DB.free.route : null; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
   try { rgStart(); } catch(e){ RG.on = false; }   // 12/19 바깥 코스 길 안내
+  /* 12/19 보스 '이 코스는 직접 촬영 영상이 있는데 왜 안 나오지?': 영상이 ▶ 칸 안 맨 위 한 줄에만 있어 눌러야 나왔음 → 보스가 직접 찍은 속도 맞춤 영상(video.mine·sync, 지금은 실험실 폰만)은 출발하면 바로 영상 화면으로 (🗺 지도 버튼으로 끔) */
+  if (!S.gps && !S.free && !isClimb() && COURSE.video && COURSE.video.mine && COURSE.video.sync) setTimeout(() => { if (S.running && !VID.on) try { vidOn(); } catch(e){} }, 900);
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
@@ -11502,7 +11504,7 @@ function rStack(){
 }
 function voiceBtn(on){ const b = $('bVoice'); b.classList.toggle('hidden', !on); b.textContent = DB.voice === false ? '🔇' : '🔊'; try { rStack(); } catch(e){} }
 $('bVoice').onclick = () => { DB.voice = DB.voice === false; saveDB(); voiceBtn(true); if (DB.voice !== false) say(T.j_voiceOnSay); else { try { if (ttsNative()) CAP.Plugins.Tts.stop(); else window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} } toastMsg(DB.voice === false ? T.j_voiceOff : T.j_voiceOn); };
-function vidEnter(){ if (MYT.last) ytPlay(MYT.last); else ytBoxOpen(''); }   // 11/26: '▶ 유튜브' = 일반 유튜브 · 12/13: 코스 영상(상림 속도 맞춤)·추천 영상도 이 칸 맨 위 한 줄에서
+function vidEnter(){ if (MYT.last && !(COURSE.video && !S.free && !isClimb())) ytPlay(MYT.last); else ytBoxOpen(''); }   // 12/19: 코스 영상이 있는 코스는 늘 고르는 칸(맨 위 = 이 코스 영상)   // 11/26: '▶ 유튜브' = 일반 유튜브 · 12/13: 코스 영상(상림 속도 맞춤)·추천 영상도 이 칸 맨 위 한 줄에서
 $('b3d').onclick = e => { e.stopPropagation(); const m = mapModes(); if (m.length < 2) return; const c = mapCur(m), i = m.indexOf(c), n = i < 0 ? m[0] : m[(i + 1) % m.length];
   if (n === 'vid'){ vidOn(); return; }
   if (c === 'vid' || (VID.on && !VID.mine)) vidOffNow();
