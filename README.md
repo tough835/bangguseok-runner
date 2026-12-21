@@ -14,4 +14,4 @@
 - `app/` 가 바뀌면 GitHub Actions가 APK를 만들어 Release에 올림
 - 폰에서 받기: https://github.com/tough835/bangguseok-runner/releases/latest/download/bangguseok-runner.apk
 - 화면·코스 수정은 `index.html`만 고치면 앱에도 반영 (앱 재설치 불필요)
-- `keystore/re2-release.p12` = 앱 서명 열쇠(11/19 교체). 비밀번호는 GitHub Secrets `KEYSTORE_PASSWORD`에만. 바꾸지 말 것
+- 서명 열쇠(12/21~): 저장소에 없음. GitHub Secrets에만 — APK용 11/19 열쇠 `APK_KEYSTORE_B64`·`KEYSTORE_PASSWORD`(폰 덮어쓰기 설치 유지), 플레이스토어 업로드 열쇠 `UPLOAD_KEYSTORE_B64`·`UPLOAD_KEY_PASSWORD`. 앱 서명 열쇠는 구글 관리(Play App Signing). 열쇠·비밀번호를 저장소·채팅에 적지 말 것

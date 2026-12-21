@@ -6,7 +6,7 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'keystore/**', '.github/workflows/android.yml']
+    paths: ['app/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -17,13 +17,26 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BUILD_NUMBER: ${{ github.run_number }}
-      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}   # 11/19 새 서명 열쇠 비밀번호 (저장소에는 없음)
+      # 서명 열쇠는 저장소에 없음(12/21). 파일(base64)·비밀번호 모두 GitHub Secrets에만
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}        # APK용 11/19 열쇠(re2) 비밀번호
+      APK_KEYSTORE_B64: ${{ secrets.APK_KEYSTORE_B64 }}          # APK용 11/19 열쇠 파일
+      UPLOAD_KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}    # 플레이스토어 업로드 열쇠 파일 (12/21 새로)
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}    # 업로드 열쇠 비밀번호
     steps:
       - uses: actions/checkout@v5
 
-      - name: 서명 비밀번호 확인
+      - name: 서명 열쇠 꺼내기 (Secrets → 임시 폴더, 저장소·기록에는 안 남음)
         run: |
-          if [ -z "$KEYSTORE_PASSWORD" ]; then echo '::error::GitHub Secrets에 KEYSTORE_PASSWORD가 없습니다 (저장소 Settings → Secrets and variables → Actions)'; exit 1; fi
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$APK_KEYSTORE_B64" ]; then echo '::error::GitHub Secrets에 KEYSTORE_PASSWORD 또는 APK_KEYSTORE_B64가 없습니다 (저장소 Settings → Secrets and variables → Actions)'; exit 1; fi
+          umask 077
+          printf '%s' "$APK_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/apk.p12"
+          echo "APK_KEYSTORE_FILE=$RUNNER_TEMP/apk.p12" >> "$GITHUB_ENV"
+          if [ -n "$UPLOAD_KEYSTORE_B64" ] && [ -n "$UPLOAD_KEY_PASSWORD" ]; then
+            printf '%s' "$UPLOAD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+            echo "UPLOAD_KEYSTORE_FILE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+          else
+            echo '::warning::업로드 열쇠(UPLOAD_KEYSTORE_B64·UPLOAD_KEY_PASSWORD)가 없어 이번엔 AAB를 만들지 않습니다'
+          fi
 
       - uses: actions/setup-node@v5
         with:
@@ -36,6 +49,13 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+
+      - name: 업로드 열쇠 별칭 읽기
+        if: env.UPLOAD_KEYSTORE_FILE != ''
+        run: |
+          A=$(keytool -list -storetype pkcs12 -keystore "$UPLOAD_KEYSTORE_FILE" -storepass:env UPLOAD_KEY_PASSWORD 2>/dev/null | grep -i 'PrivateKeyEntry' | head -1 | cut -d, -f1)
+          if [ -z "$A" ]; then echo '::error::업로드 열쇠를 열 수 없습니다 (파일 또는 비밀번호 확인)'; exit 1; fi
+          echo "UPLOAD_KEY_ALIAS=$A" >> "$GITHUB_ENV"
 
       - name: 앱 준비 (npm · Capacitor sync)
         working-directory: app
@@ -57,6 +77,7 @@ jobs:
           path: bangguseok-runner.apk
 
       - name: 폰에서 받을 수 있게 Release에 올리기
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v0.1.${{ github.run_number }}
@@ -69,16 +90,24 @@ jobs:
 
       # 플레이스토어(비공개 테스트)에 올릴 파일 = AAB. APK와 같은 열쇠로 서명됨.
       # 실패해도 위의 APK 올리기에는 영향이 없게 맨 뒤에 따로 둠.
-      - name: AAB 빌드 (플레이스토어 올리기용)
+      - name: AAB 빌드 (플레이스토어 올리기용, 업로드 열쇠로 서명)
         id: aab
+        if: env.UPLOAD_KEYSTORE_FILE != ''
         continue-on-error: true
         working-directory: app/android
         run: |
           ./gradlew bundleRelease --no-daemon --stacktrace
           cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/bangguseok-runner.aab"
 
-      - name: AAB도 같은 Release에 올리기
+      - name: AAB 보관 (시험 빌드 확인용)
         if: steps.aab.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangguseok-aab-${{ github.run_number }}
+          path: bangguseok-runner.aab
+
+      - name: AAB도 같은 Release에 올리기
+        if: steps.aab.outcome == 'success' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v0.1.${{ github.run_number }}
