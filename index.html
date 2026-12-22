@@ -298,7 +298,7 @@
   #pinCard{position:fixed;left:10px;width:200px;box-sizing:border-box;z-index:24;border-radius:16px;padding:6px;transform-origin:right center;background:var(--ch2,#26302b);color:var(--tx,#f1f3ef);box-shadow:0 8px 26px rgba(0,0,0,.45);animation:pcIn .28s ease-out}
   #pinCard.out{opacity:0;transform:scale(.8);transition:opacity .22s ease-in,transform .22s ease-in}#pinCard .pcPh img{transition:opacity .3s}#pinCard .pcPh img.ld{opacity:0}   /* 12/22: 닫힐 때 툭 사라지지 않게 · 사진이 늦게 오면 스르르 */
   @keyframes pcIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}   /* 12/17 보스: 가운데 큰 카드 → 길 왼쪽 작은 카드(자리·폭은 pinCardOpen이 잼) */
-  #pinCard.wait{visibility:hidden}#pinCard.sm .pcD,#pinCard.mini .pcD,#pinCard.mini .pcPh,#pinCard.sm .pcAsk{display:none}#pinCard .pcTag{white-space:nowrap;font-size:10px;padding:2px 6px;left:4px;bottom:4px}#pinCard .pcTag.pcAsk{right:4px;top:4px;left:auto;bottom:auto}#pinCard.sm .pcN,#pinCard.mini .pcN{font-size:14px}   /* 12/22 보스: 왼쪽 중간, 길이 가까우면 작게(sm)·이름만(mini) */
+  #pinCard.wait{visibility:hidden}#pinCard.sm .pcD,#pinCard.mini .pcD,#pinCard.mini .pcPh,#pinCard.sm .pcAsk{display:none}#pinCard .pcD.note{white-space:pre-line;-webkit-line-clamp:4}#pinCard .pcTag{white-space:nowrap;font-size:10px;padding:2px 6px;left:4px;bottom:4px}#pinCard .pcTag.pcAsk{right:4px;top:4px;left:auto;bottom:auto}#pinCard.sm .pcN,#pinCard.mini .pcN{font-size:14px}   /* 12/22 보스: 왼쪽 중간, 길이 가까우면 작게(sm)·이름만(mini) */
   #pinCard .pcPh{position:relative;height:150px;border-radius:12px;overflow:hidden;background:var(--ch3,#333)}#pinCard .pcPh canvas{width:100%;height:100%;display:block;object-fit:cover}
   #pinCard .pcTag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
   #pinCard .pcN{font-size:16px;font-weight:900;margin:6px 2px 2px;line-height:1.25;word-break:keep-all}#pinCard .pcD{font-size:12.5px;opacity:.82;margin:0 2px 2px;line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1857,7 +1857,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612221800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612221830';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3613,8 +3613,11 @@ function showPopup(title, desc, photo){
 }
 function nextPopup(){
   const p = popupQueue.shift();
-  const pp = $('popup'); clearTimeout(popupOut);
+  const pp = $('popup'); clearTimeout(popupOut); if (S.running && PIN.card && PIN.card.note) pinCardClose();
   if (!p){ popupTimer = null; popupAt = null; if (!pp.classList.contains('hidden')){ pp.classList.add('out'); popupOut = setTimeout(() => { pp.classList.add('hidden'); pp.classList.remove('out'); }, 230); } return; }   // 12/22: 스르르 닫힘
+  if (pinLive()){   // 12/22 보스 '코스를 가리지 않게': 길 코스 큰 지도에서는 도착·목표 알림도 왼쪽 중간 작은 상자로 (3D·전체 지도·영상·바깥·산은 예전 큰 알림)
+    pp.classList.add('hidden'); pp.classList.remove('out'); if (p.photo !== false) S.lastHub = p; pinNoteOpen(p);
+    popupAt = totalNow(); popupTimer = setTimeout(nextPopup, 9000); return; }
   pp.classList.remove('out'); pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = '';
   $('pTitle').textContent = p.title; $('pDesc').textContent = p.desc || '';
   const hasPh = typeof p.photo === 'string';   // 사진이 없으면 빈 '사진 자리' 칸을 띄우지 않음 (11/15 보스)
@@ -4417,7 +4420,8 @@ function hudWalk(pos){
   $('sNextDist').textContent = fmtM(fin);
   $('sCourseLeft').classList.add('hidden'); $('sCourseLeft').parentElement.classList.remove('hasLeft');
   const nd = nt.d >= 1000 ? (nt.d / 1000).toFixed(nt.d >= 100000 ? 0 : 1) + 'km' : Math.round(nt.d) + 'm', nn = (nt.fin ? '🏁 ' : '🚩 ') + '<strong>' + nd + '</strong> ' + esc(nt.name);
-  if ($('sNextName').innerHTML !== nn) $('sNextName').innerHTML = nn;
+  const nw = PIN.card && PIN.card.note && PIN.card.wait && Date.now() - PIN.card.t > 1000 ? '<strong>' + esc(PIN.card.note) + '</strong>' : nn;   // 12/22: 도착 상자를 놓을 빈 자리가 없으면(작은 폰 등) 거점 줄에 '도착'을 대신 보여 줌
+  if ($('sNextName').innerHTML !== nw) $('sNextName').innerHTML = nw;
   $('sTodayLabel').textContent = T.runTime;
   $('sToday').textContent = fmtTime(S.elapsed);
   $('sTime').textContent = (S.sessionM / 1000).toFixed(2) + ' km · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : S.act === 'bike' ? T.aBike : (sp >= WALK_RUN_LIMIT ? T.run : T.walk));
@@ -5855,7 +5859,7 @@ function showRun(on){
   if (!on) $('syncBox').classList.add('hidden');
   $('startScreen').classList.add('hidden');
 }
-function clearPopups(){ $('popup').classList.add('hidden'); popupQueue = []; clearTimeout(popupTimer); popupTimer = null; }
+function clearPopups(){ if (S.running && PIN.card && PIN.card.note) pinCardClose(); $('popup').classList.add('hidden'); popupQueue = []; clearTimeout(popupTimer); popupTimer = null; }
 $('bStart').onclick = () => {
   if (!S.running && DB.zone === 'out' && !DB.locOk && gpsUsable() && !(isClimb() && !(hikeGpsOK() || thikeOK()))){ locGate(true).then(() => $('bStart').click(), () => {}); return; }   // 12/3 A안: 바깥 첫 출발 = 위치 안내 한 장 먼저
   S.goT = Date.now(); S.didFin = false; S.telTop = false; S.telCC = null; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
@@ -10218,7 +10222,7 @@ function drawPins(g, tf, pos, from, to, vw, vh){
     g.textAlign = 'left'; g.restore();
     lm._pq = [q[0], cy, r];
   });
-  PIN.tf = tf; PIN.rng = [from, to]; pinCardTick(pos, nx, tf);
+  PIN.tf = tf; PIN.rng = [from, to]; PIN.live = performance.now(); pinCardTick(pos, nx, tf);
   const c = PIN.card, q = c && c.lm._pq;
   if (c && !c.wait && c.r && q && c.lm.at >= from && c.lm.at <= to){   // 말풍선 꼬리: 핀이 상자 바로 옆이고 사이에 길이 없을 때만 (길을 덮지 않게)
     const ex = c.r.x + c.r.w, qx = (q[0] - q[2]) / DPR - 2, qy = q[1] / DPR;
@@ -10246,8 +10250,18 @@ function pinCardTick(pos, nx){
   if (d > 70 || d <= 0 || PIN.shown.has(key) || !nx._pq) return;
   PIN.shown.add(key); pinCardOpen(nx);
 }
+function pinCardEl(){
+  let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = e => { if (e.target.closest('.pcAsk')) toastMsg(ACTIVE.lang === 'ko' ? '📷 바깥 운동으로 이 거점에 가면 사진을 올릴 수 있어요' : '📷 Visit this spot on an outdoor workout to add a photo', 4000); if (PIN.card && PIN.card.note){ clearTimeout(popupTimer); nextPopup(); } else pinCardClose(); }; } return el;
+}
+function pinLive(){ return S.running && !S.gps && !VID.on && !NAV.full && pinOn() && !!PIN.g && performance.now() - (PIN.live || 0) < 600; }   // 지금 큰 지도에 핀을 그리고 있나
+function pinNoteOpen(p){   // 도착·목표 알림을 거점 상자 자리에 (자리 잡기·비켜나기는 pinPlace 그대로)
+  const el = pinCardEl(), ph = typeof p.photo === 'string';
+  el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(p.photo, 12) + '</div>' : '<div class="pcPh" style="display:none"></div>') + '<div class="pcN">' + esc(p.title) + '</div>' + (p.desc ? '<div class="pcD note">' + esc(p.desc) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
+  clearTimeout(PIN.cT); el.classList.remove('hidden', 'out'); el.classList.add('wait');
+  PIN.card = { el, lm: { at: totalNow() % L }, note: p.title, t: Date.now(), wait: true, col: getComputedStyle(el).backgroundColor }; pinPlace(PIN.card);
+}
 function pinCardOpen(lm){
-  let el = $('pinCard'); if (!el){ el = document.createElement('div'); el.id = 'pinCard'; document.body.append(el); el.onclick = e => { if (e.target.closest('.pcAsk')) toastMsg(ACTIVE.lang === 'ko' ? '📷 바깥 운동으로 이 거점에 가면 사진을 올릴 수 있어요' : '📷 Visit this spot on an outdoor workout to add a photo', 4000); pinCardClose(); }; }
+  const el = pinCardEl();
   const phs = pinPh(lm), ph = !!phs, up = UPH[lm.id], ko = ACTIVE.lang === 'ko';
   el.innerHTML = (ph ? '<div class="pcPh">' + photoHtml(phs, 12) + (up && phs === up.src ? '<span class="pcTag">📷 ' + esc(up.nick) + '</span>' : '') + '</div>' : '<div class="pcPh"><canvas></canvas><span class="pcTag">' + (ko ? '🛰 이 자리 지도' : '🛰 This spot') + '</span><span class="pcTag pcAsk">' + (ko ? '📷 첫 사진 주인을 찾아요' : '📷 Be the first to photograph') + '</span></div>') +
     '<div class="pcN">📍\u00A0' + esc(tr(lm.name)) + '</div>' + (hubDesc(lm) ? '<div class="pcD">' + esc(hubDesc(lm)) + '</div>' : '') + '<div class="pcBar"><i></i></div>';
@@ -10283,7 +10297,7 @@ function pinPlace(c){
   const now = performance.now(); if (now - (c.at || 0) < (c.wait && c.r ? 0 : 120)) return; c.at = now;
   const el = c.el, vw = innerWidth, land = landUI(), bot = AREA ? AREA.bot / DPR : innerHeight * 0.6;
   if (!c.sz){ c.sz = []; const ph = el.querySelector('.pcPh');   // 모양별 높이는 한 번만 잼
-    PC_KIND.forEach(([k, ws]) => ws.forEach(w => { el.classList.remove('sm', 'mini'); if (k) el.classList.add(k); el.style.width = w + 'px'; const p = Math.round(w * (k ? 0.5 : 0.6)); ph.style.height = p + 'px'; c.sz.push({ k, w, p, h: el.offsetHeight }); })); }
+    PC_KIND.forEach(([k, ws]) => (c.note && !k ? [190, ...ws] : ws).forEach(w => { el.classList.remove('sm', 'mini'); if (k) el.classList.add(k); el.style.width = w + 'px'; const p = Math.round(w * (k ? 0.5 : 0.6)); ph.style.height = p + 'px'; c.sz.push({ k, w, p, h: el.offsetHeight }); })); }
   const ob = [[0, bot - 200, 142, bot + 40], [134, bot - 172, vw, bot + 40]];   // 응원 캐릭터 · 말풍선 자리
   ['map', 'gCard', 'hudTop', 'infoPanel', 'altChip', 'b3d', 'bYt', 'bVoice', 'hudBottom', 'panBack', 'cheer'].forEach(id => { const e = $(id); if (!e || e.classList.contains('hidden') || e.classList.contains('off')) return; const b = e.getBoundingClientRect(); if (b.width && b.height) ob.push([b.left, b.top, b.right, b.bottom]); });
   if (!PIN.g || !PIN.rng) return;
@@ -10294,8 +10308,12 @@ function pinPlace(c){
   const clear = (f, x, y, w, h, dx, m) => { if (hit(x, y, x + w, y + h, f[2][0] + dx, f[2][1], pr + m)) return false;
     for (const p of f[1]) if (hit(x, y, x + w, y + h, p[0] + dx, p[1], 6 + m)) return false; return true; };
   const dx0 = pan ? PIN.pxT : 0;
-  if (r && still(r.x, r.y, r.w, r.h, dx0) && (left < 0.8 || pinSoon(c.lm, [-1, 0.7], r.x + r.w + 20).every(f => clear(f, r.x, r.y, r.w, r.h, dx0, 3)))){ if (c.wait && Math.abs(PIN.px - dx0) < 4) pinShow(c); return; }
-  const soon = pinSoon(c.lm, [-1, 0, 1.2, 2.5, 4, 5.5, 7, 8.5].filter(t => t <= Math.max(1.2, left)), land ? 420 : 200), mid = land ? bot * 0.4 : (60 + bot - 200) / 2, xs = land ? [10, 40, 80, 120, 150, 180, 210, 240] : [10], dxs = pan ? (land ? [0, 40] : [0, 20, 40, 60, 80]) : [0];
+  if (left < 0.8){   // 곧 닫힐 때: 새 자리로 옮기지 않고, 길이 닿으면 바로 숨김
+    if (!c.wait && !(r && still(r.x, r.y, r.w, r.h, dx0) && clear(pinSoon(c.lm, [-1], r.x + r.w + 20)[0], r.x, r.y, r.w, r.h, dx0, 3))){ c.wait = true; el.classList.add('wait'); }
+    return; }
+  if (r && still(r.x, r.y, r.w, r.h, dx0) && pinSoon(c.lm, [-1, 0.7], r.x + r.w + 20).every(f => clear(f, r.x, r.y, r.w, r.h, dx0, 3))){ if (c.wait && Math.abs(PIN.px - dx0) < 4) pinShow(c); return; }
+  if (c.mv && now - c.mv < 1500){ if (!c.wait){ c.wait = true; el.classList.add('wait'); } c.r = null; return; }   // 굽은 길에서 자리를 연달아 옮기며 깜빡이지 않게: 1.5초에 한 번만
+  const soon = pinSoon(c.lm, [-1, 0, 1.2, 2.5, 4, 5.5, 7, 8.5].filter(t => t <= Math.max(1.2, left)), land ? 460 : 230), mid = land ? bot * 0.4 : (60 + bot - 200) / 2, xs = land ? [10, 40, 80, 120, 150, 180, 210, 240] : [10], dxs = pan ? (land ? [0, 40] : [0, 20, 40, 60, 80]) : [0];
   let best = null;
   for (const z of c.sz) for (const dx of dxs) for (const x of xs) for (let y = 8; y + z.h < bot; y += 10){
     let cost = (z.k === '' ? 0 : z.k === 'sm' ? 110 : 260) + (170 - z.w) * 0.8 + Math.abs(dx - PIN.pxT) * 0.35 + dx * 0.9 + (x - 10) * 0.4 + Math.abs(y + z.h / 2 - mid) * 0.35 + (r ? Math.abs(y - r.y) * 0.3 + (z.k === c.k ? 0 : 70) : 0);
@@ -10309,7 +10327,7 @@ function pinPlace(c){
   if (Math.abs(PIN.px - best.dx) < 4) pinShow(c);
 }
 function pinShow(c){   // 지도가 비켜난 뒤에 보임
-  c.wait = false; if (!c.seen){ c.seen = 1; c.t = Date.now(); const bar = c.el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; }
+  c.wait = false; c.mv = performance.now(); if (!c.seen){ c.seen = 1; c.t = Date.now(); if (c.note){ clearTimeout(popupTimer); popupTimer = setTimeout(nextPopup, 9000); }   /* 자리를 기다렸다 떠도 9초는 보임 */ const bar = c.el.querySelector('.pcBar i'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = 'width 9s linear'; bar.style.width = '0%'; }
   c.el.classList.remove('wait'); c.el.style.animation = 'none'; void c.el.offsetWidth; c.el.style.animation = '';
 }
 function pinCardClose(){ const e = $('pinCard'); PIN.card = null; PIN.pxT = 0; if (!e || e.classList.contains('hidden')) return; if (e.classList.contains('wait')){ e.classList.add('hidden'); e.classList.remove('wait'); return; } e.classList.add('out'); clearTimeout(PIN.cT); PIN.cT = setTimeout(() => { e.classList.add('hidden'); e.classList.remove('out'); }, 230); }
