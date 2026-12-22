@@ -17,7 +17,7 @@ def stroke(d, pts, w, col):
     dense.append(pts[-1])
     for x,y in dense: d.ellipse([x-r,y-r,x+r,y+r], fill=col)
 def mark(size, bg=True, pad=0.0, round_=0.22, circle=False):
-    """방구석러너 표식: 회색 집(방) 문에서 나온 볼트 길이 구불구불 달려 나가 바깥 도착 핀에 닿음"""
+    """방구석일주 표식: 회색 집(방) 문에서 나온 볼트 길이 구불구불 달려 나가 바깥 도착 핀에 닿음"""
     S=size*4; im=Image.new('RGBA',(S,S),(0,0,0,0)); d=ImageDraw.Draw(im)
     if bg:
         if circle: d.ellipse([0,0,S-1,S-1], fill=CH)

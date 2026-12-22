@@ -20,7 +20,7 @@ g=Image.new('RGB',(1024,500),CH); d=ImageDraw.Draw(g)
 pts=bez((-40,430),(260,520),(420,250),(700,330),60)+bez((700,330),(900,390),(980,160),(1100,120),60)[1:]
 stroke(d,pts,10,(44,47,52))
 m=mark(300,bg=False); g.paste(m,(70,100),m)
-f1=font(92); d.text((410,150),'방구석러너',font=f1,fill=WHITE)
+f1=font(92); d.text((410,150),'방구석일주',font=f1,fill=WHITE)
 f2=font(40); d.text((414,280),'러닝머신·100대명산 가상코스',font=f2,fill=VT)
 f3=font(28); d.text((416,345),'운동한 만큼 실제 길 위를 여행하세요',font=f3,fill=GRAY)
 g.save(f'{OUT}/feature-1024x500.png')

@@ -1,4 +1,4 @@
-# 방구석러너 안드로이드 앱(APK) 자동 빌드
+# 방구석일주 안드로이드 앱(APK) 자동 빌드
 # app/ 아래가 바뀌거나 직접 실행하면 → APK를 만들어 GitHub Release 'apk-latest'에 올림
 # 폰에서 받는 주소: https://github.com/tough835/bangguseok-runner/releases/latest/download/bangguseok-runner.apk
 name: Android APK
@@ -60,7 +60,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v0.1.${{ github.run_number }}
-          name: 방구석러너 앱 v0.1.${{ github.run_number }}
+          name: 방구석일주 앱 v0.1.${{ github.run_number }}
           make_latest: true
           body: |
             폰에서 아래 bangguseok-runner.apk 를 눌러 내려받아 설치하세요.

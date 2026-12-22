@@ -86,7 +86,7 @@ public class WorkoutPlugin extends Plugin {
             boolean alert = Boolean.TRUE.equals(call.getBoolean("alert", false));
             NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_tracking)
-                .setContentTitle(call.getString("title", "방구석러너"))
+                .setContentTitle(call.getString("title", "방구석일주"))
                 .setContentText(call.getString("text", ""))
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(call.getString("text", "")))
                 .setCategory("workout")

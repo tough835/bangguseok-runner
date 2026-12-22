@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">방구석러너</string>
-    <string name="title_activity_main">방구석러너</string>
+    <string name="app_name">방구석일주</string>
+    <string name="title_activity_main">방구석일주</string>
     <string name="package_name">com.re2.bangguseokrunner</string>
     <string name="custom_url_scheme">com.re2.bangguseokrunner</string>
     <!-- 잠금 중 GPS 알림 (background-geolocation 플러그인) -->

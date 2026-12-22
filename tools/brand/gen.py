@@ -9,7 +9,7 @@ for k,f in dens.items():
 def splash(w,h,path):
     im=Image.new('RGB',(w,h),CH); m=int(min(w,h)*0.30); mk=mark(m,bg=False)
     im.paste(mk,((w-m)//2,int(h*0.5-m*0.75)),mk); d=ImageDraw.Draw(im)
-    f=font(int(min(w,h)*0.075)); t='방구석러너'; tw=d.textlength(t,font=f)
+    f=font(int(min(w,h)*0.075)); t='방구석일주'; tw=d.textlength(t,font=f)
     d.text(((w-tw)/2,h*0.5+m*0.35),t,font=f,fill=(255,255,255))
     f2=font(int(min(w,h)*0.032)); t2='Re:2'; tw=d.textlength(t2,font=f2); d.text(((w-tw)/2,h*0.92),t2,font=f2,fill=MUT)
     im.save(path)
