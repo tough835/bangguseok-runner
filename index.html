@@ -193,34 +193,18 @@
   #doorWho .wj.in{animation:aIn .36s cubic-bezier(.2,1.3,.4,1) both}
   #doorWho .wj.sq{animation:aSq .34s ease-out}#doorWho .wj.sqB{animation:aSqB .4s ease-out}
   #doorWho .wj.bye{animation:aBye .3s ease-in both}
-  #doorWho img{position:absolute;inset:0;width:100%;height:100%;user-select:none;transform-origin:45.6% 98.6%;opacity:0;z-index:1;transition:opacity .05s linear .06s}
-  #doorWho img.on{opacity:1;z-index:2;transition:opacity .07s linear}
-  #doorWho img.m-doze{animation:aDoze 1s ease-in-out infinite alternate}
-  #doorWho img.m-jit{animation:aJit .11s ease-in-out infinite alternate}
-  #doorWho img.m-punch{animation:aPunch .32s ease-in-out infinite alternate}
-  #doorWho img.m-smug{animation:aSmug .55s ease-in-out infinite alternate}
-  #doorWho img.m-clap{animation:aClap .17s ease-in-out infinite alternate}
-  #doorWho img.m-dash{animation:aDash .22s ease-in-out infinite alternate}
-  #doorWho img.m-hop{animation:aHop .3s ease-in-out infinite alternate}
-  #doorWho img.m-pant{animation:aPant .5s ease-in-out infinite alternate}
-  #doorWho img.m-hype{animation:aHype .2s ease-in-out infinite alternate}
-  #doorWho img.m-stretch{animation:aStretch .8s ease-in-out infinite alternate}
+  /* 12/22 움직이는 그림(img/who/ari3/): 한 동작 = 가로로 이어 붙인 띠 한 장(칸 139×191), 칸을 차례로 보여 줌 · 몸 가운데·발 위치는 ari2와 같음 */
+  #doorWho i{position:absolute;inset:0;background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;opacity:0}
+  #doorWho i[data-k="bike"]{left:4px;right:-4px}   /* 자전거 왼쪽 바퀴가 화면 끝에서 잘리던 것 → 4px 안쪽으로 */
+  #doorWho i.on{opacity:1}   /* 겹쳐 비치지 않게 움츠린 순간에 바로 바꿈 */
+  #doorWho i.go{animation:aStrip var(--d) steps(var(--n),jump-none) infinite var(--w,normal)}
+  @keyframes aStrip{from{background-position:0 0}to{background-position:calc((1 - var(--n))*139px) 0}}
   @keyframes aIn{0%{transform:translate(-4px,0) scale(.55);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
   @keyframes aBye{0%{transform:none;opacity:1}60%{opacity:1}100%{transform:translate(-4px,0) scale(.55);opacity:0}}
   @keyframes aSq{0%{transform:none}28%{transform:scale(1.07,.87)}65%{transform:scale(.97,1.05)}100%{transform:none}}
   @keyframes aSqB{0%{transform:none}24%{transform:scale(1.1,.8)}60%{transform:scale(.94,1.11)}82%{transform:scale(1.02,.98)}100%{transform:none}}
-  @keyframes aDoze{0%{transform:none}100%{transform:rotate(3deg) scaleY(.98)}}
-  @keyframes aJit{0%{transform:translateX(-1.5px)}100%{transform:translateX(1.5px) rotate(1deg)}}
-  @keyframes aPunch{0%{transform:none}100%{transform:scale(1.05) rotate(2deg)}}
-  @keyframes aSmug{0%{transform:none}100%{transform:scale(1.03) rotate(2.5deg)}}
-  @keyframes aClap{0%{transform:none}100%{transform:scale(1.02,.97)}}
-  @keyframes aDash{0%{transform:none}100%{transform:translate(4px,-4px) rotate(2deg)}}
-  @keyframes aHop{0%{transform:scale(1.02,.97)}100%{transform:scale(.98,1.07)}}
-  @keyframes aPant{0%{transform:none}100%{transform:scale(1.02,.965)}}
-  @keyframes aHype{0%{transform:rotate(-1.5deg)}100%{transform:rotate(2deg) scale(1.03)}}
-  @keyframes aStretch{0%{transform:scale(1.01,.98)}100%{transform:scale(.98,1.04)}}
   #cheer i img.ari{height:78px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
-  @media (prefers-reduced-motion:reduce){#doorWho .wj,#doorWho img{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){#doorWho .wj,#doorWho i{animation:none!important}}
   #doorBub .dsub{display:block;margin-top:4px;padding-top:3px;border-top:1px dashed rgba(0,0,0,.25);font-size:.74em;font-weight:600;line-height:1.3;opacity:.78}
   #doorBub{position:fixed;left:136px;z-index:23;pointer-events:none;max-width:min(210px,calc(100vw - 148px));background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;padding:8px 12px;font-size:17px;font-weight:900;line-height:1.3;word-break:keep-all;transform-origin:left bottom;animation:dfBub .25s cubic-bezier(.2,1.6,.4,1)}
   #doorBub.bang{background:none;border:none;color:#d7f548;font-size:32px;text-shadow:-2px 0 #111,2px 0 #111,0 -2px #111,0 2px #111;transform:rotate(6deg)}
@@ -1872,7 +1856,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612221345';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612221410';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4687,12 +4671,21 @@ const ARI_CHEER = { start: 'start', q1: 'thumb', half: 'clap', q3: 'run', arr: '
 const ARI_ALT = { keep: 'tired' };   // 응원 마디 중간에 번갈아 끼울 그림 (기본 = 12 격한응원 · 안부 = 11 운동하기 싫음)
 const WHO_M = { sleepy: 'sleepy', angry: 'shock', cheer: 'thumb', yawn: 'stretch' };   // 작은 응원 글(산 코스) 얼굴
 const ARI2_V = 1, ari2Src = k => 'img/who/ari2/' + k + '.webp?v=' + ARI2_V;   // 12/22 문 응원용: 얼굴 크기·발 위치를 맞춘 12장 (만들기 tools/ari_align.py · ariSrc 옛 칸은 첫 화면·기록·작은 응원 글이 계속 씀)
-const ARI_MOVE = { base: 'pant', sleepy: 'doze', shock: 'jit', start: 'punch', thumb: 'smug', clap: 'clap', run: 'dash', arrive: 'hop', hello: 'pant', tired: 'pant', hype: 'hype', stretch: 'stretch' };   // 그림 → 몸짓
-function doorWho(){ return '<span class="wj">' + Object.keys(ARI).map(k => '<img alt="" draggable="false" decoding="sync" data-k="' + k + '" src="' + ari2Src(k) + '">').join('') + '</span>'; }   // 12장을 미리 겹쳐 둠 → 바꿀 때 주소를 새로 넣지 않아 빈 순간이 없음
+/* 12/22 보스 "캐릭터등 필요 이미지 작업해서 반영": 움직이는 그림 16가지(img/who/ari3/) — 앞 12가지는 ari2 그림의 팔다리를 실제로 움직인 것, 뒤 4가지(걷기·등산·계단·자전거)는 새 몸 + 같은 얼굴
+   [칸 수, 1초에 몇 칸, 1 = 끝까지 갔다가 거꾸로 돌아옴] */
+const ARI3 = { base: [6, 6], sleepy: [6, 7], shock: [6, 13], start: [6, 11], thumb: [6, 9], clap: [6, 17], run: [8, 14], arrive: [8, 13], hello: [6, 10], stretch: [6, 6], tired: [6, 7], hype: [6, 13], walk: [7, 12], hike: [7, 10], stair: [6, 10, 1], bike: [9, 14] };
+const ARI3_V = 1, ari3Src = k => 'img/who/ari3/' + k + '.webp?v=' + ARI3_V;
+const ariRun = () => S.act === 'bike' ? 'bike' : S.act === 'stair' ? 'stair' : S.act === 'hike' ? 'hike' : curSpeed() >= WALK_RUN_LIMIT ? 'run' : 'walk';   // 4분의 3 때 = 지금 하는 운동
+function doorWho(){ return '<span class="wj">' + Object.keys(ARI3).map(k => { const [n, f, w] = ARI3[k]; return '<i data-k="' + k + '" style="--n:' + n + ';--d:' + (n / f).toFixed(2) + 's' + (w ? ';--w:alternate' : '') + '"></i>'; }).join('') + '</span>'; }
+function doorLoad(k){   // 띠 한 장을 받아 풀고 붙임 · 못 받으면 멈춘 그림(ari2)으로
+  const e = $('doorWho').querySelector('i[data-k="' + k + '"]'); if (!e || e.dataset.ok) return; e.dataset.ok = 1;
+  const im = new Image(), put = (u, one) => { e.style.backgroundImage = 'url("' + u + '")'; if (one) e.style.setProperty('--n', 1); };
+  im.onload = () => { put(im.src); im.decode && im.decode().catch(() => {}); }; im.onerror = () => { put(ari2Src(ARI[k] ? k : 'run'), true); }; im.src = ari3Src(k);
+}
 const DOOR = { t: [], on: false };
-function doorPre(){   // 운동 시작 때 12장 미리 받아 풀어 둠(합 약 500KB)
+function doorPre(){   // 운동 시작 때: 늘 나오는 것 + 출발·지금 운동 것만 먼저(약 700KB), 나머지는 나올 때
   const w = $('doorWho'); if (!w.firstChild) w.innerHTML = doorWho();
-  if (doorPre.d) return; doorPre.d = 1; w.querySelectorAll('img').forEach(i => { try { i.decode().catch(() => {}); } catch(e){} });
+  ['base', 'sleepy', 'shock', 'hype', 'stretch', 'start', ariRun()].forEach(doorLoad);
 }
 function doorFx(lines){
   const el = $('doorFx'), bub = $('doorBub'); if (DOOR.on || !lines) return; DOOR.on = true; S.doorAt = S.elapsed; MTC.last = Date.now();
@@ -4702,9 +4695,9 @@ function doorFx(lines){
   el.className = 'out'; bub.className = 'hidden'; void el.offsetWidth; el.className = 'p0';
   doorPre(); const wj = $('doorWho').querySelector('.wj'), pics = [...wj.children]; pics.forEach(i => i.className = ''); wj.className = 'wj';
   const act = c => { wj.className = 'wj'; void wj.offsetWidth; wj.className = 'wj ' + c; };
-  const show = k => pics.forEach(i => { if (i.dataset.k === k) i.className = 'on m-' + ARI_MOVE[k]; else if (i.classList.contains('on')){ i.classList.remove('on'); at(200, () => { if (!i.classList.contains('on')) i.className = ''; }); } });   // 옛 그림은 하던 몸짓 그대로 옅어짐
+  const show = k => pics.forEach(i => i.className = i.dataset.k === k ? 'on go' : '');
   const pic = (k, big) => { act(big ? 'sqB' : 'sq'); at(90, () => show(k)); };   // 12/22: 움츠린 순간(0.09초)에 그림을 바꿈 → 자세가 이어져 보임
-  const cw = ARI_CHEER[lines.w] || 'thumb', alt = ARI_ALT[lines.w] || 'hype';
+  const cw = lines.w === 'q3' ? ariRun() : ARI_CHEER[lines.w] || 'thumb', alt = ARI_ALT[lines.w] || 'hype'; doorLoad(cw); doorLoad(alt);   // 문이 열리기 전(0.65초)·응원 3.8초 전에 받기 시작
   at(650, () => { el.className = 'p1'; show('base'); act('in'); say(lines[0]); });   // 문 안에서 걸어 나옴 · 멀뚱 → 눈 비비며 졸림
   at(1350, () => pic('sleepy'));
   at(2150, () => { el.className = 'p2'; pic('shock', true); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 깜짝 버럭
