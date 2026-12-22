@@ -230,7 +230,7 @@
 
 - **아이콘·이름**
   - 흰 바탕 파란 X 아이콘 · 흰 첫 그림 · Capacitor 기본 로고 X 아이콘 → **ㅂ 아이콘(볼트 ㅂ + 차콜)**
-  - 앱 이름 '방구석러너'(11/16~12/22) · 영어 'Bangguseok Runner' → **방구석일주** (12/22 보스 결정, 영어 이름은 'Bangguseok Ilju' 임시)
+  - 앱 이름 '방구석러너'(11/16~12/22) · 영어 'Bangguseok Runner' → **방구석일주** (12/22 보스 결정, 외국어 이름은 'Bangguseok Ilju'로 정함 12/22)
   - 주소 bangguseok-ilju · 이름표 `com.dolgurum.bangguseok` · `com.dolgurum.bangguseokrunner` → 지금 주소 bangguseok-runner · 이름표 `com.re2.bangguseokrunner`는 이름이 바뀌어도 그대로
 - **색·모양**
   - 첫 화면 파란 그라데이션 카드 · 큰 흰색 고르기 버튼 · 점선 상자 보조 버튼 · 큰 수정·삭제 버튼
