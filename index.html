@@ -1169,6 +1169,9 @@ body.vidOn.vidP #hudTop #namePill{flex:1 1 0;min-width:0;max-width:none}   /* 12
 body.vidOn.vidP #hudTop #vAlt{flex:none}
 body.vidOn.vidP #hudTop #bFs{width:auto;min-width:0;padding:0 10px;font-size:13px;font-weight:800;white-space:nowrap}
 body.vidOn.vidP #hudTop{column-gap:5px}
+body.vidOn.vidP #hudTop #b3d,body.vidOn.vidP #hudTop #bYt{width:auto;min-width:0;padding:0 7px;font-size:0;white-space:nowrap}
+body.vidOn.vidP #hudTop #b3d::after{content:'🗺 ' attr(data-lb);font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+body.vidOn.vidP #hudTop #bYt::after{content:'🔄 ' attr(data-lb);font-size:12.5px;font-weight:800;letter-spacing:-.2px}
 body.vidOn.vidP #hudTop #bVid,body.vidOn.vidP #hudTop #bVidOff{padding:0 7px;font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
 body.vidOn.vidP #hudTop #bVoice{width:auto;min-width:0;padding:0 7px;font-size:14px}
 body.vidOn.vidP #hudTop #bVoice::after{content:attr(data-lb);font-size:12.5px;font-weight:800;margin-left:2px;letter-spacing:-.2px}
@@ -1864,7 +1867,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612251000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612251045';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -11544,7 +11547,7 @@ function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 �
   const mine = !!(VID.on && VID.mine);   // 11/26: 내가 고른 일반 유튜브 재생 중
   $('bYt').classList.toggle('hidden', !vOK || mine); ytTop();
   $('bVid').classList.toggle('hidden', !(vOK && mine)); $('bVid').textContent = '🔄 ' + T.v_swap2;   // 12/25 보스: ▶(재생처럼 보임) → 🔄 다른 영상
-  $('bVidOff').textContent = '🗺 ' + T.v_map2; $('bFs').textContent = '📺 ' + T.fs_big; $('vidFs').textContent = '📺 ' + T.fs_big; $('bVoice').dataset.lb = T.v_voice2;
+  $('bVidOff').textContent = '🗺 ' + T.v_map2; $('bFs').textContent = '📺 ' + T.fs_big; $('vidFs').textContent = '📺 ' + T.fs_big; $('bVoice').dataset.lb = T.v_voice2; $('b3d').dataset.lb = T.v_map2; $('bYt').dataset.lb = T.v_swap2;   // 12/25 보스 '코스 영상 화면도': 영상 중엔 🛰(누르면 지도로) = 🗺 지도 보기, ▶ = 🔄 다른 영상
   $('bVidOff').classList.toggle('hidden', !(vOK && mine));
   $('bFs').classList.toggle('hidden', !(vOK && VID.on));   // 12/19 전체 화면
   const m = mapModes(), b = $('b3d'); $('bSat').classList.add('hidden');
