@@ -1869,7 +1869,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612261115';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612261200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3173,6 +3173,7 @@ const tr = v => { if (!v || typeof v !== 'object') return v ?? ''; const L = ACT
 /* 11/30 코스 카드 지역 칸(부산·부산~창원·강화군 등) 외국어: 번역 표 → 없으면 로마자, 시·군·구는 -si/-gun/-gu */
 const trPlace = p => ACTIVE.lang === 'ko' || !/[가-힣]/.test(p) ? p : p.replace(/[가-힣]+/g, w => { const n = NAMES_I18N[w]; if (n) return n[ACTIVE.lang] || n.en; const m = /^(.+?)(시|군|구)$/.exec(w); return m ? trName(m[1]) + '-' + { 시: 'si', 군: 'gun', 구: 'gu' }[m[2]] : trName(w); });
 try { document.documentElement.lang = { zh: 'zh-Hans' }[ACTIVE.lang] || ACTIVE.lang; } catch(e){}
+try { if (ACTIVE.lang !== 'ko'){ const w = document.createTreeWalker($('boot'), 4); let n; while ((n = w.nextNode())) if (n.data.trim() === '방구석일주') n.data = 'Bangguseok Ilju'; } } catch(e){}   // 켤 때 나오는 첫 그림의 앱 이름도 외국어 이름으로
 /* 11/30 걷기 공공·지도 코스 이름 7개 언어: 알려진 길 이름(서울둘레길·DMZ 평화의 길 등)·'N구간'·안내 말은 번역, 나머지 지명은 기존 로마자(trName) */
 NAMES_I18N['DMZ 평화의 길 구간'] = {"en": "DMZ Peace Trail sections", "zh": "DMZ和平之路路段", "ja": "DMZ平和の道の区間", "vi": "Các chặng Con đường Hòa bình DMZ", "fr": "Tronçons du sentier de la paix de la DMZ", "es": "Tramos del Sendero de la Paz de la DMZ"};
 if (ACTIVE.lang !== 'ko'){
@@ -5889,7 +5890,7 @@ function clearPopups(){ if (S.running && PIN.card && PIN.card.note) pinCardClose
 $('bStart').onclick = () => {
   if (!S.running && DB.zone === 'out' && !DB.locOk && gpsUsable() && !(isClimb() && !(hikeGpsOK() || thikeOK()))){ locGate(true).then(() => $('bStart').click(), () => {}); return; }   // 12/3 A안: 바깥 첫 출발 = 위치 안내 한 장 먼저
   S.goT = Date.now(); S.didFin = false; S.telTop = false; S.telCC = null; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
-  if (rView === 'cards' && !isFree()){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
+  if (rView === 'cards' && DB.browse === 'region' && !isFree()){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
   if ($('bStart').classList.contains('need') && !isFree()){ toastMsg(T.j_pickFirst); $('startScreen').scrollTop = 0; return; }
   if (!rsPass && askResume()) return;   // 완주 안 한 코스 → 이어서 / 처음부터 먼저 고르기
   rsPass = false;
@@ -8416,7 +8417,9 @@ function nuGo(R, mtn){   // 추천 코스(또는 내 기록 '다녀온 곳')를 
   const zin = () => { ['recScreen', 'setScreen'].forEach(id => { const x = $(id); if (x) x.classList.add('hidden'); }); const z = document.querySelector('.zones [data-zone=in]'); if (z) z.click(); };
   if (mtn){ DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'climb', id: mtn.id }; DB.climb.sel = mtn.id; DB.tab = mtn.kind === 'tower' ? 'tower' : 'mountain'; saveDB(); applyPick(); zin(); return; }
   if (!R){ zin(); return; }
-  DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'road', id: R.c.id }; DB.tab = 'road'; saveDB();
+  DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'road', id: R.c.id }; DB.tab = 'road';
+  { const a = bikeOnly(R.c) ? 'bike' : !bikeList(R.c) ? 'tread' : ''; if (a){ DB.roadAct = a; if (DB.act !== a){ DB.act = S.act = a; } } }   // 12/26 출시 전 점검: 지난번에 자전거를 탔으면 걷기 추천 코스가 '코스를 먼저 골라 주세요'로 막히던 것 → 코스에 맞는 운동으로
+  saveDB();
   if (R.c.id === COURSE.id && R.cid === ACTIVE.city){ applyPick(); zin(); return; }
   try { localStorage.setItem('bgsj_course', R.cid + '/' + R.c.id); sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
   location.reload();
@@ -10258,7 +10261,10 @@ function drawPins(g, tf, pos, from, to, vw, vh){
       g.fillStyle = c.col; g.beginPath(); g.moveTo(ex * DPR, (qy - 9) * DPR); g.lineTo(qx * DPR, qy * DPR); g.lineTo(ex * DPR, (qy + 9) * DPR); g.closePath(); g.fill(); } }
 }
 /* 12/17 출시 반복 개선 2회: 설명 없는 거점 = 한국관광공사 관광지 자료(data/spots)에서 300m 안 가장 가까운 곳 한 줄 (지어낸 글 없음, 출처 표시) */
-const hubDesc = lm => (lm.desc && tr(lm.desc)) || lm._near || '';
+/* 12/26 출시 전 점검: 외국어 화면에서 틀이 정해진 거점 설명('○○길 9코스 출발' = 이름표와 같은 말이라 뺌, '다음은 10코스')이 한국어로 남던 것 */
+const HUB_NEXT = { en: 'Next: Course {n}', zh: '下一段：第{n}段', ja: '次は{n}コース', vi: 'Tiếp theo: chặng {n}', fr: 'Ensuite : parcours {n}', es: 'Siguiente: ruta {n}' };
+const hubTpl = d => { if (ACTIVE.lang === 'ko' || !/[가-힣]/.test(d)) return d; const m = /^다음은 (\d+)코스$/.exec(d); return m ? (HUB_NEXT[ACTIVE.lang] || HUB_NEXT.en).replace('{n}', m[1]) : /(코스|구간|길) 출발$/.test(d) ? '' : d; };
+const hubDesc = lm => hubTpl((lm.desc && tr(lm.desc)) || '') || lm._near || '';
 function hubNear(lm){
   if ((lm.desc && tr(lm.desc)) || lm._nearQ) return; lm._nearQ = 1;
   try { const g = geoOf(pointAt(lm.at)); spotCell(spotKey(g[0], g[1])).then(a => { let b = null, bd = 0.3;
