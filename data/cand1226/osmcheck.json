@@ -1,0 +1,1042 @@
+{
+"f00": {
+"id": "f00",
+"name": "경포호",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 4.42,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(cycleway)",
+171
+],
+[
+"(path)",
+4
+],
+[
+"(footway)",
+2
+]
+]
+},
+"f01": {
+"id": "f01",
+"name": "고창읍성",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 1.65,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+65
+],
+[
+"판소리길",
+1
+]
+]
+},
+"f02": {
+"id": "f02",
+"name": "경산남매지",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 2.35,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+77
+],
+[
+"(path)",
+17
+]
+]
+},
+"f03": {
+"id": "f03",
+"name": "선암호수공원",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 3.88,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"선암 호수공원길",
+106
+],
+[
+"(footway)",
+49
+]
+]
+},
+"f04": {
+"id": "f04",
+"name": "송도센트럴파크",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 3.62,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+131
+],
+[
+"수변산책로",
+14
+]
+]
+},
+"f05": {
+"id": "f05",
+"name": "송악산제주",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 2.77,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"올레길 10코스(화순-모슬포 올레)",
+102
+],
+[
+"(service)",
+6
+],
+[
+"(footway)",
+3
+]
+]
+},
+"f06": {
+"id": "f06",
+"name": "왕송호수",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 4.83,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+168
+],
+[
+"왕송못동로",
+23
+],
+[
+"입북로77번길",
+2
+]
+]
+},
+"f07": {
+"id": "f07",
+"name": "은파호수공원",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 8.32,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+210
+],
+[
+"은파순환길",
+52
+],
+[
+"(path)",
+36
+],
+[
+"(service)",
+33
+],
+[
+"(steps)",
+2
+]
+]
+},
+"f08": {
+"id": "f08",
+"name": "청라호수공원",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 4.67,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+113
+],
+[
+"(pedestrian)",
+46
+],
+[
+"(path)",
+25
+],
+[
+"(cycleway)",
+3
+]
+]
+},
+"f09": {
+"id": "f09",
+"name": "설봉공원",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 1.05,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(footway)",
+42
+]
+]
+},
+"f10": {
+"id": "f10",
+"name": "인왕산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 3.25,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"한양도성 순성길 4코스 인왕산 내부구간",
+47
+],
+[
+"서울 한양도성 인왕산구간4코스",
+15
+],
+[
+"한양도성 순성길 4코스 인왕산 외부구간",
+14
+],
+[
+"(path)",
+9
+],
+[
+"(steps)",
+9
+]
+]
+},
+"f11": {
+"id": "f11",
+"name": "장복산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 6.03,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+80
+],
+[
+"장복산 등산로",
+50
+],
+[
+"창원둘레길(드림로드)",
+42
+],
+[
+"창원둘레길(숲속나들이길)",
+36
+],
+[
+"장복산길",
+26
+]
+]
+},
+"f12": {
+"id": "f12",
+"name": "토함산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 3.52,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+116
+],
+[
+"마동탑마을길",
+25
+]
+]
+},
+"f13": {
+"id": "f13",
+"name": "필봉산함양",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 4.38,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+76
+],
+[
+"(track)",
+49
+],
+[
+"대맛길",
+27
+],
+[
+"(footway)",
+7
+],
+[
+"(unclassified)",
+7
+]
+]
+},
+"f14": {
+"id": "f14",
+"name": "황령산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 3.95,
+"off_m": 250,
+"off_pct": 6.3,
+"off_max": 200,
+"off_runs": [
+[
+200,
+[
+35.16572,
+129.09421
+],
+1675
+]
+],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 175,
+"trunk_pct": 4.4,
+"trunk_max": 175,
+"trunk_runs": [
+[
+175,
+[
+35.16751,
+129.10706
+],
+0
+]
+],
+"names": [
+[
+"(path)",
+71
+],
+[
+"등산로",
+32
+],
+[
+"황령산둘레길",
+22
+],
+[
+"황령산로",
+16
+],
+[
+"번영로",
+7
+]
+]
+},
+"f15": {
+"id": "f15",
+"name": "용마산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 2.9,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+99
+],
+[
+"(steps)",
+12
+],
+[
+"(service)",
+4
+],
+[
+"(footway)",
+1
+]
+]
+},
+"f16": {
+"id": "f16",
+"name": "왕산산청",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"km": 4.65,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"(path)",
+86
+],
+[
+"(service)",
+47
+],
+[
+"(track)",
+43
+],
+[
+"친환경로",
+7
+],
+[
+"(residential)",
+3
+]
+]
+},
+"f17": {
+"id": "f17",
+"name": "의림지",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"km": 1.5,
+"off_m": 0,
+"off_pct": 0.0,
+"off_max": 0,
+"off_runs": [],
+"gone_m": 0,
+"gone_pct": 0.0,
+"gone_max": 0,
+"gone_runs": [],
+"motor_m": 0,
+"motor_pct": 0.0,
+"motor_max": 0,
+"motor_runs": [],
+"nofoot_m": 0,
+"nofoot_pct": 0.0,
+"nofoot_max": 0,
+"nofoot_runs": [],
+"nobike_m": 0,
+"nobike_pct": 0.0,
+"nobike_max": 0,
+"nobike_runs": [],
+"trail_m": 0,
+"trail_pct": 0.0,
+"trail_max": 0,
+"trail_runs": [],
+"rail_m": 0,
+"rail_pct": 0.0,
+"rail_max": 0,
+"rail_runs": [],
+"trunk_m": 0,
+"trunk_pct": 0.0,
+"trunk_max": 0,
+"trunk_runs": [],
+"names": [
+[
+"의림대로",
+34
+],
+[
+"의림지로",
+15
+],
+[
+"(footway)",
+6
+],
+[
+"학사촌길",
+5
+]
+]
+}
+}
