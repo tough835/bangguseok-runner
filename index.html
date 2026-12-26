@@ -1886,7 +1886,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612261530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612261630';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6073,7 +6073,8 @@ function fillEnd(){
   if (S.gps && !isClimb()) setTimeout(() => { endFinCard().catch(() => {}); }, 0);
   if (S.gps && !isClimb()) setTimeout(() => { try { endAnaCard(); } catch(e){} }, 0);   // 11/30 바깥 운동 분석   // 11/30 현장 완주 인증 (그냥 시작 · 현장 코스 둘 다)
   $('fixLabel').classList.remove('hidden'); $('fixIn').parentElement.classList.remove('hidden');
-  $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps || S.endRes === 'short' || (isClimb() && !S.free && TGT(DB.climb.sel).kind !== 'tower'));   // 12/1 보스: 층수 고치기는 빌딩만 · 짧아서 안 남은 운동엔 없음 $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
+  $('fixWrap').classList.add('hidden'); $('fixOpen').classList.toggle('hidden', !!S.gps || S.endRes === 'short' || (isClimb() && !S.free && TGT(DB.climb.sel).kind !== 'tower'));   // 12/1 보스: 층수 고치기는 빌딩만 · 짧아서 안 남은 운동엔 없음
+  $('fixOpen').textContent = isClimb() ? T.j_fixFloors : T.j_fixDist;   // 11/23: 바깥 GPS는 안 보임(고칠 일은 내 기록 → 수정)
   $('myBox').querySelector('.muted').textContent = T.myBoxSub; $('myYes').textContent = T.h_mySave || '⭐ 내 코스로 저장';
   ['myName', 'myNo'].forEach(id => $(id).classList.remove('hidden')); $('myBox').querySelector('.mbtn').classList.remove('hidden'); $('myBox').querySelector('.muted').classList.remove('hidden');
   const a = ACTS[S.act]; fillTrack(); setTimeout(() => checkConquest(S.endRes === 'short' || S.free ? '' : isClimb() ? 'c:' + DB.climb.sel : 'r:' + COURSE.id), 600); setTimeout(() => { const el = $('endSummary'); if (el && el.innerHTML.indexOf('🔥') < 0) el.innerHTML += endKcal(); }, 0);
