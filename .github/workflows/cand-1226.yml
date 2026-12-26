@@ -23,13 +23,13 @@ jobs:
       - if: steps.d.outputs.seeds
         run: pip install osmium && python -u tools/cand1226_extract.py
       - if: steps.d.outputs.shots
-        run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium && MC_IN=data/cand1226/mapcheck.json MC_OUT=shots/cand1226 python -u tools/lab_mapcheck.py
+        run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium && MC_IN=data/cand1226/mapcheck.json MC_OUT=shots/cand1226_final python -u tools/lab_mapcheck.py
       - if: steps.d.outputs.shots
-        run: pip install osmium && RC_LIST=data/cand1226/list.json RC_OUT=data/cand1226/osmcheck.json RC_MC=/tmp/mc.json RC_ALL=1 timeout 3600 python -u tools/recheck_1209.py
+        run: pip install osmium && curl -sSfL --retry 8 --retry-all-errors --retry-delay 15 -o south-korea-latest.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf && RC_LIST=data/cand1226/list.json RC_OUT=data/cand1226/osmcheck.json RC_MC=/tmp/mc.json RC_ALL=1 timeout 3600 python -u tools/recheck_1209.py
       - if: always()
         run: |
           git config user.name "cand-bot"; git config user.email "cand-bot@users.noreply.github.com"
           rm -f *.pbf
-          git add -f data/cand1226; git add -f shots/cand1226 2>/dev/null || true
+          git add -f data/cand1226; git add -f shots/cand1226 shots/cand1226_final 2>/dev/null || true
           git commit -qm "추가 코스 후보 조사 자료(앱 변경 없음)" || echo none
           for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

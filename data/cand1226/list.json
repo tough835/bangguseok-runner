@@ -1,15 +1,6 @@
 [
 {
-"id": "c00",
-"name": "경산남매지",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/경산남매지.json"
-},
-{
-"id": "c01",
+"id": "f00",
 "name": "경포호",
 "kind": "걷기",
 "cat": "road",
@@ -18,7 +9,7 @@
 "file": "data/cand1226/routes/경포호.json"
 },
 {
-"id": "c02",
+"id": "f01",
 "name": "고창읍성",
 "kind": "걷기",
 "cat": "road",
@@ -27,70 +18,16 @@
 "file": "data/cand1226/routes/고창읍성.json"
 },
 {
-"id": "c03",
-"name": "낙안읍성",
+"id": "f02",
+"name": "경산남매지",
 "kind": "걷기",
 "cat": "road",
 "open": false,
 "bike": false,
-"file": "data/cand1226/routes/낙안읍성.json"
+"file": "data/cand1226/routes/경산남매지.json"
 },
 {
-"id": "c04",
-"name": "덕진공원",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/덕진공원.json"
-},
-{
-"id": "c05",
-"name": "마장호수",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/마장호수.json"
-},
-{
-"id": "c06",
-"name": "물왕호수",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/물왕호수.json"
-},
-{
-"id": "c07",
-"name": "부소산성",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/부소산성.json"
-},
-{
-"id": "c08",
-"name": "상당산성",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/상당산성.json"
-},
-{
-"id": "c09",
-"name": "새별오름",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/새별오름.json"
-},
-{
-"id": "c10",
+"id": "f03",
 "name": "선암호수공원",
 "kind": "걷기",
 "cat": "road",
@@ -99,16 +36,7 @@
 "file": "data/cand1226/routes/선암호수공원.json"
 },
 {
-"id": "c11",
-"name": "설봉공원",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/설봉공원.json"
-},
-{
-"id": "c12",
+"id": "f04",
 "name": "송도센트럴파크",
 "kind": "걷기",
 "cat": "road",
@@ -117,7 +45,7 @@
 "file": "data/cand1226/routes/송도센트럴파크.json"
 },
 {
-"id": "c13",
+"id": "f05",
 "name": "송악산제주",
 "kind": "걷기",
 "cat": "road",
@@ -126,34 +54,7 @@
 "file": "data/cand1226/routes/송악산제주.json"
 },
 {
-"id": "c14",
-"name": "영랑호",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/영랑호.json"
-},
-{
-"id": "c15",
-"name": "오동도",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/오동도.json"
-},
-{
-"id": "c16",
-"name": "왕산산청",
-"kind": "산",
-"cat": "mtn",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/왕산산청.json"
-},
-{
-"id": "c17",
+"id": "f06",
 "name": "왕송호수",
 "kind": "걷기",
 "cat": "road",
@@ -162,25 +63,7 @@
 "file": "data/cand1226/routes/왕송호수.json"
 },
 {
-"id": "c18",
-"name": "용마산",
-"kind": "산",
-"cat": "mtn",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/용마산.json"
-},
-{
-"id": "c19",
-"name": "우면산",
-"kind": "산",
-"cat": "mtn",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/우면산.json"
-},
-{
-"id": "c20",
+"id": "f07",
 "name": "은파호수공원",
 "kind": "걷기",
 "cat": "road",
@@ -189,34 +72,7 @@
 "file": "data/cand1226/routes/은파호수공원.json"
 },
 {
-"id": "c21",
-"name": "의림지",
-"kind": "걷기",
-"cat": "road",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/의림지.json"
-},
-{
-"id": "c22",
-"name": "인왕산",
-"kind": "산",
-"cat": "mtn",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/인왕산.json"
-},
-{
-"id": "c23",
-"name": "장복산",
-"kind": "산",
-"cat": "mtn",
-"open": false,
-"bike": false,
-"file": "data/cand1226/routes/장복산.json"
-},
-{
-"id": "c24",
+"id": "f08",
 "name": "청라호수공원",
 "kind": "걷기",
 "cat": "road",
@@ -225,7 +81,34 @@
 "file": "data/cand1226/routes/청라호수공원.json"
 },
 {
-"id": "c25",
+"id": "f09",
+"name": "설봉공원",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/설봉공원.json"
+},
+{
+"id": "f10",
+"name": "인왕산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/인왕산.json"
+},
+{
+"id": "f11",
+"name": "장복산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/장복산.json"
+},
+{
+"id": "f12",
 "name": "토함산",
 "kind": "산",
 "cat": "mtn",
@@ -234,7 +117,7 @@
 "file": "data/cand1226/routes/토함산.json"
 },
 {
-"id": "c26",
+"id": "f13",
 "name": "필봉산함양",
 "kind": "산",
 "cat": "mtn",
@@ -243,12 +126,39 @@
 "file": "data/cand1226/routes/필봉산함양.json"
 },
 {
-"id": "c27",
+"id": "f14",
 "name": "황령산",
 "kind": "산",
 "cat": "mtn",
 "open": false,
 "bike": false,
 "file": "data/cand1226/routes/황령산.json"
+},
+{
+"id": "f15",
+"name": "용마산",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/용마산.json"
+},
+{
+"id": "f16",
+"name": "왕산산청",
+"kind": "산",
+"cat": "mtn",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/왕산산청.json"
+},
+{
+"id": "f17",
+"name": "의림지",
+"kind": "걷기",
+"cat": "road",
+"open": false,
+"bike": false,
+"file": "data/cand1226/routes/의림지.json"
 }
 ]
