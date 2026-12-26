@@ -20,9 +20,9 @@ input{width:100%;height:28px;margin:0;accent-color:var(--on)}
 .row{display:flex;gap:8px}button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:700 15px/1.2 inherit;font-family:inherit}
 button[aria-pressed=true]{background:var(--on);color:var(--onx)}
 #src{margin:0;font-size:11px;line-height:1.5;opacity:.8}
-.run #dock,.run #spot{display:none}.run #tip{top:72%}
+.run #dock,.run #spot{display:none}.run #tip{top:50%}
 body:not(.run) #cr{display:none}
-@media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}.run #cr{bottom:6px}.run #tip{top:60%;left:calc(50% - 150px);max-width:calc(100% - 332px)}}
+@media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}.run #tip{top:42%}}
 </style></head><body>
 <canvas id="gl"></canvas><p id="spot" role="status"></p><p id="tip" role="status" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Mapzen</p>
 <section id="dock"><div id="pos"><span id="km"></span><span id="kl"></span></div><input id="bar" type="range" min="0" max="1000" value="0">

@@ -811,6 +811,52 @@
   #map3d .maplibregl-marker{z-index:3}   /* 11/18 보스 폰: 화살표가 앞길 띠 아래로 깔림 → 표식이 위 */   /* 11/18 보스 "빌딩이 길을 가림" → 앞길 350m를 건물·언덕 위에 덧그림 */
   #bld3d{position:fixed;inset:0;pointer-events:none;background:#9cc3e6}
   #lake3d{position:fixed;left:0;top:0;width:100%;background:#cfe8ee}#lake3d iframe,#l3Box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}   /* 12/26 석촌호수 3D (실험실만) */
+  /* 12/26 보스 '코스 화면은 폰 100%, 속도·＋－는 그 위에 얹기 · 자전거는 핸들 가운데 속도계': 가상 코스를 보는 동안만 body.l3fs (자전거면 l3bike)
+     · 아래 칸 = 투명. 단추만 눌리고 빈 곳은 뒤의 풍경이 받음(좌우로 밀기) · 풍경 위 글자는 두 화면 모두 흰 글자 + 그림자 */
+  #l3Line,#l3Dash{display:none}
+  html body.l3fs #lake3d{height:100%!important}
+  html body.l3fs #hudBottom{left:0;right:0;top:auto;width:auto;box-sizing:border-box;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;grid-template-areas:'ln ln ln' 'br br br' 'dn sp up' 'ct ct ct';gap:8px 10px;align-items:center;max-width:460px;margin:0 auto;padding:36px 14px calc(12px + env(safe-area-inset-bottom));background:none;color:#fff;pointer-events:none}
+  html body.l3fs #hudBottom::before{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(var(--hbH,230px) + 10px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5) 75%);z-index:-1}
+  html body.l3fs #hudBottom .stats{display:none}
+  html body.l3fs #hudBottom .spdRow{display:contents}
+  html body.l3fs #l3Line{grid-area:ln;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;text-shadow:0 1px 3px #000c,0 0 8px #0009}
+  #l3Line span{min-width:0;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #l3Line i{font-style:normal}
+  #l3Line b{display:block;font-size:19px;line-height:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  html body.l3fs #hudBottom .bar{grid-area:br;height:5px;margin:0;background:rgba(255,255,255,.38)}
+  html body.l3fs #hudBottom .spdBox{grid-area:sp;height:64px;padding:0;background:none;border:0;box-shadow:none;text-shadow:0 2px 5px #000b,0 0 14px #0008}
+  html body.l3fs #hudBottom .spdBox span{font-size:62px;line-height:64px}
+  html body.l3fs #hudBottom .spdBox small{opacity:1;font-weight:700}
+  html body.l3fs #hudBottom .spdRow button{width:64px;height:64px;padding:0;border-radius:50%;font-size:34px;line-height:1;pointer-events:auto;background:rgba(20,22,25,.58);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  html body.l3fs #bDown{grid-area:dn}html body.l3fs #bUp{grid-area:up}
+  html body.l3fs #hudBottom .ctrl{grid-area:ct;justify-content:center;gap:12px;margin:0}
+  html body.l3fs #hudBottom .ctrl button{flex:0 1 132px;height:48px;padding:0 10px;font-size:15px;border-radius:24px;pointer-events:auto;background:rgba(20,22,25,.58);color:#fff;border:1px solid rgba(255,255,255,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body.l3fs #hudBottom .ctrl button.end{background:rgba(214,72,60,.92)}
+  html body.l3fs #hudBottom:not(.hidden) ~ #toast{bottom:calc(var(--hbH,230px) + 6px)}
+  html body.l3fs.l3bike #hudBottom{grid-template-areas:'dn sp up' 'dn br up' 'dn ln up' 'ct ct ct';gap:4px 8px;padding-left:10px;padding-right:10px}
+  html body.l3fs.l3bike #l3Dash{display:block;grid-area:1/2/4/3;align-self:stretch;margin:-6px 0;border-radius:22px;background:linear-gradient(#23262bf5,#0f1113f5);border:2px solid #4a4e55;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 #ffffff2e}   /* 핸들 가운데 속도계 */
+  html body.l3fs.l3bike #hudBottom .spdBox,html body.l3fs.l3bike #hudBottom .bar,html body.l3fs.l3bike #l3Line{position:relative;text-shadow:none}
+  html body.l3fs.l3bike #hudBottom .spdBox{height:52px}
+  html body.l3fs.l3bike #hudBottom .spdBox span{font-size:50px;line-height:52px;color:#d7f548}
+  html body.l3fs.l3bike #hudBottom .bar{margin:0 14px}
+  html body.l3fs.l3bike #l3Line{gap:2px;padding:0 5px 2px}
+  html body.l3fs.l3bike #l3Line b{font-size:13px;line-height:18px;letter-spacing:-.3px}
+  html body.l3fs.l3bike #hudBottom .ctrl{margin-top:12px}
+  @media (orientation: landscape) and (max-height: 560px){   /* 가로: 한 줄로 — 일시정지 · − · 속도 · ＋ · 종료 */
+    html body.l3fs #hudBottom{grid-template-columns:104px 56px minmax(0,1fr) 56px 104px;grid-template-areas:'ps dn sp up en' 'ps dn br up en' 'ps dn ln up en';gap:3px 12px;max-width:660px;padding:36px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+    html body.l3fs.l3bike #hudBottom{grid-template-areas:'ps dn sp up en' 'ps dn br up en' 'ps dn ln up en';gap:3px 12px}
+    html body.l3fs.l3bike #l3Dash{grid-area:1/3/4/4;margin:-4px 0}
+    html body.l3fs #hudBottom .ctrl{display:contents}
+    html body.l3fs #bPause{grid-area:ps}html body.l3fs #bEnd{grid-area:en}
+    html body.l3fs #hudBottom .spdRow button{width:56px;height:56px;font-size:30px}
+    html body.l3fs #hudBottom .spdBox,html body.l3fs.l3bike #hudBottom .spdBox{height:46px}
+    html body.l3fs #hudBottom .spdBox span,html body.l3fs.l3bike #hudBottom .spdBox span{font-size:46px;line-height:46px}
+    html body.l3fs #l3Line b{font-size:15px;line-height:18px}
+    html body.l3fs #map,html body.l3fs #altChip{right:calc(10px + env(safe-area-inset-right))}
+    html body.l3fs #hudTop{right:120px}
+    html body.l3fs #hudBottom:not(.hidden) ~ #toast{left:50%}
+    html body.l3fs #cheer{left:50%}
+  }
   #l3Box{padding:0;background:#cfe8ee}#l3X{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:22px;background:rgba(20,28,26,.72);color:#fff;font-size:18px}
   #bld3dCr{position:absolute;left:8px;bottom:300px;z-index:2;font-size:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);pointer-events:auto}
   #v3dCredit{position:absolute;left:8px;bottom:300px;z-index:2;font-size:10px;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.7)}
@@ -1287,6 +1333,8 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 <div id="altChip" class="hidden"></div>   <!-- 11/18 고도: 오른쪽 위 작은 칸 (지금 해발 · 오늘 오른 높이) -->
 
 <div id="hudBottom" class="hidden">
+  <div id="l3Dash"></div>   <!-- 12/26 가상 코스: 자전거 속도계 바탕 -->
+  <div id="l3Line"><span><b id="l3T"></b><i data-t="l3_t">시간</i></span><span><b id="l3D"></b><i id="l3Dn"></i></span><span><b id="l3R"></b><i data-t="l3_r">남은 거리</i></span></div>
   <div class="stats">
     <div class="stat" id="sNextBox"><span id="sNextLabel"></span><em id="sCourseLeft" class="hidden"></em><b id="sNextDist">-</b><small id="sNextName">-</small></div>
     <div class="stat"><span id="sTodayLabel"></span><b id="sToday">0</b><small id="sTime">00:00</small></div>
@@ -1888,7 +1936,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612270100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612270200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3094,7 +3142,7 @@ Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 /* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_lab": "laboratorio"});
-/* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
+/* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"l3_t": "시간", "l3_d": "달린 거리", "l3_r": "남은 거리", "vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"l3_t": "Time", "l3_d": "Distance", "l3_r": "Left", "vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"l3_t": "时间", "l3_d": "已跑", "l3_r": "剩余", "vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"l3_t": "時間", "l3_d": "走った距離", "l3_r": "残り", "vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"l3_t": "Thời gian", "l3_d": "Đã đi", "l3_r": "Còn lại", "vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"l3_t": "Temps", "l3_d": "Parcouru", "l3_r": "Restant", "vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"l3_t": "Tiempo", "l3_d": "Recorrido", "l3_r": "Restante", "vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
 Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
 Object.assign(TEXT.en, {"md_got": "You earned a finisher medal", "md_nth": "Finish no. {n}", "md_keep": "Kept in My records · tap to enlarge", "md_head": "Finisher medals: {n}", "md_fin": "FINISHED", "md_cnt": "Finished {n}×", "md_first": "First finish {d}", "md_site": "Finished on site", "md_flip": "Swipe or tap the medal to see the back", "m3_map": "Map", "m3_model": "Terrain model", "m3_load": "Building the model…", "m3_fail": "Couldn't build the model. Check your internet connection", "m3_hint": "Drag to turn, pinch to zoom · heights shown {x}×", "m3_src": "Elevation © AWS Terrain Tiles"});
@@ -4501,6 +4549,8 @@ function hudWalk(pos){
   $('sToday').textContent = fmtTime(S.elapsed);
   $('sTime').textContent = (S.sessionM / 1000).toFixed(2) + ' km · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : S.act === 'bike' ? T.aBike : (sp >= WALK_RUN_LIMIT ? T.run : T.walk));
   $('progBar').style.width = (pos / L * 100).toFixed(1) + '%';   // 코스 전체 진행
+  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = (S.sessionM / 1000).toFixed(2) + ' km'; $('l3Dn').textContent = autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : T.l3_d; $('l3R').textContent = fmtM(fin);
+    $('namePill').textContent = $('sNextName').textContent + ' · ' + gradeText(pos); }   // 가상 코스: 거점 줄이 없어지므로 코스 이름 자리에 다음 거점
   const wn = walkNote(pos); $('notePill').textContent = wn[0]; $('notePill').classList.toggle('hidden', wn[1]);
   altChip();
 }
@@ -4604,7 +4654,7 @@ function cheerFx(c){   // 큰 응원: 테두리 번쩍 + 그림문자가 아래�
     s.style.cssText = 'left:' + (3 + Math.random() * 90).toFixed(1) + '%;font-size:' + Math.round(22 + Math.random() * 20) + 'px;animation-duration:' + (2 + Math.random() * 1.4).toFixed(2) + 's;animation-delay:' + (Math.random() * 1.1).toFixed(2) + 's;--dx:' + Math.round(Math.random() * 90 - 45) + 'px;--rot:' + Math.round(Math.random() * 540 - 270) + 'deg';
     bits.append(s); }
   { let pt = 0; ['map', 'hudTop', 'infoPanel'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); }); if (pt) $('fxBody').style.top = Math.round(pt + 2) + 'px';
-    try { const hb = $('hudBottom').getBoundingClientRect(); if (hb.height) $('fxSub').style.bottom = (landUI() ? 24 : Math.round(innerHeight - hb.top + 34)) + 'px'; } catch(e){} }   // 큰 글씨 = 위쪽 칸 바로 아래 / 농담 글 = 아래 숫자 칸 바로 위 → 가운데 화살표를 가리지 않게
+    try { const hb = $('hudBottom').getBoundingClientRect(); if (hb.height) $('fxSub').style.bottom = (landUI() && !l3fs() ? 24 : Math.round(innerHeight - hb.top + 34)) + 'px'; } catch(e){} }   // 큰 글씨 = 위쪽 칸 바로 아래 / 농담 글 = 아래 숫자 칸 바로 위 → 가운데 화살표를 가리지 않게
   el.classList.remove('hidden', 'out');   // 숨김에서 풀리면 움직임이 처음부터 다시 시작
   try { if (!document.hidden) navigator.vibrate && navigator.vibrate([40, 70, 40]); } catch(e){}
   if (c.say) say(c.say);
@@ -4775,7 +4825,7 @@ function doorNext(w){ const [k, k2] = (DOOR_NEXT[w] || DOOR_NEXT.keep)(); if (k)
 const doorReady = () => doorNoVid() || DOOR.miss || DOOR.arm === 'start';   // 첫 응원 영상을 바로 틀 수 있나
 function doorFx(lines){
   const el = $('doorFx'), bub = $('doorBub'); if (DOOR.on || !lines) return; DOOR.on = true; S.doorAt = S.elapsed; MTC.last = Date.now();
-  const bot = Math.round(innerHeight - (AREA ? AREA.bot / DPR : innerHeight * 0.62) + 2); el.style.bottom = bot + 'px';
+  const bot = Math.round(innerHeight - (AREA ? AREA.bot / DPR : innerHeight * 0.62) + (l3fs() ? 8 : 2)); el.style.bottom = bot + 'px';
   const say = (tx, bang) => { bub.className = bang ? 'bang' : ''; bub.innerHTML = tx; bub.style.bottom = (bot + (bang ? 44 : 78)) + 'px'; bub.style.animation = 'none'; void bub.offsetWidth; bub.style.animation = ''; };
   const at = (ms, f) => DOOR.t.push(setTimeout(f, ms));
   el.className = 'out'; bub.className = 'hidden'; void el.offsetWidth; el.className = 'p0';
@@ -9564,8 +9614,9 @@ function gpsStop(){ try { if (GPS.id != null){ if (BG) BG.removeWatcher({ id: GP
 var NAV = { full: false, zoom: 1, alt: false, fz: 1, fx: 0, fy: 0, fa: 0, px: 0, py: 0, pt: 0, drag: false }   /* fz = 전체 경로 확대 배율, fx·fy = 끌어 옮긴 양, fa = 확대 중심(진행 거리) */, AREA = null;
 const landUI = () => matchMedia('(orientation: landscape) and (max-height: 560px)').matches;   // 11/21 검수 B5
 let VAR_HB = 0, VAR_LEG = -1, LEG_X = 0;
+const l3fs = () => document.body.classList.contains('l3fs');   // 가상 코스가 폰 화면을 꽉 채운 동안 (숫자·단추는 그 위)
 function viewArea(){   // 지도를 그릴 세로 범위: 위 정보칸 아래 ~ 아래 조작판 위 (가로 화면은 숫자가 오른쪽이라 끝까지)
-  const hb = landUI() ? 36 : ($('hudBottom').offsetHeight || innerHeight * 0.4), ip = NAV.full ? $('infoPanel').offsetHeight + 16 : 0;
+  const hb = landUI() && !l3fs() ? 36 : ($('hudBottom').offsetHeight || innerHeight * 0.4), ip = NAV.full ? $('infoPanel').offsetHeight + 16 : 0;
   if (VAR_HB !== hb){ VAR_HB = hb; document.documentElement.style.setProperty('--hbH', hb + 'px'); }   // 12/17: 코스 이름 칸을 범례 줄에 맞춤
   return { top: Math.round(ip * DPR), bot: Math.round((innerHeight - hb + 36) * DPR) };
 }
@@ -11292,10 +11343,12 @@ const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACT
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
 const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
 const l3On = () => !!DB.l3d && l3Able() && !VID.on;
-function l3Show(on){ const e = $('lake3d'); if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
+function l3Show(on){ const e = $('lake3d'), bk = on && S.act === 'bike', B = document.body.classList;
+  if (B.contains('l3fs') !== on || B.contains('l3bike') !== bk){ B.toggle('l3fs', on); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
+  if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
 function l3Tick(pos, sp){
-  const h = Math.round(AREA.bot / DPR) + 'px', e = $('lake3d'); if (e.style.height !== h) e.style.height = h;
-  L3.st = { show: true, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk' };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
+  const e = $('lake3d');
+  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk' };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
   if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
 }
 const l3Free = f => { try { f.contentWindow.vrFree && f.contentWindow.vrFree(); } catch(e){} f.remove(); };
