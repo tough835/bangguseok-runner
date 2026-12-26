@@ -897,9 +897,20 @@
   #routeBox{align-items:flex-end}
   #routeBox .sb{width:100%;max-width:480px;border-radius:22px 22px 0 0;background:var(--ch2);color:var(--tx);padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
   #rtSub{margin-top:2px;font-size:13px}
+  #routeBox .sb,#medalBox .sb{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}#routeBox .mbtn{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--ch2);padding:8px 0;margin-bottom:-8px;z-index:3}   /* 12/26 작은 폰: 창이 화면보다 길면 위가 잘리던 것 → 창 안에서 밀어 봄, 닫기는 늘 보임 */
   #rtMap{margin-top:10px;border-radius:14px;background:rgba(var(--ink),.06);position:relative}
   #rtMap{overflow:hidden;height:300px}
   #rtMap svg,.rthumb svg{position:absolute;left:0;top:0}
+  /* 12/26 완주 메달 · 지형 모형 */
+  #rtSeg{margin-top:10px}#rtMap canvas.m3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-2px}#rtMap .m3w{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:14px;color:var(--mut)}#rtElev .m3h{font-size:12.5px;line-height:1.5;color:var(--mut);padding:8px 2px 0;word-break:keep-all}
+  #rtMap.m3on{background:radial-gradient(ellipse at 50% 60%,#8f9a93,#5c6862)}#rtMap.m3on .m3w,#rtMap.m3on .mcr{color:#fff}#rtMap.m3on .mcr{background:rgba(0,0,0,.35)}
+  .mdSvg{display:block;width:100%;height:auto;overflow:visible}
+  #endMedal{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid rgba(var(--ink),.08);border-radius:16px;background:var(--ch2);color:var(--tx);text-align:left;font-family:inherit}#endMedal.hidden{display:none}
+  #endMedal i{flex:none;font-style:normal;width:96px;animation:mdIn .8s cubic-bezier(.2,.9,.3,1.1) both}#endMedal b{display:block;font-size:17px;font-weight:800;line-height:1.35}#endMedal span span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--mut);word-break:keep-all}
+  @keyframes mdIn{from{transform:perspective(500px) rotateY(-200deg) scale(.5);opacity:0}to{transform:perspective(500px) rotateY(0) scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){#endMedal i{animation:none}#mdBig .in{transition:none!important}}
+  .mdRow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:2px 0 4px}.mdRow button{flex:none;width:84px;padding:0;border:0;background:none;color:var(--tx);font-family:inherit;text-align:center}.mdRow button b{display:block;margin-top:4px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mdRow button em{display:block;font-style:normal;font-size:10.5px;color:var(--mut)}
+  #medalBox .sb{text-align:center}#medalBox .st{margin:8px 0 4px}#mdBig{width:230px;max-width:70vw;margin:0 auto;perspective:900px;cursor:grab;touch-action:pan-y}#mdBig .in{position:relative;transform-style:preserve-3d;transition:transform .5s}#mdBig .f,#mdBig .b{backface-visibility:hidden;-webkit-backface-visibility:hidden}#mdBig .b{position:absolute;inset:0;transform:rotateY(180deg)}
   .mapbg{position:absolute;inset:0;overflow:hidden;background:#e8e6df}
   .mapbg img{max-width:none;user-select:none;pointer-events:none}
   .mcr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#333;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:5px}
@@ -1351,6 +1362,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
   <div class="sb">
     <div class="st" id="rtTitle"></div>
     <div class="muted" id="rtSub"></div>
+    <div class="seg hidden" id="rtSeg"><button data-rv="map" data-t="m3_map" class="on">지도</button><button data-rv="model" data-t="m3_model">지형 모형</button></div>   <!-- 12/26 산 코스 지형 모형 -->
     <div id="rtMap"></div>
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
@@ -1358,6 +1370,10 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
     <div class="muted hidden" id="rtGpxNote" data-t="g_exportNote" style="font-size:12px;line-height:1.5;margin-top:4px;word-break:keep-all"></div>
     <div class="mbtn"><button id="rtClose" data-t="close">닫기</button></div>
   </div>
+</div>
+<div id="medalBox" class="modal hidden">   <!-- 12/26 완주 메달 크게 보기 -->
+  <div class="sb"><div id="mdBig"></div><div class="st" id="mdName"></div><div class="muted" id="mdSub"></div><div class="muted" data-t="md_flip" style="font-size:12px;margin-top:8px"></div>
+    <div class="mbtn"><button id="mdClose" data-t="close">닫기</button></div></div>
 </div>
 <div id="promoBox" class="modal hidden">
   <div class="sb lb">
@@ -1825,6 +1841,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 <div id="endScreen" class="screen hidden">
   <h1 data-t="endTitle">오늘 운동 끝 👏</h1>
   <div id="endRes" class="endRes"></div>   <!-- 11/27 보스 결정: 저장은 끝낼 때 저절로 → 버튼은 '닫기', 결과는 맨 위 한 줄 -->
+  <button id="endMedal" class="hidden"></button>   <!-- 12/26 보스 '앱에 반영': 이번에 완주한 코스의 메달 (누르면 크게·뒷면) -->
   <div class="card" id="endSummary"></div>
   <div id="endConq" class="hidden"></div>
   <a id="visitCard" class="hidden" target="_blank" rel="noopener"></a>
@@ -1869,7 +1886,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612261330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612261530';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3066,6 +3083,14 @@ Object.assign(TEXT.ja, {"nu_chg": "コース変更", "nu_calT": "{m}のスタン
 Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_places": "Nơi đã đến tháng này", "nu_wk": "Tuần này đã tập {n} ngày. Cố lên!", "nu_wk0": "Bắt đầu buổi tập đầu tiên của tuần hôm nay nhé?"});
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
+/* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
+Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
+Object.assign(TEXT.en, {"md_got": "You earned a finisher medal", "md_nth": "Finish no. {n}", "md_keep": "Kept in My records · tap to enlarge", "md_head": "Finisher medals: {n}", "md_fin": "FINISHED", "md_cnt": "Finished {n}×", "md_first": "First finish {d}", "md_site": "Finished on site", "md_flip": "Swipe or tap the medal to see the back", "m3_map": "Map", "m3_model": "Terrain model", "m3_load": "Building the model…", "m3_fail": "Couldn't build the model. Check your internet connection", "m3_hint": "Drag to turn, pinch to zoom · heights shown {x}×", "m3_src": "Elevation © AWS Terrain Tiles"});
+Object.assign(TEXT.zh, {"md_got": "获得完赛奖牌", "md_nth": "第{n}次完成", "md_keep": "收藏在我的记录中 · 点按放大", "md_head": "完赛奖牌 {n}枚", "md_fin": "完赛", "md_cnt": "完成{n}次", "md_first": "首次完成 {d}", "md_site": "实地完成", "md_flip": "滑动或点按奖牌查看背面", "m3_map": "地图", "m3_model": "地形模型", "m3_load": "正在生成模型…", "m3_fail": "无法生成模型，请检查网络", "m3_hint": "拖动旋转，双指缩放 · 高度放大{x}倍", "m3_src": "高程 © AWS Terrain Tiles"});
+Object.assign(TEXT.ja, {"md_got": "完走メダルを獲得しました", "md_nth": "{n}回目の完走です", "md_keep": "マイ記録に保存 · タップで拡大", "md_head": "完走メダル {n}個", "md_fin": "完走", "md_cnt": "完走 {n}回", "md_first": "初完走 {d}", "md_site": "現地完走", "md_flip": "メダルをスワイプかタップすると裏面が見えます", "m3_map": "地図", "m3_model": "地形模型", "m3_load": "模型を作成中…", "m3_fail": "模型を作成できませんでした。通信環境をご確認ください", "m3_hint": "ドラッグで回転、2本指で拡大 · 高さは{x}倍", "m3_src": "標高 © AWS Terrain Tiles"});
+Object.assign(TEXT.vi, {"md_got": "Bạn nhận được huy chương hoàn thành", "md_nth": "Hoàn thành lần thứ {n}", "md_keep": "Lưu trong Hồ sơ của tôi · chạm để phóng to", "md_head": "Huy chương hoàn thành: {n}", "md_fin": "HOÀN THÀNH", "md_cnt": "Hoàn thành {n} lần", "md_first": "Lần đầu {d}", "md_site": "Hoàn thành tại chỗ", "md_flip": "Vuốt hoặc chạm huy chương để xem mặt sau", "m3_map": "Bản đồ", "m3_model": "Mô hình địa hình", "m3_load": "Đang dựng mô hình…", "m3_fail": "Không dựng được mô hình. Hãy kiểm tra mạng", "m3_hint": "Kéo để xoay, chụm hai ngón để phóng to · độ cao ×{x}", "m3_src": "Độ cao © AWS Terrain Tiles"});
+Object.assign(TEXT.fr, {"md_got": "Médaille de finisher obtenue", "md_nth": "Parcours terminé {n} fois", "md_keep": "Gardée dans Mes activités · toucher pour agrandir", "md_head": "Médailles de finisher : {n}", "md_fin": "TERMINÉ", "md_cnt": "Terminé {n}×", "md_first": "Première fois le {d}", "md_site": "Terminé sur place", "md_flip": "Glissez ou touchez la médaille pour voir le verso", "m3_map": "Carte", "m3_model": "Maquette du relief", "m3_load": "Création de la maquette…", "m3_fail": "Maquette indisponible. Vérifiez la connexion", "m3_hint": "Glisser pour tourner, pincer pour zoomer · hauteurs ×{x}", "m3_src": "Altitude © AWS Terrain Tiles"});
+Object.assign(TEXT.es, {"md_got": "Has ganado la medalla de finalista", "md_nth": "Ruta completada {n} veces", "md_keep": "Guardada en Mis registros · toca para ampliar", "md_head": "Medallas de finalista: {n}", "md_fin": "COMPLETADO", "md_cnt": "Completado {n}×", "md_first": "Primera vez {d}", "md_site": "Completado en el lugar", "md_flip": "Desliza o toca la medalla para ver el reverso", "m3_map": "Mapa", "m3_model": "Maqueta del relieve", "m3_load": "Creando la maqueta…", "m3_fail": "No se pudo crear la maqueta. Revisa la conexión", "m3_hint": "Arrastra para girar, pellizca para ampliar · alturas ×{x}", "m3_src": "Elevación © AWS Terrain Tiles"});
 Object.assign(TEXT.ko, {"nu_tHome": "홈", "nu_tCourse": "코스", "nu_tRec": "기록", "nu_tSet": "설정"});
 Object.assign(TEXT.en, {"nu_tHome": "Home", "nu_tCourse": "Courses", "nu_tRec": "Records", "nu_tSet": "Settings"});
 Object.assign(TEXT.zh, {"nu_tHome": "首页", "nu_tCourse": "路线", "nu_tRec": "记录", "nu_tSet": "设置"});
@@ -4200,7 +4225,8 @@ function lapDone(p){ S.didFin = true;
   S.lapHold = { m: S.sessionM, el: S.elapsed };   // 11/19 검수 #3: 축하 창이 떠 있는 동안 거리가 올라가 끝 화면 숫자가 어긋나던 것
   say(fillT('v_finish', { d: sayM(S.sessionM), t: sayDur(elapsedNow()) }));
   if (!S.running){ showPopup(p.name, p.desc, false); return; }
-  $('lapTitle').textContent = p.name.replace(/^🎉\s*/, '');   // 11/27: 위 '🎉 도착을 축하해요!'와 🎉 두 번 $('lapBody').textContent = p.desc + ' · ' + T.today + ' ' + (S.sessionM / 1000).toFixed(2) + 'km · ' + fmtTime(S.elapsed);
+  $('lapTitle').textContent = p.name.replace(/^🎉\s*/, '');   // 11/27: 위 '🎉 도착을 축하해요!'와 🎉 두 번
+  $('lapBody').textContent = p.desc + ' · ' + T.today + ' ' + (S.sessionM / 1000).toFixed(2) + 'km · ' + fmtTime(S.elapsed);
   try { clearPopups(); } catch(e){}   // 12/2 보스 '아미 안대로': 실제 속도(달리기·자전거)에서도 마지막 거점 카드가 완주 창과 겹치던 것 → 완주 창이 뜨면 거점 카드는 닫음 (지나온 길·끝 화면엔 그대로 남음)
   lapVisit(); $('lapBox').classList.remove('hidden'); shown(); celebrate(T.w_finish);
   clearTimeout(lapDone.t); lapDone.t = setTimeout(() => { if (!$('lapBox').classList.contains('hidden')) $('lapMore').click(); }, 25000);
@@ -5402,6 +5428,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
+  rtModelOff(); $('rtSeg').classList.add('hidden');
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -5437,13 +5464,111 @@ function mtnThumb(m){
   const G = mtnGeo(m); if (!G || !G.e || G.e.length < 2 || !G.p) return '';
   return '<div class="rthumb" onclick="event.stopPropagation();openMtnRoute(\'' + m.id + '\')">' + mtnMap(m, G, 64, 64, 6, false).html + '<i>🔍</i></div>';
 }
+/* ===================== 12/26 보스 '앱에 반영' (3D 견본: 완주 메달 · 코스 지형 모형) =====================
+   ① 완주 메달: 코스 선·이름·거리로 저절로 그림(그림 파일 없음, 견본과 같은 초록 바탕·금색 돋을새김). 끝 화면 카드 + 내 기록 '완주 메달' 줄, 누르면 크게(앞·뒤)
+      · 받는 때 = 길 코스 한 바퀴·산 정상·빌딩 꼭대기(누적 기록 기준, 엽서첩·정복과 같은 셈) 또는 바깥 현장 완주(🏅)
+      · 새로 저장하는 것 없음 → 예전에 완주한 코스도 바로 메달이 보임
+   ② 지형 모형: 산 코스 전체 경로 창의 '지형 모형' (lib/model3d.js, 누를 때만 받음)
+      · 땅 높이 자료가 그 산과 맞는 곳만(MODEL_OK = tools/model3d_audit.js 합격, data/model3d_audit.json). 나머지·새로 넣은 산은 실험실 폰만 */
+const MODEL_OK = new Set(["sambong","daebong","baegun","wolbong","wabul","geomang","baegam-hy","abu","geumoreum","halla","m100-005","m100-085","m100-001","m100-040","m100-052","m100-073","m100-088","m100-020","m100-100","m100-072","m100-003","m100-022","m100-054","m100-099","std-116500701","std-113500101","std-116200501","std-267101801","std-267101101","std-267101601","std-272900101","std-271400201","std-271400301","std-271401101","std-277103301","std-271401201","std-287100101","std-287200101","std-287101801","std-301700101","std-301100601","std-317101801","std-317103701","std-418300101","std-418200201","std-414500201","std-418200701","std-411170201","std-416703701","std-418201101","std-416101301","std-416101401","std-416501801","std-418202101","std-416701701","std-418202601","std-414602401","std-418202901","std-416702701","std-418203301","std-416503101","std-428100801","std-427505101","std-422300801","std-421500701","std-427701901","std-421501001","std-421101101","std-427601501","std-422302301","std-427501901","std-427708301","std-428102201","std-427701501","std-427902801","std-427900901","std-428000701","std-428302001","std-428201701","std-427204601","std-427205201","std-427503901","std-428106201","std-427605401","std-427902301","std-421508704","std-422308101","std-421507001","std-427303301","std-421506501","std-428105001","std-421105201","std-427708001","std-427605301","std-437400401","std-437300401","std-437500301","std-431502201","std-431103101","std-431104701","std-442000401","std-447300301","std-441301701","std-447101601","std-447602401","std-448101401","std-441801701","std-441502801","std-441302701","std-442302701","std-457700101","std-457100101","std-451100501","std-451900401","std-457900201","std-451304501","std-451100801","std-457502601","std-451801001","std-451103401","std-457201401","std-451902301","std-457101301","std-457301601","std-457701501","std-451801801","std-457403701","std-457501901","std-451400301","std-457102401","std-457202301","std-457104401","std-457202901","std-457104501","std-457402601","std-457403001","std-468600101","std-468701801","std-461503801","std-461300701","std-468100501","std-461300901","std-468900701","std-467901901","std-467802501","std-468401501","std-468700801","std-461501401","std-467800801","std-468701101","std-469001601","std-461303201","std-467801201","std-468701701","std-461502701","std-461502801","std-469002101","std-467801901","std-468802901","std-471705701","std-479200201","std-472500201","std-471700201","std-477300301","std-472900201","std-472500501","std-472500901","std-477301101","std-471105201","std-478201201","std-472100701","std-472502001","std-471702401","std-477502101","std-472802701","std-477601201","std-477303501","std-478502801","std-471903101","std-472804901","std-472805001","std-477303801","std-479203801","std-483100101","std-488200101","std-482500201","std-488700201","std-481700201","std-488600901","std-488500301","std-482700801","std-488401601","std-488703701","std-488602001","std-481100301","std-482701601","std-483106401","std-483302501","std-488202501","std-488701401","std-488804901","std-481701101","std-482501701","std-481100401","std-488602801","std-481101801","std-488804801","std-488203501","std-487403501","std-488906901","std-483103001","std-482702501","std-481102001","std-483106801","std-488204101","std-483103501","std-488603701","std-488204701","std-488702401","std-487301501","std-483301201","std-487404001","std-482703301","std-483107101","std-482401401","std-488604601","std-488403201","std-487203601","std-482704201","std-481100701","std-488605101","std-482704301","std-488605201","std-483302201","std-487204101","std-488906101","std-488501301","std-488403901"]);
+const modelOK = m => !!(m && m.kind === 'mountain' && (MODEL_OK.has(m.id) || LAB_ON()));
+let RT_M3 = null, RT_M3N = 0;
+function rtModelOff(){ RT_M3N++; if (RT_M3){ try { RT_M3.stop(); } catch(e){} RT_M3 = null; } $('rtMap').classList.remove('m3on'); }
+const model3dLib = () => window.Model3D ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/model3d.js?v=' + BUILD; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('lib')); }; document.head.appendChild(s); });
+function rtModelOn(m, G){
+  rtModelOff(); const my = RT_M3N, box = $('rtMap');
+  $('rtSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.rv === 'model'));
+  box.style.height = '290px'; box.classList.add('m3on'); box.innerHTML = '<div class="m3w">' + T.m3_load + '</div>'; $('rtElev').innerHTML = '';
+  const fail = () => { if (my === RT_M3N) box.innerHTML = '<div class="m3w">' + T.m3_fail + '</div>'; };
+  model3dLib().then(() => Model3D.build(G.p)).then(M => {
+    if (my !== RT_M3N || $('routeBox').classList.contains('hidden')) return;
+    M.label = tr(m.name) + '  ' + m.summit.toLocaleString() + ' m  ·  ' + (m.distKm || (G.D / 1000).toFixed(1)) + ' km  ·  1:' + (Math.round(M.scale / 100) * 100).toLocaleString();
+    box.innerHTML = '<canvas class="m3" tabindex="0" role="img" aria-label="' + esc(tr(m.name) + ' ' + T.m3_model) + '"></canvas><span class="mcr">' + T.m3_src + '</span>';
+    RT_M3 = Model3D.view(box.querySelector('canvas'), M, { onLost: fail });
+    $('rtElev').innerHTML = '<div class="m3h">' + fillT('m3_hint', { x: M.exag }) + '</div>';
+  }).catch(fail);
+}
+/* 메달 그림: 1칸 = 1mm (견본 지름 64mm). side 'b' = 뒷면 */
+function medalPts(k, c){
+  if (k === 'r') return nuPts(c);
+  const G = c.kind === 'mountain' ? mtnGeo(c) : null; return G && G.p ? G.p : [];
+}
+function medalSvg(k, id, side, info){
+  const c = k === 'r' ? ALL_ROADS[id] : TGT(id), up = k === 'c', f = v => v.toFixed(1), GD = '#d9b44a', DK = '#1c3a2b';
+  const fit = (t, max, fs, min) => { const w = [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2E80 ? 1 : 0.6), 0); let s = Math.min(fs, max / w); if (s < min){ s = min; let n = [...t]; while (n.length > 2 && n.reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2E80 ? 1 : 0.6), 0) * s > max - s) n.pop(); t = n.join('').trim() + '…'; } return [t, s]; };
+  const tx = (t, y, max, fs, min) => { const [s, z] = fit(String(t), max, fs, min); return '<text x="0" y="' + y + '" font-size="' + z.toFixed(2) + '" fill="' + GD + '">' + esc(s) + '</text>'; };
+  let g = '<svg class="mdSvg" viewBox="-34 -41 68 75" role="img" aria-label="' + esc(T.md_fin + ' · ' + tr(c.short || c.name)) + '">' +
+    '<path fill-rule="evenodd" d="M-11.5-38.6h23a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-23a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4zM-9.2-35.4a1.8 1.8 0 0 0 0 3.6h18.4a1.8 1.8 0 0 0 0-3.6z" fill="' + GD + '"/>' +
+    '<circle r="32" fill="#a9862c"/><circle r="31.5" fill="' + GD + '"/><circle r="29.6" fill="' + DK + '"/><circle cy=".5" r="29.1" fill="#2f5d46"/><path d="M-26.8-11A29 29 0 0 1 0-29" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2" stroke-linecap="round"/><g text-anchor="middle" font-family="inherit" font-weight="800">';
+  if (side === 'b'){
+    g += tx(T.appName, -9, 46, 7.4, 3) + tx(T.md_fin, 2.5, 42, 9, 3) + tx('FINISHER', 9.5, 30, 3.6, 3) + tx(regionName(c.cityId) || '', 16, 38, 4, 2.6) + (info && info.d ? tx(info.d, 22, 30, 3.8, 2.6) : '');
+    return g + '</g></svg>';
+  }
+  const all = medalPts(k, c), st = Math.max(1, Math.ceil(all.length / 110)), p = all.filter((q, i) => i % st === 0 || i === all.length - 1);
+  if (p.length > 1){
+    const cs = Math.cos(p[0][0] * Math.PI / 180), X = p.map(q => q[1] * cs), Y = p.map(q => -q[0]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), s = Math.min(40 / ((x1 - x0) || 1e-9), 31 / ((y1 - y0) || 1e-9));
+    const P = p.map((q, i) => [(X[i] - (x0 + x1) / 2) * s, (Y[i] - (y0 + y1) / 2) * s - 6]), d = 'M' + P.map(q => f(q[0]) + ' ' + f(q[1])).join(' L'), a = P[0], b = P[P.length - 1];
+    g += '<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" stroke="' + DK + '" stroke-width="2.4" transform="translate(.5 .7)"/><path d="' + d + '" stroke="' + GD + '" stroke-width="1.9"/><path d="' + d + '" stroke="#f4dd94" stroke-width=".5" transform="translate(-.25 -.35)"/></g>' +
+      (up ? '<path d="M' + f(b[0]) + ' ' + f(b[1] - 3.4) + 'l3 5h-6z" fill="#f4dd94" stroke="' + DK + '" stroke-width=".6" stroke-linejoin="round"/>' : '') + '<circle cx="' + f(a[0]) + '" cy="' + f(a[1]) + '" r="2.3" fill="#f4dd94" stroke="' + DK + '" stroke-width=".7"/>';
+  } else g += c.kind === 'tower' ? '<path d="M-6 9V-15l6-7 6 7V9z" fill="' + GD + '"/><path d="M-3-11h6M-3-6h6M-3-1h6M-3 4h6" stroke="#2f5d46" stroke-width="1.6"/>' : up ? '<path d="M-19 8-6-15l6 9 5-7L19 8z" fill="' + GD + '"/>' : '<path d="M-14 6C-14-6 0 2 0-8S14-10 14-20" fill="none" stroke="' + GD + '" stroke-width="2.4" stroke-linecap="round"/>';
+  g += tx(tr(c.short || c.name), 18.5, 42, 6, 3.1) + tx(up ? (+c.summit || +c.gain || 0).toLocaleString() + ' m' : ((c.lengthM || 0) / 1000).toFixed(1) + ' km', 24.6, 24, 4, 3);
+  return g + '</g></svg>';
+}
+/* 완주 횟수·첫 완주 날짜는 남아 있는 기록에서 셈 */
+function medalInfo(k, id){
+  const c = k === 'r' ? ALL_ROADS[id] : TARGETS.find(t => t.id === id); if (!c) return null;
+  const need = k === 'r' ? c.lengthM : c.gain, tot = k === 'r' ? posTotal(c) : climbTotal(id), base = DB.base[k === 'r' ? id : 'c:' + id] || 0, fs = (DB.finStamps || {})[id] || [], n = need > 0 ? Math.floor(tot / need + 1e-6) : 0;
+  const mine = DB.records.filter(r => r.credit && (k === 'r' ? creditOf(r, c) : r.credit.course === 'climb' && r.credit.target === id)).sort((a, b) => new Date(a.date) - new Date(b.date)), site = fs.length > 0 || mine.some(r => r.siteTop);
+  if (!n && !site) return null;
+  let d = '', sum = 0; if (n) for (const r of mine){ sum += r.credit.m || 0; if (sum >= need - 1e-6){ d = localYmd(new Date(r.date)); break; } }
+  if (base && DB.conq && DB.conq[k + ':' + id]) d = DB.conq[k + ':' + id];   // '처음부터'를 누른 적이 있으면 기록 합으로는 날짜가 앞당겨짐 → 정복한 날
+  if (!d){ const x = fs[0] ? new Date(fs[0]) : (mine.find(r => r.siteTop) || {}).date; if (x) d = localYmd(new Date(x)); }
+  return { k, id, c, n: Math.max(n, fs.length, 1), d, site };
+}
+function medalAll(){
+  const ids = new Set(Object.keys(DB.finStamps || {}).filter(x => ALL_ROADS[x]).map(x => 'r:' + x));
+  DB.records.forEach(r => { const q = r.credit; if (!q) return; if (q.course === 'climb') ids.add('c:' + q.target); else ids.add('r:' + (q.course === 'sangnim' ? 'sangnim-3k' : q.target)); });
+  return [...ids].map(x => { const c = x[0] === 'r' && ALL_ROADS[x.slice(2)]; return x[0] === 'r' && !c ? null : medalInfo(x[0], x.slice(2)); }).filter(Boolean).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+}
+const MD_W = {};
+function medalWait(k, c, again){   // 산길 자료를 아직 못 받았으면 받은 뒤 다시 그림 (몇 번만)
+  if (k !== 'c' || c.kind !== 'mountain' || !c.geo || MTN_GEO[c.id] || (MD_W[c.id] || 0) >= 5) return; MD_W[c.id] = (MD_W[c.id] || 0) + 1; mtnGeo(c); setTimeout(again, 1200); }
+function medalShelf(){
+  const L = medalAll(); if (!L.length) return '';
+  L.forEach(x => medalWait(x.k, x.c, () => { if (!$('recScreen').classList.contains('hidden')) nuRecFill(); }));
+  return '<div class="nuPlH">' + esc(fillT('md_head', { n: L.length })) + '</div><div class="mdRow">' + L.map(x => '<button data-md="' + x.k + ':' + esc(x.id) + '">' + medalSvg(x.k, x.id, 'f') + '<b>' + esc(tr(x.c.short || x.c.name)) + '</b><em>' + esc(x.site ? T.md_site : fillT('md_cnt', { n: x.n })) + '</em></button>').join('') + '</div>';
+}
+function medalOpen(k, id){
+  const x = medalInfo(k, id); if (!x) return;
+  $('mdName').textContent = tr(x.c.short || x.c.name); $('mdSub').textContent = [x.site ? T.md_site : '', fillT('md_cnt', { n: x.n }), x.d ? fillT('md_first', { d: x.d }) : ''].filter(Boolean).join(' · ');
+  $('mdBig').innerHTML = '<div class="in"><div class="f">' + medalSvg(k, id, 'f') + '</div><div class="b">' + medalSvg(k, id, 'b', x) + '</div></div>';
+  const el = $('mdBig'), inn = el.firstChild; let deg = 0, sx = null, mv = 0; const set = v => { inn.style.transform = 'rotateY(' + v + 'deg)'; };
+  el.onpointerdown = e => { sx = e.clientX; mv = 0; inn.style.transition = 'none'; try { el.setPointerCapture(e.pointerId); } catch(z){} };
+  el.onpointermove = e => { if (sx == null) return; mv = e.clientX - sx; set(deg + mv * 0.9); };
+  el.onpointerup = () => { if (sx == null) return; sx = null; inn.style.transition = ''; deg = Math.abs(mv) < 6 ? deg + 180 : Math.round((deg + mv * 0.9 + Math.sign(mv) * 50) / 180) * 180; set(deg); };
+  el.onpointercancel = () => { sx = null; inn.style.transition = ''; set(deg); };
+  $('medalBox').classList.remove('hidden');
+}
+$('mdClose').onclick = () => $('medalBox').classList.add('hidden');
+$('medalBox').onclick = e => { if (e.target.id === 'medalBox') $('mdClose').click(); };
+function medalEnd(site){   // 끝 화면: 이번 운동에서 완주했을 때만
+  const el = $('endMedal'); if (!site) el.classList.add('hidden');
+  let k = 'r', id = null;
+  if (S.thike){ if (S.thikeTop){ k = 'c'; id = S.thike; } }
+  else if (site) id = site;
+  else if (!S.free && !S.hikeGps && S.endRes !== 'short'){ if (isClimb()){ if (S.telTop){ k = 'c'; id = DB.climb.sel; } } else if (S.didFin) id = COURSE.id; }
+  const x = id && medalInfo(k, id); if (!x) return;
+  const draw = () => { el.innerHTML = '<i>' + medalSvg(k, id, 'f') + '</i><span><b>' + esc(x.n > 1 ? fillT('md_nth', { n: x.n }) : T.md_got) + '</b><span>' + esc(T.md_keep).replace(' · ', '<br>') + '</span></span>'; };
+  draw(); medalWait(k, x.c, () => { if (!el.classList.contains('hidden')) draw(); }); el.onclick = () => medalOpen(k, id); el.classList.remove('hidden');
+}
 function openMtnRoute(id){
   const m = TGT(id), G = m && MTN_GEO[m.id]; if (!G) return;
   $('rtTitle').textContent = tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '');
   $('rtSub').textContent = (m.distKm || (G.D / 1000).toFixed(1)) + 'km · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm · ' + fmtT('rt_summit', { h: m.summit.toLocaleString() });
   const wn = (m.waypoints || []).filter(w => w.gi != null).length;
   $('rtLeg').innerHTML = (wn ? '<span>' + fmtT('rt_wp', { n: wn }) + '</span>' : '') + (G.src ? '<span>' + esc(G.src) + '</span>' : '');
-  $('routeBox').classList.remove('hidden');
+  $('routeBox').classList.remove('hidden'); rtModelOff(); $('routeBox').firstElementChild.scrollTop = 0;
+  $('rtSeg').classList.toggle('hidden', !modelOK(m)); $('rtSeg').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.rv === 'map'); b.onclick = () => { if (b.classList.contains('on')) return; if (b.dataset.rv === 'map') openMtnRoute(id); else rtModelOn(m, G); }; });
   const W = $('rtMap').clientWidth || 328, r = mtnMap(m, G, W, 240, 26, true);
   $('rtMap').style.height = '240px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>'; $('rtElev').innerHTML = mtnSvg(m, G, W, 110, 12, true);
   gpxBtn(!mtnLab(m) && !m.geoP && m.cityId !== 'mine' ? { id: m.id, name: tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : ''), pts: G.p, src: G.src || '' } : null);
@@ -5463,8 +5588,8 @@ $('rtGpx').onclick = async () => {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toastMsg(T.g_saved); } catch(e){ toastMsg(T.lpErr); }
   try { tel('gpx_out', { course: o.name }); } catch(e){}
 };
-$('rtClose').onclick = () => $('routeBox').classList.add('hidden');
-$('routeBox').onclick = e => { if (e.target.id === 'routeBox') $('routeBox').classList.add('hidden'); };
+$('rtClose').onclick = () => { rtModelOff(); $('routeBox').classList.add('hidden'); };
+$('routeBox').onclick = e => { if (e.target.id === 'routeBox') $('rtClose').click(); };
 /* 11/25 보스 승인 ①: 고른 코스 카드 안 행사 한 줄 (그 지역에 진행 중인 행사가 있을 때만) · 누르면 📣 행사 창 */
 function promoLine(c){ const pr = promoNow(c.cityId)[0], ev = evNear(c), cc = esc(c.cityId + '/' + c.id);   // 12/1: 근처 행사(공공 자료)도 고른 카드 안에서 한 줄
   if (pr || ev) telDay('promo_v', c.cityId + '/' + c.id);   // 12/10 B3: 🎁 한 줄 본 수 · 누르면 promo_t
@@ -6236,7 +6361,7 @@ function doEnd(){
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
   try { wakeLock && wakeLock.release(); } catch(e){}
   showRun(false); clearPopups(); mtnClear(); $('fixMsg').textContent = ''; $('fixIn').value = ''; $('endConq').classList.add('hidden');
-  fillEnd(); endResLine(); try { visitCard(); } catch(e){ $('visitCard').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
+  fillEnd(); endResLine(); try { medalEnd(); } catch(e){ $('endMedal').classList.add('hidden'); } try { visitCard(); } catch(e){ $('visitCard').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
 }
 /* 11/25 보스 승인 ③ '앱 안 홍보 자리': 방구석(실내)에서 국내 테마 길을 걸은 뒤 끝 화면에 '진짜 그곳' 카드 한 장
    · 사진(거점 사진) · 완주 횟수 · 현장 도장(GPS로 거점 80m 안에 실제로 간 곳) · 방문 혜택(PROMO perk, 있을 때만) · 누르면 지도에서 출발점 */
@@ -6313,7 +6438,7 @@ $('cfYes').onclick = () => { $('confirmBox').classList.add('hidden'); doEnd(); }
    · 웹: 닫을 것이 있을 때만 방문 기록 한 칸을 쌓아 두고, '뒤로'가 오면 backStep()
    · 설치 앱: MainActivity가 '뒤로' 때 window.bgrBack()을 부름. 닫을 것이 없으면 앱을 끄지 않고 뒤로 보냄 (APK v0.1.9부터) */
 const shown = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
-const BACK_BOX = { routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
+const BACK_BOX = { medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
 function backStep(){   // 닫은 것이 있으면 true
   if (shown('gallery')){ $('gallery').classList.add('hidden'); return true; }
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
@@ -8600,9 +8725,11 @@ function nuRecFill(){
   box.innerHTML = '<div class="nuCal"><div class="h"><span>' + esc(fillT('nu_calT', { m: mName })) + '</span><em>' + esc(fillT('w_calDays', { n })) + '</em></div><div class="g">' + cal + '</div>' +
       '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
+    medalShelf() +
     '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>') +
     '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
   { const lg = box.querySelector('.nuCal .lg'); if (lg){ let f = 11; while (f > 8 && lg.scrollWidth > lg.clientWidth + 1){ f -= .5; lg.style.fontSize = f + 'px'; } } }   // 12/16 글자 큰 폰·긴 언어도 한 줄: 넘치면 글자만 조금 줄임
+  box.querySelectorAll('[data-md]').forEach(d => d.onclick = () => medalOpen(d.dataset.md[0], d.dataset.md.slice(2)));
   box.querySelectorAll('[data-pl]').forEach(d => d.onclick = () => {   // 12/11 보스 '다녀온 길 탭하면 기록 화면으로 연결': 이달 그 코스 기록만 모아 보이고 가장 최근 기록을 펼침
     const id = d.dataset.pl.slice(2), n = new Date(), mine = DB.records.filter(r => r.credit && (r.credit.target === id || (id === 'sangnim-3k' && r.credit.course === 'sangnim'))).sort((a, b) => new Date(b.date) - new Date(a.date));
     REC.crs = id; REC.sv = 'month'; REC.day = ''; REC.mon = [n.getFullYear(), n.getMonth()]; REC.f = 'all'; REC.open = mine.length ? mine[0].id : null; REC.hub = null; refreshRec();
@@ -9946,6 +10073,7 @@ function evOpen(e){
 async function endFinCard(){
   const old = document.querySelector('#endScreen .endFin'); if (old) old.remove();
   const sid = S.sessionId, b = await siteFinCheck(); if (!b || sid !== S.sessionId || $('endScreen').classList.contains('hidden')) return;
+  try { medalEnd(b.c.id); } catch(e){}
   const el = document.createElement('div'); el.className = 'endFin';
   const pk = perkNow(b.c.cityId)[0];
   const rk = rankable(b.c), sec = rk ? rankSec(b.c) : 0, ask = DB.finSend == null || (rk && DB.finSend === true && DB.finV !== 2);
