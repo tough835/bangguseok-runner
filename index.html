@@ -232,6 +232,7 @@
   #popup{position:fixed;left:50%;top:calc(116px + env(safe-area-inset-top));transform:translateX(-50%);width:min(86vw,340px);
     background:rgba(255,253,246,.97);color:#24332a;border-radius:18px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
   #popup{animation:ppIn .25s ease-out}@keyframes ppIn{from{opacity:0}to{opacity:1}}#popup.out{opacity:0;transition:opacity .22s ease-in}   /* 12/22: 거점 알림도 스르르 열리고 닫힘 */
+  #popup.l3{box-sizing:border-box;left:10px;transform:none;width:min(314px,calc(100vw - 126px))}#popup.l3 .t{font-size:17px}#popup.l3 .ph{height:80px}
   #popup .t{font-size:20px;font-weight:900}
   #popup .ph{margin-top:8px;height:96px;border-radius:12px;border:2px dashed #b9b19a;display:flex;align-items:center;
     justify-content:center;text-align:center;font-size:13px;color:#8a8370;background:#f3efe2}
@@ -1035,7 +1036,7 @@
     #hudTop{right:420px}
     #map.big ~ #infoPanel,#infoPanel{right:420px}
     #hudBottom:not(.hidden) ~ #toast{bottom:20px;left:calc(50% - 150px)}
-    #popup,#cheer{left:calc(50% - 150px)}
+    #popup:not(.l3),#cheer{left:calc(50% - 150px)}
   }
   /* ── 12/10 보스 '날렵하고 세련되게': 공통 값 한 벌 (배치·크기·기능은 그대로, 굵기·선·글자 다듬기만) ──
      · 굵기 3단계: 큰 숫자 900 / 제목·큰 버튼 800 / 버튼·라벨 700  (전엔 글자마다 900이 섞여 무거워 보였음)
@@ -1887,7 +1888,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612262330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612262350';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3093,6 +3094,7 @@ Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 /* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_open": "3D로 둘러보기 (실험실)", "l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_open": "Look around in 3D (lab)", "l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_open": "3D浏览（实验室）", "l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_open": "3Dで見て回る（実験室）", "l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_open": "Xem quanh bằng 3D (thử nghiệm)", "l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_open": "Explorer en 3D (labo)", "l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_open": "Explorar en 3D (laboratorio)", "l3_lab": "laboratorio"});
+/* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
 Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
 Object.assign(TEXT.en, {"md_got": "You earned a finisher medal", "md_nth": "Finish no. {n}", "md_keep": "Kept in My records · tap to enlarge", "md_head": "Finisher medals: {n}", "md_fin": "FINISHED", "md_cnt": "Finished {n}×", "md_first": "First finish {d}", "md_site": "Finished on site", "md_flip": "Swipe or tap the medal to see the back", "m3_map": "Map", "m3_model": "Terrain model", "m3_load": "Building the model…", "m3_fail": "Couldn't build the model. Check your internet connection", "m3_hint": "Drag to turn, pinch to zoom · heights shown {x}×", "m3_src": "Elevation © AWS Terrain Tiles"});
@@ -3673,8 +3675,9 @@ function fmtTime(sec){ sec = Math.floor(sec); const h = Math.floor(sec/3600), m 
 let popupOut = 0, popupQueue = [], popupTimer = null, popupPos = 0, popupAt = null;
 function placePopup(){   // 위쪽 칸(작은 지도·알약·정보창) 바로 아래에 놓기
   const pp = $('popup'); if (pp.classList.contains('hidden')){ clearInterval(popupPos); return; }
-  let pt = 0; ['map', 'hudTop', 'infoPanel'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); });
-  pp.style.top = pt ? Math.round(pt + 8) + 'px' : '';
+  const v3 = l3On(); pp.classList.toggle('l3', v3);   // 12/26 가상 코스·석촌호수 3D 위에서는 작은 지도 왼쪽 하늘 자리에 → 길과 오른쪽 단추를 안 가림
+  let pt = v3 ? 2 : 0; (v3 ? landUI() ? ['hudTop', 'b3d'] : ['hudTop'] : ['map', 'hudTop', 'infoPanel']).forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); });
+  pp.style.top = pt === 2 ? 'calc(10px + env(safe-area-inset-top))' : pt ? Math.round(pt + 8) + 'px' : '';
 }
 function reopenHub(){ const p = S.lastHub; if (!p || !S.running) return; clearTimeout(popupTimer); popupTimer = null; popupQueue.unshift(p); nextPopup(); }   // 거점 칸을 누르면 마지막 거점 소개를 다시
 $('sNextBox').onclick = reopenHub; $('popup').addEventListener('click', e => { if (e.target.closest('#pPhoto')) return; clearTimeout(popupTimer); nextPopup(); });   // 거점 칸 = 지난 거점 다시 · 카드 누르면 닫기
@@ -4261,7 +4264,7 @@ function advance(dm){
     const goalHit = S.running && !S.goalDist && S.goalName === p.name && totalNow() >= S.goalAt;
     const off = p.lm.off || 0;   /* 11/22 보스 "근처라도 거점이 있다면 안내": 길에서 조금 떨어진 명소는 '도착' 대신 '근처' + 얼마나 떨어졌는지 */
     say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : fillT('v_arrive', { s: sayName(p.name) }));
-    const pinM = pinOn() && !S.gps && pinLm(p.lm);   // 12/16 실험실 거점 사진: 70m 앞 말풍선 카드로 이미 보여 줌 → 도착 큰 알림은 목표 도착일 때만(사진 없이)
+    const pinM = pinOn() && !S.gps && !l3On() && pinLm(p.lm);   // 12/16 실험실 거점 사진: 70m 앞 말풍선 카드로 이미 보여 줌 → 도착 큰 알림은 목표 도착일 때만(사진 없이)
     if (pinM && !goalHit) return;
     showPopup((goalHit ? '🎯 ' : '🚩 ') + p.name + ' ' + (off ? T.w_nearTag : T.arrive),
       (p.lm.at < 100 ? T.w_startPt : (p.lm.at / 1000).toFixed(1) + 'km') + (off ? ' · ' + fillT('w_offRoute', { o: off >= 1000 ? (off / 1000).toFixed(1) + 'km' : off + 'm' }) : '') + (p.desc ? ' · ' + p.desc : '') + (st.length ? '\n🔖 ' + T.passedBy + ': ' + st.join(' · ') : ''), pinM ? false : p.photo);
@@ -4475,7 +4478,7 @@ function hubAlerts(){
     if (nt.d <= m && nt.d > m * 0.4 && !ANN.has(key + ':' + m)){ ANN.add(key + ':' + m);
       const dd = m === 100 ? 100 : Math.max(100, Math.round(nt.d / 100) * 100);
       const msg = txt.replace('{s}', nt.name).replace('{d}', dd + (ACTIVE.lang === 'ko' ? '미터' : ' ' + T.j_meter)).replace('{c}', tr(COURSE.short || COURSE.name));
-      if (m === 100 && !nt.fin && nt.lm && !S.gps && pinOn() && pinLm(nt.lm)){ try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch(e){} say(msg.replace(/ · /g, ', ')); }   // 12/16 실험실 거점 사진: 곧 사진 카드가 뜨므로 글자 알림(토스트)은 겹치지 않게 빼고 소리·진동만
+      if (m === 100 && !nt.fin && nt.lm && !S.gps && pinOn() && !l3On() && pinLm(nt.lm)){ try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch(e){} say(msg.replace(/ · /g, ', ')); }   // 12/16 실험실 거점 사진: 곧 사진 카드가 뜨므로 글자 알림(토스트)은 겹치지 않게 빼고 소리·진동만
       else announce(msg); }
   });
 }
@@ -5445,7 +5448,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
-  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !(LAB_ON() && L3D_ON[COURSE.id]));
+  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = l3Lab() ? T.l3_open : '🏞 ' + T.vr_open;
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -6150,7 +6153,7 @@ $('bStart').onclick = () => {
   S.free = isFree() || !!S.thike; S.runRoute = S.free && DB.zone === 'out' && !S.thike && DB.free && DB.free.route && MINE.some(m => m.id === DB.free.route) ? DB.free.route : null; S.freeGoal = S.free && !hikeGps ? freeGoalVal() : 0; S.freeHit = false; voiceReset(); V3D.hot = false; meterStart();
   try { rgStart(); } catch(e){ RG.on = false; }   // 12/19 바깥 코스 길 안내
   /* 12/19 보스 '이 코스는 직접 촬영 영상이 있는데 왜 안 나오지?': 영상이 ▶ 칸 안 맨 위 한 줄에만 있어 눌러야 나왔음 → 보스가 직접 찍은 속도 맞춤 영상(video.mine·sync, 지금은 실험실 폰만)은 출발하면 바로 영상 화면으로 (🗺 지도 버튼으로 끔) */
-  if (!S.gps && !S.free && !isClimb() && COURSE.video && COURSE.video.mine && COURSE.video.sync) setTimeout(() => { if (S.running && !VID.on) try { vidOn(); } catch(e){} }, 900);
+  if (!S.gps && !S.free && !isClimb() && COURSE.video && COURSE.video.mine && COURSE.video.sync) setTimeout(() => { if (S.running && !VID.on && !l3On()) try { vidOn(); } catch(e){} }, 900);
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
@@ -11278,23 +11281,28 @@ const mapCur = m => m.includes('vid') && VID.on && !VID.mine ? 'vid' : mapCur0(m
    · 들어가는 곳 두 군데: ① 전체 경로 창 '3D로 둘러보기' ② 운동 화면 지도 단추 위성 → 그림 → 3D
    · 따로 떨어진 칸(iframe)이라 닫으면 칸째 지워 메모리도 비움. 간 거리는 앱 거리 비율로 넘김 (l3Now)
    · 11/30 '길 코스 3D 끔'(V3D_ROAD_OFF)은 그대로 — 이 코스만 따로 */
-const L3D_ON = { 'seokchon-3k': 1 };
+/* 12/26 보스 '메인 앱에 넣어': 상림 한 바퀴 가상 코스(속도에 맞춰 풍경이 흐름) — 실험실 아님, 모두에게. vrun.html + lib/vrun.js + lib/vcourse.js + data/vr/<코스번호>/ (처음 약 1.8MB, 가면서 모두 약 3.4MB)
+   · pg = 여는 화면 · lab = 실험실 폰만 · fit = [앱 거리 m, 풍경 거리 m] — 거점 안내와 건물이 나타나는 때를 맞춤 */
+const L3D_ON = { 'seokchon-3k': { pg: 'lab3d.html', lab: 1 }, 'sangnim-3k': { pg: 'vrun.html', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
+const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => l3Lab() ? '🏙 3D' : '🏞 ' + T.vr_name;
+window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, fit: L3D_ON[id].fit && L3D_ON[id].fit.map(([a, b]) => [a / 2380 * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
 const L3 = { fr: null, st: null, bad: false };
-const l3Src = run => 'lab3d.html?v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
+const l3Src = run => L3D_ON[COURSE.id].pg + '?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
-const l3Able = () => LAB_ON() && !!L3D_ON[COURSE.id] && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
+const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
 const l3On = () => !!DB.l3d && l3Able() && !VID.on;
-function l3Show(on){ const e = $('lake3d'); if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && !DB.l3d) l3Off(); }
+function l3Show(on){ const e = $('lake3d'); if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
 function l3Tick(pos, sp){
   const h = Math.round(AREA.bot / DPR) + 'px', e = $('lake3d'); if (e.style.height !== h) e.style.height = h;
-  L3.st = { show: true, m: pos, len: L, kmh: S.paused ? 0 : sp };
+  L3.st = { show: true, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk' };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
   if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
 }
-function l3Off(){ if (L3.fr){ L3.fr.remove(); L3.fr = null; } L3.st = null; $('lake3d').classList.add('hidden'); }
+const l3Free = f => { try { f.contentWindow.vrFree && f.contentWindow.vrFree(); } catch(e){} f.remove(); };
+function l3Off(){ if (L3.fr){ const f = L3.fr; L3.fr = null; l3Free(f); } L3.st = null; $('lake3d').classList.add('hidden'); }
 window.l3Now = () => document.hidden ? null : L3.st;                                              // 3D 칸이 매 장면마다 물어봄
 window.l3Bad = msg => { L3.bad = true; l3Off(); toastMsg(msg); if (S.running) showViewMode(true); };   // 3D가 안 되면 원래 지도로 (이번에 앱을 켠 동안)
-$('rtL3').onclick = () => { $('l3Box').querySelectorAll('iframe').forEach(f => f.remove()); l3Frame('l3Box', false); $('l3Box').classList.remove('hidden'); };
-$('l3X').onclick = () => { $('l3Box').classList.add('hidden'); $('l3Box').querySelectorAll('iframe').forEach(f => f.remove()); };
+$('rtL3').onclick = () => { $('l3Box').querySelectorAll('iframe').forEach(l3Free); l3Frame('l3Box', false); $('l3Box').classList.remove('hidden'); };
+$('l3X').onclick = () => { $('l3Box').classList.add('hidden'); $('l3Box').querySelectorAll('iframe').forEach(l3Free); };
 function mapModes(){ return mapModes0(); }   // 12/13 보스: 지도 탭엔 영상(🎬) 안 넣음 — 위성·그림만. 코스 영상은 ▶ 유튜브 칸에서
 function mapModes0(){
   const hot = V3D.hot; V3D.hot = false; const c3 = (!V3D_LAB_ONLY || LAB_ON()) && v3dAble() && !NAV.full; V3D.hot = hot;   // 과열로 평면이 됐어도 3D를 다시 고를 수 있게
@@ -11844,7 +11852,7 @@ function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 �
   $('bFs').classList.toggle('hidden', !(vOK && VID.on));   // 12/19 전체 화면
   const m = mapModes(), b = $('b3d'); $('bSat').classList.add('hidden');
   b.classList.toggle('hidden', m.length < 2 || mine); vidBtnPos(); if (m.length < 2) return;
-  const c = mapCur(m), lb = isClimb() && c === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : MAPL[c];
+  const c = mapCur(m), lb = isClimb() && c === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : c === 'l3d' ? l3Name() : MAPL[c];
   b.textContent = String(lb).split(' ')[0]; b.setAttribute('aria-label', lb + ' ↻'); b.title = lb;   // 12/1 보스: 글자 없이 지금 지도 아이콘만 (🛰 위성 · 🗺 지도 · 🎨 그림 · 🎬 영상 …)
   if (c === '3d' || c === 'toon'){ v3dLoad(); if (V3D.ready && V3D.sty !== c) v3dStyle(c); }
 }
@@ -11911,7 +11919,7 @@ $('b3d').onclick = e => { e.stopPropagation(); const m = mapModes(); if (m.lengt
 $('bYt').onclick = e => { e.stopPropagation(); vidEnter(); };
 $('bVidOff').onclick = e => { e.stopPropagation(); vidOffNow(); };
 function setMode(n){
-  if (n === 'l3d'){ DB.l3d = true; saveDB(); showViewMode(true); toastMsg(MAPL.l3d + ' · ' + T.l3_lab); return; }
+  if (n === 'l3d'){ DB.l3d = true; saveDB(); showViewMode(true); toastMsg(l3Name() + (l3Lab() ? ' · ' + T.l3_lab : '')); return; }
   if (DB.l3d) DB.l3d = false;
   if (n === '3d' || n === 'toon'){ V3D.hot = false; METER.hz.bad = 0; DB.v3d = true; DB.v3dSty = n === 'toon' ? 'toon' : 'sat'; if (V3D.ready) v3dStyle(n); } else { DB.v3d = false; if (n !== 'flat'){ DB.sat = true; DB.mapSty = n; } }
   saveDB(); showViewMode(true); toastMsg(isClimb() && n === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : ACTIVE.lang !== 'ko' || MAPL[n].includes('지도') ? MAPL[n] : MAPL[n] + ' 지도'); }
