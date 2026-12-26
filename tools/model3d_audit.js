@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8765/index.html?notel'); await p.waitForTimeout(3000); await p.addScriptTag({ url: 'lib/model3d.js' });
   const ids = await p.evaluate(() => TARGETS.filter(t => t.kind === 'mountain' && t.geo).map(t => t.id)), out = [];
   for (let i = 0; i < ids.length; i += 6) out.push(...await p.evaluate(ids => Promise.all(ids.map(async id => {
-    const m = TGT(id), r = { id, name: tr(m.name), lab: mtnLab(m), summit: m.summit };
+    const m = TGT(id), r = { id, name: tr(m.name), lab: mtnLab(m), summit: m.summit, geo: m.geo };
     try {
       const P = (await (await fetch(m.geo)).json()).p; let M; for (let k = 0; k < 3 && !M; k++) try { M = await Model3D.build(P); } catch(e){ if (k === 2) throw e; }
       const s = []; P.forEach((q, i) => { if (!i){ s.push(q); return; } const a = P[i - 1], n = Math.max(1, Math.round(kmBetween(a, q) * 100)); for (let k = 1; k <= n; k++) s.push([0, 1, 2].map(j => a[j] + (q[j] - a[j]) * k / n)); });
