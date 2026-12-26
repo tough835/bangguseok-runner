@@ -16,14 +16,15 @@ html,body{height:100%;margin:0;overflow:hidden;background:#2b1d14;color:var(--in
 #dock{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--paper);border-radius:18px 18px 0 0}
 #pos{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
 input{width:100%;height:28px;margin:0;accent-color:var(--on)}
+#tip{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 16px;border-radius:20px;background:#000a;color:#fff;font-size:15px;font-weight:700;text-align:center;pointer-events:none}#tip[hidden]{display:none}
 .row{display:flex;gap:8px}button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:700 15px/1.2 inherit;font-family:inherit}
 button[aria-pressed=true]{background:var(--on);color:var(--onx)}
 #src{margin:0;font-size:11px;line-height:1.5;opacity:.8}
-.run #dock,.run #spot{display:none}
+.run #dock,.run #spot{display:none}.run #tip{top:72%}
 body:not(.run) #cr{display:none}
-@media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}.run #cr{bottom:6px}}
+@media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}.run #cr{bottom:6px}.run #tip{top:60%;left:calc(50% - 150px);max-width:calc(100% - 332px)}}
 </style></head><body>
-<canvas id="gl"></canvas><p id="spot" role="status"></p><p id="cr">© OpenStreetMap · Overture Maps · Mapzen</p>
+<canvas id="gl"></canvas><p id="spot" role="status"></p><p id="tip" role="status" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Mapzen</p>
 <section id="dock"><div id="pos"><span id="km"></span><span id="kl"></span></div><input id="bar" type="range" min="0" max="1000" value="0">
 <div class="row" id="sp"></div>
 <p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Terrain Tiles (Mapzen) · Poly Haven (CC0) · ez-tree (MIT) · three.js (MIT)</p></section>
