@@ -1,0 +1,37 @@
+함양 대봉산 (빼빼재 → 감투산 → 계관봉) 가상 코스 재료 출처 / Sources
+
+길·건물·물·숲: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation
+길: 산림청 전국등산로표준데이터
+길 높이: Copernicus GLO-30 (© DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, EU·ESA 제공)
+둘레 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT)
+길·헬기장 넷·갈림길·안테나·정상 자리: 산림청 전국등산로표준데이터(2016-12-31 기준, 488700301 괘관산·488703901 대봉산)
+밧줄·바위·이정표·정상석·쉬는 등산객·새 모양: 직접 만듦. 정상석·밧줄·억새 자리는 산행 글로 어림
+걷는 사람 그림: 방구석일주가 AI로 만든 그림. 실제 인물이 아님
+로드뷰와 남의 영상은 쓰지 않음
+
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

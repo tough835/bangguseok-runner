@@ -6,7 +6,7 @@
 둘레 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT)
-계단·밧줄·바위·이정표·정상석·등산객 모양: 직접 만듦. 자리는 어림
+바위·이정표·정상석·등산객 모양: 직접 만듦. 자리는 어림
 로드뷰와 남의 영상은 쓰지 않음
 
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
