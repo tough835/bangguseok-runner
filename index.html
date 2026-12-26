@@ -15,7 +15,9 @@
   #bkBox textarea{font-family:ui-monospace,monospace}
   .langrow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 4px;font-size:15px;font-weight:700}   /* 11/25 다국어: 언어 고르기 */
   .langrow span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .langrow select{flex:0 0 46%;min-width:0;height:44px;border-radius:12px;border:2px solid rgba(var(--ink),.22);background:var(--ch2,#26282c);color:var(--tx);font-size:15px;font-weight:600;padding:0 8px}
+  .modal a{color:var(--vtx)}   /* 12/26: 어두운 화면에서 남색 링크가 안 보이던 것 */
+  #setScreen .titlebar{justify-content:flex-start;gap:12px}   /* 12/26: '내 기록' 제목처럼 왼쪽으로 */
+  .langrow select{flex:0 1 auto;max-width:62%;min-width:0;height:44px;border-radius:12px;border:2px solid rgba(var(--ink),.22);background:var(--ch2,#26282c);color:var(--tx);font-size:15px;font-weight:600;padding:0 8px}
   body.running #view, body.running #map, body.running #hudTop, body.running #hudBottom, body.running #map3d{touch-action:none}   /* 11/17 보스 "3D 확대 안 됨": 운동 중 화면은 두 손가락 동작을 앱이 직접 받음 */
   #view{position:fixed;inset:0;width:100%;height:100%;display:block}
 
@@ -1867,7 +1869,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612261030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612261115';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3059,6 +3061,14 @@ Object.assign(TEXT.ja, {"nu_tHome": "ホーム", "nu_tCourse": "コース", "nu_
 Object.assign(TEXT.vi, {"nu_tHome": "Trang chủ", "nu_tCourse": "Tuyến", "nu_tRec": "Nhật ký", "nu_tSet": "Cài đặt"});
 Object.assign(TEXT.fr, {"nu_tHome": "Accueil", "nu_tCourse": "Parcours", "nu_tRec": "Activités", "nu_tSet": "Réglages"});
 Object.assign(TEXT.es, {"nu_tHome": "Inicio", "nu_tCourse": "Rutas", "nu_tRec": "Registros", "nu_tSet": "Ajustes"});
+/* 12/26 출시 전 점검: 외국어 화면에 남아 있던 한국어 글자 → 7개 언어 표 */
+Object.assign(TEXT.ko, {"lx_gnd": "지상 {e}m", "lx_more": "자세히", "lx_toGoal": "목표까지", "lx_none": "이 지역엔 {f}{a} 코스가 없어요.", "lx_near": "내 주변 {a} 코스 보기", "lx_climbH": "오를 높이 {h}", "lx_steps": "계단 {n}개", "lx_avg": "평균 시속 {v}km", "lx_rng": "거리는 0.5~42km 사이로 넣어 주세요 (지금 {k}km로 찾아요)", "lx_zoomD": "{n}배 · 끌어서 이동", "lx_zoom": "{n}배", "lx_lapN": "{n}바퀴", "lx_elev": "해발 {e}m", "lx_from": "출발 {k}km", "lx_toTop": "정상까지 ↑{m}m", "lx_at": "{k}km 지점", "lx_floors": "오른 층수", "lx_pub": "이 길 모두에게 공개 신청", "lx_pubW": "(신청함)", "lx_trail": "등산로", "lx_height": "높이 약 {m}m", "lx_top": "정상 인증!", "lx_stamp": "현장 도장을 찍었어요", "lx_saveM": "내 산 코스로 저장", "lx_loop": "순환", "lx_fin": "완주 지점", "lx_vErr": "영상 재생 오류 {e}", "lx_vBlock": "이 영상은 유튜브에서만 볼 수 있게 막혀 있어요 · 🎬 바꾸기", "lx_vLoad": "영상을 못 불러왔어요 (인터넷 확인)", "lx_ytNo": "복사한 글에 유튜브 링크가 없어요", "lx_ytHold": "칸을 길게 눌러 붙여넣은 뒤 한 번 더 눌러 주세요", "lx_ytPlay": "띄우기", "lx_speed": "{n}배속", "lx_pubAg": "이미 신청한 코스예요 · 다시 보내면 새로 신청돼요", "lx_fbC": "코스 신고", "lx_fbT": "의견·문제 보내기", "lx_fbCs": "무엇이 문제인지 적어 주세요 (위험한 길·사유지·잘못된 내용 등)", "lx_fbS": "짧게라도 큰 도움이 돼요", "lx_win": "창밖 = 실제 항공사진", "lx_winF": "{n}층쯤부터 창밖에 실제 항공사진이 보여요", "lx_fixA": "{t}분에 {v}km면 시속 {k}km예요.", "lx_fixB": "계기판이 오늘 누적 거리라면 앞 기록 {p}km를 뺀 <b>{s}km</b>가 맞아요.", "lx_fixC": "숫자를 한 번 더 확인해 주세요.", "lx_fixS": "{s}km로 맞추기", "lx_fixK": "{v}km 그대로", "lx_kg0": "체중만 넣어도 훨씬 정확해져요", "lx_kg2": "쉬는 대사량까지 반영해요", "lx_kg1": "키·나이·성별을 넣으면 쉬는 대사량까지 반영(차이 1~3%)"});
+Object.assign(TEXT.en, {"lx_gnd": "{e} m above ground", "lx_more": "Details", "lx_toGoal": "To goal", "lx_none": "No {f}{a} courses in this area.", "lx_near": "See {a} courses near me", "lx_climbH": "{h} climb", "lx_steps": "{n} stairs", "lx_avg": "avg {v} km/h", "lx_rng": "Enter 0.5–42 km (searching with {k} km now)", "lx_zoomD": "{n}× · drag to move", "lx_zoom": "{n}×", "lx_lapN": "{n} lap(s)", "lx_elev": "{e} m elevation", "lx_from": "{k} km from start", "lx_toTop": "↑{m} m to the top", "lx_at": "at {k} km", "lx_floors": "Floors climbed", "lx_pub": "Submit this route to share", "lx_pubW": "(submitted)", "lx_trail": "trail", "lx_height": "about {m} m high", "lx_top": "Summit reached!", "lx_stamp": "On-site stamp earned", "lx_saveM": "Save as my mountain course", "lx_loop": "Loop", "lx_fin": "Finish", "lx_vErr": "Video error {e}", "lx_vBlock": "This video only plays on YouTube · 🎬 Change", "lx_vLoad": "Couldn’t load the video (check internet)", "lx_ytNo": "No YouTube link in the copied text", "lx_ytHold": "Long-press the box to paste, then tap again", "lx_ytPlay": "Play", "lx_speed": "{n}× speed", "lx_pubAg": "Already submitted · sending again makes a new request", "lx_fbC": "Report a course", "lx_fbT": "Send feedback · problem", "lx_fbCs": "Tell us what is wrong (unsafe road, private land, wrong info…)", "lx_fbS": "Even a short note helps a lot", "lx_win": "Outside = real aerial photo", "lx_winF": "Real aerial photo outside from about floor {n}", "lx_fixA": "{v} km in {t} min is {k} km/h.", "lx_fixB": "If the display shows today’s total, minus the earlier {p} km it is <b>{s} km</b>.", "lx_fixC": "Please check the number again.", "lx_fixS": "Set to {s} km", "lx_fixK": "Keep {v} km", "lx_kg0": "just adding weight makes it much more accurate", "lx_kg2": "includes resting energy", "lx_kg1": "add height, age and sex to include resting energy (1–3% difference)"});
+Object.assign(TEXT.zh, {"lx_gnd": "离地 {e} 米", "lx_more": "详情", "lx_toGoal": "距目标", "lx_none": "该地区没有{f}{a}路线。", "lx_near": "查看我附近的{a}路线", "lx_climbH": "爬升 {h}", "lx_steps": "{n} 级台阶", "lx_avg": "平均 {v} km/h", "lx_rng": "请输入 0.5~42km（目前按 {k}km 查找）", "lx_zoomD": "{n}倍 · 拖动移动", "lx_zoom": "{n}倍", "lx_lapN": "{n}圈", "lx_elev": "海拔 {e} 米", "lx_from": "距起点 {k}km", "lx_toTop": "距山顶 ↑{m} 米", "lx_at": "{k}km 处", "lx_floors": "爬升楼层", "lx_pub": "申请公开这条路线", "lx_pubW": "（已申请）", "lx_trail": "登山路", "lx_height": "高度约 {m} 米", "lx_top": "登顶认证！", "lx_stamp": "已盖实地印章", "lx_saveM": "保存为我的登山路线", "lx_loop": "环线", "lx_fin": "终点", "lx_vErr": "视频播放错误 {e}", "lx_vBlock": "该视频只能在 YouTube 观看 · 🎬 更换", "lx_vLoad": "无法加载视频（请检查网络）", "lx_ytNo": "复制的内容中没有 YouTube 链接", "lx_ytHold": "长按输入框粘贴后再点一次", "lx_ytPlay": "播放", "lx_speed": "{n}倍速", "lx_pubAg": "已申请过 · 再次发送将重新申请", "lx_fbC": "举报路线", "lx_fbT": "反馈·问题", "lx_fbCs": "请写明问题（危险道路、私人土地、信息错误等）", "lx_fbS": "简短几句也很有帮助", "lx_win": "窗外 = 真实航拍照片", "lx_winF": "约 {n} 层起窗外显示真实航拍照片", "lx_fixA": "{t} 分钟 {v}km 即时速 {k}km。", "lx_fixB": "若显示的是今日累计，减去之前的 {p}km 应为 <b>{s}km</b>。", "lx_fixC": "请再确认一次数字。", "lx_fixS": "改为 {s}km", "lx_fixK": "保持 {v}km", "lx_kg0": "只填体重也会准确很多", "lx_kg2": "已计入静息代谢", "lx_kg1": "填写身高、年龄、性别可计入静息代谢（差 1~3%）"});
+Object.assign(TEXT.ja, {"lx_gnd": "地上 {e}m", "lx_more": "詳しく", "lx_toGoal": "目標まで", "lx_none": "この地域には{f}{a}コースがありません。", "lx_near": "近くの{a}コースを見る", "lx_climbH": "上る高さ {h}", "lx_steps": "階段 {n}段", "lx_avg": "平均 時速{v}km", "lx_rng": "0.5~42kmで入力してください（今は{k}kmで探します）", "lx_zoomD": "{n}倍 · ドラッグで移動", "lx_zoom": "{n}倍", "lx_lapN": "{n}周", "lx_elev": "標高 {e}m", "lx_from": "出発から {k}km", "lx_toTop": "頂上まで ↑{m}m", "lx_at": "{k}km地点", "lx_floors": "上った階数", "lx_pub": "このコースの公開を申請", "lx_pubW": "（申請済み）", "lx_trail": "登山道", "lx_height": "高さ約 {m}m", "lx_top": "登頂認証！", "lx_stamp": "現地スタンプを押しました", "lx_saveM": "自分の山コースに保存", "lx_loop": "周回", "lx_fin": "ゴール地点", "lx_vErr": "動画の再生エラー {e}", "lx_vBlock": "この動画はYouTubeでのみ見られます · 🎬 変更", "lx_vLoad": "動画を読み込めません（通信を確認）", "lx_ytNo": "コピーした文にYouTubeリンクがありません", "lx_ytHold": "欄を長押しして貼り付け、もう一度押してください", "lx_ytPlay": "再生", "lx_speed": "{n}倍速", "lx_pubAg": "申請済みのコースです · もう一度送ると新しい申請になります", "lx_fbC": "コースを報告", "lx_fbT": "ご意見·問題を送る", "lx_fbCs": "問題を書いてください（危険な道・私有地・誤った内容など）", "lx_fbS": "短くてもとても助かります", "lx_win": "窓の外 = 実際の航空写真", "lx_winF": "{n}階あたりから窓の外に実際の航空写真が見えます", "lx_fixA": "{t}分で{v}kmなら時速{k}kmです。", "lx_fixB": "表示が今日の合計なら、前の{p}kmを引いた<b>{s}km</b>が正しいです。", "lx_fixC": "数字をもう一度確認してください。", "lx_fixS": "{s}kmに合わせる", "lx_fixK": "{v}kmのまま", "lx_kg0": "体重だけでもずっと正確になります", "lx_kg2": "安静時代謝も反映します", "lx_kg1": "身長・年齢・性別を入れると安静時代謝も反映（差1~3%）"});
+Object.assign(TEXT.vi, {"lx_gnd": "Cao {e} m so với mặt đất", "lx_more": "Chi tiết", "lx_toGoal": "Còn tới mục tiêu", "lx_none": "Khu vực này chưa có cung {f}{a}.", "lx_near": "Xem cung {a} gần tôi", "lx_climbH": "độ cao {h}", "lx_steps": "{n} bậc thang", "lx_avg": "trung bình {v} km/h", "lx_rng": "Hãy nhập 0,5–42 km (đang tìm với {k} km)", "lx_zoomD": "{n}× · kéo để di chuyển", "lx_zoom": "{n}×", "lx_lapN": "{n} vòng", "lx_elev": "độ cao {e} m", "lx_from": "cách điểm đầu {k} km", "lx_toTop": "còn ↑{m} m tới đỉnh", "lx_at": "tại km {k}", "lx_floors": "Số tầng đã leo", "lx_pub": "Đăng ký chia sẻ cung này", "lx_pubW": "(đã gửi)", "lx_trail": "đường mòn", "lx_height": "cao khoảng {m} m", "lx_top": "Đã chinh phục đỉnh!", "lx_stamp": "Đã nhận dấu tại chỗ", "lx_saveM": "Lưu làm cung núi của tôi", "lx_loop": "Vòng", "lx_fin": "Đích", "lx_vErr": "Lỗi phát video {e}", "lx_vBlock": "Video này chỉ xem được trên YouTube · 🎬 Đổi", "lx_vLoad": "Không tải được video (kiểm tra mạng)", "lx_ytNo": "Nội dung đã sao chép không có liên kết YouTube", "lx_ytHold": "Nhấn giữ ô để dán rồi nhấn lại", "lx_ytPlay": "Phát", "lx_speed": "tốc độ {n}×", "lx_pubAg": "Đã gửi rồi · gửi lại sẽ tạo yêu cầu mới", "lx_fbC": "Báo cáo cung", "lx_fbT": "Gửi góp ý · sự cố", "lx_fbCs": "Hãy ghi vấn đề (đường nguy hiểm, đất tư, thông tin sai…)", "lx_fbS": "Chỉ vài chữ cũng rất hữu ích", "lx_win": "Ngoài cửa sổ = ảnh hàng không thật", "lx_winF": "Từ khoảng tầng {n} sẽ thấy ảnh hàng không thật", "lx_fixA": "{v} km trong {t} phút là {k} km/h.", "lx_fixB": "Nếu máy hiện tổng hôm nay, trừ {p} km trước đó còn <b>{s} km</b>.", "lx_fixC": "Hãy kiểm tra lại con số.", "lx_fixS": "Đặt thành {s} km", "lx_fixK": "Giữ {v} km", "lx_kg0": "chỉ cần cân nặng là chính xác hơn nhiều", "lx_kg2": "đã tính cả năng lượng khi nghỉ", "lx_kg1": "thêm chiều cao, tuổi, giới tính để tính cả lúc nghỉ (chênh 1–3%)"});
+Object.assign(TEXT.fr, {"lx_gnd": "{e} m au-dessus du sol", "lx_more": "Détails", "lx_toGoal": "Avant l’objectif", "lx_none": "Aucun parcours {f}{a} dans cette région.", "lx_near": "Voir les parcours {a} près de moi", "lx_climbH": "de {h} de montée", "lx_steps": "{n} marches", "lx_avg": "moy. {v} km/h", "lx_rng": "Entrez entre 0,5 et 42 km (recherche avec {k} km)", "lx_zoomD": "{n}× · glissez pour déplacer", "lx_zoom": "{n}×", "lx_lapN": "{n} tour(s)", "lx_elev": "alt. {e} m", "lx_from": "à {k} km du départ", "lx_toTop": "↑{m} m jusqu’au sommet", "lx_at": "au km {k}", "lx_floors": "Étages montés", "lx_pub": "Proposer ce parcours à tous", "lx_pubW": "(envoyé)", "lx_trail": "sentier", "lx_height": "altitude env. {m} m", "lx_top": "Sommet atteint !", "lx_stamp": "Tampon sur place obtenu", "lx_saveM": "Enregistrer comme mon parcours", "lx_loop": "Boucle", "lx_fin": "Arrivée", "lx_vErr": "Erreur vidéo {e}", "lx_vBlock": "Vidéo visible seulement sur YouTube · 🎬 Changer", "lx_vLoad": "Vidéo non chargée (vérifiez Internet)", "lx_ytNo": "Aucun lien YouTube dans le texte copié", "lx_ytHold": "Appui long pour coller, puis touchez à nouveau", "lx_ytPlay": "Lire", "lx_speed": "vitesse {n}×", "lx_pubAg": "Déjà envoyé · renvoyer crée une nouvelle demande", "lx_fbC": "Signaler un parcours", "lx_fbT": "Envoyer un avis · problème", "lx_fbCs": "Décrivez le problème (route dangereuse, terrain privé, erreur…)", "lx_fbS": "Même quelques mots nous aident", "lx_win": "Dehors = vraie photo aérienne", "lx_winF": "Vraie photo aérienne dès l’étage {n} environ", "lx_fixA": "{v} km en {t} min, soit {k} km/h.", "lx_fixB": "Si l’écran affiche le total du jour, moins {p} km déjà faits : <b>{s} km</b>.", "lx_fixC": "Vérifiez encore le chiffre.", "lx_fixS": "Mettre {s} km", "lx_fixK": "Garder {v} km", "lx_kg0": "le poids seul améliore déjà beaucoup", "lx_kg2": "inclut l’énergie au repos", "lx_kg1": "ajoutez taille, âge et sexe pour inclure le repos (écart 1–3 %)"});
+Object.assign(TEXT.es, {"lx_gnd": "{e} m sobre el suelo", "lx_more": "Detalles", "lx_toGoal": "Hasta la meta", "lx_none": "No hay rutas {f}{a} en esta zona.", "lx_near": "Ver rutas {a} cerca de mí", "lx_climbH": "de {h} de subida", "lx_steps": "{n} escalones", "lx_avg": "media {v} km/h", "lx_rng": "Introduce entre 0,5 y 42 km (ahora busca con {k} km)", "lx_zoomD": "{n}× · arrastra para mover", "lx_zoom": "{n}×", "lx_lapN": "{n} vuelta(s)", "lx_elev": "{e} m de altitud", "lx_from": "a {k} km de la salida", "lx_toTop": "↑{m} m hasta la cima", "lx_at": "en el km {k}", "lx_floors": "Pisos subidos", "lx_pub": "Proponer esta ruta a todos", "lx_pubW": "(enviada)", "lx_trail": "sendero", "lx_height": "altura aprox. {m} m", "lx_top": "¡Cima alcanzada!", "lx_stamp": "Sello en el lugar conseguido", "lx_saveM": "Guardar como mi ruta de montaña", "lx_loop": "Circular", "lx_fin": "Meta", "lx_vErr": "Error de vídeo {e}", "lx_vBlock": "Este vídeo solo se ve en YouTube · 🎬 Cambiar", "lx_vLoad": "No se cargó el vídeo (revisa Internet)", "lx_ytNo": "No hay enlace de YouTube en el texto copiado", "lx_ytHold": "Mantén pulsado para pegar y toca otra vez", "lx_ytPlay": "Reproducir", "lx_speed": "velocidad {n}×", "lx_pubAg": "Ya enviada · enviar de nuevo crea otra solicitud", "lx_fbC": "Reportar una ruta", "lx_fbT": "Enviar opinión · problema", "lx_fbCs": "Cuéntanos el problema (camino peligroso, terreno privado, datos erróneos…)", "lx_fbS": "Aunque sea breve, ayuda mucho", "lx_win": "Fuera = foto aérea real", "lx_winF": "Foto aérea real desde el piso {n} aprox.", "lx_fixA": "{v} km en {t} min son {k} km/h.", "lx_fixB": "Si muestra el total de hoy, restando {p} km anteriores son <b>{s} km</b>.", "lx_fixC": "Revisa el número otra vez.", "lx_fixS": "Ajustar a {s} km", "lx_fixK": "Dejar {v} km", "lx_kg0": "solo con el peso ya es mucho más preciso", "lx_kg2": "incluye el gasto en reposo", "lx_kg1": "añade altura, edad y sexo para incluir el reposo (1–3 % de diferencia)"});
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -4135,7 +4145,7 @@ function walkPassed(before, after){
 function climbPassed(m, before, after){
   const out = [];
   for (let k = Math.floor(before / m.gain); k <= Math.floor(after / m.gain); k++){
-    (m.waypoints || []).forEach(w => { const at = k * m.gain + wpAt(m, w); if (at > before && at <= after){ const wk = WIKI[w.wiki || ('ko:' + tr(w.name).replace(/^\d+층 /, ''))]; out.push({ name: tr(w.name), tw: m.kind === 'tower', desc: (WP_DESC[tr(w.name)] ? WP_DESC[tr(w.name)] + ' · ' : '') + (m.kind === 'tower' ? '지상 ' + w.elev.toLocaleString() + 'm' : T.elevAt.replace('{e}', w.elev.toLocaleString())) + (m.kind !== 'tower' ? ' · 🌡 ' + T.tempLow.replace('{t}', Math.round((w.elev - m.base) * 0.006)) : ''), photo: wk && wk.u ? (PHOTO_CREDIT[wk.u] = wk.c, PHOTO_LINK[wk.u] = wk.l, wk.u) : undefined }); } });
+    (m.waypoints || []).forEach(w => { const at = k * m.gain + wpAt(m, w); if (at > before && at <= after){ const wk = WIKI[w.wiki || ('ko:' + tr(w.name).replace(/^\d+층 /, ''))]; out.push({ name: tr(w.name), tw: m.kind === 'tower', desc: (WP_DESC[tr(w.name)] ? WP_DESC[tr(w.name)] + ' · ' : '') + (m.kind === 'tower' ? fillT('lx_gnd', { e: w.elev.toLocaleString() }) : T.elevAt.replace('{e}', w.elev.toLocaleString())) + (m.kind !== 'tower' ? ' · 🌡 ' + T.tempLow.replace('{t}', Math.round((w.elev - m.base) * 0.006)) : ''), photo: wk && wk.u ? (PHOTO_CREDIT[wk.u] = wk.c, PHOTO_LINK[wk.u] = wk.l, wk.u) : undefined }); } });
     const top = (k + 1) * m.gain;
     if (top > before && top <= after) out.push({ name: tr(m.name) + ' ' + T.summit, short: tr(m.name), photo: m.photo || true,
       desc: (m.kind === 'tower' ? towerSize(m) : T.elevAt.replace('{e}', m.summit.toLocaleString())) + ' · ' + (MTN_DESC[m.id] || tr(m.desc || m.trail)) });
@@ -4169,7 +4179,7 @@ function lapVisit(){
   const rg = regionOf(CITY.id); if (!rg || rg.country !== 'kr') return;
   const pr = promoNow(CITY.id)[0], nm = tr(COURSE.short || COURSE.name), rn = regionName(CITY.id);
   if (!pr) return;   // 11/25: '진짜 ○○은 △△에 있어요' 한 줄은 끝 화면 '진짜로 걸어 보기' 카드로 옮김 (같은 말 두 번 X)
-  el.innerHTML = '🎁 <b>' + esc(pr.title) + '</b>' + (pr.link ? ' · <a href="' + esc(pr.link) + '" target="_blank">자세히</a>' : '');
+  el.innerHTML = '🎁 <b>' + esc(pr.title) + '</b>' + (pr.link ? ' · <a href="' + esc(pr.link) + '" target="_blank">' + esc(T.lx_more) + '</a>' : '');
   el.classList.remove('hidden');
 }
 /* 완주: 창을 띄워 끝낼지·한 바퀴 더 할지 고름. 25초 안에 안 누르면 한 바퀴 더(기계는 계속 돌고 있으니) */
@@ -4450,7 +4460,7 @@ function hudClimb(st){
   $('sNextLabel').textContent = tower ? T.toTop : T.hNow;
   if (tower) $('sNextDist').textContent = Math.round(st.left).toLocaleString() + ' m';
   else $('sNextDist').innerHTML = st.hgt.toLocaleString() + '<span class="hTop"> / ' + st.m.summit.toLocaleString() + 'm</span>'; $('sCourseLeft').classList.add('hidden'); $('sCourseLeft').parentElement.classList.remove('hasLeft');
-  $('sNextName').textContent = goalOn() && !S.goalHit ? '🎯 목표까지 ' + Math.max(1, Math.ceil((S.goalSec - S.elapsed) / 60)) + T.min   /* 11/20 보스 폰(폭 360): 뒤에 %·층을 붙이면 잘림 → 목표 시간만 */
+  $('sNextName').textContent = goalOn() && !S.goalHit ? '🎯 ' + T.lx_toGoal + ' ' + Math.max(1, Math.ceil((S.goalSec - S.elapsed) / 60)) + T.min   /* 11/20 보스 폰(폭 360): 뒤에 %·층을 붙이면 잘림 → 목표 시간만 */
     : (st.geo ? fillT('w_trailPos', { a: (st.gp.dist / 1000).toFixed(1), b: (st.geo.D / 1000).toFixed(1) })   /* 11/20: 실제 산길로는 몇 km째인지 (오르는 높이와 걷는 거리가 다름) */
       : tower && !st.m.eq ? (st.m.floors - st.floor) + T.floorUnit : Math.floor(st.ratio * 100) + '%') + ' · ' + Math.max(1, Math.round(st.remain / climbMpm())) + T.min;
   /* 11/19 보스 폰 "좌우 정보 산만 · 오른쪽은 시간을 크게": 왼쪽 = 남은 높이(줄어듦) / 오른쪽 = 운동 시간(크게) + 오늘 오른 높이(작게) */
@@ -5182,7 +5192,7 @@ function refreshCourses0(){
   if (!tabs.includes(DB.tab)) DB.tab = tabs[0];
   if (!tabs.length){   // 이 지역에 그 운동 코스가 없음 → 내 주변(지역 구분 없이)으로 안내
     $('tabSeg').classList.add('hidden'); $('courseToggle').classList.add('hidden'); $('bStart').classList.toggle('need', !isFree());
-    $('courseList').innerHTML = '<div class="muted" style="padding:12px;line-height:1.6">이 지역엔 ' + (actGrp(S.act) === 'foot' && (DB.dist || 'all') !== 'all' ? DIST.find(x => x[0] === DB.dist)[1] + ' ' : actGrp(S.act) === 'bike' && (DB.distB || 'all') !== 'all' ? DIST_BIKE.find(x => x[0] === DB.distB)[1] + ' ' : actGrp(S.act) === 'up' && (DB.distU || 'all') !== 'all' ? '오를 높이 ' + DIST_UP.find(x => x[0] === DB.distU)[1] + ' ' : '') + GRP_NAME[actGrp(S.act)] + ' 코스가 없어요.<br><a href="#" id="goNear" style="color:var(--vtx)">📍 내 주변 ' + GRP_NAME[actGrp(S.act)] + ' 코스 보기</a></div>';
+    $('courseList').innerHTML = '<div class="muted" style="padding:12px;line-height:1.6">' + fillT('lx_none', { f: (actGrp(S.act) === 'foot' && (DB.dist || 'all') !== 'all' ? DIST.find(x => x[0] === DB.dist)[1] + ' ' : actGrp(S.act) === 'bike' && (DB.distB || 'all') !== 'all' ? DIST_BIKE.find(x => x[0] === DB.distB)[1] + ' ' : actGrp(S.act) === 'up' && (DB.distU || 'all') !== 'all' ? fillT('lx_climbH', { h: DIST_UP.find(x => x[0] === DB.distU)[1] }) + ' ' : ''), a: GRP_NAME[actGrp(S.act)] }) + '<br><a href="#" id="goNear" style="color:var(--vtx)">📍 ' + fillT('lx_near', { a: GRP_NAME[actGrp(S.act)] }) + '</a></div>';
     $('goNear').onclick = e => { e.preventDefault(); DB.browse = 'near'; saveDB(); refreshBrowse(); };
     return; }
   setTimeout(geoNote, 0);
@@ -5450,7 +5460,7 @@ function promoLine(c){ const pr = promoNow(c.cityId)[0], ev = evNear(c), cc = es
 function evMark(c){ return !!(promoNow(c.cityId).length || evNear(c)); }   // 12/1 보스: 목록 카드엔 표시 하나만 · 12/2 보스 '아미 안대로': 행사 그림은 🎁 하나로 (🎉는 완주 축하에만)
 function evOpenC(id){ const c = ALL_ROADS[id], e = c && evNear(c); if (e) evOpen(e); }
 const flTx = (st, f) => st.m.eq ? Math.round(f === undefined ? st.climbed : f / st.m.floors * st.m.gain) + 'm' : (f === undefined ? st.floor : f) + 'F';   // eq 탑은 층 대신 높이
-const towerSize = m => m.eq ? m.summit + 'm' + (m.steps ? ' · 계단 ' + m.steps.toLocaleString() + '개' : '') : m.floors + T.floorUnit + ' · ' + m.summit + 'm';   // eq = 층이 없는 탑(층수는 3m 환산)
+const towerSize = m => m.eq ? m.summit + 'm' + (m.steps ? ' · ' + fillT('lx_steps', { n: m.steps.toLocaleString() }) : '') : m.floors + T.floorUnit + ' · ' + m.summit + 'm';   // eq = 층이 없는 탑(층수는 3m 환산)
 function climbRow(m, o){
   if (o.sel && m.cityId) telDay('view', m.cityId + '/' + m.id);   // 12/10 B3: 산·빌딩도 고른 카드 = 본 수
   const total = climbTotal(m.id), done = Math.floor(total / m.gain), pct = Math.floor((total % m.gain) / m.gain * 100), real = realOf(m.id);
@@ -5853,7 +5863,7 @@ function saveManual(amt, min, act){
 $('bAdd').onclick = openAdd;
 let bdSex = '';
 function bodyNote(){ const n = [$('bdKg').value, $('bdCm').value, $('bdAge').value].filter(v => v).length;
-  $('bdNote').textContent = !$('bdKg').value ? T.kcalLv0 + ' — 체중만 넣어도 훨씬 정확해져요' : (n === 3 && bdSex) ? T.kcalLv2 + ' — 쉬는 대사량까지 반영해요' : T.kcalLv1 + ' — 키·나이·성별을 넣으면 쉬는 대사량까지 반영(차이 1~3%)'; }
+  $('bdNote').textContent = !$('bdKg').value ? T.kcalLv0 + ' — ' + T.lx_kg0 : (n === 3 && bdSex) ? T.kcalLv2 + ' — ' + T.lx_kg2 : T.kcalLv1 + ' — ' + T.lx_kg1; }
 function bodySexBtns(){ $('bdSex').querySelectorAll('[data-sex]').forEach(b => b.classList.toggle('on', b.dataset.sex === bdSex)); bodyNote(); }
 $('bBody').onclick = () => { const b = DB.body || {}; $('bdKg').value = b.kg || ''; $('bdCm').value = b.cm || ''; $('bdAge').value = b.age || ''; bdSex = b.sex || ''; bodySexBtns(); $('bodyBox').classList.remove('hidden'); };
 $('bdSex').querySelectorAll('[data-sex]').forEach(b => b.onclick = () => { bdSex = b.dataset.sex; bodySexBtns(); });
@@ -5915,7 +5925,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 /* 11/21 검수 A7: 러너는 1km당 시간을 봄 → 끝 화면 요약 줄 끝에 평균 (자전거 = 평균 시속) */
 function paceTxt(){
   if (S.sessionM < 200 || S.elapsed < 30) return '';
-  if (S.act === 'bike') return ' · 평균 시속 ' + (S.sessionM / 1000 / (S.elapsed / 3600)).toFixed(1) + 'km';
+  if (S.act === 'bike') return ' · ' + fillT('lx_avg', { v: (S.sessionM / 1000 / (S.elapsed / 3600)).toFixed(1) });
   const sec = Math.round(S.elapsed / (S.sessionM / 1000)); return ' · ' + T.tm_avg + ' ' + Math.floor(sec / 60) + "'" + String(sec % 60).padStart(2, '0') + '"/km';
 }
 function fillEnd(){
@@ -6256,9 +6266,9 @@ $('bFix').onclick = () => {   // 기계에 찍힌 숫자로 맞추기
   const g = FIXOK ? null : fixGuard(v); FIXOK = false;
   if (g){
     const mins = Math.round(S.elapsed / 60);
-    $('fixMsg').innerHTML = '⚠️ ' + mins + '분에 ' + v + 'km면 시속 ' + g.kmh + 'km예요.' +
-      (g.sub != null ? '<br>계기판이 오늘 누적 거리라면 앞 기록 ' + g.prev + 'km를 뺀 <b>' + g.sub + 'km</b>가 맞아요.' : '<br>숫자를 한 번 더 확인해 주세요.') +
-      '<div class="fixAsk">' + (g.sub != null ? '<button data-fixv="' + g.sub + '">' + g.sub + 'km로 맞추기</button>' : '') + '<button data-fixv="' + v + '" class="sub">' + v + 'km 그대로</button></div>';
+    $('fixMsg').innerHTML = '⚠️ ' + fillT('lx_fixA', { t: mins, v: v, k: g.kmh }) +
+      (g.sub != null ? '<br>' + fillT('lx_fixB', { p: g.prev, s: g.sub }) : '<br>' + T.lx_fixC) +
+      '<div class="fixAsk">' + (g.sub != null ? '<button data-fixv="' + g.sub + '">' + fillT('lx_fixS', { s: g.sub }) + '</button>' : '') + '<button data-fixv="' + v + '" class="sub">' + fillT('lx_fixK', { v: v }) + '</button></div>';
     return;
   }
   const oldM = S.sessionM, usedSensor = SENS.sessDist > 0;
@@ -7141,7 +7151,7 @@ $('lpGo').onclick = lpFind;
 $('lpDist').querySelectorAll('button').forEach(b => b.onclick = () => { $('lpDist').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   const own = b.dataset.km === '0'; $('lpKmRow').classList.toggle('hidden', !own); $('lpKmRow').style.display = own ? 'flex' : 'none';
   if (own){ $('lpKm').value = LP.km || 3; $('lpKm').focus(); } else LP.km = +b.dataset.km; });
-$('lpKm').oninput = () => { const v = parseFloat($('lpKm').value); if (v >= 0.5 && v <= 42){ LP.km = Math.round(v * 10) / 10; $('lpMsg').textContent = ''; } else $('lpMsg').textContent = '거리는 0.5~42km 사이로 넣어 주세요 (지금 ' + LP.km + 'km로 찾아요)'; };   // 11/17 보스: 원하는 거리 직접 입력 (0.5~42km)
+$('lpKm').oninput = () => { const v = parseFloat($('lpKm').value); if (v >= 0.5 && v <= 42){ LP.km = Math.round(v * 10) / 10; $('lpMsg').textContent = ''; } else $('lpMsg').textContent = fillT('lx_rng', { k: LP.km }); };   // 11/17 보스: 원하는 거리 직접 입력 (0.5~42km)
 document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(b => b.onclick = () => { const k = b.dataset.c; LP.cond.has(k) ? LP.cond.delete(k) : LP.cond.add(k);
   if (LP.cond.has(k) && (k === 'flat' || k === 'hill')) LP.cond.delete(k === 'flat' ? 'hill' : 'flat');   // 평지·언덕은 둘 중 하나
   document.querySelectorAll('#lpCond [data-c],#lpCond2 [data-c]').forEach(x => x.classList.toggle('on', LP.cond.has(x.dataset.c))); });
@@ -7474,8 +7484,8 @@ function panTick(){
 $('panBack').onclick = () => panReset();
 function zoomTag(){ const t = $('zoomTag'); if (!t) return;
   if (!S.running){ t.classList.add('hidden'); return; }   // 시작 화면에 배율 안내가 남지 않게
-  if (NAV.full && S.running && !isClimb()){ t.textContent = NAV.fz > 1 ? '🔍 ' + NAV.fz.toFixed(1) + '배 · 끌어서 이동' : ''; t.classList.toggle('hidden', NAV.fz <= 1); clearTimeout(t._t); if (NAV.fz > 1) t._t = setTimeout(() => t.classList.add('hidden'), 2500); return; }
-  t.textContent = NAV.zoom === 1 ? '' : NAV.zoom > 10 ? '🔍 ' + Math.round(220 * NAV.zoom / 1000) + 'km' : (1 / NAV.zoom >= 1 ? '🔍 ' + (1 / NAV.zoom).toFixed(1) + '배' : '🔍 ' + (1 / NAV.zoom).toFixed(2) + '배'); t.classList.toggle('hidden', NAV.zoom === 1);
+  if (NAV.full && S.running && !isClimb()){ t.textContent = NAV.fz > 1 ? '🔍 ' + fillT('lx_zoomD', { n: NAV.fz.toFixed(1) }) : ''; t.classList.toggle('hidden', NAV.fz <= 1); clearTimeout(t._t); if (NAV.fz > 1) t._t = setTimeout(() => t.classList.add('hidden'), 2500); return; }
+  t.textContent = NAV.zoom === 1 ? '' : NAV.zoom > 10 ? '🔍 ' + Math.round(220 * NAV.zoom / 1000) + 'km' : (1 / NAV.zoom >= 1 ? '🔍 ' + fillT('lx_zoom', { n: (1 / NAV.zoom).toFixed(1) }) : '🔍 ' + fillT('lx_zoom', { n: (1 / NAV.zoom).toFixed(2) })); t.classList.toggle('hidden', NAV.zoom === 1);
   clearTimeout(t._t); if (NAV.zoom !== 1) t._t = setTimeout(() => t.classList.add('hidden'), 1500); }   // 11/18 보스 "배율 표시가 그대로 남음" → 바꾼 뒤 잠깐만
 /* 11/16 보스: 정보창이 확대한 전체 경로를 가림 → 정보창을 누르면 한 줄로 접힘 / 다시 누르면 펼침 (화면 바꾸기는 오른쪽 위 작은 창) */
 function ipFold(mini){ DB.ipMini = !!mini; $('infoPanel').classList.toggle('mini', DB.ipMini); $('ipFold').textContent = DB.ipMini ? T.ipOpen : T.ipClose; AREA = viewArea(); }
@@ -7595,7 +7605,7 @@ function kcalDayHtml(){ const dk = dayKcal();
 /* 11/24 보스: 동백섬처럼 짧은 순환 코스는 '몇 바퀴'가 자랑 → 기록에 🔁 N바퀴 */
 const lapsOf = r => { const c = r.credit; if (!c || c.course !== 'walk') return 0; const co = ALL_ROADS[c.target]; if (!co || !co.loop || co.lengthM > 3000) return 0; return Math.floor((c.m || 0) / co.lengthM + 0.05); };
 const recWhere0 = r => { const c = r.credit || {}; if (r.free && !r.credit) return T.freeTag + (r.free.goal ? ' ' + freeGoalText(r.free.goal, r.free.unit === 'floor') : ''); return (r.free ? T.freeTag + ' ' : '') + (c.course === 'climb' ? tr(TGT(c.target).short || TGT(c.target).name).replace('지리산 ', '') : roadName(c.course === 'sangnim' ? 'sangnim-3k' : c.target)); };
-const recWhere = r => recWhere0(r) + (lapsOf(r) >= 1 ? ' · 🔁 ' + lapsOf(r) + '바퀴' : '');
+const recWhere = r => recWhere0(r) + (lapsOf(r) >= 1 ? ' · 🔁 ' + fillT('lx_lapN', { n: lapsOf(r) }) : '');
 const recAmt = r => (ACTS[r.act] || ACTS.tread).kind === 'up' ? (r.upM || 0).toLocaleString() + 'm' : ((r.distM || 0) / 1000).toFixed(2) + 'km';
 function recLine(r){ const d = new Date(r.date), a = ACTS[r.act] || ACTS.tread;
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + a.icon + ' ' + recAmt(r) + ' ' + recWhere(r) + (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : ''); }
@@ -7643,12 +7653,12 @@ function recHubs(r){
       const w = (m.waypoints || []).find(x => tr(x.name) === n);
       if (!w) return { name: n, meta: tr(m.name) };
       const km = m.distKm && w.at != null ? (m.distKm * w.at).toFixed(1) : '', left = m.summit && w.elev ? m.summit - w.elev : 0;   // 11/24: 설명이 없는 지점은 아는 사실(높이·위치)로 한 줄
-      return { name: n, desc: w.desc ? tr(w.desc) : (WP_DESC[n] || ''), meta: [tr(m.trailName || m.name), w.elev ? '해발 ' + w.elev.toLocaleString() + 'm' : '', km ? '출발 ' + km + 'km' : '', left > 0 ? '정상까지 ↑' + left + 'm' : ''].filter(Boolean).join(' · '), photo: typeof w.photo === 'string' ? w.photo : undefined };
+      return { name: n, desc: w.desc ? tr(w.desc) : (WP_DESC[n] || ''), meta: [tr(m.trailName || m.name), w.elev ? fillT('lx_elev', { e: w.elev.toLocaleString() }) : '', km ? fillT('lx_from', { k: km }) : '', left > 0 ? fillT('lx_toTop', { m: left }) : ''].filter(Boolean).join(' · '), photo: typeof w.photo === 'string' ? w.photo : undefined };
     });
   }
   const co = ALL_ROADS[c.course === 'sangnim' ? 'sangnim-3k' : c.target], lms = (co && co.landmarks) || [];
   return names.map(n => { const l = lms.find(x => tr(x.name) === n);
-    return l ? { name: n, desc: tr(l.desc), meta: tr((co && (co.short || co.name)) || '') + (l.at != null ? ' · ' + (l.at / 1000).toFixed(1) + 'km 지점' : ''), photo: typeof l.photo === 'string' ? l.photo : HUB_PHOTO[l.id] } : { name: n, meta: co ? tr(co.short || co.name) : '' }; });
+    return l ? { name: n, desc: tr(l.desc), meta: tr((co && (co.short || co.name)) || '') + (l.at != null ? ' · ' + fillT('lx_at', { k: (l.at / 1000).toFixed(1) }) : ''), photo: typeof l.photo === 'string' ? l.photo : HUB_PHOTO[l.id] } : { name: n, meta: co ? tr(co.short || co.name) : '' }; });
 }
 function recHubCard(h){   // 광고·행사 자리는 내용이 생기면 이 카드 아래에 (지금은 비움 — 다른 것으로 채우지 말 것)
   return '<div class="rhub">' + (h.photo ? '<img src="' + esc(h.photo) + '" alt="" loading="lazy">' : '') + '<b>' + esc(h.name) + '</b>' + (h.desc ? '<p>' + esc(h.desc) + '</p>' : '<p class="muted">아직 설명이 없어요</p>') + '</div>';
@@ -7708,7 +7718,7 @@ function refreshRec(){
   const dist = list.reduce((a, r) => a + (r.distM || 0), 0), up = list.reduce((a, r) => a + (r.upM || 0) + (r.gainM || 0), 0), sec = list.reduce((a, r) => a + (r.sec || 0), 0);
   const cnt = list.filter(r => r.src !== 'legacy').length;
   $('recSum').innerHTML =
-    (dist < 50 && up > 0 ? '<div><span>오른 층수</span><b>' + list.reduce((a, r) => a + upFloors(r.credit && TARGETS.find(t => t.id === r.credit.target), (r.upM || 0) + (r.gainM || 0)), 0).toLocaleString() + T.floorUnit + '</b></div>'   // 11/19 보스 폰: 계단만 한 날 '거리 0.0km'가 고장처럼 보임
+    (dist < 50 && up > 0 ? '<div><span>' + T.lx_floors + '</span><b>' + list.reduce((a, r) => a + upFloors(r.credit && TARGETS.find(t => t.id === r.credit.target), (r.upM || 0) + (r.gainM || 0)), 0).toLocaleString() + T.floorUnit + '</b></div>'   // 11/19 보스 폰: 계단만 한 날 '거리 0.0km'가 고장처럼 보임
       : '<div><span>' + T.sDist + '</span><b>' + (dist / 1000).toFixed(1) + 'km</b></div>') +
     (up > 0 ? '<div><span>' + T.sUp + '</span><b>' + up.toLocaleString() + 'm</b></div>'   // 12/4 보스 폰 '자전거인데 오른 높이 0m': 높이 자료 없는 기록뿐이면 0m 대신 운동한 날 수
       : dayF ? '<div><span>' + T.r_spd + '</span><b>' + (dist >= 50 && sec >= 60 ? (dist / sec * 3.6).toFixed(1) : '0') + 'km/h</b></div>'   // 일 탭: 하루 운동한 날 수는 뜻이 없어 평균 속도
@@ -7745,7 +7755,7 @@ function refreshRec(){
       const hasAna = r.src === 'gps' && TRK[r.id] && TRK[r.id].p.length > 5;   // 11/30 바깥 운동 분석 (끝 화면과 같은 칸)
       if (sel && hasAna) html += '<div class="rdet"><div class="anaHost" data-ana="' + r.id + '"></div></div>';
       if (sel && (hubs.length || isMine)) html += '<div class="rdet">' + (hubs.length ? '<div class="rhubs">' + hubs.map((h, i) => '<button data-rh="' + i + '" class="' + (REC.hub === i ? 'on' : '') + '">📍 ' + esc(h.name) + '</button>').join('') + '</div>' : '') +
-        (isMine ? '<button class="toggle rpub" data-pub="' + r.credit.target + '">🌍 이 길 모두에게 공개 신청' + (MINE.find(x => x.id === r.credit.target).pub === 'wait' ? ' (신청함)' : '') + '</button>' : '') + '</div>';
+        (isMine ? '<button class="toggle rpub" data-pub="' + r.credit.target + '">🌍 ' + T.lx_pub + (MINE.find(x => x.id === r.credit.target).pub === 'wait' ? ' ' + T.lx_pubW : '') + '</button>' : '') + '</div>';
     });
   });
   if (groups.length > showN) html += '<button class="x2" id="recMore">' + fillT('r_more', { n: groups.length - showN }) + ' ▾</button>';
@@ -8312,7 +8322,7 @@ function homeTrip(){
     return '<div class="tpR k' + kd + (op ? ' op' : '') + '" data-tk="' + kd + '"><div class="tpH"><span>' + kI(TRIP_KI[kd]) + esc(g.nm) + ' <span class="ar">' + (op ? '▴' : '›') + '</span></span><span class="d">' + esc(sd + ' ~' + (sd === today ? '' : ' ' + today)) + '</span></div>' +
       '<div class="tpN">' + (M ? Math.round(rest).toLocaleString() : rest >= 10 ? Math.round(rest).toLocaleString() : rest.toFixed(1)) + '<small> / ' + Math.round(len).toLocaleString() + (M ? ' m' : ' km') + '</small><em>' + pct + '%</em></div>' +
       '<div class="tpBar"><i style="width:' + Math.max(1, pct) + '%"></i></div>' +
-      '<div class="tpX">' + esc(M ? fillT('tp_nextM', { k: Math.round(lk).toLocaleString() }) : fillT('tp_next', { s: nx[0], k: lk >= 10 ? Math.round(lk) : lk.toFixed(1) })) + (kd === 'w' && stk >= 2 ? esc(fillT('w_streak', { n: stk })) : '') + '</div>' +
+      '<div class="tpX">' + esc(M ? fillT('tp_nextM', { k: Math.round(lk).toLocaleString() }) : fillT('tp_next', { s: nx[0], k: lk >= 10 ? Math.round(lk) : lk.toFixed(1) })) + (kd === 'w' && stk >= 2 && !document.documentElement.classList.contains('nui') ? esc(fillT('w_streak', { n: stk })) : '') + '</div>' +
       (TRIP_LIST ? list(kd, S, g, rest) : '<button class="tpMore" data-tpl="1">' + esc(T.tp_other) + ' ▾</button>') + '</div>'; };
   const tile = kd => { const S = DB[TRIP_KEY[kd]], g = tripGoal(S.id), M = kd === 'm', rest = Math.max(0, Math.min(g.len - (M ? 1 : 0.01), t[kd] - S.base)), pct = Math.min(99, Math.floor(rest / g.len * 100)), z = rest < (M ? 1 : 0.05);
     return '<button class="tpTl k' + kd + (TRIP_OPEN === kd ? ' on' : '') + (z ? ' z' : '') + '" data-tt="' + kd + '" aria-expanded="' + (TRIP_OPEN === kd) + '" aria-label="' + esc(tpLb[kd] + ' · ' + g.nm + ' ' + pct + '%') + '">' + '<span class="l">' + esc(tpLb[kd]) + '</span><b>' + pct + '<small>%</small>' + kI(TRIP_KI[kd]) + '</b><span class="tpBar"><i style="width:' + (z ? 0 : Math.max(2, pct)) + '%"></i></span></button>'; };
@@ -9569,10 +9579,10 @@ function thikeCheck(lat, lon){
   if (bd > 120) return;   // 등산로에서 120m 넘게 떨어지면 진행으로 치지 않음
   S.thikeR = Math.max(S.thikeR || 0, G.d[bi] / G.D);
   [[0.25, '4분의 1'], [0.5, '절반'], [0.75, '4분의 3']].forEach(([q, nm]) => { if (S.thikeR >= q && !S.thikeMs.includes(q)){ S.thikeMs.push(q);
-    toastMsg('⛰ ' + tr(m.name) + ' 등산로 ' + nm + ' · 높이 약 ' + Math.round(G.e[bi]).toLocaleString() + 'm', 5000); say(fillT('v_mtnTrail', { m: sayName(tr(m.name)), s: sayName(nm) })); } });
+    toastMsg('⛰ ' + tr(m.name) + ' ' + T.lx_trail + ' ' + nm + ' · ' + fillT('lx_height', { m: Math.round(G.e[bi]).toLocaleString() }), 5000); say(fillT('v_mtnTrail', { m: sayName(tr(m.name)), s: sayName(nm) })); } });
   const top = G.p[G.p.length - 1];
   if (!S.thikeTop && gpsDist({ lat, lon }, { lat: top[0], lon: top[1] }) <= 60){ S.thikeTop = true; S.thikeR = 1;
-    showPopup('🏔 ' + tr(m.name) + ' 정상 인증!', m.summit.toLocaleString() + 'm · 현장 도장을 찍었어요', false); say(fillT('v_summitOk', { m: sayName(tr(m.name)) })); autosave(false); }
+    showPopup('🏔 ' + tr(m.name) + ' ' + T.lx_top, m.summit.toLocaleString() + 'm · ' + T.lx_stamp, false); say(fillT('v_summitOk', { m: sayName(tr(m.name)) })); autosave(false); }
 }
 function demEle(pts){   // [[위도, 경도]] → 높이(m) 배열. 3D와 같은 AWS 지형 조각(terrarium), 조각 40장 넘으면 한 단계 거칠게
   const go = z => {
@@ -9597,7 +9607,7 @@ function fillHike(){
   if (S.thike){   // 산에서 인터넷이 약해도 진행·인증은 바로 남김 (오른 높이는 등산로 기준 추정 → 지형 자료가 오면 고침)
     const tm = TGT(S.thike), ratio = S.thikeTop ? 1 : (S.thikeR || 0);
     if (r){ r.act = 'hike'; r.distM = Math.round(S.sessionM); r.upM = Math.round(tm.gain * ratio); r.credit = { course: 'climb', target: tm.id, m: Math.round(tm.gain * ratio) }; r.free = undefined; if (S.thikeTop) r.siteTop = true; saveDB(); }
-    thLine = '<br>' + (S.thikeTop ? '🏔 <b>' + tr(tm.name) + ' 정상 인증</b>' : '⛰ ' + tr(tm.name) + ' 등산로 <b>' + Math.round(ratio * 100) + '%</b>');
+    thLine = '<br>' + (S.thikeTop ? '🏔 <b>' + tr(tm.name) + ' ' + T.lx_top.replace(/ ?[!！]$|^¡|!$/g, '') + '</b>' : '⛰ ' + tr(tm.name) + ' ' + T.lx_trail + ' <b>' + Math.round(ratio * 100) + '%</b>');
   }
   const head = T.hikeSum.replace('{d}', (S.sessionM / 1000).toFixed(2)).replace('{t}', fmtTime(S.elapsed)) + thLine;
   $('endSummary').innerHTML = head + '<br>' + T.hikeCalc;
@@ -9618,7 +9628,7 @@ function fillHike(){
       const dt = new Date(); $('myBox').classList.remove('hidden');
       $('myTitle').textContent = T.myMtnTitle.replace('{g}', net); $('myBox').querySelector('.muted').textContent = T.myMtnSub;
       $('myName').value = T.myMtnName.replace('{top}', top).replace('{md}', (dt.getMonth() + 1) + '/' + dt.getDate());
-      $('myYes').textContent = '⛰ 내 산 코스로 저장'; $('myYes').disabled = false; $('myNo').disabled = false;
+      $('myYes').textContent = '⛰ ' + T.lx_saveM; $('myYes').disabled = false; $('myNo').disabled = false;
     }
   }).catch(() => { $('endSummary').innerHTML = head + '<br>' + T.hikeNoEle; });
 }
@@ -10053,7 +10063,7 @@ function fillMine(){
   }
   $('myTitle').textContent = T.myTitle.replace('{a}', (S.sessionM / 1000).toFixed(2));   // 거리 숫자는 끝 화면과 같은 것 하나
   const pl = placeName(t[0]), loop = dM(t[0], t[t.length - 1]) < 150;
-  $('myName').value = (pl ? pl + ' ' : '') + (loop ? '순환 ' : '') + (d / 1000).toFixed(1) + 'km';
+  $('myName').value = (pl ? pl + ' ' : '') + (loop ? T.lx_loop + ' ' : '') + (d / 1000).toFixed(1) + 'km';
   box.querySelector('.muted').textContent = T.my_sub;
   $('myYes').disabled = false; $('myNo').disabled = false;
 }
@@ -10232,6 +10242,8 @@ function drawPins(g, tf, pos, from, to, vw, vh){
     if (big){ const d = pinAhead(lm, pos), lb = tr(lm.name) + ' ' + (d >= 1000 ? (d / 1000).toFixed(1) + 'km' : Math.round(d) + 'm');
       g.font = '800 ' + Math.round(13 * DPR) + 'px sans-serif'; g.textAlign = 'center'; const tw = g.measureText(lb).width, by = cy - r - 30 * DPR;
       let lx = Math.max(tw / 2 + 8 * DPR, Math.min(vw - tw / 2 - 8 * DPR, q[0]));
+      const mm = $('map'), mb = mm && getComputedStyle(mm).visibility !== 'hidden' && !mm.classList.contains('hidden') ? mm.getBoundingClientRect() : null;   // 12/26: 다음 거점 이름표가 오른쪽 위 작은 지도 밑으로 들어가 거리가 가리던 것 → 왼쪽으로 비킴
+      if (mb && mb.width && mb.width < 160 && by / DPR < mb.bottom + 2 && (lx + tw / 2) / DPR + 9 > mb.left - 4) lx = Math.max(tw / 2 + 12 * DPR, (mb.left - 13) * DPR - tw / 2);
       const cb = PIN.card && !PIN.card.wait && PIN.card.r, hid = cb && (lx - tw / 2) / DPR - 9 < cb.x + cb.w && (lx + tw / 2) / DPR + 9 > cb.x && by / DPR < cb.y + cb.h && by / DPR + 22 > cb.y;   // 거점 상자에 반쯤 가리는 이름표는 안 그림(상자에 같은 이름)
       if (!hid){ g.fillStyle = 'rgba(0,0,0,.72)'; g.beginPath(); g.roundRect ? g.roundRect(lx - tw / 2 - 9 * DPR, by, tw + 18 * DPR, 22 * DPR, 11 * DPR) : g.rect(lx - tw / 2 - 9 * DPR, by, tw + 18 * DPR, 22 * DPR); g.fill();
       g.fillStyle = '#fff'; g.fillText(lb, lx, by + 15.5 * DPR); } }
@@ -10568,7 +10580,7 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
     if (fa >= from && fa <= to){ const q = tf(pointAt(fa)), r = (mini ? 6 : 11) * DPR;
       g.fillStyle = '#111'; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fill(); g.strokeStyle = '#d7f548'; g.lineWidth = 2.5 * DPR; g.stroke();
       g.font = Math.round(r * 1.2) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('🏁', q[0], q[1] + r * 0.42); g.textAlign = 'left';
-      if (!mini && q[1] > 0 && q[1] < vh){ const fs = 14 * DPR, lb = '완주 지점'; g.font = '800 ' + Math.round(fs) + 'px sans-serif'; const tw = g.measureText(lb).width, lx = q[0] + 16 * DPR;
+      if (!mini && q[1] > 0 && q[1] < vh){ const fs = 14 * DPR, lb = T.lx_fin; g.font = '800 ' + Math.round(fs) + 'px sans-serif'; const tw = g.measureText(lb).width, lx = q[0] + 16 * DPR;
         g.fillStyle = 'rgba(17,17,17,.88)'; g.fillRect(lx - 5 * DPR, q[1] - (fs + 9 * DPR) / 2, tw + 10 * DPR, fs + 9 * DPR); g.fillStyle = '#d7f548'; g.fillText(lb, lx, q[1] + fs * 0.36); } } }
   if (pins){ try { drawBillboard(g, tf, pos, from, to, vw, vh); drawPins(g, tf, pos, from, to, vw, vh); } catch(e){} }
   if (!mini) fadeBottom(g, vh);
@@ -11059,7 +11071,7 @@ async function vidOn(){
   VID.P = new YT.Player('vidFrame', { videoId: v.yt, playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1, fs: 0, disablekb: 1, mute: 1, loop: 1, playlist: v.yt },
     events: { onReady: () => { VID.ready = true; VID.P.mute(); vidFit(); vidSeekCourse(); vidTick(effSpeed()); },
               onStateChange: e => { if (e.data === 0) { vSelf(); VID.P.seekTo(0); VID.P.playVideo(); } else vidUser(e.data); },
-              onError: e => { $('vidTx').textContent = '영상 재생 오류 ' + e.data + ' (일부 공개인지 확인)'; } } });
+              onError: e => { $('vidTx').textContent = fillT('lx_vErr', { e: e.data }); } } });
 }
 /* 11/23 보스 "유튜브를 멈췄다 다시 틀면 운동은 멈춰 있음" → 영상과 운동을 한 몸으로
    · (코스 길 영상만) 영상 화면에서 직접 멈춤 = 운동도 일시정지 · 쇼츠·내 영상은 운동과 따로 · 영상 다시 재생 = 운동도 다시 시작 (반대로 일시정지 버튼도 영상에 그대로)
@@ -11153,18 +11165,18 @@ function vidSync(v, kmh){
   else r = Math.round(r * 20) / 20;
   if (r !== VID.rate && (!VID.rate || Math.abs(r - VID.rate) >= 0.1 || Math.abs(VID.err || 0) > 2)){ P.setPlaybackRate(r); VID.rate = r; D.set = r; }   // 12/19: 배속을 0.05씩 자주 바꾸면 폰 유튜브가 그때마다 잠깐 멈칫 → 0.1 넘게 다를 때만 (차이 2초 넘으면 바로)
   if (!playing){ vSelf(); P.playVideo(); }
-  $('vidTx').textContent = '🎬 ' + r.toFixed(2).replace(/0$/, '') + '배속' + (my / vidSpd(v, cur) > 2 ? ' · ' + T.tm_vidMax : '') + (DB.meterShow ? ' · 차이 ' + (e >= 0 ? '+' : '') + e.toFixed(1) + '초' : '');
+  $('vidTx').textContent = '🎬 ' + fillT('lx_speed', { n: r.toFixed(2).replace(/0$/, '') }) + (my / vidSpd(v, cur) > 2 ? ' · ' + T.tm_vidMax : '') + (DB.meterShow ? ' · 차이 ' + (e >= 0 ? '+' : '') + e.toFixed(1) + '초' : '');
 }
 function vidTick(kmh){
   if (!VID.on || !VID.ready || VID.mine) return;   // 내가 고른 영상은 속도에 맞추지 않음
   const v = COURSE.video, go = S.running && !S.paused && kmh > 0;
   try {
-    if (!go){ if (VID.P.getPlayerState() !== 2){ vSelf(); VID.P.pauseVideo(); } $('vidTx').textContent = '⏸ 멈춤'; return; }
+    if (!go){ if (VID.P.getPlayerState() !== 2){ vSelf(); VID.P.pauseVideo(); } $('vidTx').textContent = '⏸ ' + T.paused; return; }
     if (v.sync) return vidSync(v, kmh);
     const r = Math.max(0.25, Math.min(2, Math.round(kmh / v.kmh * 20) / 20));
     if (r !== VID.rate){ VID.P.setPlaybackRate(r); VID.rate = r; }
     if (VID.P.getPlayerState() !== 1){ vSelf(); VID.P.playVideo(); }
-    $('vidTx').textContent = '🎬 ' + r.toFixed(2).replace(/0$/, '') + '배속' + (kmh / v.kmh > 2 ? ' · ' + T.tm_vidMax : '');
+    $('vidTx').textContent = '🎬 ' + fillT('lx_speed', { n: r.toFixed(2).replace(/0$/, '') }) + (kmh / v.kmh > 2 ? ' · ' + T.tm_vidMax : '');
   } catch(e){}
 }
 $('bVid').onclick = e => { e.stopPropagation(); ytBoxOpen(''); };   // 11/23 영상 중에만 보이는 '🎬 바꾸기'
@@ -11191,7 +11203,7 @@ async function ytPlay(id, pl){   // pl = 재생목록 (있으면 그 곡 뒤로 
   $('ytBox').classList.add('hidden'); MYT.wait = 0; MYT.last = id || pl; if (id) ytKeep(id);
   VID.mine = id || pl; VID.on = true; document.body.classList.add('vidOn', 'vidMine'); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); $('vidBox').classList.add('mine'); $('vidBox').classList.remove('hidden'); $('vidPick').classList.remove('hidden');
   ytTop(); try { v3dBtn(); } catch(e){} vidLay(); $('vidTx').textContent = '▶ 불러오는 중…';
-  try { await vidApi(); } catch(e){ $('vidTx').textContent = '영상을 못 불러왔어요 (인터넷 확인)'; return; }
+  try { await vidApi(); } catch(e){ $('vidTx').textContent = T.lx_vLoad; return; }
   if (VID.mine !== (id || pl)) return;
   vidDrop();
   const pv = Object.assign({ playsinline: 1, autoplay: 1, rel: 0, fs: 0 }, pl ? { listType: 'playlist', list: pl } : {});
@@ -11199,7 +11211,7 @@ async function ytPlay(id, pl){   // pl = 재생목록 (있으면 그 곡 뒤로 
     events: { onReady: () => { VID.ready = true; vidFit(); try { vSelf(); VID.P.playVideo(); } catch(e){} $('vidTx').textContent = '▶ 내 영상'; },
               onStateChange: e => vidUser(e.data),
               onError: e => { if (pl && (e.data === 101 || e.data === 150 || e.data === 100)){ try { VID.P.nextVideo(); return; } catch(x){} }   // 목록 중 막힌 곡은 건너뜀
-                const m = e.data === 101 || e.data === 150 ? '이 영상은 유튜브에서만 볼 수 있게 막혀 있어요 · 🎬 바꾸기' : '영상 재생 오류 ' + e.data; $('vidTx').textContent = m; toastMsg(m); } } }));
+                const m = e.data === 101 || e.data === 150 ? T.lx_vBlock : fillT('lx_vErr', { e: e.data }); $('vidTx').textContent = m; toastMsg(m); } } }));
 }
 function ytTop(){ if (!VID.mine) return; const a = $('altiPill'), t = $('namePill').textContent + (a.classList.contains('hidden') ? '' : ' · ' + a.textContent); if ($('vidTop').textContent !== t) $('vidTop').textContent = t; }
 async function ytClip(byTap){   // 복사해 둔 링크 읽기 — 폰에 따라 막혀 있으면 직접 붙여넣기
@@ -11208,7 +11220,7 @@ async function ytClip(byTap){   // 복사해 둔 링크 읽기 — 폰에 따라
   const id = ytVid(t), pl = ytPlOf(t);
   if (pl && (byTap || pl !== MYT.lastPl)){ MYT.lastPl = pl; return ytLinkPl(t); }
   if (id && (byTap || id !== MYT.last)){ ytPlay(id); return true; }
-  if (byTap){ $('ytMsg').textContent = t ? '복사한 글에 유튜브 링크가 없어요' : '칸을 길게 눌러 붙여넣은 뒤 한 번 더 눌러 주세요'; $('ytMsg').classList.remove('hidden'); try { $('ytIn').focus(); } catch(e){} }
+  if (byTap){ $('ytMsg').textContent = t ? T.lx_ytNo : T.lx_ytHold; $('ytMsg').classList.remove('hidden'); try { $('ytIn').focus(); } catch(e){} }
   return false;
 }
 /* 11/22 보스 "앱 안 우리 창에서 검색 · 바로 보기": Supabase 함수(bgr-yt-search)가 유튜브 검색 열쇠를 숨겨 들고 대신 물어봄
@@ -11323,7 +11335,7 @@ $('ytX').onclick = ytShut;
 $('ytCourse').onclick = () => { $('ytBox').classList.add('hidden'); if (COURSE.video) vidOn(); else if (COURSE.ytRec) ytPlay(COURSE.ytRec.yt); };
 $('ytOpen').onclick = () => { MYT.wait = Date.now(); try { window.open('https://m.youtube.com/', '_blank'); } catch(e){} };
 $('ytGo').onclick = () => { const v = $('ytIn').value; if (ytPlOf(v)){ MYT.lastPl = ytPlOf(v); ytLinkPl(v); return; } const id = ytVid(v); if (id) ytPlay(id); else ytClip(true); };
-$('ytIn').addEventListener('input', () => { const id = ytVid($('ytIn').value) || ytPlOf($('ytIn').value); $('ytGo').textContent = id ? '띄우기' : '붙여넣기'; });
+$('ytIn').addEventListener('input', () => { const id = ytVid($('ytIn').value) || ytPlOf($('ytIn').value); $('ytGo').textContent = id ? T.lx_ytPlay : T.h_paste || '붙여넣기'; });
 function ytBack(){ if (!MYT.wait || Date.now() - MYT.wait > 900000 || !S.running) return; setTimeout(async () => { if (!(await ytClip(false)) && $('ytBox').classList.contains('hidden')) ytBoxOpen('복사한 링크를 붙여넣어 주세요'); }, 400); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ytBack(); });
 window.addEventListener('focus', ytBack);
@@ -11343,7 +11355,7 @@ function pubOpen(id){
   { const raw = (m.type === 'mtn' ? m.p : m.path) || [], a = rAudit(raw.map(q => [q[0], q[1]]), m.type !== 'mtn' && m.loop !== false);   // 11/30: 되돌림·엉킴 많은 길은 나만 쓰기
     if (a.grade === '불량'){ if (!m.solo){ m.solo = true; try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){} } toastMsg(auditTxt('g_soloPub', a)); return; } }
   PUB.id = id; $('pubName').value = m.name || ''; $('pubNick').value = DB.nick || ''; $('pubYt').value = ''; $('pubMemo').value = '';
-  $('pubSub').textContent = (m.pub === 'wait' ? '이미 신청한 코스예요 · 다시 보내면 새로 신청돼요' : ((m.lengthM || 0) / 1000).toFixed(1) + 'km · ' + (m.type === 'mtn' ? '등산' : '길'));
+  $('pubSub').textContent = (m.pub === 'wait' ? T.lx_pubAg : ((m.lengthM || 0) / 1000).toFixed(1) + 'km · ' + (m.type === 'mtn' ? T.lx_trail : T.aFoot));
   $('pubYes').disabled = false; $('pubBox').classList.remove('hidden');
 }
 const PUB = { id: null };
@@ -11352,8 +11364,8 @@ const FB = { kind: 'idea', course: null };
 const FB_URL = TEL.url.replace('/bgr_event', '/bgr_feedback');
 function fbOpen(kind, course){
   FB.kind = kind || 'idea'; FB.course = course || null;
-  $('fbTitle').textContent = course ? '🚩 코스 신고' : '💬 의견·문제 보내기';
-  $('fbSub').textContent = course ? '「' + course + '」 · 무엇이 문제인지 적어 주세요 (위험한 길·사유지·잘못된 내용 등)' : '테스트 중이에요 · 짧게라도 큰 도움이 돼요';
+  $('fbTitle').textContent = course ? '🚩 ' + T.lx_fbC : '💬 ' + T.lx_fbT;
+  $('fbSub').textContent = course ? '「' + course + '」 · ' + T.lx_fbCs : T.lx_fbS;
   $('fbKind').classList.toggle('hidden', !!course);
   $('fbKind').querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === FB.kind));
   $('fbBody').value = ''; $('fbMail').value = DB.fbMail || ''; $('fbYes').disabled = false; $('fbBox').classList.remove('hidden');
@@ -11681,7 +11693,7 @@ function drawClimbNav(g, x, y, vw, vh, st, mini){
       const hz = Math.min(chh + 40 * DPR, cy + vh * (0.12 + st.ratio * 0.55)), shrink = 1 - st.ratio * 0.75;
       WINV.lookTxt = ''; if (drawGround7(g, cw, cy, chh, st.climbed + 2, m, sc[2])){ const lk = (TOWER_X[m.id] || {}).look;
         /* 11/28 보스 폰 2층 '창밖?': 눈높이가 낮으면 사진이 지평선에 납작하게 눌려 흐린 땅으로만 보임(실제로도 저층 창밖은 길·옆 건물) → 사진이 알아볼 만해지는 약 60m(빌딩마다 층 수 계산)부터 안내, 그 아래는 몇 층부터인지 */
-        const fl60 = Math.ceil(58 / fh); WINV.lookTxt = !lk ? '' : st.climbed + 2 >= 60 ? '🪟 창밖 = 실제 항공사진 · ' + lk[1] : '🪟 ' + fl60 + '층쯤부터 창밖에 실제 항공사진이 보여요'; }
+        const fl60 = Math.ceil(58 / fh); WINV.lookTxt = !lk ? '' : st.climbed + 2 >= 60 ? '🪟 ' + T.lx_win + (ACTIVE.lang === 'ko' ? ' · ' + lk[1] : '') : '🪟 ' + fillT('lx_winF', { n: fl60 }); }
       else {
       g.fillStyle = night ? '#0f1b30' : sc[2] === 'dusk' ? '#5b5f78' : '#9fb0bf'; g.fillRect(0, hz, cw, chh - hz);
       for (let i = 0; i < 34; i++){ const bx2 = (i / 34) * cw, bwid = cw / 34 * (0.7 + rnd(i) * 0.6), bh2 = (20 + rnd(i + 5) * 90) * DPR * shrink;
@@ -11708,7 +11720,7 @@ function drawClimbNav(g, x, y, vw, vh, st, mini){
     if (!mini && yOf(m.gain) > 20 * DPR){ g.fillStyle = night ? '#fff' : '#24332a'; g.font = '800 ' + Math.round(13 * DPR) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('🏙 ' + tr(m.name) + ' ' + m.summit + 'm', mid, yOf(m.gain) - 10 * DPR); g.textAlign = 'left'; }
     if (!mini) fadeBottom(g, vh);
     const wc = wOf(st.climbed / fh); g.fillStyle = '#e8574a'; g.fillRect(mid - wc / 2 - 10 * DPR, cy - 2 * DPR, wc + 20 * DPR, 4 * DPR);
-    if (!mini){ const fa = ((TOWER_X[m.id] || {}).facts || []).filter(([f]) => f <= st.floor).pop();   // 지금 층 이야기 한 줄
+    if (!mini){ const fa = (ACTIVE.lang === 'ko' && (TOWER_X[m.id] || {}).facts || []).filter(([f]) => f <= st.floor).pop();   // 지금 층 이야기 한 줄
       const y0 = Math.max(122, (document.body.classList.contains('rcol') && RCOL_B) || 0) * DPR; g.textAlign = 'center';   // 11/28: 오른쪽 버튼 줄(유튜브·소리) 아래로
       if (fa){ g.font = '700 ' + Math.round(12 * DPR) + 'px sans-serif'; const tt = '📌 ' + fa[1], tw = Math.min(vw - 24 * DPR, g.measureText(tt).width); g.fillStyle = 'rgba(255,255,255,.93)'; g.fillRect(mid - tw / 2 - 8 * DPR, y0, tw + 16 * DPR, 24 * DPR); g.fillStyle = '#24332a'; g.fillText(tt, mid, y0 + 17 * DPR, vw - 24 * DPR); }
       if (WINV.lookTxt){ g.font = '700 ' + Math.round(10.5 * DPR) + 'px sans-serif'; const tt = WINV.lookTxt, tw = Math.min(vw - 24 * DPR, g.measureText(tt).width); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(mid - tw / 2 - 8 * DPR, y0 + 28 * DPR, tw + 16 * DPR, 20 * DPR); g.fillStyle = '#fff'; g.fillText(tt, mid, y0 + 42 * DPR, vw - 24 * DPR); }
