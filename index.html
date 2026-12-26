@@ -1364,7 +1364,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
     <div class="muted" id="rtSub"></div>
     <div class="seg hidden" id="rtSeg"><button data-rv="map" data-t="m3_map" class="on">지도</button><button data-rv="model" data-t="m3_model">지형 모형</button></div>   <!-- 12/26 산 코스 지형 모형 -->
     <div id="rtMap"></div>
-    <button id="rtL3" class="toggle hidden" data-t="l3_open" style="margin-top:10px;width:100%">3D로 둘러보기 (실험실)</button>   <!-- 12/26 석촌호수 3D -->
+    <button id="rtL3" class="toggle hidden" data-t="vr_open" style="margin-top:10px;width:100%">가상 코스 둘러보기</button>   <!-- 12/26 가상 코스 -->
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
     <button id="rtGpx" class="toggle hidden" data-t="g_export" style="margin-top:10px;width:100%">⬇ GPX로 내보내기</button>   <!-- 11/30 우리 코스 → 다른 앱·시계로 현장 길 안내 -->
@@ -1888,7 +1888,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612262358';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612270030';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2244,7 +2244,7 @@ const WORLD = {
         'yeouido-10k': {"id": "yeouido-10k", "official": "data/route/yeouido-10k.json", "name": {"ko": "여의도 한강 다리 한 바퀴 (원효대교·마포대교)"}, "short": {"ko": "여의도 한강"}, "kind": "도보·조깅·자전거", "mode": "distance", "lengthM": 10000, "loop": true, "elev": [[0, 15], [10000, 15]], "note": "10km는 서울시 7979 러닝크루 코스 기준, 지도는 임시", "source": "여의도공원~원효대교~마포대교~여의도공원", "segments": [{"from": 0, "to": 1200, "scene": "city"}, {"from": 1200, "to": 8800, "scene": "river"}, {"from": 8800, "to": 10000, "scene": "city"}], "landmarks": [{"id": "ydpark", "name": {"ko": "여의도공원 문화마당"}, "at": 50, "side": 1, "art": "sign", "photo": null, "desc": {"ko": "출발"}}, {"id": "wonhyo", "name": {"ko": "원효대교 남단"}, "at": 2600, "side": -1, "art": "bridge", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "north", "name": {"ko": "한강 북쪽 둑길"}, "at": 4500, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "mapo", "name": {"ko": "마포대교 북단"}, "at": 6000, "side": -1, "art": "bridge", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "hangang", "name": {"ko": "여의도한강공원"}, "at": 7600, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "ydpark2", "name": {"ko": "여의도공원 (도착)"}, "at": 9950, "side": -1, "art": "sign", "photo": null, "desc": {"ko": ""}, "hub": true}], "path": [[37.5262, 126.9235], [37.529, 126.93], [37.5272, 126.938], [37.5258, 126.944], [37.533, 126.9452], [37.5352, 126.944], [37.5372, 126.94], [37.5385, 126.9355], [37.531, 126.9335], [37.5288, 126.93], [37.5262, 126.9235]]},
         'gyeongbok-3k': {"id": "gyeongbok-3k", "official": "data/route/gyeongbok-3k-v2.json", "name": {"ko": "경복궁 돌담길 한 바퀴"}, "short": {"ko": "경복궁 돌담길"}, "kind": "도보·조깅", "mode": "distance", "lengthM": 2500, "loop": true, "elev": [[0, 40], [1200, 55], [2500, 40]], "note": "한 바퀴 약 2.5km는 소개 자료 기준 · 11/24 길 찾기가 명소에 들렀다 같은 길로 나오던 곁가지 정리", "source": "기왓돌담을 따라 도는 고궁 러닝", "segments": [{"from": 0, "to": 2500, "scene": "city"}], "landmarks": [{"id": "gwanghwamun", "name": {"ko": "광화문"}, "at": 50, "side": 1, "art": "gate", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "dongsip", "name": {"ko": "동십자각"}, "at": 350, "side": -1, "art": "pavilion", "photo": null, "desc": {"ko": ""}}, {"id": "folk", "name": {"ko": "국립민속박물관 앞"}, "at": 900, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "sinmu", "name": {"ko": "신무문 (청와대 앞)"}, "at": 1350, "side": -1, "art": "gate", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "yeongchu", "name": {"ko": "영추문"}, "at": 2150, "side": 1, "art": "gate", "photo": null, "desc": {"ko": ""}}], "path": [[37.5759, 126.9768], [37.5758, 126.9798], [37.579, 126.98], [37.5825, 126.98], [37.586, 126.9772], [37.5835, 126.9738], [37.5795, 126.9736], [37.5765, 126.974], [37.5759, 126.9768]], "video": {"yt": "U2EmZaSTjdA", "ar": 1.7777777777777777, "vy": 0, "kmh": 4.5, "fit": "top", "note": "경복궁 걷기 4K · 유튜브 영상(2021.08) · 궁 안 장면"}},
         'jongmyo-5k': {"id": "jongmyo-5k", "official": "data/route/jongmyo-5k-v3.json", "name": {"ko": "광화문→종묘→청계천 한 바퀴"}, "short": {"ko": "종묘·청계천"}, "kind": "도보·조깅", "mode": "distance", "lengthM": 5100, "loop": true, "elev": [[0, 35], [5100, 35]], "note": "5.1km는 서울시 7979 러닝크루 코스 기준, 지도는 임시 · 11/24 명소에 들렀다 같은 길로 나오던 곁가지 정리 · 11/24 시계 반대 방향", "source": "광화문광장~광화문~안국역~율곡터널~청계천~광화문광장", "segments": [{"from": 0, "to": 500, "scene": "city"}, {"from": 500, "to": 2500, "scene": "river"}, {"from": 2500, "to": 3300, "scene": "forest"}, {"from": 3300, "to": 5100, "scene": "city"}], "landmarks": [{"id": "square", "name": {"ko": "광화문광장"}, "at": 50, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "anguk", "name": {"ko": "안국역"}, "at": 4000, "side": -1, "art": "village", "photo": null, "desc": {"ko": ""}}, {"id": "jongmyo", "name": {"ko": "종묘 (율곡터널)"}, "at": 3100, "side": 1, "art": "gate", "photo": null, "desc": {"ko": "조선 왕실 사당"}, "hub": true}, {"id": "cheonggye", "name": {"ko": "청계천 물길"}, "at": 2100, "side": -1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "cgplaza", "name": {"ko": "청계광장"}, "at": 600, "side": 1, "art": "sign", "photo": null, "desc": {"ko": "청계천 시작점"}, "hub": true}, {"id": "square2", "name": {"ko": "광화문광장 (도착)"}, "at": 50, "side": -1, "art": "sign", "photo": null, "desc": {"ko": ""}}], "path": [[37.5725, 126.9769], [37.5725, 126.9769], [37.5705, 126.977], [37.569, 126.9785], [37.5692, 126.983], [37.5695, 126.99], [37.57, 126.997], [37.5745, 126.9945], [37.5755, 126.991], [37.5765, 126.9855], [37.576, 126.9772]], "video": {"yt": "cD8sraKDKHI", "ar": 1.7777777777777777, "vy": 0, "kmh": 4.5, "fit": "top", "note": "청계천 걷기 4K · 유튜브 영상(2021.08) · 코스 뒤쪽 청계천 구간"}},
-        'seokchon-3k': {"id": "seokchon-3k", "official": "data/route/seokchon-3k-v4.json", "name": {"ko": "석촌호수 한 바퀴 (롯데타워 옆)"}, "short": {"ko": "석촌호수"}, "kind": "도보·조깅", "mode": "distance", "lengthM": 2570, "loop": true, "elev": [[0, 14], [900, 16], [1300, 13], [2570, 14]], "note": "한 바퀴 약 2.57km · 서호·동호 물가 산책로, 송파대로는 다리 아래로 지남 · 시계 반대 방향", "source": "서호+동호 둘레", "segments": [{"from": 0, "to": 2570, "scene": "cherry"}], "landmarks": [{"id": "west", "name": {"ko": "서호 입구"}, "at": 50, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "tower", "name": {"ko": "롯데월드타워 전망"}, "at": 2000, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "east", "name": {"ko": "동호"}, "at": 1400, "side": 1, "art": "sign", "photo": null, "desc": {"ko": "벚꽃 명소"}, "hub": true}, {"id": "bridge", "name": {"ko": "호수 다리"}, "at": 1020, "side": -1, "art": "bridge", "photo": null, "desc": {"ko": ""}}], "path": [[37.5098, 127.09995], [37.50863, 127.09806], [37.50729, 127.0979], [37.50703, 127.09897], [37.50774, 127.10144], [37.50957, 127.10263], [37.50961, 127.1044], [37.51059, 127.10592], [37.51286, 127.10726], [37.51251, 127.1056], [37.51182, 127.10443], [37.51082, 127.10287], [37.51018, 127.10211]], "video": {"yt": "O8Fdt5F9jC0", "ar": 1.7777777777777777, "vy": 0, "kmh": 4.5, "fit": "top", "note": "석촌호수 걷기 4K · 유튜브 영상(2021.08) · 내 속도에 맞춰 빨라지고 느려짐"}},
+        'seokchon-3k': {"id": "seokchon-3k", "official": "data/route/seokchon-3k-v4.json", "name": {"ko": "석촌호수 한 바퀴 (롯데타워 옆)"}, "short": {"ko": "석촌호수"}, "kind": "도보·조깅", "mode": "distance", "lengthM": 2570, "loop": true, "elev": [[0, 14], [900, 16], [1300, 13], [2570, 14]], "note": "한 바퀴 약 2.57km · 서호·동호 물가 산책로, 송파대로는 다리 아래로 지남 · 시계 반대 방향", "source": "서호+동호 둘레", "segments": [{"from": 0, "to": 2570, "scene": "cherry"}], "landmarks": [{"id": "west", "name": {"ko": "서호 입구"}, "at": 50, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}}, {"id": "tower", "name": {"ko": "롯데월드타워 전망"}, "at": 1660, "side": 1, "art": "sign", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "east", "name": {"ko": "동호"}, "at": 1400, "side": 1, "art": "sign", "photo": null, "desc": {"ko": "벚꽃 명소"}, "hub": true}, {"id": "bridge", "name": {"ko": "호수 다리"}, "at": 1020, "side": -1, "art": "bridge", "photo": null, "desc": {"ko": ""}}], "path": [[37.5098, 127.09995], [37.50863, 127.09806], [37.50729, 127.0979], [37.50703, 127.09897], [37.50774, 127.10144], [37.50957, 127.10263], [37.50961, 127.1044], [37.51059, 127.10592], [37.51286, 127.10726], [37.51251, 127.1056], [37.51182, 127.10443], [37.51082, 127.10287], [37.51018, 127.10211]], "video": {"yt": "O8Fdt5F9jC0", "ar": 1.7777777777777777, "vy": 0, "kmh": 4.5, "fit": "top", "note": "석촌호수 걷기 4K · 유튜브 영상(2021.08) · 내 속도에 맞춰 빨라지고 느려짐"}},
       towers: { id: 'seoul-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'lotte', name: { ko: '롯데월드타워' }, short: { ko: '롯데타워' }, summit: 555, floors: 123, steps: 2917, photo: null,
         desc: { ko: '스카이런 대회 코스 1→123층, 2,917계단' } },
@@ -3093,7 +3093,7 @@ Object.assign(TEXT.ja, {"nu_chg": "コース変更", "nu_calT": "{m}のスタン
 Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_places": "Nơi đã đến tháng này", "nu_wk": "Tuần này đã tập {n} ngày. Cố lên!", "nu_wk0": "Bắt đầu buổi tập đầu tiên của tuần hôm nay nhé?"});
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
-/* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_open": "3D로 둘러보기 (실험실)", "l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_open": "Look around in 3D (lab)", "l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_open": "3D浏览（实验室）", "l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_open": "3Dで見て回る（実験室）", "l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_open": "Xem quanh bằng 3D (thử nghiệm)", "l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_open": "Explorer en 3D (labo)", "l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_open": "Explorar en 3D (laboratorio)", "l3_lab": "laboratorio"});
+/* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_lab": "laboratorio"});
 /* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
 Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
@@ -5448,7 +5448,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
-  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = l3Lab() ? T.l3_open : '🏞 ' + T.vr_open;
+  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = '🏞 ' + T.vr_open + (l3Lab() ? ' (' + T.l3_lab + ')' : '');
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -5878,8 +5878,8 @@ function applyPick(){                                      // 코스 종류에 �
 /* ---- 3) 운동 + 4) 방식(지금 운동 | 기록만 입력) ---- */
 const bikeOK = c => /자전거/.test((c && c.kind) || '');
 const mineC = c => !!c && c.kind === '내 코스';   // 직접 다닌 길 = 걷기·조깅·자전거 어디서나 보임
-const VR_BIKE = new Set(['sangnim-3k']);   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
-const bikeList = c => bikeOK(c) || mineC(c) || !!(c && VR_BIKE.has(c.id) && DB.zone !== 'out');
+const VR_BIKE = { 'sangnim-3k': 0, 'seokchon-3k': 1 };   // 1 = 가상 코스가 아직 실험실인 곳 → 실험실 켠 폰만   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
+const bikeList = c => bikeOK(c) || mineC(c) || !!(c && c.id in VR_BIKE && (!VR_BIKE[c.id] || LAB_ON()) && DB.zone !== 'out');
 const actGrp = a => a === 'bike' ? 'bike' : (ACTS[a] && ACTS[a].kind === 'up') ? 'up' : 'foot';   // 걷기·조깅 / 자전거 / 등산·계단
 const GRP_NAME = { foot: T.aFoot, bike: T.aBike, up: T.fUpAct };
 const LE = v => T.j_le.replace('{v}', v), GE = v => T.j_ge.replace('{v}', v);   // 11/25 다국어
@@ -11273,22 +11273,22 @@ function bld3dTick(st){
 function v3dShow(on){ const el = $('map3d'); if (on === !el.classList.contains('hidden')) return; el.classList.toggle('hidden', !on); if (on && V3D.map){ try { V3D.map.resize(); } catch(e){} } }
 /* 11/18 18:32 보스 "지도 탭이 헷갈림 → 한 버튼, 누를 때마다 바뀜": 예전 🏔3D↔▦평면 + 🛰위성↔🗺지도 두 버튼 → 한 버튼 순환
    길(방구석) = 🏔 3D → 🛰 위성 → 🗺 지도 / 산 = 🏔 3D → ▦ 평면 / 바깥 = 🛰 위성 → 🗺 지도. 버튼 글자 = 지금 보이는 지도 + ↻ */
-const MAPL = { '3d': '🏔 3D', toon: T.w_mToon, l3d: '🏙 3D', sat: T.w_mSat, map: T.w_mMap, flat: T.w_mFlat, vid: T.w_mVid || '🎬 영상' };
+const MAPL = { '3d': '🏔 3D', toon: T.w_mToon, l3d: '🏞', sat: T.w_mSat, map: T.w_mMap, flat: T.w_mFlat, vid: T.w_mVid || '🎬 영상' };
 /* 11/26 보스: 코스 영상(코스와 맞춘 영상)은 지도 바꾸기 탭 안에 — 3D → 위성 → 지도 → 🎬 영상 → 다시 3D. 검색해서 보는 일반 유튜브는 '▶ 유튜브' 버튼으로 따로 */
 const vidMode = () => !!(COURSE.video && !S.free && !isClimb() && S.running && !S.gps);
 const mapCur = m => m.includes('vid') && VID.on && !VID.mine ? 'vid' : mapCur0(m);
-/* ---- 12/26 보스 '실험실에 넣어 줘': 석촌호수 3D (실험실 켠 폰만) ----
-   · 공개 지도(© OpenStreetMap)로 세운 그림 3D. lab3d.html + lib/seokchon3d.js + lib/three-r159.min.js + data/lab3d/seokchon.json (압축 약 0.29MB) — 누를 때만 받음
-   · 들어가는 곳 두 군데: ① 전체 경로 창 '3D로 둘러보기' ② 운동 화면 지도 단추 위성 → 그림 → 3D
-   · 따로 떨어진 칸(iframe)이라 닫으면 칸째 지워 메모리도 비움. 간 거리는 앱 거리 비율로 넘김 (l3Now)
-   · 11/30 '길 코스 3D 끔'(V3D_ROAD_OFF)은 그대로 — 이 코스만 따로 */
-/* 12/26 보스 '메인 앱에 넣어': 상림 한 바퀴 가상 코스(속도에 맞춰 풍경이 흐름) — 실험실 아님, 모두에게. vrun.html + lib/vrun.js + lib/vcourse.js + data/vr/<코스번호>/ (처음 약 1.8MB, 가면서 모두 약 3.4MB)
-   · pg = 여는 화면 · lab = 실험실 폰만 · fit = [앱 거리 m, 풍경 거리 m] — 거점 안내와 건물이 나타나는 때를 맞춤 */
-const L3D_ON = { 'seokchon-3k': { pg: 'lab3d.html', lab: 1 }, 'sangnim-3k': { pg: 'vrun.html', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
-const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => l3Lab() ? '🏙 3D' : '🏞 ' + T.vr_name;
-window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, fit: L3D_ON[id].fit && L3D_ON[id].fit.map(([a, b]) => [a / 2380 * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
+/* ---- 12/26 가상 코스: 속도에 맞춰 풍경이 흐르는 3D. 상림 한 바퀴(모두에게) · 석촌호수(실험실 켠 폰만, 옛 그림 3D를 이걸로 바꿈) ----
+   · vrun.html + lib/vrun.js + lib/vcourse.js + data/vr/<코스번호>/ + data/vr/common/(함께 쓰는 재료) — 누를 때만 받음
+   · 들어가는 곳 두 군데: ① 전체 경로 창 '가상 코스 둘러보기' ② 운동 화면 지도 단추 위성 → 그림 → 🏞
+   · 따로 떨어진 칸(iframe)이라 닫으면 칸째 지워 메모리도 비움. 11/30 '길 코스 3D 끔'(V3D_ROAD_OFF)은 그대로
+   · lab = 실험실 폰만 · opt = 자료 종류(lib/vcourse.js Course.load) · fit = [앱 거리 m, 풍경 거리 m] — 거점 안내와 풍경이 나타나는 때를 맞춤 */
+const L3D_ON = {
+  'seokchon-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
+  'sangnim-3k': { fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
+const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => '🏞 ' + T.vr_name;
+window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
 const L3 = { fr: null, st: null, bad: false };
-const l3Src = run => L3D_ON[COURSE.id].pg + '?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
+const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
 const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
 const l3On = () => !!DB.l3d && l3Able() && !VID.on;
