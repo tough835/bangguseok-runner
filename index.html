@@ -1888,7 +1888,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612262350';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612262358';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5878,7 +5878,8 @@ function applyPick(){                                      // 코스 종류에 �
 /* ---- 3) 운동 + 4) 방식(지금 운동 | 기록만 입력) ---- */
 const bikeOK = c => /자전거/.test((c && c.kind) || '');
 const mineC = c => !!c && c.kind === '내 코스';   // 직접 다닌 길 = 걷기·조깅·자전거 어디서나 보임
-const bikeList = c => bikeOK(c) || mineC(c);
+const VR_BIKE = new Set(['sangnim-3k']);   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
+const bikeList = c => bikeOK(c) || mineC(c) || !!(c && VR_BIKE.has(c.id) && DB.zone !== 'out');
 const actGrp = a => a === 'bike' ? 'bike' : (ACTS[a] && ACTS[a].kind === 'up') ? 'up' : 'foot';   // 걷기·조깅 / 자전거 / 등산·계단
 const GRP_NAME = { foot: T.aFoot, bike: T.aBike, up: T.fUpAct };
 const LE = v => T.j_le.replace('{v}', v), GE = v => T.j_ge.replace('{v}', v);   // 11/25 다국어
