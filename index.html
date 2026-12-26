@@ -823,6 +823,8 @@
   #l3Line span{min-width:0;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #l3Line i{font-style:normal}
   #l3Line b{display:block;font-size:19px;line-height:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  html body.l3fs #l3Line.gh{grid-template-columns:repeat(4,minmax(0,1fr))}html body.l3fs:not(.l3bike) #l3Line.gh b{font-size:17px}#l3G b{color:#d3f53c}   /* 12/27 어제의 나: 자전거 속도계는 좁아 남은 거리 자리에(남은 거리는 작은 지도의 '간 거리 / 전체'로 앎) */
+  html body.l3fs.l3bike #l3Line.gh{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.45fr)}html body.l3fs.l3bike #l3Line.gh span,html body.l3fs.l3bike #l3Line.gh b{letter-spacing:-.4px}html body.l3fs.l3bike #l3Line.gh span:nth-child(3){display:none}html body.l3fs.l3bike #l3Line #l3G{font-size:10.5px}
   html body.l3fs #hudBottom .bar{grid-area:br;height:5px;margin:0;background:rgba(255,255,255,.38)}
   html body.l3fs #hudBottom .spdBox{grid-area:sp;height:64px;padding:0;background:none;border:0;box-shadow:none;text-shadow:0 2px 5px #000b,0 0 14px #0008}
   html body.l3fs #hudBottom .spdBox span{font-size:62px;line-height:64px}
@@ -1334,7 +1336,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 
 <div id="hudBottom" class="hidden">
   <div id="l3Dash"></div>   <!-- 12/26 가상 코스: 자전거 속도계 바탕 -->
-  <div id="l3Line"><span><b id="l3T"></b><i data-t="l3_t">시간</i></span><span><b id="l3D"></b><i id="l3Dn"></i></span><span><b id="l3R"></b><i data-t="l3_r">남은 거리</i></span></div>
+  <div id="l3Line"><span><b id="l3T"></b><i data-t="l3_t">시간</i></span><span><b id="l3D"></b><i id="l3Dn"></i></span><span><b id="l3R"></b><i data-t="l3_r">남은 거리</i></span><span id="l3G" class="hidden"><b></b><i></i></span></div>
   <div class="stats">
     <div class="stat" id="sNextBox"><span id="sNextLabel"></span><em id="sCourseLeft" class="hidden"></em><b id="sNextDist">-</b><small id="sNextName">-</small></div>
     <div class="stat"><span id="sTodayLabel"></span><b id="sToday">0</b><small id="sTime">00:00</small></div>
@@ -1936,7 +1938,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612270800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612270900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3151,6 +3153,7 @@ Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 /* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_lab": "laboratorio"});
+/* 12/27 어제의 나와 달리기 */ Object.entries({"gh_ahead": ["지난번보다 앞", "Ahead of last", "领先上次", "前回より前", "Đang dẫn trước", "En avance", "Por delante"], "gh_behind": ["지난번보다 뒤", "Behind last", "落后上次", "前回より後ろ", "Đang tụt sau", "En retard", "Por detrás"], "gh_even": ["지난번과 나란히", "Level with last", "与上次持平", "前回と並走", "Ngang nhau", "À égalité", "Igualado"], "gh_start": ["지난번의 나와 함께 출발해요 (연두색)", "Starting with your last run (lime)", "与上次的自己一起出发（浅绿色）", "前回の自分と一緒にスタートします（黄緑）", "Xuất phát cùng bạn của lần trước (xanh chanh)", "Départ avec vous-même de la dernière fois (vert citron)", "Sales junto a tu última vez (verde lima)"], "gh_pass": ["지난번의 나를 앞질렀어요", "You passed your last run", "超过了上次的自己", "前回の自分を追い抜きました", "Bạn đã vượt chính mình lần trước", "Vous avez dépassé votre dernière fois", "Has adelantado a tu última vez"], "gh_lost": ["지난번의 내가 앞질러 갔어요", "Your last run passed you", "上次的自己超过了你", "前回の自分に追い抜かれました", "Bạn của lần trước đã vượt lên", "Votre dernière fois vous a dépassé", "Tu última vez te ha adelantado"], "gh_end": ["지난번의 나는 여기까지 달렸어요", "Your last run ended here", "上次的自己到这里结束", "前回の自分はここまででした", "Lần trước bạn dừng ở đây", "La dernière fois s’arrêtait ici", "Tu última vez terminó aquí"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"l3_t": "시간", "l3_d": "달린 거리", "l3_r": "남은 거리", "vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"l3_t": "Time", "l3_d": "Distance", "l3_r": "Left", "vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"l3_t": "时间", "l3_d": "已跑", "l3_r": "剩余", "vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"l3_t": "時間", "l3_d": "走った距離", "l3_r": "残り", "vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"l3_t": "Thời gian", "l3_d": "Đã đi", "l3_r": "Còn lại", "vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"l3_t": "Temps", "l3_d": "Parcouru", "l3_r": "Restant", "vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"l3_t": "Tiempo", "l3_d": "Recorrido", "l3_r": "Restante", "vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
 Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
@@ -3468,7 +3471,7 @@ function buildMapBase(){
 function drawMap(pos){
   if (mapBaseOn && mapBaseN < 9 && performance.now() - mapBaseT > 900) buildMapBase();   // 지도 조각이 오는 대로 몇 번 다시
   const sz = mapCv.width; mctx.clearRect(0,0,sz,sz); mctx.drawImage(mapBase, 0, 0);
-  const q = mapTf(pointAt(pos)), h = headingAt(pos);
+  const q = mapTf(pointAt(pos)), h = headingAt(pos); if (GH.on) ghDot(mctx, mapTf(pointAt(ghPos(pos))), 5);
   mctx.save(); mctx.translate(q[0], q[1]); mctx.rotate(h);
   mctx.fillStyle = '#e8574a'; mctx.strokeStyle = '#fff'; mctx.lineWidth = 2*DPR;
   mctx.beginPath(); mctx.moveTo(0,-8*DPR); mctx.lineTo(6*DPR,6*DPR); mctx.lineTo(0,3*DPR); mctx.lineTo(-6*DPR,6*DPR); mctx.closePath();
@@ -4346,6 +4349,49 @@ function advanceClimb(dm){
   climbPassed(m, before, S.startTotal + S.sessionM).forEach(p => { S.passed.push(p.short || p.name); say(p.photo ? fillT('v_arrive', { s: sayName(p.name) }) : sayName(p.name) + '.'); if (p.short){ S.telTop = true; celebrate(m.kind === 'tower' ? T.w_top : T.w_summit); } showPopup((p.photo ? (m.kind === 'tower' ? '🏙 ' : '⛰ ') : p.tw ? '🏢 ' : '🥾 ') + p.name, p.desc, p.photo); });
 }
 
+/* ---- 12/27 보스 '어제의 나와 달리기' (실험실만) ----
+   · 방구석 길 코스에서 100m마다 걸린 시간을 이 폰에만 남김(bgsj_pace, 최근 40번). 서버·기록 옮기기 코드에는 안 넣음
+   · 견주기 = 같은 코스·같은 종류(걷기·달리기 / 자전거)의 바로 앞 운동. 둘 다 이번 출발 자리에서 함께 떠나, 같은 운동 시간에 간 거리를 견줌(일시정지는 둘 다 멈춤)
+   · 100m 시간이 없는 옛 기록은 평균 속도로. 앞 기록이 없으면 아무것도 안 보임. 지난번 운동 시간이 끝나면 사라짐 */
+const GH = { on: false, t: null, sec: 0, m: 0, d: 0, go: 0, kmh: 0, side: 0, said: 0, sp: null };
+const ghStore = () => { try { return JSON.parse(localStorage.getItem('bgsj_pace')) || {}; } catch(e){ return {}; } };
+const ghOk = () => LAB_ON() && S.running && !S.free && !S.gps && !isClimb();
+const ghAt = (t, M, m) => { const i = Math.min(t.length - 2, Math.floor(m / 100)), a = i * 100, b = Math.min(M, a + 100); return i < 0 ? 0 : t[i] + (t[i + 1] - t[i]) * Math.min(1, (m - a) / Math.max(1, b - a)); };   // t[i] = i × 100m 를 지난 때(초), 마지막 = 지금(M미터)
+function ghStart(){
+  Object.assign(GH, { on: false, t: null, d: 0, go: 0, kmh: 0, side: 0, said: 0, sp: { t: [0], m: 0, el: 0 } });
+  if (!ghOk()) return;
+  const r = DB.records.filter(r => r.id < S.sessionId && r.src === 'live' && r.sec >= 60 && r.distM >= 100 && actGrp(r.act) === actGrp(S.act) && creditOf(r, COURSE) > 0).sort((a, b) => b.id - a.id)[0]; if (!r) return;
+  const v = ghStore()[r.id]; GH.sec = r.sec; GH.m = r.distM; GH.on = true;
+  if (v && v.t && v.t.length && v.m >= 100){ let a = 0; const k = r.distM / v.m; GH.t = [[0, 0]].concat(v.t.map((x, i) => [a += x, (i + 1) * 100 * k])).filter(p => p[0] < r.sec && p[1] < r.distM).concat([[r.sec, r.distM]]); }   // 끝나고 거리를 고쳤으면 그 비율로
+  else GH.t = [[0, 0], [r.sec, r.distM]];
+  setTimeout(() => { if (GH.on && S.running) toastMsg(T.gh_start, 5000); }, 2500);
+}
+function ghTick(){
+  const p = GH.sp; if (!p || !ghOk()) return;
+  const m = S.sessionM, el = S.elapsed;
+  if (el < p.el) p.t = p.t.filter(x => x <= el);   // 완주 창에서 끝내면 완주한 때로 되돌아감
+  else if (m < p.m - 1 || m - p.m > 30 + 25 * (el - p.el)){ const k = p.m > 0 ? m / p.m : 0, t = p.t.concat([p.el + .001]); p.t = [0]; if (k) for (let i = 1; i * 100 <= m; i++) p.t.push(Math.min(el, ghAt(t, p.m, i * 100 / k))); }   // 계기판 숫자로 거리를 맞춤 → 지금까지를 그 비율로
+  else while (p.t.length * 100 <= m) p.t.push(p.el + (el - p.el) * (m > p.m ? (p.t.length * 100 - p.m) / (m - p.m) : 1));
+  p.m = m; p.el = el;
+  if (!GH.on) return;
+  if (el >= GH.sec){ GH.on = false; toastMsg(T.gh_end, 5000); return; }
+  let i = 1; while (i < GH.t.length - 1 && GH.t[i][0] < el) i++; const a = GH.t[i - 1], b = GH.t[i], v = (b[1] - a[1]) / Math.max(.01, b[0] - a[0]);
+  GH.go = a[1] + v * (el - a[0]); GH.kmh = v * 3.6; GH.d = GH.go - m;   // d > 0 = 지난번의 내가 앞
+  const s = GH.d < -5 ? 1 : GH.d > 5 ? -1 : 0;
+  if (s && s !== GH.side){ const was = GH.side; GH.side = s; if (was && el - GH.said > 20){ GH.said = el; const x = s > 0 ? T.gh_pass : T.gh_lost; toastMsg(x, 4000); say(x); } }   // 앞뒤가 바뀔 때만, 5m 넘게 벌어진 뒤 한 번
+}
+const ghTxt = () => Math.abs(GH.d) < 3 ? [T.gh_even, '0 m'] : [GH.d < 0 ? T.gh_ahead : T.gh_behind, fmtM(Math.abs(GH.d))];
+function ghDot(g, q, r){ g.fillStyle = '#b9ec1f'; g.strokeStyle = '#1d2a06'; g.lineWidth = 1.6 * DPR; g.beginPath(); g.arc(q[0], q[1], r * DPR, 0, 7); g.fill(); g.stroke(); }   // 지도의 점 = 3D의 연두 옷
+const ghPos = pos => (((pos + GH.d) % L) + L) % L;
+function ghSave(final){
+  const p = GH.sp; if (!p || !LAB_ON() || S.free || S.gps || isClimb()) return;
+  if (S.elapsed < p.el){ p.t = p.t.filter(x => x <= S.elapsed); p.m = S.sessionM; p.el = S.elapsed; }   // 완주 창에서 끝내면 완주한 때까지만
+  const o = ghStore(), t = p.t.slice(1).map(Math.round), id = S.sessionId;
+  if (!t.length || final && S.elapsed < 60) delete o[id]; else o[id] = { m: Math.round(p.m), t: t.map((x, i) => x - (i ? t[i - 1] : 0)) };
+  Object.keys(o).sort((a, b) => b - a).slice(40).forEach(k => delete o[k]);
+  try { localStorage.setItem('bgsj_pace', JSON.stringify(o)); } catch(e){}
+}
+
 /* ---- 운동 기록 저장 (실시간) ---- */
 function sessionRecord(){
   const up = isClimb();
@@ -4355,7 +4401,7 @@ function sessionRecord(){
     free: S.free ? { goal: S.freeGoal, unit: up ? 'floor' : 'km' } : undefined,
     passed: S.passed.slice(), site: S.free ? undefined : (siteOK(sitePlace().key) || undefined), siteHubs: S.gps && !S.free && !up ? (S.siteHubs || []).slice() : undefined, meter: METER.res || undefined, siteFin: S.siteFin || undefined };
 }
-function autosave(final){
+function autosave(final){ try { ghSave(final); } catch(e){}
   if (final && (S.elapsed < 60 || S.sessionM < (isClimb() ? 5 : 100))){ DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); if (S.sessionM >= 1 || S.elapsed >= 5) S.endRes = 'short'; return; }   // 11/23 보스: 시험으로 눌렀다 끈 운동은 안 남김 (전: 20초·30m 둘 다 미만일 때만)   // 11/19 검수 #2: 몇 초짜리가 '운동 1번'으로 쌓이던 것
   if (S.sessionM >= 1){ upsertRecord(sessionRecord()); if (final) S.endRes = S.didFin || S.freeHit ? 'fin' : 'saved'; }
   else if (final){ S.endRes = 'short'; DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); }   // 움직인 게 없으면 빈 기록을 남기지 않음
@@ -4402,7 +4448,7 @@ function loop(now){
     if (!S.paused){ S.elapsed += dt; if (!autoActive() && !S.gps) advance(sp / 3.6 * dt); S.phase += dt * (sp >= WALK_RUN_LIMIT ? 2.7 : 1.8) * Math.PI; }
     const run = sp >= WALK_RUN_LIMIT, amp = S.paused || sp <= 0 || S.act === 'bike' ? 0 : (run ? 0.065 : 0.028);
     const bob = Math.abs(Math.sin(S.phase)) * amp - amp/2, sway = Math.sin(S.phase / 2) * amp * 0.8;
-    const pos = ((totalNow() % L) + L) % L;
+    ghTick(); const pos = ((totalNow() % L) + L) % L;
     if (++hudTick % 6 === 0){ AREA = viewArea(); hudWalk(pos); if (NAV.full) updateInfoPanel(pos); if (VID.on) vidTick(sp); }
     if (!AREA) AREA = viewArea();
     const far = S.act === 'bike';
@@ -4564,11 +4610,11 @@ function hudWalk(pos){
   const nd = nt.d >= 1000 ? (nt.d / 1000).toFixed(nt.d >= 100000 ? 0 : 1) + 'km' : Math.round(nt.d) + 'm', nn = (nt.fin ? '🏁 ' : '🚩 ') + '<strong>' + nd + '</strong> ' + esc(nt.name);
   const nw = PIN.card && PIN.card.note && PIN.card.wait && Date.now() - PIN.card.t > 1000 ? '<strong>' + esc(PIN.card.note) + '</strong>' : nn;   // 12/22: 도착 상자를 놓을 빈 자리가 없으면(작은 폰 등) 거점 줄에 '도착'을 대신 보여 줌
   if ($('sNextName').innerHTML !== nw) $('sNextName').innerHTML = nw;
-  $('sTodayLabel').textContent = T.runTime;
+  $('sTodayLabel').textContent = GH.on ? ghTxt().join(' ') : T.runTime;
   $('sToday').textContent = fmtTime(S.elapsed);
   $('sTime').textContent = (S.sessionM / 1000).toFixed(2) + ' km · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : S.act === 'bike' ? T.aBike : (sp >= WALK_RUN_LIMIT ? T.run : T.walk));
   $('progBar').style.width = (pos / L * 100).toFixed(1) + '%';   // 코스 전체 진행
-  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = (S.sessionM / 1000).toFixed(2) + ' km'; $('l3Dn').textContent = autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : T.l3_d; $('l3R').textContent = fmtM(fin);
+  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = (S.sessionM / 1000).toFixed(2) + ' km'; $('l3Dn').textContent = autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : T.l3_d; $('l3R').textContent = fmtM(fin); $('l3G').classList.toggle('hidden', !GH.on); $('l3Line').classList.toggle('gh', GH.on); if (GH.on){ const g = ghTxt(); $('l3G').children[0].textContent = g[1]; $('l3G').children[1].textContent = g[0]; }
     $('namePill').textContent = $('sNextName').textContent + ' · ' + gradeText(pos); }   // 가상 코스: 거점 줄이 없어지므로 코스 이름 자리에 다음 거점
   const wn = walkNote(pos); $('notePill').textContent = wn[0]; $('notePill').classList.toggle('hidden', wn[1]);
   altChip();
@@ -6227,7 +6273,7 @@ $('bStart').onclick = () => {
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
-  S.goalAt = null; if (!isClimb() && !S.free) startGoal();
+  S.goalAt = null; if (!isClimb() && !S.free) startGoal(); try { ghStart(); } catch(e){ GH.on = false; }
   $('bPause').textContent = '⏸ ' + T.pauseBtn; $('pauseBadge').classList.add('hidden');
   altStart(); wkStart();
   if (S.gps){ S.speed = 0; try { gpsStart(); } catch(e){ errNote(e.message); } } else sensorStart();   // GPS가 실패해도 운동 화면은 열림
@@ -7157,7 +7203,7 @@ function drawMapView(pos){
   ctx.beginPath(); for (let d = 0; d <= pos; d += Math.max(5, mv.step)){ const q = mv.tf(pointAt(d)); d ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
   const qe = mv.tf(pointAt(pos)); ctx.lineTo(qe[0], qe[1]); ctx.stroke();
   LMS.forEach(lm => { if (lm.at <= pos && isHub(lm)){ const q = mv.tf(pointAt(lm.at)); ctx.fillStyle = '#3f9a52'; ctx.beginPath(); ctx.arc(q[0], q[1], 7 * DPR, 0, 7); ctx.fill(); } });
-  const pulse = 1 + 0.25 * Math.sin(performance.now() / 300);
+  const pulse = 1 + 0.25 * Math.sin(performance.now() / 300); if (GH.on) ghDot(ctx, mv.tf(pointAt(ghPos(pos))), 7);
   ctx.fillStyle = 'rgba(232,87,74,.25)'; ctx.beginPath(); ctx.arc(qe[0], qe[1], 16 * DPR * pulse, 0, 7); ctx.fill();
   ctx.save(); ctx.translate(qe[0], qe[1]); ctx.rotate(headingAt(pos));
   ctx.fillStyle = '#e8574a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5 * DPR; const a = 11 * DPR;
@@ -10912,6 +10958,7 @@ function drawNav(g, vw, vh, ax, ay, viewM, pos, mini){
         g.fillStyle = 'rgba(17,17,17,.88)'; g.fillRect(lx - 5 * DPR, q[1] - (fs + 9 * DPR) / 2, tw + 10 * DPR, fs + 9 * DPR); g.fillStyle = '#d7f548'; g.fillText(lb, lx, q[1] + fs * 0.36); } } }
   if (pins){ try { drawBillboard(g, tf, pos, from, to, vw, vh); drawPins(g, tf, pos, from, to, vw, vh); } catch(e){} }
   if (!mini) fadeBottom(g, vh);
+  if (GH.on && !S.gps) ghDot(g, tf(pointAt(ghPos(pos))), mini ? 5 : 8);
   const pulse = 1 + 0.25 * Math.sin(performance.now() / 300), a = (mini ? 8 : 15) * DPR;
   g.fillStyle = 'rgba(232,87,74,.22)'; g.beginPath(); g.arc(ax, ay, a * 1.7 * pulse, 0, 7); g.fill();
   g.fillStyle = '#e8574a'; g.strokeStyle = '#fff'; g.lineWidth = 2.5 * DPR;
@@ -11374,7 +11421,7 @@ function l3Show(on){ const e = $('lake3d'), bk = on && S.act === 'bike', B = doc
   if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
 function l3Tick(pos, sp){
   const e = $('lake3d');
-  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk' };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
+  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk', me: GH.on ? { d: GH.d, go: GH.go, kmh: S.paused ? 0 : GH.kmh } : null };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
   if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
 }
 const l3Free = f => { try { f.contentWindow.vrFree && f.contentWindow.vrFree(); } catch(e){} f.remove(); };
