@@ -1,0 +1,33 @@
+남한강 옛 철교 (옛 능내역 → 옛 북한강 철교) 가상 코스 재료 출처 / Sources
+
+길·건물·물·숲: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation
+땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT)
+철교·역·난간·전철·자전거 탄 사람·차·백로 모양: 직접 만듦(공개 사진은 생김새만 참고, 재료로 안 씀)
+로드뷰와 남의 영상은 쓰지 않음
+
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
