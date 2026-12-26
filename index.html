@@ -756,6 +756,24 @@
   #uphSheet.hidden{display:none}
   #pinCard .pcTag.pcAsk{left:auto;right:8px;top:8px;bottom:auto;cursor:pointer;background:#f6c445;color:#222}
   .nuPl.gold{box-shadow:0 0 0 3px #e6b84a inset}
+  /* 12/27 지역 여권: 종이 면 + 잉크 도장. 면은 두 화면 색 모두 종이색(어두운 화면은 조금 어둡게) */
+  #nuPass{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px;border:0;border-radius:18px;background:var(--ch2);color:var(--tx);text-align:left}
+  #nuPass svg{flex:none;width:46px;height:60px}#nuPass b{display:block;font-size:16px;font-weight:800}#nuPass span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--mut);word-break:keep-all}#nuPass i{margin-left:auto;font-style:normal;font-size:20px;color:var(--mut)}
+  #passScreen{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--ch);color:var(--tx);padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+  #passScreen .titlebar{justify-content:flex-start;gap:12px}
+  #paTabs{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 12px;scrollbar-width:none}#paTabs::-webkit-scrollbar{display:none}
+  #paTabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--ch3);color:var(--tx);font-size:14px;font-weight:700;white-space:nowrap}#paTabs button.on{background:var(--volt,#d7f548);color:#1b1c1f}
+  #paPage{max-width:460px;margin:0 auto;padding:18px 14px 20px;border-radius:14px;background:#f5eedc;color:#2c2a25;box-shadow:inset 0 0 0 1px #d8ccae,inset 0 0 0 5px #f5eedc,inset 0 0 0 6px #e2d7bb}
+  html:not([data-skin=light]) #paPage{background:#e6dec9;box-shadow:inset 0 0 0 1px #c9bd9d,inset 0 0 0 5px #e6dec9,inset 0 0 0 6px #d2c6a6}
+  #paPage .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1.5px solid #cbbd98}#paPage .hd b{font-size:24px;font-weight:900;line-height:1.15}#paPage .hd span{font-size:13px;font-weight:800;white-space:nowrap}
+  #paPage .rl{margin:10px 0 2px;font-size:12px;line-height:1.5;color:#6b6350;word-break:keep-all}
+  #paPage .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;margin-top:12px}
+  .paS{min-width:0;padding:0;border:0;background:none;color:inherit;text-align:center;font-size:12px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.paS svg{display:block;width:92px;max-width:100%;height:auto;margin:0 auto 4px}.paS.no{color:#7d745f;font-weight:600}
+  .paS em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-style:normal}
+  #paPage .mo{display:block;width:100%;min-height:44px;margin-top:16px;border:1.5px dashed #b8aa85;border-radius:12px;background:none;color:#4d4738;font-size:13.5px;font-weight:700}
+  #paPage .pk{margin-top:18px;padding:10px 12px;border:1.5px dashed #b8aa85;border-radius:12px;font-size:12.5px;line-height:1.5}#paPage .pk small{display:block;font-size:11px;color:#6b6350}
+  #paBody svg{display:block;width:150px;margin:0 auto 12px;padding:10px;border-radius:14px;background:#f5eedc}#paBody h3{margin:0;font-size:18px;text-align:center;word-break:keep-all}#paBody .dt{margin-top:8px;text-align:center;font-size:13px;line-height:1.6;color:var(--tx2)}
+  #paBody .hb{max-height:34vh;overflow:auto;margin-top:12px}#paBody .hb div{padding:8px 0;border-top:1px solid rgba(var(--ink),.12);font-size:13.5px;font-weight:700}#paBody .hb div>span{float:right;margin-left:8px;font-size:12px}#paBody .hb small{display:block;font-size:12px;font-weight:500;line-height:1.45;color:var(--mut);word-break:keep-all}#paBody .hb .no{opacity:.6}
   .nuPl .pcB{position:absolute;top:5px;right:5px;font-style:normal;font-size:10.5px;font-weight:800;background:rgba(0,0,0,.62);color:#fff;border-radius:8px;padding:1px 6px;z-index:2}
   .nuPl .pcB.g{background:#e6b84a;color:#222}
   .nuPcH{font-size:12px;color:var(--mut);margin:2px 2px 6px}
@@ -1625,6 +1643,13 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
     <div class="nv"><button id="hsPrev">‹</button><span class="ct" id="hsCt"></span><button id="hsNext">›</button><button class="cl" id="hsClose" data-t="close">닫기</button></div>
   </div>
 </div>
+<!-- 12/27 지역 여권 (실험실만) -->
+<div id="passScreen" class="hidden">
+  <div class="titlebar"><button id="paBack" class="back ico" aria-label="돌아가기">‹</button><h1 data-t="pa_t">지역 여권</h1></div>
+  <div id="paTabs"></div>
+  <div id="paPage"></div>
+</div>
+<div id="paBox" class="modal hidden"><div class="sb"><div id="paBody"></div><div class="mbtn"><button id="paX" data-t="close">닫기</button><button id="paGo" class="go" data-t="pa_go">이 코스로 가기</button></div></div></div>
 <div id="spotCard" class="hidden">
   <div class="sc">
     <div class="t" id="scTitle"></div>
@@ -1938,7 +1963,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612270900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612271000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3153,6 +3178,7 @@ Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 /* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_lab": "laboratorio"});
+/* 12/27 지역 여권 */ Object.entries({"pa_t": ["지역 여권", "Local passport", "地区护照", "地域パスポート", "Hộ chiếu địa phương", "Passeport local", "Pasaporte local"], "pa_sum": ["지역 {a}곳 · 도장 {b}개 · 금색 {c}개", "Regions {a} · Stamps {b} · Gold {c}", "地区{a} · 印章{b} · 金色{c}", "地域 {a} · スタンプ {b} · 金色 {c}", "Khu vực {a} · Dấu {b} · Dấu vàng {c}", "Régions {a} · Tampons {b} · Or {c}", "Regiones {a} · Sellos {b} · Oro {c}"], "pa_pg": ["도장 {a} / {b}", "Stamps {a} / {b}", "印章 {a} / {b}", "スタンプ {a} / {b}", "Dấu {a} / {b}", "Tampons {a} / {b}", "Sellos {a} / {b}"], "pa_rule": ["방에서 완주하면 색 도장, 실제로 가면 금색이에요", "Finish at home for a colour stamp. Go there in person for a gold one", "在家完成得彩色印章，亲自到访得金色印章", "家で完走するとカラー、実際に訪れると金色のスタンプです", "Hoàn thành ở nhà được dấu màu, đến tận nơi được dấu vàng", "Terminé à la maison : tampon couleur. Sur place : tampon or", "En casa, sello de color. Si vas en persona, sello dorado"], "pa_home": ["완주", "Finished", "完成", "完走", "Hoàn thành", "Terminé", "Completado"], "pa_site": ["실제로 다녀옴", "Visited in person", "亲自到访", "実際に訪問", "Đã đến tận nơi", "Visité sur place", "Visitado en persona"], "pa_yet": ["아직 도장이 없어요", "No stamp yet", "还没有印章", "まだスタンプがありません", "Chưa có dấu", "Pas encore de tampon", "Aún sin sello"], "pa_more": ["빈 칸 {n}개 더 보기", "Show {n} more", "再显示{n}个", "あと{n}個を見る", "Xem thêm {n} ô", "Voir {n} de plus", "Ver {n} más"], "pa_go": ["이 코스로 가기", "Go to this course", "前往此路线", "このコースへ", "Đến cung đường này", "Aller à ce parcours", "Ir a esta ruta"], "pa_trip": ["완주한 여행", "Finished journeys", "完成的旅程", "完走した旅", "Hành trình đã xong", "Voyages terminés", "Viajes completados"], "pa_ex": ["혜택 자리 (시연용 예시)", "Perk slot (demo example)", "优惠位（演示示例）", "特典の枠（デモ用の例）", "Chỗ ưu đãi (ví dụ minh họa)", "Espace avantage (exemple de démo)", "Espacio de ventajas (ejemplo)"], "pa_open": ["여권 보기", "Open passport", "查看护照", "パスポートを見る", "Xem hộ chiếu", "Voir le passeport", "Ver pasaporte"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/27 어제의 나와 달리기 */ Object.entries({"gh_ahead": ["지난번보다 앞", "Ahead of last", "领先上次", "前回より前", "Đang dẫn trước", "En avance", "Por delante"], "gh_behind": ["지난번보다 뒤", "Behind last", "落后上次", "前回より後ろ", "Đang tụt sau", "En retard", "Por detrás"], "gh_even": ["지난번과 나란히", "Level with last", "与上次持平", "前回と並走", "Ngang nhau", "À égalité", "Igualado"], "gh_start": ["지난번의 나와 함께 출발해요 (연두색)", "Starting with your last run (lime)", "与上次的自己一起出发（浅绿色）", "前回の自分と一緒にスタートします（黄緑）", "Xuất phát cùng bạn của lần trước (xanh chanh)", "Départ avec vous-même de la dernière fois (vert citron)", "Sales junto a tu última vez (verde lima)"], "gh_pass": ["지난번의 나를 앞질렀어요", "You passed your last run", "超过了上次的自己", "前回の自分を追い抜きました", "Bạn đã vượt chính mình lần trước", "Vous avez dépassé votre dernière fois", "Has adelantado a tu última vez"], "gh_lost": ["지난번의 내가 앞질러 갔어요", "Your last run passed you", "上次的自己超过了你", "前回の自分に追い抜かれました", "Bạn của lần trước đã vượt lên", "Votre dernière fois vous a dépassé", "Tu última vez te ha adelantado"], "gh_end": ["지난번의 나는 여기까지 달렸어요", "Your last run ended here", "上次的自己到这里结束", "前回の自分はここまででした", "Lần trước bạn dừng ở đây", "La dernière fois s’arrêtait ici", "Tu última vez terminó aquí"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"l3_t": "시간", "l3_d": "달린 거리", "l3_r": "남은 거리", "vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"l3_t": "Time", "l3_d": "Distance", "l3_r": "Left", "vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"l3_t": "时间", "l3_d": "已跑", "l3_r": "剩余", "vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"l3_t": "時間", "l3_d": "走った距離", "l3_r": "残り", "vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"l3_t": "Thời gian", "l3_d": "Đã đi", "l3_r": "Còn lại", "vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"l3_t": "Temps", "l3_d": "Parcouru", "l3_r": "Restant", "vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"l3_t": "Tiempo", "l3_d": "Recorrido", "l3_r": "Restante", "vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
@@ -4333,7 +4359,7 @@ function advance(dm){
     const st = stickersBefore(p.lm).map(l => tr(l.name));
     const goalHit = S.running && !S.goalDist && S.goalName === p.name && totalNow() >= S.goalAt;
     const off = p.lm.off || 0;   /* 11/22 보스 "근처라도 거점이 있다면 안내": 길에서 조금 떨어진 명소는 '도착' 대신 '근처' + 얼마나 떨어졌는지 */
-    say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : fillT('v_arrive', { s: sayName(p.name) }));
+    say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : fillT('v_arrive', { s: sayName(p.name) }) + hubStory(p.lm));
     const pinM = pinOn() && !S.gps && !l3On() && pinLm(p.lm);   // 12/16 실험실 거점 사진: 70m 앞 말풍선 카드로 이미 보여 줌 → 도착 큰 알림은 목표 도착일 때만(사진 없이)
     if (pinM && !goalHit) return;
     showPopup((goalHit ? '🎯 ' : '🚩 ') + p.name + ' ' + (off ? T.w_nearTag : T.arrive),
@@ -4479,6 +4505,13 @@ const ttsNative = () => !!(CAP && CAP.isPluginAvailable && CAP.isPluginAvailable
 /* 11/25 다국어 2단계: 폰 앱 음성은 새 앱(TtsPlugin lang 받음, available → multi:true)부터 그 언어 목소리 · 옛 앱(0.1.23까지)은 한국어 목소리 고정이라 다른 언어에선 브라우저 음성만(대부분 조용) */
 const VLANG = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', vi: 'vi-VN', fr: 'fr-FR', es: 'es-ES' };
 const TTS_MULTI = { ok: false };
+/* 12/27 거점 이야기 음성 (실험실만, 상림부터): 도착을 말한 뒤 그 거점의 설명을 한두 문장 이어 읽음. 화면에 있던 설명(desc)을 말투만 바꾼 것 — 새 내용은 넣지 않음. 코스번호와 거점 번호를 더하면 다른 코스도 됨. 다른 언어는 번역된 설명이 있을 때만 */
+const HUB_SAY = { 'sangnim-3k': {
+  "sangnim-history": "최치원 등 함양의 옛 인물 흉상이 줄지어 선 곳이에요.",
+  "sangnim-mill": "숲 북쪽 끝에 있는 초가 물레방앗간이에요. 여기서 돌아서요.",
+  "hwasujeong": "숲길 남쪽에 있는 정자예요. 한 바퀴 끝이 가까워요.",
+  "hamhwaru": "상림 입구의 누각이에요. 옛 함양읍성 남문이에요." } };
+const hubStory = lm => { const t = LAB_ON() && (HUB_SAY[COURSE.id] || {})[lm.id]; if (!t) return ''; if (ACTIVE.lang === 'ko') return ' ' + t; const d = hubDesc(lm); return d && !HANGUL.test(d) ? ' ' + d + '.' : ''; };
 const sayName = n => { n = String(n || '').replace('!', ''); return ACTIVE.lang !== 'ko' && HANGUL.test(n) ? T.v_stop : n; };   // 한글뿐인 이름을 외국 목소리로 읽으면 못 알아들음 → '다음 거점'
 function say(text){
   if (DB.voice === false || !text) return;
@@ -5172,7 +5205,7 @@ function checkConquest(only){   // 새로 정복한 코스가 있으면 축하 �
   const f = fresh[0], l = conqList(f.cid), allDone = l.every(x => x.done), cityNm = tr(WORLD.cities[f.cid].name);
   const cnt = allDone ? '🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length;
   if (!$('endScreen').classList.contains('hidden')){   /* 11/21 검수 A5: 완주 창 → 끝 화면 → 정복 창(3겹)이던 것 → 끝 화면 맨 위 한 줄 */
-    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : ''); e.classList.remove('hidden'); $('endRes').classList.add('hidden'); { const es = $('endSummary'); if (es && T.j_finished) es.innerHTML = es.innerHTML.split(T.j_finished + ' ').join('🏁 '); } conqLine(); return; }   /* 12/10 다듬기: 정복 줄이 뜨면 위 기록 줄의 '완주' 글자는 뺌(🏁만) — 같은 말 한 번만 */   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
+    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : '') + (LAB_ON() ? ' · <u style="white-space:nowrap">' + esc(T.pa_open) + ' ›</u>' : ''); e.onclick = LAB_ON() ? () => passOpen(f.cid) : null; e.classList.remove('hidden'); $('endRes').classList.add('hidden'); { const es = $('endSummary'); if (es && T.j_finished) es.innerHTML = es.innerHTML.split(T.j_finished + ' ').join('🏁 '); } conqLine(); return; }   /* 12/10 다듬기: 정복 줄이 뜨면 위 기록 줄의 '완주' 글자는 뺌(🏁만) — 같은 말 한 번만 */   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
   $('cqName').textContent = f.name;
   $('cqSub').textContent = now + ' ' + T.tm_conqW + (allDone ? '\n🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : '\n' + cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length + ' ' + T.tm_conqW) + (fresh.length > 1 ? '\n(' + T.tm_conqMore.replace('{n}', fresh.length - 1) + ')' : '');
   $('conqBox').classList.remove('hidden');
@@ -6664,7 +6697,7 @@ $('cfYes').onclick = () => { $('confirmBox').classList.add('hidden'); doEnd(); }
    · 웹: 닫을 것이 있을 때만 방문 기록 한 칸을 쌓아 두고, '뒤로'가 오면 backStep()
    · 설치 앱: MainActivity가 '뒤로' 때 window.bgrBack()을 부름. 닫을 것이 없으면 앱을 끄지 않고 뒤로 보냄 (APK v0.1.9부터) */
 const shown = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
-const BACK_BOX = { l3Box: 'l3X', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
+const BACK_BOX = { l3Box: 'l3X', paBox: 'paX', passScreen: 'paBack', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
 function backStep(){   // 닫은 것이 있으면 true
   if (shown('gallery')){ $('gallery').classList.add('hidden'); return true; }
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
@@ -6981,7 +7014,7 @@ document.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { DB.goa
 /* 지나온 길: 거점(🚩)마다 그 앞에서 지나온 명소(🔖 스티커)를 묶어서 보여 줌. 누르면 간단한 소개 */
 function refreshStamps(){
   const wt = walkTotal(); let hg = 0, sg = 0, sAll = 0;
-  $('stampBox').classList.toggle('hidden', wt <= 0); if (wt <= 0) return;   /* 11/16 보스: 그 코스로 달린 기록이 있을 때만 '지나온 길' 표시 (기록을 지우면 같이 사라짐) */
+  $('stampBox').classList.toggle('hidden', wt <= 0 || LAB_ON()); if (wt <= 0 || LAB_ON()) return;   /* 11/16 보스: 그 코스로 달린 기록이 있을 때만 '지나온 길' 표시 (기록을 지우면 같이 사라짐) */
   /* 11/22 보스 "밖에서 실제로 할 때는 거점에 실제로 가야 도장 인증": 📍 = GPS로 그 거점 80m 안에 실제로 들어간 곳만 (r.siteHubs)
      예전 기록(11/22 이전, 지역 단위 현장 확인)은 그대로 둠 */
   const siteNames = new Set(DB.records.filter(r => creditOf(r, COURSE)).flatMap(r => r.siteHubs ? r.siteHubs : (r.site && new Date(r.date) < SITE_STRICT ? (r.passed || []) : [])));
@@ -8058,7 +8091,7 @@ function refreshRec(){
   try { nuRecFill(); } catch(e){ console.warn('nuRecFill', e); }   // 12/11 새 화면 2차
   if (REC.day){ REC.sv = 'day'; REC.dk = REC.day; REC.day = ''; }   // 11/28: 날짜 팝업 '그날 기록 보기' = 일 탭
   const dayF = REC.sv === 'day' ? (REC.dk || dayKey()) : '';
-  refreshStamps(); $('stampBox').classList.toggle('hidden', DB.pick.type === 'climb');
+  refreshStamps(); $('stampBox').classList.toggle('hidden', DB.pick.type === 'climb' || LAB_ON());
   document.querySelectorAll('[data-per]').forEach(b => b.classList.toggle('on', b.dataset.per === REC.per && !REC.day));
   document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === REC.f));
   const from = periodStart(REC.per);
@@ -8710,12 +8743,88 @@ function homeTrip(){
 let REC_TRIP_OPEN = false;
 function recTripFill(){
   const el = $('recTrip'); if (!el) return; const st = ['w', 'b', 'm'].reduce((a, kd) => a.concat((((DB[TRIP_KEY[kd]] || {}).st) || []).map(x => [x[0], x[1], x[2]])), []).filter(x => tripGoal(x[0])).sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-  el.classList.toggle('hidden', !st.length); if (!st.length) return;
+  el.classList.toggle('hidden', !st.length || LAB_ON()); if (!st.length || LAB_ON()) return;   // 실험실 = 지역 여권이 대신함
   const md = d => { const p2 = String(d).split('-'); return (+p2[1]) + '/' + (+p2[2]); };
   el.innerHTML = '<button id="recTripBtn">' + esc(fillT('tp_done', { n: st.length })) + ' ' + (REC_TRIP_OPEN ? '▴' : '▾') + '</button>' +
     (REC_TRIP_OPEN ? '<div class="rfl">' + st.slice().reverse().map(x => { const q = tripGoal(x[0]), kd = tripKind(x[0]); return kI(TRIP_KI[kd]) + '<b>' + esc(q.nm) + '</b> · ' + Math.round(q.len).toLocaleString() + (kd === 'm' ? 'm' : 'km') + ' · ' + (x[2] ? md(x[2]) + ' ~ ' : '') + md(x[1]); }).join('<br>') + '</div>' : '');
   $('recTripBtn').onclick = () => { REC_TRIP_OPEN = !REC_TRIP_OPEN; recTripFill(); };
 }
+/* ---- 12/27 보스 '여권 도장' (실험실만) — 있던 도장을 새 규칙 없이 한 권으로
+   · 지역마다 한 면, 코스마다 한 칸. 색 도장 = 완주(conqList·DB.conq), 금색 = 실제로 감(길: 거점 80m 안 siteHubs·현장 완주 finStamps / 산: GPS로 정상 60m 안 siteTop)
+   · 한 번 찍힌 도장은 '처음부터'로 진행을 되돌려도 남음(DB.conq). 여행 도장은 마지막 면
+   · 실험실에서는 엽서첩·현장 도장 줄·여행 도장 줄·지나온 길 칸을 이 한 권이 대신함(같은 것은 한 곳에만)
+   · PASS_ART = 그린 도장이 오면 { 'r:코스번호': 그림 주소 }. 없으면 코스 길 모양으로 찍음 */
+const PASS_FIRST = ['hamyang'], PASS_ART = {}, PASS = { cid: '', all: false };
+const passHubs = c => { const l = (c.landmarks || []).slice().sort((a, b) => a.at - b.at); return l.some(h => h.hub) ? l.filter(h => h.hub) : l; };   // HUBS와 같은 규칙
+const passC = k => k[0] === 'r' ? ALL_ROADS[k.slice(2)] : TGT(k.slice(2));
+const passDay = d => { const t = d ? new Date(/^\d{4}-\d\d-\d\d$/.test(d) ? d + 'T00:00:00' : d) : null; return t && !isNaN(t) ? t.getFullYear() + '.' + (t.getMonth() + 1) + '.' + t.getDate() : ''; };
+function passSite(k){   // 실제로 간 자료: { 거점 이름: 처음 간 날 }, d = 처음 간 날(없으면 금색 아님)
+  const id = k.slice(2), hubs = {}; let d = null; const put = t => { t = new Date(t); if (!d || t < d) d = t; };
+  if (k[0] === 'c'){ DB.records.forEach(r => { if (r.siteTop && r.credit && r.credit.course === 'climb' && r.credit.target === id) put(r.date); }); return { hubs, d }; }
+  const c = ALL_ROADS[id];
+  DB.records.forEach(r => { if (!creditOf(r, c)) return; const l = r.siteHubs || (r.site && new Date(r.date) < SITE_STRICT ? r.passed || [] : []); l.forEach(n => { put(r.date); if (!hubs[n] || new Date(r.date) < new Date(hubs[n])) hubs[n] = r.date; }); });
+  ((DB.finStamps || {})[id] || []).forEach(put); return { hubs, d };
+}
+function passList(cid){
+  return conqList(cid).filter((x, i, a) => a.findIndex(y => y.key === x.key) === i).map((x, i) => { const c = passC(x.key), g = passSite(x.key), got = x.done || !!(DB.conq || {})[x.key], road = x.key[0] === 'r', full = road ? c.lengthM : c.gain, cur = road ? posTotal(c) : climbTotal(c.id);
+    return { ...x, c, i, got, gold: !!g.d, hubs: g.hubs, day: (DB.conq || {})[x.key] || '', gday: g.d, r: got ? 1 : Math.min(.99, cur / (full || 1)) }; })
+    .sort((a, b) => (b.gold - a.gold) || (b.got - a.got) || (b.r - a.r) || (a.i - b.i));
+}
+function passCities(){   // 함양 면 먼저, 그다음 도장이나 진행이 있는 지역
+  const on = new Set(); Object.keys(DB.conq || {}).forEach(k => { const c = passC(k); if (c && c.cityId) on.add(c.cityId); });
+  DB.records.forEach(r => { const c = r.credit && (r.credit.course === 'climb' ? TARGETS.find(t => t.id === r.credit.target) : ALL_ROADS[r.credit.course === 'sangnim' ? 'sangnim-3k' : r.credit.target]); if (c && c.cityId) on.add(c.cityId); });
+  return PASS_FIRST.concat([...on].filter(c => !PASS_FIRST.includes(c))).filter(c => c !== 'mine' && WORLD.cities[c]);
+}
+const passTrips = () => ['w', 'b', 'm'].flatMap(kd => ((DB[TRIP_KEY[kd]] || {}).st || []).map(x => ({ kd, q: tripGoal(x[0]), d: x[1] }))).filter(x => x.q);
+function passStamp(x){   // 도장 한 개: 모양 = 길 동그라미 · 자전거 길 네모 · 산 육각 · 빌딩 세로 네모 / 가운데 = 코스 길 모양
+  const k = x.key, c = x.c, road = k[0] === 'r', h = [...k].reduce((a, q) => (a * 31 + q.charCodeAt(0)) >>> 0, 7), ink = ['#b23a2e', '#2a5a9c', '#2c7a4b', '#74479a', '#a85a17'][h % 5], on = x.got || x.gold, col = x.gold ? '#5a3d08' : on ? ink : '#a89b7c', rot = on ? h % 17 - 8 : 0;
+  const shape = (g, a) => !road && c.kind === 'tower' ? '<rect x="' + (-30 + g) + '" y="' + (-44 + g) + '" width="' + (60 - 2 * g) + '" height="' + (88 - 2 * g) + '" rx="7" ' + a + '/>' : !road ? '<path d="M0 ' + (-46 + g) + 'L' + (41 - g) + ' ' + (-23 + g / 2) + 'V' + (23 - g / 2) + 'L0 ' + (46 - g) + 'L' + (-41 + g) + ' ' + (23 - g / 2) + 'V' + (-23 + g / 2) + 'Z" stroke-linejoin="round" ' + a + '/>' : bikeOK(c) ? '<rect x="' + (-42 + g) + '" y="' + (-42 + g) + '" width="' + (84 - 2 * g) + '" height="' + (84 - 2 * g) + '" rx="14" ' + a + '/>' : '<circle r="' + (45 - g) + '" ' + a + '/>';
+  let o = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><g transform="rotate(' + rot + ')">';
+  if (x.gold) o += '<defs><linearGradient id="paG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e08e"/><stop offset=".5" stop-color="#dcae3c"/><stop offset="1" stop-color="#f1cf6d"/></linearGradient></defs>' + shape(0, 'fill="url(#paG)"');
+  o += on ? shape(1.5, 'fill="none" stroke="' + col + '" stroke-width="3"') + shape(6, 'fill="none" stroke="' + col + '" stroke-width="1"') : shape(2, 'fill="none" stroke="' + col + '" stroke-width="1.6" stroke-dasharray="4 4"');
+  if (PASS_ART[k] && on) return o + '<image href="' + PASS_ART[k] + '" x="-36" y="-36" width="72" height="72"/></g></svg>';
+  let p = []; try { p = medalPts(k[0], c) || []; } catch(e){} const st = Math.max(1, Math.ceil(p.length / 70)); p = p.filter((q, i) => i % st === 0 || i === p.length - 1);
+  if (p.length > 2 && (road || c.kind !== 'tower')){ const cs = Math.cos(p[0][0] * Math.PI / 180), X = p.map(q => q[1] * cs), Y = p.map(q => -q[0]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), s = Math.min(46 / ((x1 - x0) || 1e-9), 36 / ((y1 - y0) || 1e-9));
+    o += '<path d="M' + p.map((q, i) => ((X[i] - (x0 + x1) / 2) * s).toFixed(1) + ' ' + ((Y[i] - (y0 + y1) / 2) * s - (road ? 5 : 9)).toFixed(1)).join('L') + '" fill="none" stroke="' + col + '" stroke-width="' + (on ? 3 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>'; }
+  else o += road ? '<path d="M-20 8C-8-22 6 18 20-12" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>' : c.kind === 'tower' ? '<path d="M-10 12V-24H10V12M-4-16V-14M4-16V-14M-4-6V-4M4-6V-4M-4 4V6M4 4V6" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>' : '<path d="M-25 10L-8-20L1-5L9-15L25 10Z" fill="none" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>';
+  const tx = on ? passDay(x.gold ? x.gday : x.day) : x.r >= .01 ? Math.floor(x.r * 100) + '%' : road ? (c.lengthM / 1000).toFixed(c.lengthM < 99950 ? 1 : 0) + 'km' : c.kind === 'tower' ? Math.round(c.gain) + 'm' : c.summit.toLocaleString() + 'm';
+  return o + '<text y="' + (road ? 29 : 25) + '" text-anchor="middle" font-size="' + (road ? 10 : c.kind === 'tower' ? 8.6 : 9.5) + '" font-weight="800" fill="' + (on ? col : '#7d745f') + '">' + tx + '</text></g></svg>';
+}
+function passCard(){   // 내 기록의 한 줄 (엽서첩 자리)
+  const l = passCities().map(passList), n = l.filter(a => a.some(x => x.got || x.gold)).length, f = l.flat();
+  const fd = Object.keys(DB.found || {}).length, up = uphMine(), ko = ACTIVE.lang === 'ko';
+  return '<button id="nuPass"><svg viewBox="0 0 46 60" aria-hidden="true"><rect x="1" y="1" width="44" height="58" rx="6" fill="#24503c"/><path d="M6 1V59" stroke="#183729" stroke-width="2"/><circle cx="26" cy="25" r="11.5" fill="none" stroke="#e2bd58" stroke-width="2"/><path d="M19 28C22 17 28 33 33 21" fill="none" stroke="#e2bd58" stroke-width="2" stroke-linecap="round"/><path d="M17 46H35" stroke="#e2bd58" stroke-width="2.4" stroke-linecap="round"/></svg>' +
+    '<div><b>' + esc(T.pa_t) + '</b><span>' + esc(fillT('pa_sum', { a: n, b: f.filter(x => x.got || x.gold).length, c: f.filter(x => x.gold).length }) + (fd ? ' · 🔎 ' + (ko ? '발견 도장 ' : 'discoveries ') + fd : '') + (up ? ' · 📷 ' + (ko ? '사진가 ' : 'photos accepted ') + up : '')) + '</span></div><i>›</i></button>';
+}
+function passOpen(cid){ try { checkConquest(''); } catch(e){} PASS.cid = cid && passCities().includes(cid) ? cid : PASS_FIRST[0]; PASS.all = false; $('passScreen').classList.remove('hidden'); $('passScreen').scrollTop = 0; passFill(); }
+function passFill(){
+  const cs = passCities(), tp = passTrips(), nm = c => tr(WORLD.cities[c].name), on = PASS.cid;
+  $('paTabs').innerHTML = cs.map(c => '<button data-pc="' + c + '"' + (c === on ? ' class="on"' : '') + '>' + esc(nm(c)) + '</button>').join('') + (tp.length ? '<button data-pc="*"' + (on === '*' ? ' class="on"' : '') + '>' + esc(T.pa_trip) + '</button>' : '');
+  $('paTabs').querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { PASS.cid = b.dataset.pc; PASS.all = false; passFill(); });
+  const o = $('paTabs').querySelector('.on'); if (o) o.scrollIntoView({ inline: 'center', block: 'nearest' });
+  if (on === '*'){
+    $('paPage').innerHTML = '<div class="hd"><b>' + esc(T.pa_trip) + '</b><span>' + tp.length + '</span></div><div class="gr">' + tp.slice().reverse().map(t => { const up = t.kd === 'm', c = { kind: up ? 'mountain' : t.kd === 'b' ? '자전거' : '', lengthM: 1, summit: 0 };
+      return '<div class="paS">' + passStamp({ key: (up ? 'c:' : 'r:') + t.q.nm, c, got: true, day: t.d }) + '<em>' + esc(t.q.nm) + '</em></div>'; }).join('') + '</div>'; return; }
+  const l = passList(on), got = l.filter(x => x.got || x.gold), cut = PASS.all || l.length <= 12 ? l.length : Math.max(9, Math.ceil(got.length / 3) * 3 + 3), pk = perkNow(on)[0];
+  $('paPage').innerHTML = '<div class="hd"><b>' + esc(nm(on)) + '</b><span>' + esc(fillT('pa_pg', { a: got.length, b: l.length })) + '</span></div><div class="rl">' + esc(T.pa_rule) + '</div><div class="gr">' +
+    l.slice(0, cut).map((x, i) => '<button class="paS' + (x.got || x.gold ? '' : ' no') + '" data-pk="' + i + '">' + passStamp(x) + '<em>' + esc(tr(x.c.short || x.c.name)) + (x.c.trailName ? ' · ' + esc(tr(x.c.trailName)) : '') + '</em></button>').join('') + '</div>' +
+    (cut < l.length ? '<button class="mo">' + esc(fillT('pa_more', { n: l.length - cut })) + '</button>' : '') +
+    (pk ? '<div class="pk">' + (pk.ex ? '<small>' + esc(T.pa_ex) + '</small>' : '🎁 ') + esc(pk.title) + (pk.by && !pk.ex ? ' · ' + esc(pk.by) : '') + '</div>' : '');
+  const m = $('paPage').querySelector('.mo'); if (m) m.onclick = () => { PASS.all = true; passFill(); };
+  $('paPage').querySelectorAll('[data-pk]').forEach(b => b.onclick = () => passOne(l[+b.dataset.pk]));
+}
+function passOne(x){
+  const c = x.c, road = x.key[0] === 'r', tot = road ? posTotal(c) : 0, hs = road ? passHubs(c) : [];
+  $('paBody').innerHTML = passStamp(x) + '<h3>' + esc(x.name) + '</h3><div class="dt">' + ([x.got ? T.pa_home + ' ' + passDay(x.day) : '', x.gold ? T.pa_site + ' ' + passDay(x.gday) : ''].filter(Boolean).map(esc).join('<br>') || esc(T.pa_yet)) + '</div>' +
+    (hs.length ? '<div class="hb">' + hs.map(h => { const d = x.hubs[tr(h.name)] || x.hubs[h.name && h.name.ko], on = d || tot >= h.at; return '<div' + (on ? '' : ' class="no"') + '>🚩 ' + esc(tr(h.name)) + (d ? '<span class="gold">📍 ' + passDay(d) + '</span>' : on ? '<span>✓</span>' : '') + (hubDesc(h) ? '<small>' + esc(hubDesc(h)) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '');
+  $('paGo').onclick = () => { ['paBox', 'passScreen', 'recScreen', 'endScreen', 'homeScreen'].forEach(id => $(id).classList.add('hidden')); $('startScreen').classList.remove('hidden');
+    try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} if (!DB.zone) DB.zone = 'in';   // 화면을 새로 불러와도 바로 시작 화면으로
+    if (DB.free) DB.free.on = false; if (!road){ jumpTrail(c.id); return; }
+    const r = regionOf(c.cityId); if (r) DB.region = r; DB.tab = 'road'; saveDB(); pickRoad(c.cityId, c.id); refreshStart(); };
+  $('paBox').classList.remove('hidden');
+}
+$('paX').onclick = () => $('paBox').classList.add('hidden');
+$('paBack').onclick = () => $('passScreen').classList.add('hidden');
 function showHome(){
   const today = new Date().toDateString(), tr0 = DB.records.filter(r => new Date(r.date).toDateString() === today);
   const d = tr0.reduce((a, r) => a + (r.distM || 0), 0), u = tr0.reduce((a, r) => a + (r.upM || 0), 0);
@@ -8953,9 +9062,10 @@ function nuRecFill(){
       '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
     medalShelf() +
-    '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>') +
+    (LAB_ON() ? passCard() : '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>')) +
     '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
   { const lg = box.querySelector('.nuCal .lg'); if (lg){ let f = 11; while (f > 8 && lg.scrollWidth > lg.clientWidth + 1){ f -= .5; lg.style.fontSize = f + 'px'; } } }   // 12/16 글자 큰 폰·긴 언어도 한 줄: 넘치면 글자만 조금 줄임
+  if ($('nuPass')){ $('nuPass').onclick = () => passOpen(); }
   box.querySelectorAll('[data-md]').forEach(d => d.onclick = () => medalOpen(d.dataset.md[0], d.dataset.md.slice(2)));
   box.querySelectorAll('[data-pl]').forEach(d => d.onclick = () => {   // 12/11 보스 '다녀온 길 탭하면 기록 화면으로 연결': 이달 그 코스 기록만 모아 보이고 가장 최근 기록을 펼침
     const id = d.dataset.pl.slice(2), n = new Date(), mine = DB.records.filter(r => r.credit && (r.credit.target === id || (id === 'sangnim-3k' && r.credit.course === 'sangnim'))).sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -10264,7 +10374,7 @@ function nickRowFill(){
 let REC_FIN_OPEN = false;
 function recFinFill(){
   const el = $('recFin'), st = DB.finStamps || {}, ids = Object.keys(st).filter(k => (st[k] || []).length);
-  el.classList.toggle('hidden', !ids.length); if (!ids.length) return;
+  el.classList.toggle('hidden', !ids.length || LAB_ON()); if (!ids.length || LAB_ON()) return;
   const md = d => { const t = new Date(d); return (t.getMonth() + 1) + '/' + t.getDate(); };
   el.innerHTML = '<button id="recFinBtn">' + fillT('o_finCount', { n: ids.length }).replace(/^/, '🏅 ') + ' ' + (REC_FIN_OPEN ? '▴' : '▾') + '</button>' +
     (REC_FIN_OPEN ? '<div class="rfl">' + ids.map(k => '🏅 <b>' + esc(roadName(k) || k) + '</b> · ' + st[k].map(md).join(', ')).join('<br>') + '</div>' : '');
