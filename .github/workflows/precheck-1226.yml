@@ -1,0 +1,24 @@
+name: precheck-1226
+# 12/26 출시 전 점검: 열린 코스 전체 ↔ 오픈스트리트맵 길·봉우리·거점 이름 대조 (작업 가지에서만, main·앱 변경 없음)
+on:
+  push:
+    branches: [ 'claude/project-thread-cut09e' ]
+    paths: [ 'data/recheck/list.json', 'data/recheck/pts.json' ]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install osmium
+      - run: curl -sSfL -o k.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf && ls -l k.pbf
+      - run: python -u tools/point_check.py k.pbf
+      - run: python -u tools/recheck_1209.py k.pbf | tail -5
+      - run: |
+          git config user.name "probe-bot"; git config user.email "probe-bot@users.noreply.github.com"
+          git add data/recheck && git commit -qm "출시 전 점검: 지도 대조 결과"
+          git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME}
