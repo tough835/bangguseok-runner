@@ -20,6 +20,9 @@ input{width:100%;height:28px;margin:0;accent-color:var(--on)}
 .row{display:flex;gap:8px}button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:700 15px/1.2 inherit;font-family:inherit}
 button[aria-pressed=true]{background:var(--on);color:var(--onx)}
 #src{margin:0;font-size:11px;line-height:1.5;opacity:.8}
+#sb{flex:none;min-height:40px;font-size:13px}
+#full{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;gap:12px;padding:calc(62px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:var(--paper);background-color:#fff}#full[hidden]{display:none}.dark #full{background-color:#1f2320}
+#ft{flex:1;min-height:0;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 inherit;font-family:inherit;user-select:text;-webkit-user-select:text}#fx{flex:none}
 .run #dock,.run #spot{display:none}.run #tip{top:50%}
 body:not(.run) #cr{display:none}
 @media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}.run #tip{top:42%}}
@@ -27,7 +30,8 @@ body:not(.run) #cr{display:none}
 <canvas id="gl"></canvas><p id="spot" role="status"></p><p id="tip" role="status" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Mapzen</p>
 <section id="dock"><div id="pos"><span id="km"></span><span id="kl"></span></div><input id="bar" type="range" min="0" max="1000" value="0">
 <div class="row" id="sp"></div>
-<p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Terrain Tiles (Mapzen) · Poly Haven (CC0) · ez-tree (MIT) · three.js (MIT)</p></section>
+<p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Terrain Tiles (Mapzen) · Poly Haven (CC0) · ez-tree (MIT) · three.js (MIT)</p><button id="sb"></button></section>
+<section id="full" hidden><pre id="ft"></pre><button id="fx"></button></section>
 <div id="load"><span id="msg"></span><i><b id="pb"></b></i></div>
 <script src="lib/three-r159.min.js"></script>
 <script>['vcourse', 'vrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
