@@ -819,6 +819,8 @@
   #v3dRib{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
   #map3d .maplibregl-marker{z-index:3}   /* 11/18 보스 폰: 화살표가 앞길 띠 아래로 깔림 → 표식이 위 */   /* 11/18 보스 "빌딩이 길을 가림" → 앞길 350m를 건물·언덕 위에 덧그림 */
   #bld3d{position:fixed;inset:0;pointer-events:none;background:#9cc3e6}
+  #lake3d{position:fixed;left:0;top:0;width:100%;background:#cfe8ee}#lake3d iframe,#l3Box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}   /* 12/26 석촌호수 3D (실험실만) */
+  #l3Box{padding:0;background:#cfe8ee}#l3X{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:22px;background:rgba(20,28,26,.72);color:#fff;font-size:18px}
   #bld3dCr{position:absolute;left:8px;bottom:300px;z-index:2;font-size:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);pointer-events:auto}
   #v3dCredit{position:absolute;left:8px;bottom:300px;z-index:2;font-size:10px;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.7)}
   .v3me{width:44px;height:44px;border-radius:50%;background:rgba(232,87,74,.28);display:flex;align-items:center;justify-content:center}   /* 11/18 보스 "3D 화살표 없음" → 2D와 같은 화살표 */
@@ -1228,6 +1230,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 <canvas id="view"></canvas>
 <div id="map3d" class="hidden"><canvas id="v3dRib"></canvas><div id="v3dCredit"></div></div>
 <div id="bld3d" class="hidden"><div id="bld3dCr"></div></div>   <!-- 11/30 빌딩 3D 창밖 (실험실만) -->   <!-- 11/17 길·산 3D 큰 화면 (눌림은 아래 캔버스로 통과) -->
+<div id="lake3d" class="hidden"></div>   <!-- 12/26 석촌호수 3D (실험실만, 누를 때만 받음) -->
 <canvas id="map" class="hidden"></canvas>
 <div id="zoomTag" class="hidden"></div>
 <button id="panBack" data-t="h_panBack" class="hidden">◎ 내 위치로</button>   <!-- 11/20 지도를 끌어 옮겼을 때만 보임 -->
@@ -1364,6 +1367,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
     <div class="muted" id="rtSub"></div>
     <div class="seg hidden" id="rtSeg"><button data-rv="map" data-t="m3_map" class="on">지도</button><button data-rv="model" data-t="m3_model">지형 모형</button></div>   <!-- 12/26 산 코스 지형 모형 -->
     <div id="rtMap"></div>
+    <button id="rtL3" class="toggle hidden" data-t="l3_open" style="margin-top:10px;width:100%">3D로 둘러보기 (실험실)</button>   <!-- 12/26 석촌호수 3D -->
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
     <button id="rtGpx" class="toggle hidden" data-t="g_export" style="margin-top:10px;width:100%">⬇ GPX로 내보내기</button>   <!-- 11/30 우리 코스 → 다른 앱·시계로 현장 길 안내 -->
@@ -1371,6 +1375,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
     <div class="mbtn"><button id="rtClose" data-t="close">닫기</button></div>
   </div>
 </div>
+<div id="l3Box" class="modal hidden"><button id="l3X" data-ta="close" aria-label="닫기">✕</button></div>   <!-- 12/26 석촌호수 3D 둘러보기 (실험실만) -->
 <div id="medalBox" class="modal hidden">   <!-- 12/26 완주 메달 크게 보기 -->
   <div class="sb"><div id="mdBig"></div><div class="st" id="mdName"></div><div class="muted" id="mdSub"></div><div class="muted" data-t="md_flip" style="font-size:12px;margin-top:8px"></div>
     <div class="mbtn"><button id="mdClose" data-t="close">닫기</button></div></div>
@@ -1886,7 +1891,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612261830';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612261930';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3083,6 +3088,7 @@ Object.assign(TEXT.ja, {"nu_chg": "コース変更", "nu_calT": "{m}のスタン
 Object.assign(TEXT.vi, {"nu_chg": "Đổi tuyến", "nu_calT": "Dấu {m}", "nu_places": "Nơi đã đến tháng này", "nu_wk": "Tuần này đã tập {n} ngày. Cố lên!", "nu_wk0": "Bắt đầu buổi tập đầu tiên của tuần hôm nay nhé?"});
 Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de {m}", "nu_places": "Lieux visités ce mois-ci", "nu_wk": "{n} jours d’activité cette semaine. Continue !", "nu_wk0": "On lance la première séance de la semaine ?"});
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
+/* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_open": "3D로 둘러보기 (실험실)", "l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_open": "Look around in 3D (lab)", "l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_open": "3D浏览（实验室）", "l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_open": "3Dで見て回る（実験室）", "l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_open": "Xem quanh bằng 3D (thử nghiệm)", "l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_open": "Explorer en 3D (labo)", "l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_open": "Explorar en 3D (laboratorio)", "l3_lab": "laboratorio"});
 /* 12/26 완주 메달(md_) · 코스 지형 모형(m3_) */
 Object.assign(TEXT.ko, {"md_got": "완주 메달을 받았어요", "md_nth": "{n}번째 완주예요", "md_keep": "내 기록에 모여 있어요 · 누르면 크게 보여요", "md_head": "완주 메달 {n}개", "md_fin": "완주", "md_cnt": "완주 {n}번", "md_first": "첫 완주 {d}", "md_site": "현장 완주", "md_flip": "메달을 밀거나 누르면 뒷면이 보여요", "m3_map": "지도", "m3_model": "지형 모형", "m3_load": "모형을 만드는 중이에요…", "m3_fail": "모형을 만들지 못했어요. 인터넷을 확인해 주세요", "m3_hint": "밀어서 돌리고, 두 손가락으로 크게 봐요 · 높이는 {x}배로 키웠어요", "m3_src": "땅 높이 © AWS Terrain Tiles"});
 Object.assign(TEXT.en, {"md_got": "You earned a finisher medal", "md_nth": "Finish no. {n}", "md_keep": "Kept in My records · tap to enlarge", "md_head": "Finisher medals: {n}", "md_fin": "FINISHED", "md_cnt": "Finished {n}×", "md_first": "First finish {d}", "md_site": "Finished on site", "md_flip": "Swipe or tap the medal to see the back", "m3_map": "Map", "m3_model": "Terrain model", "m3_load": "Building the model…", "m3_fail": "Couldn't build the model. Check your internet connection", "m3_hint": "Drag to turn, pinch to zoom · heights shown {x}×", "m3_src": "Elevation © AWS Terrain Tiles"});
@@ -4336,9 +4342,9 @@ function loop(now){
         drawNav(mctx, mapCv.width, mapCv.height, mapCv.width / 2, mapCv.height * 0.62, far ? 420 : 160, pos, true);
         miniTag(T.tagTheme, (pos / 1000).toFixed(1) + ' / ' + (L / 1000).toFixed(L % 1000 ? 1 : 0) + 'km');
       }
-    } else { if (v3dOn()) v3dRoad(pos); else drawNav(ctx, W, AREA.bot, W / 2 + (NAV.px + pinPan()) * DPR, AREA.bot * 0.66 + NAV.py * DPR, (far ? 600 : 220) * (NAV.zoom || 1), pos, false); drawMiniOverview(pos); }   /* 11/16 보스: 바깥은 큰 화면 = 실제 뛰는 곳, 오른쪽 위 = 가상 테마 길 (누르면 테마 지도 크게) */
+    } else { if (v3dOn()) v3dRoad(pos); else if (l3On()) l3Tick(pos, sp); else drawNav(ctx, W, AREA.bot, W / 2 + (NAV.px + pinPan()) * DPR, AREA.bot * 0.66 + NAV.py * DPR, (far ? 600 : 220) * (NAV.zoom || 1), pos, false); drawMiniOverview(pos); }   /* 11/16 보스: 바깥은 큰 화면 = 실제 뛰는 곳, 오른쪽 위 = 가상 테마 길 (누르면 테마 지도 크게) */
   }
-  meterFrame(dt); panTick(); v3dShow(v3dOn()); if (hudTick % 6 === 0){ v3dBtn(); voiceTick(); wkTick(); fitBig(); doorTick(); }
+  meterFrame(dt); panTick(); v3dShow(v3dOn()); l3Show(l3On()); if (hudTick % 6 === 0){ v3dBtn(); voiceTick(); wkTick(); fitBig(); doorTick(); }
   if (wallNow - S.lastSave > 15000){ S.lastSave = wallNow; autosave(false); }
 }
 
@@ -5428,7 +5434,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
-  rtModelOff(); $('rtSeg').classList.add('hidden');
+  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !(LAB_ON() && L3D_ON[COURSE.id]));
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -5572,7 +5578,7 @@ function openMtnRoute(id){
   $('rtSub').textContent = (m.distKm || (G.D / 1000).toFixed(1)) + 'km · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm · ' + fmtT('rt_summit', { h: m.summit.toLocaleString() });
   const wn = (m.waypoints || []).filter(w => w.gi != null).length;
   $('rtLeg').innerHTML = (wn ? '<span>' + fmtT('rt_wp', { n: wn }) + '</span>' : '') + (G.src ? '<span>' + esc(G.src) + '</span>' : '');
-  $('routeBox').classList.remove('hidden'); rtModelOff(); $('routeBox').firstElementChild.scrollTop = 0;
+  $('rtL3').classList.add('hidden'); $('routeBox').classList.remove('hidden'); rtModelOff(); $('routeBox').firstElementChild.scrollTop = 0;
   $('rtSeg').classList.toggle('hidden', !modelOK(m)); $('rtSeg').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.rv === 'map'); b.onclick = () => { if (b.classList.contains('on')) return; if (b.dataset.rv === 'map') openMtnRoute(id); else rtModelOn(m, G); }; });
   const W = $('rtMap').clientWidth || 328, r = mtnMap(m, G, W, 240, 26, true);
   $('rtMap').style.height = '240px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>'; $('rtElev').innerHTML = mtnSvg(m, G, W, 110, 12, true);
@@ -6361,7 +6367,7 @@ function doEnd(){
   try { if (S.sessionM > 10) tel('finish', { zone: DB.zone, act: S.act, course: telCourse(), km: isClimb() ? null : Math.round(S.sessionM / 10) / 100, up_m: isClimb() ? Math.round(S.sessionM) : null, min: Math.round(S.elapsed / 6) / 10 }); } catch(e){}
   try { const cc = S.telCC, up = S.thike ? S.thikeTop : isClimb() ? S.telTop : S.didFin && !S.free && !S.hikeGps;   // 12/10 B6: 산·빌딩은 정상에 닿았을 때도 (예전엔 길 코스만)
     if (cc && up) tel('fin_c', { zone: DB.zone, act: S.act, course: cc }); } catch(e){}   // 12/2 보스 '적용해': 지역 보고(지자체) — 길 코스를 끝까지 걸은 운동 1건 = '도시/코스번호'
-  try { bld3dShow(false); } catch(e){}
+  try { bld3dShow(false); l3Off(); } catch(e){}
   S.running = false; S.paused = false; $('pauseBadge').classList.add('hidden'); $('bPause').textContent = '⏸ ' + T.pauseBtn;   // 11/18 보스 폰: 일시정지 중에 종료하면 '일시정지' 표시가 끝 화면에 남아 지워지지 않던 것
   $('bYt').classList.add('hidden'); $('ytBox').classList.add('hidden');
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
@@ -6444,7 +6450,7 @@ $('cfYes').onclick = () => { $('confirmBox').classList.add('hidden'); doEnd(); }
    · 웹: 닫을 것이 있을 때만 방문 기록 한 칸을 쌓아 두고, '뒤로'가 오면 backStep()
    · 설치 앱: MainActivity가 '뒤로' 때 window.bgrBack()을 부름. 닫을 것이 없으면 앱을 끄지 않고 뒤로 보냄 (APK v0.1.9부터) */
 const shown = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
-const BACK_BOX = { medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
+const BACK_BOX = { l3Box: 'l3X', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
 function backStep(){   // 닫은 것이 있으면 true
   if (shown('gallery')){ $('gallery').classList.add('hidden'); return true; }
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
@@ -11167,19 +11173,42 @@ function bld3dTick(st){
 function v3dShow(on){ const el = $('map3d'); if (on === !el.classList.contains('hidden')) return; el.classList.toggle('hidden', !on); if (on && V3D.map){ try { V3D.map.resize(); } catch(e){} } }
 /* 11/18 18:32 보스 "지도 탭이 헷갈림 → 한 버튼, 누를 때마다 바뀜": 예전 🏔3D↔▦평면 + 🛰위성↔🗺지도 두 버튼 → 한 버튼 순환
    길(방구석) = 🏔 3D → 🛰 위성 → 🗺 지도 / 산 = 🏔 3D → ▦ 평면 / 바깥 = 🛰 위성 → 🗺 지도. 버튼 글자 = 지금 보이는 지도 + ↻ */
-const MAPL = { '3d': '🏔 3D', toon: T.w_mToon, sat: T.w_mSat, map: T.w_mMap, flat: T.w_mFlat, vid: T.w_mVid || '🎬 영상' };
+const MAPL = { '3d': '🏔 3D', toon: T.w_mToon, l3d: '🏙 3D', sat: T.w_mSat, map: T.w_mMap, flat: T.w_mFlat, vid: T.w_mVid || '🎬 영상' };
 /* 11/26 보스: 코스 영상(코스와 맞춘 영상)은 지도 바꾸기 탭 안에 — 3D → 위성 → 지도 → 🎬 영상 → 다시 3D. 검색해서 보는 일반 유튜브는 '▶ 유튜브' 버튼으로 따로 */
 const vidMode = () => !!(COURSE.video && !S.free && !isClimb() && S.running && !S.gps);
 const mapCur = m => m.includes('vid') && VID.on && !VID.mine ? 'vid' : mapCur0(m);
+/* ---- 12/26 보스 '실험실에 넣어 줘': 석촌호수 3D (실험실 켠 폰만) ----
+   · 공개 지도(© OpenStreetMap)로 세운 그림 3D. lab3d.html + lib/seokchon3d.js + lib/three-r159.min.js + data/lab3d/seokchon.json (압축 약 0.29MB) — 누를 때만 받음
+   · 들어가는 곳 두 군데: ① 전체 경로 창 '3D로 둘러보기' ② 운동 화면 지도 단추 위성 → 그림 → 3D
+   · 따로 떨어진 칸(iframe)이라 닫으면 칸째 지워 메모리도 비움. 간 거리는 앱 거리 비율로 넘김 (l3Now)
+   · 11/30 '길 코스 3D 끔'(V3D_ROAD_OFF)은 그대로 — 이 코스만 따로 */
+const L3D_ON = { 'seokchon-3k': 1 };
+const L3 = { fr: null, st: null, bad: false };
+const l3Src = run => 'lab3d.html?v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
+const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
+const l3Able = () => LAB_ON() && !!L3D_ON[COURSE.id] && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
+const l3On = () => !!DB.l3d && l3Able() && !VID.on;
+function l3Show(on){ const e = $('lake3d'); if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && !DB.l3d) l3Off(); }
+function l3Tick(pos, sp){
+  const h = Math.round(AREA.bot / DPR) + 'px', e = $('lake3d'); if (e.style.height !== h) e.style.height = h;
+  L3.st = { show: true, m: pos, len: L, kmh: S.paused ? 0 : sp };
+  if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
+}
+function l3Off(){ if (L3.fr){ L3.fr.remove(); L3.fr = null; } L3.st = null; $('lake3d').classList.add('hidden'); }
+window.l3Now = () => document.hidden ? null : L3.st;                                              // 3D 칸이 매 장면마다 물어봄
+window.l3Bad = msg => { L3.bad = true; l3Off(); toastMsg(msg); if (S.running) showViewMode(true); };   // 3D가 안 되면 원래 지도로 (이번에 앱을 켠 동안)
+$('rtL3').onclick = () => { $('l3Box').querySelectorAll('iframe').forEach(f => f.remove()); l3Frame('l3Box', false); $('l3Box').classList.remove('hidden'); };
+$('l3X').onclick = () => { $('l3Box').classList.add('hidden'); $('l3Box').querySelectorAll('iframe').forEach(f => f.remove()); };
 function mapModes(){ return mapModes0(); }   // 12/13 보스: 지도 탭엔 영상(🎬) 안 넣음 — 위성·그림만. 코스 영상은 ▶ 유튜브 칸에서
 function mapModes0(){
   const hot = V3D.hot; V3D.hot = false; const c3 = (!V3D_LAB_ONLY || LAB_ON()) && v3dAble() && !NAV.full; V3D.hot = hot;   // 과열로 평면이 됐어도 3D를 다시 고를 수 있게
   const m = c3 ? (V3D_TOON ? ['3d', 'toon'] : ['3d']) : [];   // 11/18 23:38 보스: 그림 3D가 폰에서 끊기면 할 이유 없음 → 종전 3개(3D·위성·지도)
-  if (!NAV.full && (isClimb() ? climbGeoOn() : (S.gps || SAT_OK))) m.push('sat', 'map'); else if (c3) m.push('flat');   // 11/23 보스: 등산로 지도가 있는 산도 위성·지도·3D 셋 다
+  if (!NAV.full && (isClimb() ? climbGeoOn() : (S.gps || SAT_OK))) m.push('sat', 'map'); else if (c3) m.push('flat');
+  if (l3Able()) m.push('l3d');   // 12/26 석촌호수 3D (실험실만): 위성 → 그림 → 3D   // 11/23 보스: 등산로 지도가 있는 산도 위성·지도·3D 셋 다
   return m;
 }
 const V3D_TOON = false;   // 그림 3D 보류 (코드는 남김)
-const mapCur0 = m => m.includes('3d') && DB.v3d !== false && !V3D.hot ? (DB.v3dSty === 'toon' && V3D_TOON ? 'toon' : '3d') : m.includes('sat') ? mapSty() : 'flat';
+const mapCur0 = m => m.includes('l3d') && DB.l3d ? 'l3d' : m.includes('3d') && DB.v3d !== false && !V3D.hot ? (DB.v3dSty === 'toon' && V3D_TOON ? 'toon' : '3d') : m.includes('sat') ? mapSty() : 'flat';
 /* ---- 🎬 영상 코스 시험 (11/21 보스 상림 촬영 → 유튜브 일부 공개) ----
    큰 화면 = 유튜브 영상, 재생 속도 = 지금 속도 ÷ 찍을 때 걸은 속도 (0.25~2배). 일시정지·종료 = 영상도 멈춤
    유튜브 약관: 영상 위를 우리 그림으로 덮지 않음 → 위쪽 알약·작은 지도는 숨기고 숫자는 아래 칸에만 */
@@ -11786,6 +11815,8 @@ $('b3d').onclick = e => { e.stopPropagation(); const m = mapModes(); if (m.lengt
 $('bYt').onclick = e => { e.stopPropagation(); vidEnter(); };
 $('bVidOff').onclick = e => { e.stopPropagation(); vidOffNow(); };
 function setMode(n){
+  if (n === 'l3d'){ DB.l3d = true; saveDB(); showViewMode(true); toastMsg(MAPL.l3d + ' · ' + T.l3_lab); return; }
+  if (DB.l3d) DB.l3d = false;
   if (n === '3d' || n === 'toon'){ V3D.hot = false; METER.hz.bad = 0; DB.v3d = true; DB.v3dSty = n === 'toon' ? 'toon' : 'sat'; if (V3D.ready) v3dStyle(n); } else { DB.v3d = false; if (n !== 'flat'){ DB.sat = true; DB.mapSty = n; } }
   saveDB(); showViewMode(true); toastMsg(isClimb() && n === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : ACTIVE.lang !== 'ko' || MAPL[n].includes('지도') ? MAPL[n] : MAPL[n] + ' 지도'); }
 const topLabel = m => tr(m.name).replace(/\(.*\)/, '') + (m.topName ? ' · ' + m.topName : '');   // 이 길의 가장 높은 봉우리 이름
