@@ -117,15 +117,15 @@
 "missing": 0
 },
 "seokchon-3k": {
-"file": "data/route/seokchon-3k-v3.json",
+"file": "data/route/seokchon-3k-v4.json",
 "kind": "도보·조깅",
-"km": 3.07,
-"min": 11,
-"max": 22,
-"up": 15,
-"down": 17,
-"gmax": 2.0,
-"gmin": -4.0,
+"km": 2.57,
+"min": 13,
+"max": 16,
+"up": 6,
+"down": 6,
+"gmax": 1.0,
+"gmin": -1.5,
 "tunnel_fix": 0,
 "missing": 0
 },
