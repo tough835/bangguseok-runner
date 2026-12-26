@@ -6,6 +6,7 @@
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
 거점 사진: 보스 촬영
+사람 그림: 방구석일주가 AI로 만든 그림. 실제 인물이 아님
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
 
 --- ez-tree ---
