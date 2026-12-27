@@ -1,6 +1,8 @@
 석촌호수 한 바퀴 가상 코스 재료 출처 / Sources (data/vr/common/ 포함)
 
 길·호수·섬·건물·다리·계단: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+갈림길·물길 다리·집 자리: © OpenStreetMap contributors (ODbL), Overture Maps Foundation
+삼전도비, 작은 거북 받침, 물빛 무늬: 아리(ChatGPT)가 새로 만든 부품 (주문 202의 01, 02, 03). 모양 참고: 한국학중앙연구원 '서울 삼전도비' 사진(공공누리 1유형), Kang Byeong Kee, Samjeondo Monument (CC BY 3.0)
 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
