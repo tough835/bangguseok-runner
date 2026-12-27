@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>방구석일주 · 러닝머신·100대명산 가상코스</title>
+<script>/* 12/27 검은 화면 막기: 5초가 지나도 앱이 안 뜨면(화면 파일을 덜 받음·시작 오류) 밝은 칸에 까닭과 '다시 열기'를 보임. 바깥 파일·저장 기록과 상관없이 맨 먼저 돎. window.appUp = 앱 코드가 끝까지 돌았음 */
+(function(){
+  var er = '', n = 0, box = null, X = { ko: ['화면을 아직 다 못 받았어요. 인터넷을 확인하고 다시 열어 주세요.', '앱을 시작하다가 오류가 났어요. 다시 열어 주세요.', '다시 열기'], en: ["The app hasn't finished loading. Check your internet and reopen.", 'Something went wrong at startup. Please reopen.', 'Reopen'], zh: ['页面尚未加载完成。请检查网络后重新打开。', '启动时出错，请重新打开。', '重新打开'], ja: ['画面をまだ読み込めていません。通信を確認して開き直してください。', '起動中にエラーが起きました。開き直してください。', '開き直す'], vi: ['Ứng dụng chưa tải xong. Hãy kiểm tra mạng rồi mở lại.', 'Có lỗi khi khởi động. Hãy mở lại.', 'Mở lại'], fr: ["L'app n'est pas encore chargée. Vérifiez la connexion et rouvrez.", 'Erreur au démarrage. Veuillez rouvrir.', 'Rouvrir'], es: ['La app aún no terminó de cargar. Revisa la conexión y vuelve a abrir.', 'Hubo un error al iniciar. Vuelve a abrir.', 'Volver a abrir'] };
+  window.addEventListener('error', function(e){ if (!window.appUp && !er && e.message) er = String(e.message).slice(0, 100); });
+  var g = ''; try { g = localStorage.getItem('bgsj_lang') || ''; } catch(e){} var T = X[g] || X[(navigator.language || '').slice(0, 2)] || X.en;
+  setTimeout(function look(){
+    if (window.appUp){ if (box) box.remove(); return; }
+    if (!document.body){ if (n++ < 7) return setTimeout(look, 1000); document.open(); document.write('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#1b1c1f">'); document.close(); }   // 앞부분에서 끊기면 브라우저가 아무것도 안 그림 → 12초에 받기를 멈추고 까닭을 보임
+    if (!box){ box = document.createElement('div'); box.id = 'slowBox'; box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:32px;z-index:200;padding:16px;border-radius:16px;background:#fff;color:#1b1c1f;font:700 16px/1.5 sans-serif;text-align:center;word-break:keep-all';
+      var p = document.createElement('div'), s = document.createElement('small'), b = document.createElement('button'); s.style.cssText = 'display:block;font-weight:400;font-size:12px;overflow-wrap:anywhere'; b.textContent = T[2]; b.style.cssText = 'margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:#d7f548;color:#1b1c1f;font:800 17px sans-serif'; b.onclick = function(){ location.replace(location.pathname + '?r=' + Date.now()); }; box.append(p, s, b); document.documentElement.appendChild(box); }
+    box.firstChild.textContent = er ? T[1] : T[0]; box.children[1].textContent = er; setTimeout(look, 1000);
+  }, 5000);
+})();</script>
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#121318">
 <style>
   html,body{margin:0;height:100%;background:var(--bg0);overflow:hidden;color:var(--tx);
@@ -1963,7 +1976,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612271200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612271300';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -12446,7 +12459,7 @@ if (fromReload && DB.zone){ $('startScreen').classList.remove('hidden'); askResu
   let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; run(); }); };
   try { run(); const mo = new MutationObserver(later); ['recScreen', 'setScreen', 'homeScreen', 'startScreen', 'setBox'].forEach(id => { const r = document.getElementById(id); const t = r && (id === 'homeScreen' ? r.querySelector('.homeTop') : id === 'startScreen' ? r.querySelector('.titlebar') : id === 'recScreen' ? r.querySelector('.titlebar') : r); if (t) mo.observe(t, { childList: true, subtree: true, characterData: true }); }); /* 운동 화면은 안 봄(매 순간 숫자가 바뀜) */ } catch(e){}
 })();
-
+window.appUp = true;   // 여기까지 오면 앱 코드가 끝까지 돈 것 → 맨 위의 '아직 못 받았어요' 칸을 안 띄움
 </script>
 </body>
 </html>
