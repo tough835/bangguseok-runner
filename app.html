@@ -2012,7 +2012,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612271700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612271800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2123,7 +2123,7 @@ const WORLD = {
           path: [[35.52443,127.71879],[35.5247,127.71839],[35.52641,127.71827],[35.52761,127.71697],[35.52837,127.71504],[35.52992,127.714],[35.53154,127.71314],[35.53248,127.71301],[35.53129,127.71462],[35.53008,127.71601],[35.52876,127.71734],[35.52733,127.71855],[35.52568,127.71916],[35.52443,127.71879]],
           segments: [ { from: 0, to: 2380, scene: 'forest' } ],
           landmarks: [   // 11/21 보스 사진 (img/hub/)
-            { id: 'sawoon',          name: { ko: '사운정' },            at: 330,  side: -1, art: 'pavilion', photo: null,                            desc: { ko: '숲속 정자' } },
+            { id: 'sawoon',          name: { ko: '사운정' },            at: 330,  side:  1, art: 'pavilion', photo: null,                            desc: { ko: '숲속 정자' } },
             { id: 'sangnim-history', name: { ko: '역사인물공원' },      at: 680,  side:  1, art: 'stele',    photo: 'img/hub/sangnim-history.webp', desc: { ko: '최치원 등 함양의 옛 인물 흉상이 줄지어 선 곳' }, hub: true },
             { id: 'sangnim-mill',    name: { ko: '물레방앗간' },        at: 1200, side: -1, art: 'mill',     photo: 'img/hub/sangnim-mill.webp',    desc: { ko: '숲 북쪽 끝 초가 물레방앗간, 여기서 돌아섬' }, hub: true },
             { id: 'sangnim-eoksae',  name: { ko: '억새 정원' },         at: 1970, side:  1, art: 'sign',     photo: 'img/hub/sangnim-eoksae.webp',  desc: { ko: '문화예술회관 앞 억새·꽃밭' } },
@@ -11610,9 +11610,9 @@ const L3D_ON = {
   'goldengate-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2756, 2755.2]] },   // 한 방향(끝에서 끝남) · 다리라서 가장 무거움(삼각형 약 20만)
   'centralpark-reservoir-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2537, 2536.6]] },
   'seokchon-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
-  'sangnim-3k': { fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
+  'sangnim-3k': { dirLab: 'sangnim-3k-lab', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
 const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => '🏞 ' + T.vr_name;
-window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
+window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, dir: LAB_ON() && L3D_ON[id].dirLab || '', fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
 const L3 = { fr: null, st: null, bad: false };
 const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
