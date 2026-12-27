@@ -2012,7 +2012,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612280040';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612281000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4718,7 +4718,7 @@ function hudWalk(pos){
   $('sToday').textContent = fmtTime(S.elapsed);
   $('sTime').textContent = (S.sessionM / 1000).toFixed(2) + ' km · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : S.act === 'bike' ? T.aBike : (sp >= WALK_RUN_LIMIT ? T.run : T.walk));
   $('progBar').style.width = (pos / L * 100).toFixed(1) + '%';   // 코스 전체 진행
-  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = (S.sessionM / 1000).toFixed(2) + ' km'; $('l3Dn').textContent = autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : T.l3_d; $('l3R').textContent = fmtM(fin); $('l3G').classList.toggle('hidden', !GH.on); $('l3Line').classList.toggle('gh', GH.on); if (GH.on){ const g = ghTxt(); $('l3G').children[0].textContent = g[1]; $('l3G').children[1].textContent = g[0]; }
+  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = (S.sessionM / 1000).toFixed(2) + ' km'; $('l3Dn').textContent = autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : T.l3_d; $('l3R').textContent = fmtM(fin); $('l3R').nextElementSibling.textContent = T.l3_r; $('l3G').classList.toggle('hidden', !GH.on); $('l3Line').classList.toggle('gh', GH.on); if (GH.on){ const g = ghTxt(); $('l3G').children[0].textContent = g[1]; $('l3G').children[1].textContent = g[0]; }
     $('namePill').textContent = $('sNextName').textContent + ' · ' + gradeText(pos); }   // 가상 코스: 거점 줄이 없어지므로 코스 이름 자리에 다음 거점
   const wn = walkNote(pos); $('notePill').textContent = wn[0]; $('notePill').classList.toggle('hidden', wn[1]);
   altChip();
@@ -4739,6 +4739,8 @@ function hudClimb(st){
   $('sToday').textContent = fmtTime(S.elapsed);
   $('sTime').textContent = '↑ ' + Math.round(S.sessionM).toLocaleString() + 'm · ' + (autoActive() ? T.stepsN.replace('{n}', SENS.sessSteps) : '🏢 ' + upFloors(st.m, S.sessionM) + T.floorUnit);   // 12/18 보스 '기계 층수하고 실제 타워 층수 일치': 빌딩은 '기계 171층'(3m 환산) 대신 그 빌딩 한 층 높이로 센 층수 → 왼쪽 위 'N층'과 같은 잣대
   $('progBar').style.width = (st.ratio * 100).toFixed(1) + '%';
+  if (l3fs()){ $('l3T').textContent = fmtTime(S.elapsed); $('l3D').textContent = Math.round(st.hgt).toLocaleString() + ' m'; $('l3Dn').textContent = T.alti; $('l3R').textContent = Math.max(0, Math.round(st.remain)).toLocaleString() + ' m'; $('l3R').nextElementSibling.textContent = T.toTop; $('l3G').classList.add('hidden'); $('l3Line').classList.remove('gh');
+    $('namePill').textContent = '⛰ ' + tr(st.m.name) + ' · ' + $('sNextName').textContent; }   // 12/27 산 계기판: 시간 · 지금 높이 · 꼭대기까지 남은 높이 (숫자 칸이 없어지므로 길 진행은 이름 칸에)
   const cn = climbNote(st); $('notePill').textContent = cn[0]; $('notePill').classList.toggle('hidden', cn[1]);
   if (!tower) ALT.st = st; altChip(); mtnTick(st);
 }
@@ -6351,7 +6353,7 @@ $('addClose').onclick = () => $('addBox').classList.add('hidden');
 
 /* ---- 출발 / 종료 ---- */
 function showRun(on){
-  document.body.classList.toggle('running', !!on);
+  document.body.classList.toggle('running', !!on); if (!on) document.body.classList.remove('l3fs', 'l3bike');   // 12/27 끝나면 계기판 배치도 풀기
   ['map','hudTop','hudBottom'].forEach(id => $(id).classList.toggle('hidden', !on));
   $('altiPill').classList.toggle('hidden', !(on && isClimb() && !S.free && TGT(DB.climb.sel).kind === 'tower'));   // 산의 해발은 고도 칸으로 (11/18)
   if (!on) $('altChip').classList.add('hidden');
@@ -9889,6 +9891,7 @@ function viewArea(){   // 지도를 그릴 세로 범위: 위 정보칸 아래 ~
   return { top: Math.round(ip * DPR), bot: Math.round((innerHeight - hb + 36) * DPR) };
 }
 function fadeBottom(g, vh){
+  if (l3fs()) return;   // 12/27 계기판이 지도 위에 얹힐 때는 지도를 화면 끝까지 (어둡게 하는 띠는 계기판 쪽 그림자가 맡음)
   const gr = g.createLinearGradient(0, vh - 6 * DPR, 0, vh + 60 * DPR); gr.addColorStop(0, 'rgba(38,44,40,0)'); gr.addColorStop(1, 'rgba(38,44,40,1)');
   g.fillStyle = gr; g.fillRect(0, vh - 6 * DPR, g.canvas.width, g.canvas.height);
 }
@@ -11621,8 +11624,11 @@ const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACT
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
 const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
 const l3On = () => !!DB.l3d && l3Able() && !VID.on;
-function l3Show(on){ const e = $('lake3d'), bk = on && S.act === 'bike', B = document.body.classList;
-  if (B.contains('l3fs') !== on || B.contains('l3bike') !== bk){ B.toggle('l3fs', on); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
+/* 12/27 보스 '지도 코스 조깅·자전거·등산도 3D처럼 코스 위에 계기판': 집 안 코스를 지도(위성·그림·산 지도)로 달릴 때도 같은 계기판(body.l3fs)
+   · 영상(유튜브·코스 영상)·전체 경로·바깥(GPS)·빌딩·목표 링 화면은 예전 배치 그대로 */
+const mapDash = () => S.running && !S.free && !S.gps && !VID.on && !NAV.full && !(isClimb() && TGT(DB.climb.sel).kind === 'tower');
+function l3Show(on){ const e = $('lake3d'), fs = on || mapDash(), bk = fs && S.act === 'bike', B = document.body.classList;
+  if (B.contains('l3fs') !== fs || B.contains('l3bike') !== bk){ B.toggle('l3fs', fs); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
   if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
 /* 백미러 자리(104x112): 왼쪽에 뜬 오르막·길 안내 카드, 거점 설명, 응원 문과 안 겹치는 첫 자리. 없으면 잠깐 감춤 */
 const MIR = { hit: ['gCard', 'rgCard', 'rgApp', 'popup', 'doorFx', 'doorBub', 'cheer', 'hudTop'], at: null };
