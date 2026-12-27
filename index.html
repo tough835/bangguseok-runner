@@ -1963,7 +1963,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 </div>
 
 <script>
-const BUILD = '202612271100';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612271200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -11529,20 +11529,9 @@ const l3On = () => !!DB.l3d && l3Able() && !VID.on;
 function l3Show(on){ const e = $('lake3d'), bk = on && S.act === 'bike', B = document.body.classList;
   if (B.contains('l3fs') !== on || B.contains('l3bike') !== bk){ B.toggle('l3fs', on); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
   if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
-/* 백미러 자리(104x112): 왼쪽에 뜬 오르막·길 안내 카드, 거점 설명, 응원 문과 안 겹치는 첫 자리. 없으면 잠깐 감춤 */
-const MIR = { hit: ['gCard', 'rgCard', 'rgApp', 'popup', 'doorFx', 'doorBub', 'cheer', 'hudTop'], at: null };
-function l3Mir(){
-  const f = L3.fr && L3.fr.getBoundingClientRect(); if (!f || !f.height) return null;
-  const R = []; for (const id of MIR.hit){ const e = $(id); if (!e || e.classList.contains('hidden') || e.classList.contains('off')) continue; for (const k of id === 'hudTop' ? e.children : [e]){ if (MIR.hit.includes(k.id) && id === 'hudTop' || k.classList.contains('off')) continue; const r = k.getBoundingClientRect(); if (r.width && r.height) R.push(r); } }
-  const wide = f.width > f.height; if (wide) for (const e of [...$('hudBottom').querySelectorAll('button,.spdBox,#l3Line,#l3Dash'), $('toast')]){ const r = e.getBoundingClientRect(); if (r.width && r.height && getComputedStyle(e).opacity > .05) R.push(r); }   // 가로 화면은 단추가 왼쪽 아래까지 옴
-  const end = f.bottom - (wide ? 8 : VAR_HB + 30), ok = (x, y) => y + 112 <= end && !R.some(r => r.left < x + 112 && r.right > x - 6 && r.top < y + 120 && r.bottom > y - 8);
-  const a = MIR.at; if (a && a[2] === f.width && Date.now() - a[3] < 4000 && ok(a[0] + f.left, a[1] + f.top)) return a;   // 비킨 자리에 4초는 머묾(왔다 갔다 하지 않게)
-  for (const x of wide ? [12, 124, 236] : [12]) for (let y = wide ? 12 : 200; y + 112 <= end; y += 8) if (ok(f.left + x, f.top + y)) { if (!a || a[0] !== x || a[1] !== y || a[2] !== f.width) MIR.at = [x, y, f.width, Date.now()]; return MIR.at; }
-  return null;
-}
 function l3Tick(pos, sp){
   const e = $('lake3d');
-  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk', me: GH.on ? { d: GH.d, go: GH.go, kmh: S.paused ? 0 : GH.kmh } : null, mir: GH.on && GH.d < 0 ? l3Mir() : null };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
+  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk', me: GH.on ? { d: GH.d, go: GH.go, kmh: S.paused ? 0 : GH.kmh } : null };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
   if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
 }
 const l3Free = f => { try { f.contentWindow.vrFree && f.contentWindow.vrFree(); } catch(e){} f.remove(); };
