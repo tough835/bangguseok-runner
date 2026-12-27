@@ -4,6 +4,8 @@
 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT)
+길 갈래·짧은 다리·건널목·정류장·말뚝·거치대 자리: © OpenStreetMap contributors (ODbL)
+정류장 이름 글씨, 건널목 표지 그림: 아리(ChatGPT)가 새로 만든 임시 부품 (주문 200의 03, 04)
 철교·역·난간·전철·자전거 탄 사람·차·백로 모양: 직접 만듦(공개 사진은 생김새만 참고, 재료로 안 씀)
 로드뷰와 남의 영상은 쓰지 않음
 
