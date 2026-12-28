@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- 12/28 빌딩 오르기 3D: 빌딩 바깥 계단을 오르며 도시를 내려다봄. 앱이 빌딩을 오를 때만 iframe 으로 엶.
+     주소 ?c=빌딩 id(data/vt/<id>/ 폴더)&v=BUILD&lang=ko&skin=dark&run=1 — run=1 은 운동 화면, 없으면 둘러보기 -->
+<html lang="ko"><head><meta charset="utf-8"><title>빌딩 오르기 3D</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--ink:#1b1c1f;--paper:#fffffff0;--chip:#1b1c1f14;--on:#1b1c1f;--onx:#fff}
+.dark{--ink:#f2f2ee;--paper:#1f2320f0;--chip:#ffffff1f;--on:#d7f548;--onx:#1b1c1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#7fa9d6;color:var(--ink);font:15px/1.4 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#2c4a6b;color:#fff;font-size:17px}#load[hidden]{display:none}
+#load i{display:block;width:200px;height:6px;border-radius:3px;background:#fff3;overflow:hidden}#load b{display:block;height:100%;width:0;background:#d7f548}
+#cr{position:fixed;left:8px;right:8px;bottom:8px;margin:0;font-size:10px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;opacity:.85}#cr u{pointer-events:auto;padding:12px 6px;margin:-12px 0}
+#tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 16px;border-radius:20px;background:#000a;color:#fff;font-size:15px;font-weight:700;text-align:center;pointer-events:none}#tip[hidden]{display:none}
+#dock{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--paper);border-radius:18px 18px 0 0}
+#pos{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+input{width:100%;height:28px;margin:0;accent-color:var(--on)}
+.row{display:flex;gap:8px}button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:700 15px/1.2 inherit;font-family:inherit}
+button[aria-pressed=true]{background:var(--on);color:var(--onx)}
+.run #dock{display:none}body:not(.run) #cr{display:none}#src{margin:0;font-size:11px;line-height:1.5;opacity:.8}
+@media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}}
+</style></head><body>
+<canvas id="gl"></canvas><p id="tip" role="status" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Copernicus Sentinel 2025–2026 · Mapzen <u id="flat"></u></p>
+<section id="dock"><div id="pos"><span id="km"></span><span id="kl"></span></div><input id="bar" type="range" min="0" max="1000" value="0"><div class="row" id="sp"></div>
+<p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Contains modified Copernicus Sentinel data 2025–2026 · Terrain Tiles (Mapzen) · three.js (MIT)</p></section>
+<div id="load"><span id="msg"></span><i><b id="pb"></b></i></div>
+<script src="lib/three-r159.min.js"></script>
+<script>['vtower', 'vtrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
+</body></html>

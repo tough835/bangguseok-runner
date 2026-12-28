@@ -1,0 +1,18 @@
+빌딩 오르기 3D 자료 출처
+
+건물·길·물·나무·공원 모양과 높이
+  © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)
+  Overture Maps Foundation, 2026-12-16.0 (https://overturemaps.org)
+  이 폴더의 city.bin · city.json · tower.json 은 위 자료를 고쳐 만든 것으로 ODbL 1.0 을 따릅니다.
+
+먼 땅의 색
+  Contains modified Copernicus Sentinel data 2025–2026 (Sentinel-2 L2A)
+
+땅 높이
+  Terrain Tiles, Mapzen / AWS Open Data (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+
+그리는 도구
+  three.js r159, MIT
+
+외벽·계단·창문 그림
+  직접 그림. 사진·로드뷰·지도 회사 그림·영상은 쓰지 않음.
