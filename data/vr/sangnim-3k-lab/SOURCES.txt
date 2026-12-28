@@ -34,3 +34,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+상림 구조물 모형 11가지(권석도 장군 동상, 사운정, 네모 정자, 둥근 창 화장실, 바퀴 모양 등 2, 말뚝 2, 만세기념비, 신도비, 이은리 석불): 아리(ChatGPT)가 이 앱을 위해 만든 것(결과 180, 181, 184, 185, 2026-12-27). 모양과 그림을 줄여 props.json 의 tm 과 sg.webp 아래 반에 넣음.
