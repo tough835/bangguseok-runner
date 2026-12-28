@@ -29,3 +29,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+=== 2026-12-28 길 갈래·구조물·안내판 더함 ===
+길 갈래, 말길, 다리 자리, 테니스 하우스 밑면: Overture Maps Foundation (2026), OpenStreetMap contributors, ODbL 1.0
+28번 고딕 다리: 방구석일주가 AI로 만든 모형을 면을 줄여 넣음. 난간은 새로 만듦
+ 모형을 만들 때 본 사진(그림 자체는 넣지 않음): Jim.henderson (CC0), NPS/HAER (미국 퍼블릭 도메인), Wikimedia Commons
+24번, 27번 다리: 센트럴파크 관리단 안내 쪽의 사진을 보고 단순하게 새로 만듦. 사진은 넣지 않음

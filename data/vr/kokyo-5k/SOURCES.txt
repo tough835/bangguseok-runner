@@ -31,3 +31,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+=== 2026-12-28 길 갈래·구조물·안내판 더함 ===
+길 갈래, 건널목, 안내판 이름, 건물 밑면 자리: Overture Maps Foundation (2026), OpenStreetMap contributors, ODbL 1.0
+건물 모형(사쿠라다몬 와타리야구라, 후시미망루, 정문 돌다리, 법무성 옛 본관, 옛 근위사단 사령부): 방구석일주가 AI로 만든 모형을 면을 줄여 넣음
+ 모형을 만들 때 본 사진(그림 자체는 넣지 않음):
+  사쿠라다몬: 1909년 사진(퍼블릭 도메인), ProtoplasmaKid (CC BY 4.0), Wikimedia Commons
+  법무성 옛 본관: 663highland (CC BY 2.5), くろふね (CC BY 3.0), Syced (CC0), Wikimedia Commons
+  옛 근위사단 사령부: 663highland (CC BY 2.5), Wikimedia Commons
+글꼴: WenQuanYi Zen Hei (안내판 그림에만 씀)

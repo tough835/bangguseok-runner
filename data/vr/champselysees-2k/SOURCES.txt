@@ -31,3 +31,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+=== 2026-12-28 길 갈래·구조물·안내판 더함 ===
+옆 거리, 거리 이름, 정류장 이름과 자리, 둥근 못의 자리와 크기: Overture Maps Foundation (2026), OpenStreetMap contributors, ODbL 1.0
+마를리의 말: 방구석일주가 AI로 만든 모형을 면을 줄여 넣음. 원작 Guillaume Coustou (18세기, 퍼블릭 도메인)
+ 모형을 만들 때 본 사진(그림 자체는 넣지 않음): Kristof Verslype (CC BY 2.0), Jastrow (CC BY 2.5), Wikimedia Commons
+글꼴: DejaVu Sans Bold (이름판 그림에만 씀)
