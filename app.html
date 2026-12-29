@@ -1279,8 +1279,10 @@
   html.nui.nuTabOn #homeScreen,html.nui.nuTabOn #recScreen,html.nui.nuTabOn #setScreen{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   html.nui #homeScreen .homeTop #bRecHome,html.nui #homeScreen .homeTop #bSetHome{display:none}
   /* 12/11 메인 '같은 것은 한 곳에만': 새 화면에선 고른 코스의 이름·거리·작은 길 그림은 위 표지에만 — 아래 고른 카드는 그 코스에만 있는 것(행사 줄·진행 %·내 기록·랭킹·다른 길)만 남김. 전체 경로 창은 표지를 눌러 열기 */
-  html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > b:first-child,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > .trl,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > br:first-of-type,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel > div:first-child > .muted,html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel .rthumb{display:none!important}
-  html.nui #courseList:has(> .mrow.sel:only-child):not(:has(.pline,.sibs,.rankBox:not(:empty),.myRec,.mk)){display:none!important}
+  /* 12/30 보스 폰 '건국대를 고르면 3D 표시만 있고 설명이 없어': 위 글의 '이름은 표지에만'을 되돌림. 카드에 랭킹 칸·3D 표시만 남아 빈 카드로 보였음 → 지역별도 내 주변·주제별처럼 이름·거리·설명을 늘 보임. 작은 길 그림만 표지에 맡김 */
+  html.nui #courseList:has(> .mrow.sel:only-child) > .mrow.sel .rthumb{display:none!important}
+  .rwD{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--mut);word-break:keep-all;overflow-wrap:anywhere}
+  html:lang(zh) .mrow .rankBox *,html:lang(ja) .mrow .rankBox *,html:lang(zh) .rwD,html:lang(ja) .rwD{word-break:normal;overflow-wrap:anywhere}   /* 띄어쓰기 없는 중국어·일본어가 줄바꿈이 안 돼 넘치던 것 */
   html.nui #startScreen .nuSHero{cursor:pointer}
 </style>
 <style>
@@ -5902,13 +5904,20 @@ const mtnKm = m => +m.distKm || (m.trail && +((/\(([\d.]+)\s*km/.exec(m.trail.ko
 const mtnLv = m => { const e = mtnKm(m) + (m.gain || 0) / 100; return e <= 6 ? 0 : e <= 12 ? 1 : 2; };
 const lvTag = lv => '<span class="lv ' + LV_CLS[lv] + '">' + T['lv' + lv] + '</span>';
 function roadFactTxt(c){ const f = roadFacts(c); if (!f) return ''; return (f.up >= 5 ? '↗' + f.up + 'm · ' : '') + T.approx + ' ' + (f.min >= 120 ? fmtT('hrMin', { h: Math.floor(f.min / 60), m: Math.round(f.min % 60 / 10) * 10 }).replace(/ 0분| 0 min|0分$/, '') : f.min + T.min) + ' · ' + lvTag(f.lv) + (f.steep ? ' · <span class="stp">' + T.steepTag + '</span>' : ''); }
+/* 12/30 고른 코스 카드의 설명 한 줄: 길 = 지나는 거점 이름(이미 앱에 있는 자료만, 출발·도착 같은 자리 이름은 뺌, 넷까지) · 빌딩 = 그 빌딩 설명(desc). 새 글을 짓지 않음 */
+function rowDesc(c){
+  let t = '';
+  if (c.kind === 'tower') t = c.desc ? tr(c.desc) : '';
+  else if (c.landmarks){ const a = [...new Set(c.landmarks.filter(l => l.hub && l.name && !/^(출발|도착)|출발점|시작점|한 바퀴 끝|반 바퀴|코스 끝/.test(l.name.ko || '')).map(l => tr(l.name)))]; t = a.length ? '🚩 ' + a.slice(0, 4).join(' · ') + (a.length > 4 ? ' …' : '') : ''; }
+  return t ? '<span class="rwD">' + esc(t) + '</span>' : '';
+}
 function roadRow(c, o){
   if (o.sel && c.id === COURSE.id) telDay('view', c.cityId + '/' + c.id); else if (!o.sel && evMark(c)) telDay('promo_v', c.cityId + '/' + c.id);   // 12/10 B3: 고른 코스 카드 = 본 수 · 목록의 🎁 = 딱지 본 수
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
   const mk = cMarks(c);
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + tag3D(c) + (mk ? ' <span class="mk">' + mk + '</span>' : '') + '<br><span class="muted"><b class="km">' +
     (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (roadFactTxt(c) ? roadFactTxt(c) + ' · ' : '') + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : T.hubsN.replace('{n}', hubs)) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span>' + (kindIcon(c) === '🚶 ' && ACTS[S.act] && ACTS[S.act].key === 'aFoot' ? '' : '<span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>') +   /* 12/10 다듬기: 위에서 '걷기·조깅'을 고른 목록이면 줄마다 붙던 '🚶 걷기·조깅' 딱지는 뺌(같은 말 반복) */
-    (o.sel ? promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') + (o.sel && c.id === COURSE.id ? (c.cityId === 'mine' ? mineSlot(c) : myRecSlot(c) + rankSlot(c)) : '') +
+    (o.sel ? rowDesc(c) + promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') + (o.sel && c.id === COURSE.id ? (c.cityId === 'mine' ? mineSlot(c) : myRecSlot(c) + rankSlot(c)) : '') +
     '<div class="r">' + (!o.sel && evMark(c) ? '<span class="evm">🎁</span>' + (pct ? '<br>' : '') : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (laps ? '<br>✅ ' + laps + T.times : '') + '</div></div>';
 }
 /* 11/25 보스 '코스를 고르면 전체 경로 미리 보기' → '그림 지도 위 코스로': 실제 지도 조각 위에 길 선 + 거점 🚩 + km 표시
@@ -6148,7 +6157,7 @@ function climbRow(m, o){
   const sibs = peakTrails(m).filter(t => t.id !== m.id), showSibs = o.sel && o.open && sibs.length;   // 11/18 A10: '다른 길' 버튼은 목록을 펼쳤을 때만
   const others = showSibs ? '<div class="sibs">' + T.otherTrails + ' ' + sibs.map(t => '<button data-jump="' + t.id + '">🥾 ' + tr(t.trailName) + ' · ' + regionName(t.cityId) + (climbTotal(t.id) >= t.gain ? ' ✅' : '') + '</button>').join('') + '</div>' : '';
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + (o.icon ? (m.kind === 'tower' ? '🏢 ' : MTN_IC + ' ') : '') + tr(m.name) + '</b>' + tag3D(m) + (LAB_ON() && mtnLab(m) ? ' <span class="mk">🧪</span>' : '') + (m.trailName ? ' <span class="trl">' + tr(m.trailName) + '</span>' : '') +
-    '<br><span class="muted">' + info + (sibs.length && !showSibs ? ' · ' + T.trailsN.replace('{n}', sibs.length + 1) : '') + '</span>' + others + '</div>' + (o.sel ? mtnThumb(m) : '') +
+    '<br><span class="muted">' + info + (sibs.length && !showSibs ? ' · ' + T.trailsN.replace('{n}', sibs.length + 1) : '') + '</span>' + (o.sel ? rowDesc(m) : '') + others + '</div>' + (o.sel ? mtnThumb(m) : '') +
     '<div class="r">' + (peakDone(m) ? '<span class="stamp">🏁 ' + T.peakStamp + '</span><br>' : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (done ? '<br>✅ ' + done + T.times : '') + (real ? '<br><span class="real">⛰ ' + real + '</span>' : '') + '</div></div>';
 }
 /* ---- 코스 찾기 3탭 (11/16 보스 결정): 📍 내 주변 / 🗂 주제별 / 🗺 지역별 ----
