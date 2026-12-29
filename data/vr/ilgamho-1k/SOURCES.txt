@@ -1,0 +1,42 @@
+건국대 일감호 한 바퀴 가상 코스 재료 출처 / Sources
+
+길·건물·물가·나무 일부: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+먼 산 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+홍예교·박물관·학생회관·탑·새·조형물·데크·울타리·등·안내판 모양과 그림: 직접 만듦 (로드뷰와 남의 영상은 쓰지 않음)
+사진(생김새 참고만, 재료로 쓰지 않음): 위키미디어 공용
+  Ilgam Lake.jpg (Konkukeditor, 2011, CC BY-SA 4.0)
+  Ilgam Lake in the fall.jpg (Konkukeditor, 2013, CC BY-SA 4.0)
+  Museum-trees.jpg (Konkukeditor, 2014, CC BY-SA 4.0)
+  Konkukuniversitylake.JPG (Crossmr, 2009, CC BY-SA 3.0)
+  DankookU Nakwon.jpg (1947, 공유 저작물)
+소개 글(시설과 사실): 한국민족문화대백과사전(박물관 건물), 시선뉴스, 아주경제, 헤럴드경제, 크리에이트립, 나무위키 '일감호', 여행 글
+철: 11월 초(은행잎과 단풍). 근거는 2013-11-08 항공 사진
+어림해서 만든 곳(실제와 다를 수 있음)
+  홍예교의 폭과 아치 크기, 박물관의 창 수와 층 높이, 청심대와 오리 조형물의 모양, 상허 유석창 묘 정원의 배치
+  안내판·의자·등·나무의 자리와 안내판 글, 길바닥 재료와 벽돌 색. 길은 평평하게 그림
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
