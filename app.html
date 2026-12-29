@@ -1203,6 +1203,7 @@
   .nuHero .nuT b{display:block;font-size:26px;font-weight:800;letter-spacing:-.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.35)}
   .nuHero .nuT span{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.4)}
   .nuHero .nuT .nuNt{white-space:normal;font-size:11.5px;line-height:1.35;word-break:keep-all}
+  .nuHero .nuT .nu3s{display:inline-block;margin-top:8px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:#d9f84a;color:#141a08;font-size:13px;font-weight:800}
   .nuHero .nuZb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
   .nuHero .nuZb button{min-width:0;height:52px;border-radius:16px;border:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 10px}
   .nuHero .nuZb button small{font-size:13px;font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis}
@@ -1552,6 +1553,7 @@ var bootStep = (function(){
     <div class="st" data-t="rsTitle">이어서 할까요?</div>
     <div class="rs" id="rsBody"></div>
     <div class="mbtn"><button id="rsRestart" data-t="rsRestart">↺ 처음부터</button><button id="rsGo" class="go" data-t="rsGo">▶ 이어서 하기</button></div>
+    <div class="mbtn hidden"><button id="rs3d"></button></div>   <!-- 3D가 코스 중간에서 시작하는 곳만 -->
     <button id="rsCancel" class="lnk" data-t="cancel" style="display:block;margin:10px auto 0;background:none;border:0;color:inherit;opacity:.6">취소</button>
   </div>
 </div>
@@ -3024,6 +3026,8 @@ Object.assign(TEXT.fr, {"hrMin":"{h} h {m}","lv0": "Facile", "lv1": "Moyen", "lv
 Object.assign(TEXT.es, {"hrMin":"{h} h {m} min","lv0": "Fácil", "lv1": "Media", "lv2": "Difícil", "steepTag": "⚠ Tramos empinados", "nightOut": "🌙 Ya es de noche. Aún no hay datos de iluminación · ve por calles grandes e iluminadas, evita senderos"});
 /* 11/25 다국어 2단계: 음성 문장 틀(v_)·단위(u_)·운동 중 화면(w_) */
 /* 12/29 빌딩의 지도 단추: 빌딩 그림 ↔ 3D 빌딩 */
+Object.entries({ ko: ['3D 구간부터 출발', '{a}km 지점에서 출발해요. 달린 만큼만 기록돼요', '길 끝이에요. 중간에서 출발해 완주로는 세지 않아요. 처음 지점으로 이어 가요'], en: ['Start at the 3D section', 'Starting at km {a}. Only what you ride is recorded', 'End of the route. You started midway, so it is not a finish. Going on from the start'], zh: ['从3D路段出发', '从{a}km处出发，只记录实际完成的距离', '已到路线终点。因为从中途出发，不计为完成，将从起点继续'], ja: ['3D区間からスタート', '{a}km地点からスタートします。走った分だけ記録されます', 'ルートの終点です。途中からのスタートなので完走には数えません。始点から続けます'], vi: ['Bắt đầu từ đoạn 3D', 'Bắt đầu từ km {a}. Chỉ ghi quãng đường bạn thực sự đi', 'Hết tuyến. Vì bắt đầu giữa chừng nên không tính là hoàn thành. Tiếp tục từ điểm đầu'], fr: ['Partir de la section 3D', 'Départ au km {a}. Seule la distance parcourue est enregistrée', 'Fin du parcours. Départ en cours de route : non compté comme terminé. On reprend au début'], es: ['Salir desde el tramo 3D', 'Sales en el km {a}. Solo se registra lo que recorres', 'Fin de la ruta. Saliste a mitad, así que no cuenta como completada. Sigues desde el inicio'] })
+  .forEach(([k, v]) => { if (TEXT[k]) [TEXT[k].s3_btn, TEXT[k].s3_go, TEXT[k].s3_end] = v; });   // 12/29 3D 구간부터 출발
 Object.entries({ ko: ['3D는 {a}~{b}km 구간에서 나와요', '여기부터 3D로 볼 수 있어요. 지도 단추를 눌러 보세요', '3D 구간이 끝나 지도로 이어 가요'], en: ['3D view from {a} to {b} km', '3D starts here. Tap the map button', 'End of the 3D section, back to the map'], zh: ['{a}~{b}km路段可看3D', '从这里开始可看3D，请点地图按钮', '3D路段结束，继续显示地图'], ja: ['3Dは{a}~{b}kmの区間で見られます', 'ここから3Dで見られます。地図ボタンを押してください', '3D区間が終わり、地図に戻ります'], vi: ['Có 3D ở đoạn {a}–{b} km', 'Từ đây có 3D. Hãy chạm nút bản đồ', 'Hết đoạn 3D, quay lại bản đồ'], fr: ['Vue 3D de {a} à {b} km', 'La 3D commence ici. Touchez le bouton carte', 'Fin de la section 3D, retour à la carte'], es: ['Vista 3D del km {a} al {b}', 'Aquí empieza el 3D. Toca el botón del mapa', 'Fin del tramo 3D, de vuelta al mapa'] })
   .forEach(([k, v]) => { if (TEXT[k]) [TEXT[k].vr_part, TEXT[k].vr_in, TEXT[k].vr_out] = v; });   // 12/29 합친 코스의 3D 구간
 Object.entries({ ko: ['🏢 빌딩 그림', '3D 빌딩'], en: ['🏢 Building art', '3D building'], zh: ['🏢 大楼图', '3D 大楼'], ja: ['🏢 ビルの絵', '3D ビル'], vi: ['🏢 Hình tòa nhà', '3D tòa nhà'], fr: ['🏢 Dessin de la tour', '3D de la tour'], es: ['🏢 Dibujo del edificio', '3D del edificio'] }).forEach(([l, v]) => { TEXT[l].w_mTow = v[0]; TEXT[l].w_m3Tow = v[1]; });
@@ -4538,6 +4542,7 @@ function advance(dm){
   if (popupTimer && popupAt != null && before - popupAt > 200){ clearTimeout(popupTimer); nextPopup(); }   // 11/26: 거점 알림이 지나서도 남지 않게
   /* 11/22: 길 절반 문 응원은 doorTick(출발·1/4·중간·3/4·도착)으로 합침 */
   walkPassed(before, totalNow()).forEach(p => {
+    if (p.lap && S.skipLap){ S.skipLap = false; S.startTotal -= L; S.skip -= L; S.goalAt -= L; S.goalStart -= L; popupAt = null; if (S.door) Object.assign(S.door, { t1: null, seen: { start: 1 } }); toastMsg(T.s3_end, 6000); return; }   // 중간부터 출발해 길 끝에 닿음: 완주가 아님 → 처음 지점으로 이어 감
     if (p.lap){ lapDone(p); return; }
     S.passed.push(p.name);
     if (!p.hub) return;                                  // 지나는 명소: 알림 없음
@@ -4607,7 +4612,7 @@ function ghSave(final){
 function sessionRecord(){
   const up = isClimb();
   return { id: S.sessionId, date: new Date(S.sessionId).toISOString(), act: S.act, src: S.gps ? 'gps' : 'live', sec: Math.round(S.elapsed),
-    distM: up ? 0 : Math.round(S.sessionM), upM: up ? Math.round(S.sessionM) : 0, gainM: up || S.free || S.gps ? undefined : (segGain(S.startTotal, S.startTotal + S.sessionM) || undefined),   // 12/4 보스 '자전거인데 오른 높이 0m': 길 코스는 지나온 구간의 오르막 합(진행·칼로리엔 안 씀)
+    distM: up ? 0 : Math.round(S.sessionM), upM: up ? Math.round(S.sessionM) : 0, gainM: up || S.free || S.gps ? undefined : (segGain(S.startTotal + (S.startTotal < 0 ? L : 0), S.startTotal + (S.startTotal < 0 ? L : 0) + S.sessionM) || undefined),   // 12/4 보스 '자전거인데 오른 높이 0m': 길 코스는 지나온 구간의 오르막 합(진행·칼로리엔 안 씀)
     credit: S.free ? freeCredit() : up ? { course: 'climb', target: DB.climb.sel, m: S.sessionM } : { course: 'walk', target: COURSE.id, m: S.sessionM },
     free: S.free ? { goal: S.freeGoal, unit: up ? 'floor' : 'km' } : undefined,
     passed: S.passed.slice(), site: S.free ? undefined : (siteOK(sitePlace().key) || undefined), siteHubs: S.gps && !S.free && !up ? (S.siteHubs || []).slice() : undefined, meter: METER.res || undefined, siteFin: S.siteFin || undefined };
@@ -6656,6 +6661,7 @@ $('bStart').onclick = () => {
   try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
   try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
+  S.skip = 0; S.skipLap = false; if (S3.on && !S.free && !S.gps && !isClimb() && l3Late(COURSE)){ const to = Math.floor(S.startTotal / L) * L + l3Cfg(COURSE.id).part[0] + 1; S.skip = to - S.startTotal; S.startTotal = to; S.skipLap = true; }   // 3D 구간부터: 화면 자리만 옮김. 기록(credit)은 sessionM 이라 건너뛴 거리는 안 들어감
   S.goalAt = null; if (!isClimb() && !S.free) startGoal(); try { ghStart(); } catch(e){ GH.on = false; }
   $('bPause').textContent = '⏸ ' + T.pauseBtn; $('pauseBadge').classList.add('hidden');
   altStart(); wkStart();
@@ -6703,7 +6709,7 @@ function fillEnd(){
       (tower ? '🏙 ' : MTN_IC + ' ') + tr(st.m.name) + ' <b>' + Math.floor(st.ratio * 100) + '%</b>' + (st.done ? ' · ✅ ' + st.done + T.times : '');
     $('fixLabel').textContent = T.fixFloors; $('fixIn').placeholder = T.floorUnit;
   } else {
-    const pos = totalNow() % L;
+    const pos = (totalNow() - (S.skip || 0)) % L;   // 3D 구간부터 출발했으면 건너뛴 거리를 뺀 진행
     $('endSummary').innerHTML = (trailRoad(COURSE) && S.act !== 'bike' ? MTN_IC + ' ' + T.aHike : a.icon + ' ' + T[a.key]) + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
       '<br>' + tr(COURSE.short || COURSE.name) + ' <b>' + (S.lapFin ? T.j_finished + ' ' + (L/1000) + ' / ' + (L/1000) : (pos/1000).toFixed(2) + ' / ' + (L/1000)) + ' km</b>';
     $('fixLabel').textContent = S.gps ? T.fixGps : T.fixKm; $('fixIn').placeholder = 'km';
@@ -8268,11 +8274,13 @@ function askResume(){   // 물었으면 true (11/16 보스: 완주 안 한 코�
       T.rsLeft.replace('{d}', ((L - pos) / 1000).toFixed(1));
   }
   $('rsBody').textContent = body;
+  { const on = DB.pick.type === 'road' && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE); $('rs3d').parentElement.classList.toggle('hidden', !on); $('rs3d').textContent = on ? T.s3_btn : ''; }   // 하다 만 코스도 3D 구간부터 고를 수 있게
   $('resumeBox').dataset.key = key;
   $('resumeBox').classList.remove('hidden');
   return true;
 }
 let rsPass = false;   // 팝업에서 고른 뒤 출발할 때만 true (한 번 쓰고 끔)
+$('rs3d').onclick = () => { $('resumeBox').classList.add('hidden'); s3Go(); };
 $('rsGo').onclick = () => { $('resumeBox').classList.add('hidden'); rsPass = true; $('bStart').click(); };   // 이어서 출발
 $('rsRestart').onclick = () => {   // 처음부터: 기록은 그대로 두고 진행 위치만 0으로 → 바로 출발
   $('resumeBox').classList.add('hidden');
@@ -9370,8 +9378,9 @@ function nuStartHero(){
   const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
-  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
+  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + (!up && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE) ? '<button class="nu3s">' + esc(T.s3_btn) + ' ▸</button>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
+  { const b = el.querySelector('.nu3s'); if (b) b.onclick = e => { e.stopPropagation(); s3Go(); }; }
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
 }
@@ -11955,6 +11964,9 @@ function l3Zone(){
   if (was === null){ if (!now && l3Pos() < l3Cfg(COURSE.id).part[0]) toastMsg(l3PartTx(COURSE)); return; }
   showViewMode(true); if (VID.on) return; if (now) { if (!DB.l3d) toastMsg(T.vr_in); } else if (DB.l3d) toastMsg(T.vr_out);
 }
+/* 12/29 밤 '3D 구간부터 출발': 3D가 코스 중간에서 시작하는 곳(l3Late)의 시작 카드에만 작은 단추. 쌓이는 거리는 달린 만큼만, 길 끝에 닿아도 완주로 세지 않음 */
+const S3 = { on: false };
+function s3Go(){ S3.on = true; const was = DB.l3d; DB.l3d = true; rsPass = true; try { $('bStart').click(); } finally { S3.on = false; rsPass = false; } if (S.running && S.skipLap) toastMsg(T.s3_go.replace('{a}', (l3Cfg(COURSE.id).part[0] / 1000).toFixed(1)), 6000); else DB.l3d = was; }
 const l3Has = () => { const c = l3Cfg(COURSE.id); return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(l3Cfg(COURSE.id) || {}).lab, l3Name = () => isClimb() ? T.w_m3Tow : '3D ' + T.vr_name;   // 12/29 밤 보스 '지도 단추를 누를 때마다 위성·그림·3D로 번갈아': 단추에 '3D' 글자가 보이게 (산 지형 모형은 🏔 3D, 실험실만)
 window.l3Info = (id, run) => { const c = l3Cfg(COURSE.id); if (!c || id !== (c.src || COURSE.id)) return null; const o = { fun: c.fun, opt: c.opt, q: c.q || 0, dir: c.dir || LAB_ON() && c.dirLab || '' };   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */
   if (c.part && run) return { ...o, len: L, part: c.part, fit: c.fit, spots: LMS.map(l => [l.at, tr(l.name)]) };   // 합친 코스를 달릴 때: 앱 거리 그대로, 풍경은 그 구간만
