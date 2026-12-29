@@ -1,4 +1,5 @@
 문경새재 과거길 (잔디광장 → 제1관문 → 제2관문) 가상 코스 재료 출처 / Sources
+어림한 곳: 풍경 속 집·바위·비석·안내판의 자리와 모양은 어림입니다. 특히 440~1,260m 구간의 집은 현장 사진 없이 만든 것입니다.
 
 길·건물·숲·물가: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
