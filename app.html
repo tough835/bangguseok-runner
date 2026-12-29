@@ -1509,6 +1509,7 @@ var bootStep = (function(){
     <div class="seg hidden" id="rtSeg"><button data-rv="map" data-t="m3_map" class="on">지도</button><button data-rv="model" data-t="m3_model">지형 모형</button></div>   <!-- 12/26 산 코스 지형 모형 -->
     <div id="rtMap"></div>
     <button id="rtL3" class="toggle hidden" data-t="vr_open" style="margin-top:10px;width:100%">가상 코스 둘러보기</button>   <!-- 12/26 가상 코스 -->
+    <div class="muted hidden" id="rtEst" style="font-size:13px;line-height:1.5;margin-top:6px;word-break:keep-all"></div>   <!-- 12/29 3D에서 어림한 곳 (L3D_ON 의 est) -->
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
     <button id="rtGpx" class="toggle hidden" data-t="g_export" style="margin-top:10px;width:100%">⬇ GPX로 내보내기</button>   <!-- 11/30 우리 코스 → 다른 앱·시계로 현장 길 안내 -->
@@ -5846,7 +5847,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
-  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = '🏞 ' + T.vr_open + (l3Lab() ? ' (' + T.l3_lab + ')' : '');
+  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = '🏞 ' + T.vr_open + (l3Lab() ? ' (' + T.l3_lab + ')' : ''); { const e = l3Has() && L3D_ON[COURSE.id].est; $('rtEst').classList.toggle('hidden', !e); $('rtEst').textContent = e ? e[ACTIVE.lang] || e.en : ''; }
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -5990,7 +5991,7 @@ function openMtnRoute(id){
   $('rtSub').textContent = (m.distKm || (G.D / 1000).toFixed(1)) + 'km · ' + T.gain + ' ' + (+m.gain).toLocaleString() + 'm · ' + fmtT('rt_summit', { h: m.summit.toLocaleString() });
   const wn = (m.waypoints || []).filter(w => w.gi != null).length;
   $('rtLeg').innerHTML = (wn ? '<span>' + fmtT('rt_wp', { n: wn }) + '</span>' : '') + (G.src ? '<span>' + esc(G.src) + '</span>' : '');
-  $('rtL3').classList.add('hidden'); $('routeBox').classList.remove('hidden'); rtModelOff(); $('routeBox').firstElementChild.scrollTop = 0;
+  $('rtL3').classList.add('hidden'); $('rtEst').classList.add('hidden'); $('routeBox').classList.remove('hidden'); rtModelOff(); $('routeBox').firstElementChild.scrollTop = 0;
   $('rtSeg').classList.toggle('hidden', !modelOK(m)); $('rtSeg').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.rv === 'map'); b.onclick = () => { if (b.classList.contains('on')) return; if (b.dataset.rv === 'map') openMtnRoute(id); else rtModelOn(m, G); }; });
   const W = $('rtMap').clientWidth || 328, r = mtnMap(m, G, W, 240, 26, true);
   $('rtMap').style.height = '240px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>'; $('rtElev').innerHTML = mtnSvg(m, G, W, 110, 12, true);
@@ -11882,6 +11883,8 @@ const L3D_ON = {
   'champselysees-2k': { opt: { common: 1, own: ['trees', 'near', 'leaves'], lamp: false, props: 1 }, fit: [[0, 0], [1916, 1915.6]] },   // 한 방향
   'kokyo-5k': { opt: { common: 1, own: ['trees', 'near', 'leaves'], lamp: false, props: 1 }, fit: [[0, 0], [4973, 4972.6]] },
   'namhan-5k': { q: 1, opt: { common: 1, own: ['trees', 'near', 'leaves'], lamp: false, props: 1 }, fit: [[0, 0], [4800, 4799.3]] },   // 자전거 전용 · bk-nh-01 의 5,810~10,613m 와 같은 길 · 12/29 검수: 이미 열려 있는 공식 자전거길 선과 최대 6m 차이 → 모두에게. 그리기를 한 단계 줄여 시작(q: 1, 삼각형 최대 11.7만)
+  'pw-gyeongpo': { opt: { common: 1, own: ['trees', 'near', 'leaves', 'sg'], lamp: false, props: 1 }, fit: [[0, 0], [1621, 1619.3], [1681, 1673.3], [3242, 3231.3], [3482, 3385.2], [4417, 4317.6]],   // 12/29 강릉 경포호 한 바퀴(벚꽃 철) · 풍경은 앱 길의 3,300~3,430m 공원 안 곁길(약 90m)을 뺀 길 → 3,242~3,482m 에서 풍경이 천천히 흐르며 맞춤(그 안에서는 옆으로 최대 약 60m 어긋남, 나머지는 대부분 1m 안)
+    est: { ko: '3D에서 어림한 곳: 경포대 언덕 높이, 금란정·경호정 모양, 전망대 자리', en: 'Approximate in 3D: the height of Gyeongpodae hill, the shapes of Geumnanjeong and Gyeonghojeong pavilions, the lookout positions', zh: '3D中为估计的部分：镜浦台山丘高度、金兰亭与镜湖亭的外形、观景台位置', ja: '3Dで推定した所：鏡浦台の丘の高さ、金蘭亭と鏡湖亭の形、展望台の位置', vi: 'Phần ước chừng trong 3D: độ cao đồi Gyeongpodae, hình dáng đình Geumnanjeong và Gyeonghojeong, vị trí đài ngắm cảnh', fr: 'Approximatif en 3D : la hauteur de la colline de Gyeongpodae, la forme des pavillons Geumnanjeong et Gyeonghojeong, la position des belvédères', es: 'Aproximado en 3D: la altura de la colina de Gyeongpodae, la forma de los pabellones Geumnanjeong y Gyeonghojeong, la posición de los miradores' } },
   'suseongmot-gil': { opt: { common: 1, own: ['trees', 'near', 'leaves', 'sg'], lamp: false, props: 1 }, fit: [[0, 1845.4], [1925, 3762.8]] },   // 12/29 대구 수성못 한 바퀴(벚꽃 철) · 풍경 자료는 앱의 첫 점보다 72m 앞에서 시작 → 우리 출발점 = 풍경 1845m (한 바퀴 내내 지도와 2m 안)
   'gamtusan-1k': { opt: { common: 1, own: ['trees', 'near', 'leaves'], lamp: false, props: 1 }, fit: [[0, 0], [951, 950.5]] },   // 오르막이 있는 첫 코스(809 → 1,033m)
   'goldengate-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2756, 2755.2]] },   // 한 방향(끝에서 끝남) · 다리 · 12/29 잰 삼각형 최대 11.7만

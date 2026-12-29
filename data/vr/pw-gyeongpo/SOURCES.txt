@@ -1,0 +1,37 @@
+강릉 경포호 한 바퀴 가상 코스 재료 출처 / Sources
+
+길·건물·숲·물가: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+경포대·정자·바위·조각·다리·데크·울타리·등·자전거·차·안내판 모양과 그림, 마른 갈대 그림: 직접 만듦 (로드뷰와 남의 영상은 쓰지 않음)
+사진(생김새 참고만, 재료로 쓰지 않음): 위키미디어 공용 Scroozle(2013, CC BY-SA 3.0), Mobius6(2022, CC BY-SA 4.0), Christophe95(2018, CC BY-SA 4.0), Junho Jung(2008, CC BY-SA 3.0), Cuhullin(2014, CC BY-SA 4.0), Xlargebee(2013, CC BY-SA 4.0), VaneTrz20(2023, CC BY-SA 4.0)
+소개 글(시설과 치수): 한국민족문화대백과(경포대, 방해정, 호해정), 매일신문 2025, 경향, 국민일보 2017, 쿠키뉴스 2026, CPN문화유산, 여행 글 네 편
+어림해서 만든 곳(실제와 다를 수 있음)
+  경포대 언덕의 높이와 경포대 자리(길에서 보이게 지도보다 8m 뒤), 금란정·경호정의 모양, 전망대와 전망데크의 자리와 크기
+  홍장암과 박신·홍장 조각의 자리와 생김새, 3·1운동 기념탑과 충혼탑의 모양, 등과 의자 사이 간격
+  조각 눈보라·고독한 통행·경포의달은 이름판만 세움. 길은 평평하게 그림
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
