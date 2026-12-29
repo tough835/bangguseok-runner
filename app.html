@@ -2625,13 +2625,13 @@ const WORLD = {
       towers: { id: 'ny-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'liberty', name: { ko: '자유의 여신상' }, short: { ko: '여신상' }, summit: 80, floors: 22, steps: 377, eq: true, peak: [40.68925, -74.04450], photo: null,
         desc: { ko: '리버티섬 · 별 모양 요새에서 창 25개 왕관까지' } },
-      { id: 'esb', name: { ko: '엠파이어스테이트빌딩' }, short: { ko: 'ESB' }, summit: 303, floors: 86, steps: 1576, photo: null,
+      { id: 'esb', name: { ko: '엠파이어스테이트빌딩', zh: '帝国大厦', ja: 'エンパイア・ステート・ビル' }, short: { ko: 'ESB' }, summit: 303, floors: 86, steps: 1576, photo: null,
         desc: { ko: 'Run-Up 대회 코스 로비→86층 전망대, 1,576계단' } }
     ] } } },
     tokyo: { id: 'tokyo', name: { ko: '도쿄' }, country: 'JP', courses: {
         'kokyo-5k': {"id": "kokyo-5k", "official": "data/route/kokyo-5k-v2.json", "name": {"ko": "도쿄 황거 한 바퀴 (고쿄 런)"}, "short": {"ko": "고쿄 런"}, "kind": "도보·조깅", "mode": "distance", "lengthM": 4973, "loop": true, "elev": [[0, 5], [200, 4], [400, 4], [600, 4], [800, 4], [1000, 4], [1200, 4], [1400, 4], [1600, 4], [1800, 4], [2000, 4], [2200, 5], [2400, 11], [2600, 20], [2800, 23], [3000, 24], [3200, 25], [3400, 27], [3600, 29], [3800, 29], [4000, 26], [4200, 18], [4400, 11], [4600, 7], [4800, 5], [4973, 5]], "note": "거리 = 지도의 길 선으로 잰 값 · 신호등 없음 · 높이는 어림", "source": "반시계 방향: 사쿠라다몬 → 오테몬 평지, 다케바시 → 한조몬 오르막, 한조몬 → 사쿠라다몬 내리막", "segments": [{"from": 0, "to": 4973, "scene": "city"}], "landmarks": [{"id": "kk-sakurada", "name": {"ko": "사쿠라다몬"}, "at": 30, "side": 1, "art": "gate", "photo": null, "desc": {"ko": "출발 · 러너들이 많이 모이는 곳"}, "hub": true}, {"id": "kk-plaza", "name": {"ko": "황거 앞 광장"}, "at": 600, "side": -1, "art": "pavilion", "photo": null, "desc": {"ko": ""}}, {"id": "kk-ote", "name": {"ko": "오테몬"}, "at": 1350, "side": -1, "art": "gate", "photo": null, "desc": {"ko": ""}, "hub": true}, {"id": "kk-takebashi", "name": {"ko": "다케바시"}, "at": 2070, "side": 1, "art": "bridge", "photo": null, "desc": {"ko": "여기부터 오르막"}, "hub": true}, {"id": "kk-chidori", "name": {"ko": "지도리가후치"}, "at": 2990, "side": 1, "art": "sign", "photo": null, "desc": {"ko": "벚꽃 명소"}}, {"id": "kk-hanzo", "name": {"ko": "한조몬"}, "at": 3730, "side": -1, "art": "gate", "photo": null, "desc": {"ko": "코스에서 가장 높은 곳"}, "hub": true}], "path": [[35.677943, 139.753252], [35.677513, 139.754457], [35.677005, 139.755628], [35.67781, 139.75636], [35.678765, 139.756982], [35.679725, 139.757594], [35.680683, 139.75821], [35.681642, 139.758822], [35.682602, 139.759432], [35.683585, 139.759973], [35.684626, 139.760329], [35.685572, 139.760939], [35.686613, 139.761289], [35.687658, 139.76129], [35.688695, 139.760915], [35.689516, 139.760212], [35.690112, 139.759218], [35.690368, 139.757934], [35.690546, 139.756644], [35.690452, 139.755357], [35.689996, 139.754155], [35.689502, 139.752982], [35.689734, 139.751711], [35.689318, 139.750535], [35.688656, 139.749491], [35.688246, 139.748266], [35.688066, 139.746961], [35.688021, 139.745639], [35.687164, 139.745058], [35.686106, 139.744779], [35.685049, 139.744504], [35.683978, 139.744334], [35.682904, 139.744385], [35.681884, 139.744803], [35.680912, 139.745385], [35.680001, 139.746073], [35.679489, 139.747233], [35.67873, 139.748165], [35.67786, 139.748952], [35.677406, 139.750117], [35.677439, 139.751434], [35.677795, 139.752686], [35.677943, 139.753252]]},
       towers: { id: 'tokyo-towers', mode: 'climb', kind: 'tower', segments: [
-      { id: 'tokyotower', name: { ko: '도쿄타워 (메인데크까지)' }, short: { ko: '도쿄타워' }, summit: 150, floors: 50, steps: 600, eq: true, peak: [35.6586, 139.7454], photo: null,
+      { id: 'tokyotower', name: { ko: '도쿄타워 (메인데크까지)', zh: '东京塔（到主瞭望台）', ja: '東京タワー（メインデッキまで）' }, short: { ko: '도쿄타워' }, summit: 150, floors: 50, steps: 600, eq: true, peak: [35.6586, 139.7454], photo: null,
         desc: { ko: '바깥 계단 600개로 높이 150m 메인데크까지 실제로 걸어 오를 수 있어요' } }
     ] } } },
     fuji: { id: 'fuji', name: { ko: '후지산' }, country: 'JP', courses: {
@@ -2656,7 +2656,7 @@ const WORLD = {
         desc: { ko: '향화도 · 칠산바다가 보이는 전망대(약 82m)까지 (탑 전체 111m)' } }
     ] } } },
     dubai: { id: 'dubai', name: { ko: '두바이' }, country: 'AE', courses: { towers: { id: 'dubai-towers', mode: 'climb', kind: 'tower', segments: [
-      { id: 'burj', name: { ko: '부르즈 할리파' }, short: { ko: '부르즈' }, summit: 555, floors: 148, photo: null,
+      { id: 'burj', name: { ko: '부르즈 할리파', zh: '哈利法塔', ja: 'ブルジュ・ハリファ' }, short: { ko: '부르즈' }, summit: 555, floors: 148, photo: null,
         desc: { ko: '148층 전망대(약 555m)까지' } }
     ] } } },
     london: { id: 'london', name: { ko: '런던' }, country: 'GB', courses: { towers: { id: 'london-towers', mode: 'climb', kind: 'tower', segments: [
@@ -2668,11 +2668,11 @@ const WORLD = {
         towers: { id: 'paris-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'arc', name: { ko: '개선문' }, short: { ko: '개선문' }, summit: 50, floors: 17, steps: 284, eq: true, peak: [48.87378, 2.29504], photo: null,
         desc: { ko: '샤를 드골 광장 · 샹젤리제 거리가 곧게 보이는 옥상까지' } },
-      { id: 'eiffel', name: { ko: '에펠탑 (2층까지)' }, short: { ko: '에펠탑' }, summit: 115, floors: 38, steps: 674, eq: true, peak: [48.8584, 2.2945], photo: null,
+      { id: 'eiffel', name: { ko: '에펠탑 (2층까지)', zh: '埃菲尔铁塔（到第二层）', ja: 'エッフェル塔（2階まで）' }, short: { ko: '에펠탑' }, summit: 115, floors: 38, steps: 674, eq: true, peak: [48.8584, 2.2945], photo: null,
         desc: { ko: '계단 674개로 높이 115m 2층까지 실제로 걸어 오를 수 있어요 (탑 전체 330m)' } }
     ] } } },
     pisa: { id: 'pisa', name: { ko: '피사' }, country: 'IT', courses: { towers: { id: 'pisa-towers', mode: 'climb', kind: 'tower', segments: [
-      { id: 'pisatower', name: { ko: '피사의 사탑' }, short: { ko: '피사의 사탑' }, summit: 56, floors: 19, steps: 294, eq: true, peak: [43.7230, 10.3966], photo: null,
+      { id: 'pisatower', name: { ko: '피사의 사탑', zh: '比萨斜塔', ja: 'ピサの斜塔' }, short: { ko: '피사의 사탑' }, summit: 56, floors: 19, steps: 294, eq: true, peak: [43.7230, 10.3966], photo: null,
         desc: { ko: '기울어진 종탑 꼭대기까지 계단 294개, 높이 약 56m' } }
     ] } } }
   }
@@ -5391,7 +5391,7 @@ function makePresets(list){
 }
 
 /* ---- 1) 지역: 나라 → 시·도 → 시·군 ---- */
-function rgOpenAbroad(x){ return !!(x && (x.children || []).some(p => (p.children || []).some(ci => Object.values((WORLD.cities[ci.id] || {}).courses || {}).some(c => c && c.mode === 'distance' && !roadLab(c) && mapOK0(c))))); }   // 12/29 열린 길 코스가 있는 해외 나라만 일반 폰에 보임
+function rgOpenAbroad(x){ return !!(x && (x.children || []).some(p => (p.children || []).some(ci => Object.values((WORLD.cities[ci.id] || {}).courses || {}).some(c => c && (c.mode === 'distance' ? !roadLab(c) && mapOK0(c) : (c.segments || []).some(g => MTN_OPEN.has(g.id))))))); }   // 12/29 열린 길 코스나 열린 빌딩이 있는 해외 나라만 일반 폰에 보임
 function regionNodes(){
   const pubR = x => LAB_ON() || ['mine', 'kr', 'long', 'm100'].includes(x.id) || rgOpenAbroad(x), pubP = x => LAB_ON() || x.id !== 'longworld';   // 11/23 해외 = 실험실 폰에서만
   const c = WORLD.regions.find(x => x.id === DB.region.country && pubR(x)) || WORLD.regions.find(x => x.id === 'kr') || WORLD.regions[0];
@@ -5498,7 +5498,7 @@ const mapOK0 = c => !!(c && (c.official || (c.path && c.path.length) || ROUTE_PT
    실험실 것 = 해외 코스·해외 장거리·지도 없는 길·등산로 없는 산·시험 영상 코스 → 일반 사용자 목록·지역 고르기에서 안 보임 (자료는 그대로) */
 const LAB_ON = () => !!(typeof DB !== 'undefined' && DB.meterShow);
 const roadLab = c => !!(c && (c.lab || c.vlab || c.cityId === 'longworld' || !mapOK0(c)));
-const MTN_OPEN = new Set(['liberty']);   // 12/29 보스 '메인에 넣어': 해외 빌딩 가운데 자유의 여신상만 모두에게. 다른 해외 빌딩·산은 그대로 실험실
+const MTN_OPEN = new Set(['liberty', 'esb', 'tokyotower', 'eiffel', 'bigben', 'arc', 'pisatower', 'burj']);   // 12/29 보스 '해외도 반영해줘': 3D가 있는 해외 빌딩만 모두에게(여기서 빼면 그곳만 다시 실험실). 3D 없는 해외 빌딩·해외 산은 그대로 실험실
 const mtnLab = m => { if (!m || MTN_OPEN.has(m.id)) return false; if (m.lab || m.vlab || (m.kind === 'mountain' && !(m.geo || m.geoP))) return true; const rg = regionOf(m.cityId); return !!(rg && !['kr', 'long', 'm100', 'mine'].includes(rg.country)); };   // 해외 빌딩·산도
 const isLongTrip = c => !!(c && c.cityId !== 'mine' && (c.long || (c.mode === 'distance' && c.lengthM >= TRIP_MIN_KM * 1000)));   // 12/3 보스 B안: 100km 이상 = 장거리 = 첫 화면 '내 여행' 전용 (코스 목록에서 뺌)
 const mapOK = c => !isLongTrip(c) && (LAB_ON() || !roadLab(c));
