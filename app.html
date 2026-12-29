@@ -5106,8 +5106,11 @@ const doorLib = () => window.AlphaVid ? Promise.resolve() : DOOR.lib = DOOR.lib 
 const doorNoVid = () => doorCalm() || !!(DOOR.av && DOOR.av.dead);   // 영상을 안 쓰는 폰(움직임 줄이기 · 못 푸는 폰) → 멈춘 그림
 function doorArm(k){   // 받아서 재생기에 올려 둠 → 바로 틀 수 있으면 true
   if (doorNoVid()) return Promise.resolve(false); const q = DOOR.seq = (DOOR.seq || 0) + 1;
-  return Promise.all([doorLoad(k), doorLib()]).then(([b]) => { if (!b || q !== DOOR.seq) return false; DOOR.arm = ''; DOOR.av = DOOR.av || AlphaVid($('doorWho')); return DOOR.av.load(b).then(ok => { if (!ok || q !== DOOR.seq) return false; DOOR.arm = k; return true; }); }).catch(() => false);
+  return Promise.all([doorLoad(k), doorLib()]).then(([b]) => { if (!b || q !== DOOR.seq) return false; DOOR.arm = ''; if (!DOOR.av){ DOOR.av = AlphaVid($('doorWho')); DOOR.av.onrate = doorRate; } return DOOR.av.load(b).then(ok => { if (!ok || q !== DOOR.seq) return false; DOOR.arm = k; return true; }); }).catch(() => false);
 }
+/* 12/29 보스 "아직도 끊겨서 넘어가는 느낌": 3D 풍경과 함께 돌면 느린 폰에서 응원 영상이 1초 60칸 중 16칸까지 떨어졌음(가상 폰) → 응원 8초 동안만 풍경을 가볍게.
+   단계(DOOR.lite 0~3)는 풍경이 도는 빠르기로 시작하고, 응원이 1초 50칸을 못 그리면 하나씩 올림. 올린 단계는 다음 응원 때 처음부터 씀 */
+function doorRate(r){ if (DOOR.on && r < 50 && (l3On() || VT.st && VT.st.show) && (DOOR.lite || 0) < 3) DOOR.need = DOOR.lite = (DOOR.lite || 0) + 1; }
 function doorPre(){ if (DOOR.arm !== 'start') doorArm('start').then(ok => { DOOR.miss = !ok; }); }   // 방구석 운동 시작 때: 첫 응원 영상 하나만(약 0.7MB). 다음 것은 응원이 끝날 때마다
 const DOOR_NEXT = { start: () => ['q1', 'keep'], q1: () => ['half'], half: () => [ariRun()], q3: () => ['arr'], arr: () => ['keep'], keep: () => [] };
 function doorNext(w){ const [k, k2] = (DOOR_NEXT[w] || DOOR_NEXT.keep)(); if (k) doorArm(k).then(() => k2 && !doorNoVid() && doorLoad(k2)); }
@@ -5125,6 +5128,7 @@ function doorFx(lines){
   const play = () => { pics = false; who.className = 'vid'; DOOR.av.play(650 - (performance.now() - t0), toStill); };   // 영상 0초 = 문이 열리는 0.65초
   const k0 = has(vk) ? vk : ['q1', 'half', 'start'].find(has) || vk;   // 그 때 영상을 아직 못 받았으면 받아 둔 다른 응원으로
   if (DOOR.arm === k0 && !doorNoVid()) play(); else { toStill(); doorArm(k0).then(ok => { if (ok && DOOR.on && DOOR.t0 === t0 && performance.now() - t0 < 2050) play(); }); }   // 늦어도 버럭(2.15초) 전에 준비되면 그 자리부터 이어서 틂
+  { const f = window.l3Fps || 60; DOOR.lite = Math.max(DOOR.need || 0, f > 54 ? 0 : f > 40 ? 1 : 2); }   // 문이 열리기 전(0.65초)에 풍경부터 가볍게
   DOOR.t0 = t0; if (!has(vk) && !doorCalm()) doorLoad(vk);
   at(650, () => { el.className = 'p1'; pic('base'); who.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 200 }); say(lines[0]); });   // 문 안에서 걸어 나옴 → 눈 비비며 졸림
   at(1350, () => pic('sleepy'));
@@ -11787,7 +11791,7 @@ function vtTopHud(st){ try { if (!vtTop(st)) return; $('notePill').classList.add
 function vtTick(st){
   const e = $('tow3d'), on = vtAble(st.m); if (!on){ if (VT.st) VT.st.show = false; e.classList.add('hidden'); if (VT.fr && (VT.flat || VT.bad || VT.id !== st.m.id)) vtOff(); return false; }
   if (VT.fr && VT.id !== st.m.id) vtOff();
-  VT.st = { show: true, snd: DB.voice !== false, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60 }; e.classList.remove('hidden');
+  VT.st = { show: true, snd: DB.voice !== false, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60, lite: DOOR.on ? DOOR.lite || 0 : 0 }; e.classList.remove('hidden');
   if (!VT.fr){ const f = document.createElement('iframe'); f.title = '3D'; f.src = 'vtower.html?c=' + st.m.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + '&run=1'; e.prepend(f); VT.fr = f; VT.id = st.m.id; }
   return true;
 }
@@ -11844,7 +11848,7 @@ function l3Mir(){
 }
 function l3Tick(pos, sp){
   const e = $('lake3d');
-  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk', me: GH.on ? { d: GH.d, go: GH.go, kmh: S.paused ? 0 : GH.kmh } : null, mir: GH.on && GH.d < 0 ? l3Mir() : null };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
+  L3.st = { show: true, hb: VAR_HB, m: pos, len: L, kmh: S.paused ? 0 : sp, act: S.act === 'bike' ? 'bike' : sp >= WALK_RUN_LIMIT ? 'run' : 'walk', me: GH.on ? { d: GH.d, go: GH.go, kmh: S.paused ? 0 : GH.kmh } : null, mir: GH.on && GH.d < 0 ? l3Mir() : null, lite: DOOR.on ? DOOR.lite || 0 : 0 };   // act = 지금 운동(가상 코스가 자전거 핸들 등을 가릴 때 씀)
   if (!L3.fr){ e.classList.remove('hidden'); L3.fr = l3Frame('lake3d', true); }
 }
 const l3Free = f => { try { f.contentWindow.vrFree && f.contentWindow.vrFree(); } catch(e){} f.remove(); };
