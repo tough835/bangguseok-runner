@@ -9184,7 +9184,7 @@ function recTripFill(){
    · 한 번 찍힌 도장은 '처음부터'로 진행을 되돌려도 남음(DB.conq). 여행 도장은 마지막 면
    · 실험실에서는 엽서첩·현장 도장 줄·여행 도장 줄·지나온 길 칸을 이 한 권이 대신함(같은 것은 한 곳에만)
    · PASS_ART = 그린 도장이 오면 { 'r:코스번호': 그림 주소 }. 없으면 코스 길 모양으로 찍음 */
-const PASS_FIRST = ['hamyang'], PASS_ART = Object.fromEntries(['sangnim-3k', 'daebong-4k', 'gamtusan-1k', 'namhan-5k', 'seokchon-3k', 'centralpark-reservoir-3k', 'kokyo-5k', 'champselysees-2k', 'goldengate-3k'].map(id => ['r:' + id, 'img/pass/' + id + '.webp'])), PASS = { cid: '', all: false };
+const PASS_FIRST = ['hamyang'], PASS_ART = Object.fromEntries(['sangnim-3k', 'daebong-4k', 'gamtusan-1k', 'namhan-5k', 'seokchon-3k', 'centralpark-reservoir-3k', 'kokyo-5k', 'champselysees-2k', 'goldengate-3k', 'seonbi-6k', 'yongchu-4k', 'odojae-15k', 'cherry-20k', 'dulle-gd-bs-13k', 'chilseon-8k'].map(id => ['r:' + id, 'img/pass/' + id + '.webp'])), PASS = { cid: '', all: false };
 const passHubs = c => { const l = (c.landmarks || []).slice().sort((a, b) => a.at - b.at); return l.some(h => h.hub) ? l.filter(h => h.hub) : l; };   // HUBS와 같은 규칙
 const passC = k => k[0] === 'r' ? ALL_ROADS[k.slice(2)] : TGT(k.slice(2));
 const passDay = d => { const t = d ? new Date(/^\d{4}-\d\d-\d\d$/.test(d) ? d + 'T00:00:00' : d) : null; return t && !isNaN(t) ? t.getFullYear() + '.' + (t.getMonth() + 1) + '.' + t.getDate() : ''; };
