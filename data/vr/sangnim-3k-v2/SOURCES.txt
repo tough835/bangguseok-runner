@@ -36,3 +36,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 상림 구조물 모형 11가지(권석도 장군 동상, 사운정, 네모 정자, 둥근 창 화장실, 바퀴 모양 등 2, 말뚝 2, 만세기념비, 신도비, 이은리 석불): AI(ChatGPT)로 이 앱을 위해 만든 것. 모양과 그림을 줄여 props.json 의 tm 과 sg.webp 아래 반에 넣음.
+
+깜짝 볼거리 (12/29, fun.json · lib/vfun.js · lib/vfunk.js · img/fun/sangnim-3k.webp)
+· 볼거리 일곱 가지와 함께 뛰는 캐릭터의 모양과 움직임: 이 앱을 위해 코드로 직접 만듦. 바깥 모형·사진·그림 없음. 나뭇잎은 이 코스 풍경의 잎 그림을 같이 씀
+· img/who/face3.webp: 앱의 응원 캐릭터 얼굴에서 뽑음
+· 글의 출처(사실만 확인하고 문장은 새로 씀):
+  - 금호미, 학: 함양군 문화관광 https://www.hygn.go.kr/01240/01241/01272.web
+  - 금호미다리: 함양군 상림안내도 https://www.hygn.go.kr/01240/01241/01251.web
+  - 원앙 가족: 함양군 제공 사진(2016-05-18), 경향신문 https://www.khan.co.kr/article/201605181616001
+  - 수달: 함양군 제공 사진(2019-11-28), 뉴스1 https://www.news1.kr/photos/3940408
+  - 다람쥐와 도토리: 함양군 도토리 채취 금지 안내(2019-10), 뉴시스 https://www.newsis.com/view/NISX20191007_0000790862
+  - 꽃무릇: 함양군 문화관광 https://www.hygn.go.kr/01240/01241/01279.web
+  - 연리목, 흉년의 도토리: 한국관광공사 대한민국 구석구석 https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=fa7f3424-5837-4f55-a31f-70202c9968a3
+  - 연리목을 사랑나무라고 부름: 한국관광공사 https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=61c5b40a-da42-4c62-93e4-8701ccb2b7d7
