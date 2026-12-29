@@ -101,17 +101,16 @@
   #hudTop #notePill{font-size:14px;padding:6px 12px}
   /* 12/1 보스 "오르막·내리막을 말로만 하니 안 들림 · 잠깐만 보이게": 경사가 바뀌기 직전 7초 카드 = 앞 구간 높이 그림 + 내 위치 점 + 숫자(거리·평균 경사·높이 차) */
   #hudTop #gCard{order:5;flex-basis:100%;max-width:232px;box-sizing:border-box;padding:7px 10px 6px;border-radius:14px;background:rgba(20,22,25,.9);color:#fff;pointer-events:none;transition:opacity .45s,transform .45s}
-  /* 12/29 보스 '경사 올려 주세요·내려 주세요는 글보다 수신호·이모지로': 큰 손짓 + 그림 + 맞출 숫자 하나. 5초 뜨고 사라짐 */
-  #sigBox{position:fixed;left:12px;right:82px;max-width:330px;top:calc(env(safe-area-inset-top,0px) + 108px);box-sizing:border-box;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;height:112px;padding:0 12px;border-radius:30px;background:rgba(20,22,25,.92);color:#fff;border:3px solid var(--sg);pointer-events:none;transition:opacity .3s;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-  #sigBox.hidden{display:none}#sigBox.off{opacity:0}
-  #sigBox .h{font-size:60px;line-height:1;animation:sgU .7s ease-in-out infinite alternate}#sigBox.dn .h{animation-name:sgD}#sigBox.sp .h{font-size:56px}
-  #sigBox b{white-space:nowrap;font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--sg);font-variant-numeric:tabular-nums}#sigBox svg{width:58px;height:58px;flex:none;color:var(--sg)}
-  #sigBox.iu{--sg:#ffb04d}#sigBox.id{--sg:#62b4ff}#sigBox.su{--sg:#d7f548}#sigBox.sd{--sg:#ff8a7a}
-  html[data-skin=light] #sigBox{background:rgba(255,255,255,.96);color:#1b1c1f}html[data-skin=light] #sigBox.iu{--sg:#d9660b}html[data-skin=light] #sigBox.id{--sg:#1c6fc4}html[data-skin=light] #sigBox.su{--sg:#5d7a00}html[data-skin=light] #sigBox.sd{--sg:#c9402f}
-  @keyframes sgU{from{transform:translateY(9px)}to{transform:translateY(-9px)}}@keyframes sgD{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
-  @media (prefers-reduced-motion:reduce){#sigBox .h{animation:none}}
-  @media (orientation:landscape){#sigBox{left:auto;right:calc(env(safe-area-inset-right,0px) + 122px);width:264px;top:calc(env(safe-area-inset-top,0px) + 10px);height:92px}}
-  body.sigOn #hudTop #gCard{visibility:hidden}
+  /* 12/29 저녁 보스 '너무 크다 · 간단한 화살표로 · %는 기계에서 알 수 없음' + '형광색으로 반짝이고 사라지게': 바탕 상자 없이 46px 형광 화살표 하나(얇은 어두운 테두리), 1초에 한 번씩 부드럽게 세 번(3초) 뒤 사라짐.
+     자리 = 오른쪽 단추 줄 바로 왼쪽: 거점 카드(왼쪽 ~ 폭-116)·높이 카드와 안 겹침 */
+  #sigBox{position:fixed;right:64px;top:calc(env(safe-area-inset-top,0px) + 114px);z-index:60;display:flex;align-items:center;justify-content:center;width:46px;height:46px;color:var(--sg);pointer-events:none;filter:drop-shadow(0 0 5px var(--sg));animation:sgB 1s ease-in-out 3 both}
+  #sigBox.hidden{display:none}
+  #sigBox svg{width:46px;height:46px;flex:none}#sigBox .o{stroke:#14161a}
+  #sigBox .h{font-size:24px;line-height:1}#sigBox.sp svg{width:22px;height:30px}
+  #sigBox.iu{--sg:#ff7a00}#sigBox.id{--sg:#19d3ff}#sigBox.su{--sg:#c8ff00}#sigBox.sd{--sg:#ff4d6d}
+  @keyframes sgB{0%,100%{opacity:.12}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){#sigBox{animation:none}}
+  @media (orientation:landscape){#sigBox{right:calc(env(safe-area-inset-right,0px) + 116px);top:calc(env(safe-area-inset-top,0px) + 10px)}}
   #hudTop #gCard.off{opacity:0;transform:translateY(-6px)}
   #gcT{display:block;font-size:17px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #gcT small{display:block;font-size:13px;font-weight:700;opacity:.88}
@@ -2042,7 +2041,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291720';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291740';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4703,29 +4702,28 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
    12/5 보스 '처음에만 잠깐 나와 헷갈림' → 그 구간을 다 지날 때까지 계속 보이고, 안에 들어가면 '남은 거리'로 바뀜 */
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
 /* 12/29 러닝머신 산길 수신호 (보스: 경사가 나오면 올려·내려, 평지면 속도를 올려 — 글보다 수신호·이모지)
-   · 네 가지: 👆 경사 올리기 / 👇 경사 내리기 (맞출 숫자 0·3·6%) · 🏃💨 속도 올리기 / ✋ 속도 낮추기 (숫자 없음 — 알맞은 빠르기는 사람마다 달라 권하지 않음)
-   · 경사는 바뀌기 약 8초 전에 5초. 속도 올리기는 평지(0%)가 100m 넘게 이어질 때만, 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
-   · 뜨는 동안 경사 카드(#gCard)는 숨김, 거점 카드·응원 카드가 떠 있으면 끝나기를 기다림(문 여는 사람은 자리가 달라 함께 떠도 됨) · 소리는 예전 음성 안내 그대로 */
+   · 네 가지: ↑ 경사 올리기 / ↓ 경사 내리기 · 🏃 옆 겹화살표 = 속도 올리기 / 낮추기. 숫자 없음(12/29 저녁 보스 '%는 기계에서 알 수 없음, 업·다운만') — 숫자는 음성·높이 카드에만
+   · 경사는 바뀌기 약 8초 전에 3초(부드럽게 세 번 반짝). 속도 올리기는 평지(0%)가 100m 넘게 이어질 때만, 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
+   · 응원 카드나 큰 알림이 떠 있으면 끝나기를 기다림 · 소리는 예전 음성 안내 그대로 */
 const SIG = { key: '', inc: 0, seen: new Set(), q: [], until: 0 };
-const SIG_W = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (up ? '<path d="M6 50h48L54 24z" fill="currentColor" fill-opacity=".28"/><path d="M20 22V6M13 12l7-7 7 7" stroke-width="5"/>' : '<path d="M6 50h48"/><path d="M8 40 52 26" stroke-opacity=".35"/><path d="M30 4v16M23 14l7 7 7-7" stroke-width="5"/>') + '</svg>';
-const SIG_C = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (up ? 'M12 30 30 13l18 17M12 50 30 33l18 17' : 'M12 11 30 28l18-17M12 31 30 48l18-17') + '"/></svg>';
+const SIG_A = (d, w) => '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="o" stroke-width="' + (w + 2) + '" d="' + d + '"/><path stroke="currentColor" stroke-width="' + w + '" d="' + d + '"/></svg>';   // 얇은 어두운 테두리 + 형광 줄
 const sigBands = () => mtnIncSegs();   // 구간마다 맞출 기계 경사 [{ from, to, m }] — 음성 안내와 같은 계산
-function sigShow(k, n){
-  const e = $('sigBox'), up = k === 'iu' || k === 'su'; e.className = k + (up ? '' : ' dn') + (k[0] === 's' ? ' sp' : '');
-  e.innerHTML = k[0] === 'i' ? '<span class="h">' + (up ? '👆' : '👇') + '</span>' + SIG_W(up) + '<b>' + n + '%</b>' : '<span class="h">' + (up ? '🏃' : '✋') + '</span>' + (up ? '<span class="h">💨</span>' : '') + SIG_C(up);
-  e.setAttribute('aria-label', k[0] === 'i' ? (up ? '↑ ' : '↓ ') + n + '%' : (up ? '↑' : '↓') + ' km/h');
-  document.body.classList.add('sigOn'); SIG.until = Date.now() + 5000; clearTimeout(SIG.tm); SIG.tm = setTimeout(() => { if (SIG.until) sigOff(); }, 5400); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
+function sigShow(k){
+  const e = $('sigBox'), up = k === 'iu' || k === 'su'; e.className = 'hidden'; void e.offsetWidth; e.className = k + (k[0] === 's' ? ' sp' : '');
+  e.innerHTML = k[0] === 'i' ? SIG_A(up ? 'M12 20.5V4M5 11l7-7 7 7' : 'M12 3.5V20M5 13l7 7 7-7', 4) : '<span class="h">🏃</span>' + SIG_A(up ? 'M4 12l8-8 8 8M4 21l8-8 8 8' : 'M4 3l8 8 8-8M4 12l8 8 8-8', 4.5);
+  e.setAttribute('aria-label', (up ? '↑' : '↓') + (k[0] === 'i' ? '' : ' km/h'));
+  SIG.until = Date.now() + 3000; clearTimeout(SIG.tm); SIG.tm = setTimeout(sigOff, 3000); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
 }
-function sigOff(){ $('sigBox').classList.add('hidden'); document.body.classList.remove('sigOn'); SIG.until = 0; }
-const sigBusy = () => ['popup', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });
+function sigOff(){ $('sigBox').classList.add('hidden'); SIG.until = 0; }
+const sigBusy = () => ['popup', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && !e.classList.contains('l3') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });   // 풍경 위 거점 카드(.l3)는 자리가 달라 함께 떠도 됨
 function sigTick(){
   if (!mtnIncOn() || S.gps || S.free || S.act === 'bike') return;
   if (SIG.key !== S.sessionId){ SIG.key = S.sessionId; SIG.inc = 0; SIG.seen.clear(); SIG.q = []; }
-  if (SIG.until){ if (Date.now() > SIG.until - 300) $('sigBox').classList.add('off'); if (Date.now() < SIG.until) return; sigOff(); }
+  if (SIG.until){ if (Date.now() < SIG.until) return; sigOff(); }
   const t = totalNow(), lap = Math.floor(t / L), pos = t - lap * L, v = effSpeed() / 3.6, B = sigBands(), i = Math.max(0, B.findIndex(b => pos < b.to)), cur = B[i], nx = B[i + 1];
   if (lap > lap0() && !COURSE.loop) return;
   const tg = nx && nx.from - pos <= Math.max(12, v * 8) ? nx : cur;   // 곧 들어갈 구간이 가까우면 그 구간
-  if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id', tg.m); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
+  if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id'); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
   if (SIG.q.length){ if (Date.now() - SIG.q[0].t > 15000) SIG.q = []; else { if (sigBusy()) return; sigShow(SIG.q.shift().k); return; } }
   const key = lap + ':' + cur.from;
   if (cur.m === 0 && tg === cur && SIG.inc === 0 && pos - cur.from >= 20 && cur.to - pos >= 100 && cur.from > 0 && effSpeed() < 7 && !SIG.seen.has(key) && !sigBusy()){ SIG.seen.add(key); sigShow('su'); }
