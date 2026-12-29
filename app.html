@@ -4573,7 +4573,7 @@ function loop(now){
     if (!S.paused){ S.elapsed += dt; if (!autoActive()) advanceClimb(climbMpm() / 60 * dt); S.phase += dt * (autoActive() ? cadence() : levelToSpm(S.level)) / 60 * Math.PI; }
     const amp = S.paused ? 0 : 0.045, bob = Math.abs(Math.sin(S.phase)) * amp - amp/2, sway = Math.sin(S.phase / 2) * amp * 0.6;
     const st = climbState();
-    if (++hudTick % (gap >= 200 ? 2 : 6) === 0){ AREA = viewArea(); hudClimb(st); if (NAV.full) updateInfoClimb(st); }   // 숫자는 0.4~0.5초마다
+    if (++hudTick % (gap >= 200 ? 2 : 6) === 0){ AREA = viewArea(); hudClimb(st); vtTopHud(st); if (NAV.full) updateInfoClimb(st); }   // 숫자는 0.4~0.5초마다
     if (!vtTick(st)) bld3dTick(st);   // 12/28 빌딩 오르기 3D → 못 열면 11/30 창밖 3D (둘 다 실험실만)
     if (!AREA) AREA = viewArea();
     /* 11/16 보스: 실제 등산로가 있는 산은 그림(직선 경사) 불필요 → 실제 지도 ↔ 전체(실제 높이 그래프) 두 화면만 */
@@ -11761,10 +11761,11 @@ const VT_LAB = false, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't
 const VT = { fr: null, id: '', st: null, bad: false, flat: false };
 const vtAble = m => (!VT_LAB || LAB_ON()) && !VT.bad && !VT.flat && !!m && m.kind === 'tower' && VT_ON.includes(m.id) && S.running && !S.free && !LOWP && !NAV.full && !VID.on;
 function vtOff(){ if (VT.fr){ const f = VT.fr; VT.fr = null; l3Free(f); } VT.st = null; VT.id = ''; const e = $('tow3d'); if (e) e.classList.add('hidden'); }
+function vtTopHud(st){ try { const t = VT.st && VT.st.show && VT.fr && VT.fr.contentWindow.tower; if (!t || t.h < st.m.gain * .9 || st.climbed > st.m.gain * .5) return; $('altiPill').textContent = st.m.eq ? st.m.summit + 'm' : st.m.floors + T.floorUnit; if (l3fs()){ $('l3D').textContent = st.m.summit + ' m'; $('l3R').textContent = '0 m'; } } catch(e){} }
 function vtTick(st){
   const e = $('tow3d'), on = vtAble(st.m); if (!on){ if (VT.st) VT.st.show = false; e.classList.add('hidden'); if (VT.fr && (VT.flat || VT.bad || VT.id !== st.m.id)) vtOff(); return false; }
   if (VT.fr && VT.id !== st.m.id) vtOff();
-  VT.st = { show: true, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60 }; e.classList.remove('hidden');
+  VT.st = { show: true, snd: DB.voice !== false, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60 }; e.classList.remove('hidden');
   if (!VT.fr){ const f = document.createElement('iframe'); f.title = '3D'; f.src = 'vtower.html?c=' + st.m.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + '&run=1'; e.prepend(f); VT.fr = f; VT.id = st.m.id; }
   return true;
 }
