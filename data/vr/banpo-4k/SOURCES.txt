@@ -1,0 +1,39 @@
+반포한강 잠수교·서래섬 가상 코스 재료 출처 / Sources
+
+길·강·다리·건물·섬 자리: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+먼 산 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+잠수교·반포대교·분수·세빛섬·서래교·유채꽃·안내판·배·새의 모양과 그림: 직접 만듦 (로드뷰와 남의 영상은 쓰지 않음)
+사진(생김새 참고만, 재료로 쓰지 않음): 위키미디어 공용
+  Lower Level of Banpo Bridge (dom brassey), 반포&잠수 (Pectus Solentis), Korea Sevit Island 01·02·13·15 (Korea.net, Jeon Han, CC BY-SA 2.0)
+소개 글(시설과 사실): 서울시 내 손안에 서울, 한강사업본부 달빛무지개분수 안내, 한국민족문화대백과사전, 경향신문·한국일보(2026-10-08)
+철과 시각: 5월 낮 12시(유채꽃, 분수 가동)
+어림해서 만든 곳(실제와 다를 수 있음)
+  다리 기둥 간격과 높이, 낙타봉 높이, 둔치 높이, 세빛섬의 벽·지붕 모양과 높이, 분수 물줄기 수와 폭
+  서래섬 꽃밭 자리와 길바닥, 서래2교 뒤 둑길 100m, 동작대교 모양
+  나무·의자·가로등·그늘막·운동 기구의 자리, 안내판과 이정표의 글과 자리
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
