@@ -101,6 +101,17 @@
   #hudTop #notePill{font-size:14px;padding:6px 12px}
   /* 12/1 보스 "오르막·내리막을 말로만 하니 안 들림 · 잠깐만 보이게": 경사가 바뀌기 직전 7초 카드 = 앞 구간 높이 그림 + 내 위치 점 + 숫자(거리·평균 경사·높이 차) */
   #hudTop #gCard{order:5;flex-basis:100%;max-width:232px;box-sizing:border-box;padding:7px 10px 6px;border-radius:14px;background:rgba(20,22,25,.9);color:#fff;pointer-events:none;transition:opacity .45s,transform .45s}
+  /* 12/29 보스 '경사 올려 주세요·내려 주세요는 글보다 수신호·이모지로': 큰 손짓 + 그림 + 맞출 숫자 하나. 5초 뜨고 사라짐 */
+  #sigBox{position:fixed;left:12px;right:82px;max-width:330px;top:calc(env(safe-area-inset-top,0px) + 108px);box-sizing:border-box;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;height:112px;padding:0 12px;border-radius:30px;background:rgba(20,22,25,.92);color:#fff;border:3px solid var(--sg);pointer-events:none;transition:opacity .3s;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  #sigBox.hidden{display:none}#sigBox.off{opacity:0}
+  #sigBox .h{font-size:60px;line-height:1;animation:sgU .7s ease-in-out infinite alternate}#sigBox.dn .h{animation-name:sgD}#sigBox.sp .h{font-size:56px}
+  #sigBox b{white-space:nowrap;font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--sg);font-variant-numeric:tabular-nums}#sigBox svg{width:58px;height:58px;flex:none;color:var(--sg)}
+  #sigBox.iu{--sg:#ffb04d}#sigBox.id{--sg:#62b4ff}#sigBox.su{--sg:#d7f548}#sigBox.sd{--sg:#ff8a7a}
+  html[data-skin=light] #sigBox{background:rgba(255,255,255,.96);color:#1b1c1f}html[data-skin=light] #sigBox.iu{--sg:#d9660b}html[data-skin=light] #sigBox.id{--sg:#1c6fc4}html[data-skin=light] #sigBox.su{--sg:#5d7a00}html[data-skin=light] #sigBox.sd{--sg:#c9402f}
+  @keyframes sgU{from{transform:translateY(9px)}to{transform:translateY(-9px)}}@keyframes sgD{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+  @media (prefers-reduced-motion:reduce){#sigBox .h{animation:none}}
+  @media (orientation:landscape){#sigBox{left:auto;right:calc(env(safe-area-inset-right,0px) + 122px);width:264px;top:calc(env(safe-area-inset-top,0px) + 10px);height:92px}}
+  body.sigOn #hudTop #gCard{visibility:hidden}
   #hudTop #gCard.off{opacity:0;transform:translateY(-6px)}
   #gcT{display:block;font-size:17px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #gcT small{display:block;font-size:13px;font-weight:700;opacity:.88}
@@ -1375,6 +1386,7 @@ var bootStep = (function(){
   <div class="pill alt hidden" id="altiPill"></div>
   <div class="pill note hidden" id="notePill"></div>
   <div id="gCard" class="hidden" aria-live="polite"><b id="gcT"></b><canvas id="gcC"></canvas></div>   <!-- 12/1 오르막·내리막 잠깐 카드 -->
+  <div id="sigBox" class="hidden" role="img"></div>   <!-- 12/29 러닝머신 산길: 경사·속도 수신호 -->
   <div id="rgCard" class="hidden" aria-live="polite"><svg id="rgA" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L33 30 L20 23 L7 30 Z"/></svg><span><b id="rgT"></b><small id="rgS"></small></span></div>   <!-- 12/19 코스 길 안내 화살표 -->
   <div id="rgApp" class="hidden"><button id="rgKakao" type="button"></button><button id="rgNaver" type="button"></button></div>   <!-- 12/19 출발점까지 지도 앱으로 -->
   <div class="pill hidden" id="gpsPill"></div>
@@ -2023,7 +2035,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291510';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291520';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4645,6 +4657,7 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
       say(t); }
     if (!S.free) hubAlerts();
     if (!S.free && !S.gps) (mtnIncOn() ? mtnIncCoach : inclineCoach)();   // 방구석 길: 오르막·내리막 미리 알림 + 기계 경사·속도 권유 (11/18)
+    sigTick();   // 12/29 러닝머신 산길 수신호
     if (VFILL.on) vfillTick();
   } else if (!S.free){   // 산·빌딩: 100m 오를 때마다 남은 높이
     const n = Math.floor(S.sessionM / 100);
@@ -4659,6 +4672,34 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
 /* 12/1 오르막·내리막 카드: 음성 안내와 같은 순간(구간 150m 전 · 출발 직후)에 뜸. 설명 글 없이 숫자와 그림만
    12/5 보스 '처음에만 잠깐 나와 헷갈림' → 그 구간을 다 지날 때까지 계속 보이고, 안에 들어가면 '남은 거리'로 바뀜 */
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
+/* 12/29 러닝머신 산길 수신호 (보스: 경사가 나오면 올려·내려, 평지면 속도를 올려 — 글보다 수신호·이모지)
+   · 네 가지: 👆 경사 올리기 / 👇 경사 내리기 (맞출 숫자 0·3·6%) · 🏃💨 속도 올리기 / ✋ 속도 낮추기 (숫자 없음 — 알맞은 빠르기는 사람마다 달라 권하지 않음)
+   · 경사는 바뀌기 약 8초 전에 5초. 속도 올리기는 평지(0%)가 100m 넘게 이어질 때만, 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
+   · 뜨는 동안 경사 카드(#gCard)는 숨김, 거점 카드·응원 카드가 떠 있으면 끝나기를 기다림(문 여는 사람은 자리가 달라 함께 떠도 됨) · 소리는 예전 음성 안내 그대로 */
+const SIG = { key: '', inc: 0, seen: new Set(), q: [], until: 0 };
+const SIG_W = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (up ? '<path d="M6 50h48L54 24z" fill="currentColor" fill-opacity=".28"/><path d="M20 22V6M13 12l7-7 7 7" stroke-width="5"/>' : '<path d="M6 50h48"/><path d="M8 40 52 26" stroke-opacity=".35"/><path d="M30 4v16M23 14l7 7 7-7" stroke-width="5"/>') + '</svg>';
+const SIG_C = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (up ? 'M12 30 30 13l18 17M12 50 30 33l18 17' : 'M12 11 30 28l18-17M12 31 30 48l18-17') + '"/></svg>';
+const sigBands = () => mtnIncSegs();   // 구간마다 맞출 기계 경사 [{ from, to, m }] — 음성 안내와 같은 계산
+function sigShow(k, n){
+  const e = $('sigBox'), up = k === 'iu' || k === 'su'; e.className = k + (up ? '' : ' dn') + (k[0] === 's' ? ' sp' : '');
+  e.innerHTML = k[0] === 'i' ? '<span class="h">' + (up ? '👆' : '👇') + '</span>' + SIG_W(up) + '<b>' + n + '%</b>' : '<span class="h">' + (up ? '🏃' : '✋') + '</span>' + (up ? '<span class="h">💨</span>' : '') + SIG_C(up);
+  e.setAttribute('aria-label', k[0] === 'i' ? (up ? '↑ ' : '↓ ') + n + '%' : (up ? '↑' : '↓') + ' km/h');
+  document.body.classList.add('sigOn'); SIG.until = Date.now() + 5000; clearTimeout(SIG.tm); SIG.tm = setTimeout(() => { if (SIG.until) sigOff(); }, 5400); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
+}
+function sigOff(){ $('sigBox').classList.add('hidden'); document.body.classList.remove('sigOn'); SIG.until = 0; }
+const sigBusy = () => ['popup', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });
+function sigTick(){
+  if (!mtnIncOn() || S.gps || S.free || S.act === 'bike') return;
+  if (SIG.key !== S.sessionId){ SIG.key = S.sessionId; SIG.inc = 0; SIG.seen.clear(); SIG.q = []; }
+  if (SIG.until){ if (Date.now() > SIG.until - 300) $('sigBox').classList.add('off'); if (Date.now() < SIG.until) return; sigOff(); }
+  const t = totalNow(), lap = Math.floor(t / L), pos = t - lap * L, v = effSpeed() / 3.6, B = sigBands(), i = Math.max(0, B.findIndex(b => pos < b.to)), cur = B[i], nx = B[i + 1];
+  if (lap > lap0() && !COURSE.loop) return;
+  const tg = nx && nx.from - pos <= Math.max(12, v * 8) ? nx : cur;   // 곧 들어갈 구간이 가까우면 그 구간
+  if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id', tg.m); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
+  if (SIG.q.length){ if (Date.now() - SIG.q[0].t > 15000) SIG.q = []; else { if (sigBusy()) return; sigShow(SIG.q.shift().k); return; } }
+  const key = lap + ':' + cur.from;
+  if (cur.m === 0 && tg === cur && SIG.inc === 0 && pos - cur.from >= 20 && cur.to - pos >= 100 && cur.from > 0 && effSpeed() < 7 && !SIG.seen.has(key) && !sigBusy()){ SIG.seen.add(key); sigShow('su'); }
+}
 function gradeCard(isUp, from, to, g, mi){
   if (S.gps || !$('gCard')) return;
   const dh = Math.round(elevAt(Math.min(L - 1, to)) - elevAt(from)), d = to - from;
@@ -6803,7 +6844,7 @@ function doEnd(){
   try { const cc = S.telCC, up = S.thike ? S.thikeTop : isClimb() ? S.telTop : S.didFin && !S.free && !S.hikeGps;   // 12/10 B6: 산·빌딩은 정상에 닿았을 때도 (예전엔 길 코스만)
     if (cc && up) tel('fin_c', { zone: DB.zone, act: S.act, course: cc }); } catch(e){}   // 12/2 보스 '적용해': 지역 보고(지자체) — 길 코스를 끝까지 걸은 운동 1건 = '도시/코스번호'
   try { bld3dShow(false); vtOff(); l3Off(); } catch(e){}
-  S.running = false; S.paused = false; $('pauseBadge').classList.add('hidden'); $('bPause').textContent = '⏸ ' + T.pauseBtn;   // 11/18 보스 폰: 일시정지 중에 종료하면 '일시정지' 표시가 끝 화면에 남아 지워지지 않던 것
+  sigOff(); S.running = false; S.paused = false; $('pauseBadge').classList.add('hidden'); $('bPause').textContent = '⏸ ' + T.pauseBtn;   // 11/18 보스 폰: 일시정지 중에 종료하면 '일시정지' 표시가 끝 화면에 남아 지워지지 않던 것
   $('bYt').classList.add('hidden'); $('ytBox').classList.add('hidden');
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
   try { wakeLock && wakeLock.release(); } catch(e){}
@@ -11766,7 +11807,7 @@ function l3Show(on){ const e = $('lake3d'), fs = on || mapDash(), bk = fs && S.a
   if (B.contains('l3fs') !== fs || B.contains('l3bike') !== bk){ B.toggle('l3fs', fs); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
   if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
 /* 백미러 자리(104x112): 왼쪽에 뜬 오르막·길 안내 카드, 거점 설명, 응원 문과 안 겹치는 첫 자리. 없으면 잠깐 감춤 */
-const MIR = { hit: ['gCard', 'rgCard', 'rgApp', 'popup', 'doorFx', 'doorBub', 'cheer', 'hudTop'], at: null };
+const MIR = { hit: ['sigBox', 'gCard', 'rgCard', 'rgApp', 'popup', 'doorFx', 'doorBub', 'cheer', 'hudTop'], at: null };
 function l3Mir(){
   const f = L3.fr && L3.fr.getBoundingClientRect(); if (!f || !f.height) return null;
   const R = []; for (const id of MIR.hit){ const e = $(id); if (!e || e.classList.contains('hidden') || e.classList.contains('off')) continue; for (const k of id === 'hudTop' ? e.children : [e]){ if (MIR.hit.includes(k.id) && id === 'hudTop' || k.classList.contains('off')) continue; const r = k.getBoundingClientRect(); if (r.width && r.height) R.push(r); } }
