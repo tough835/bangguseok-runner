@@ -935,7 +935,7 @@
   .zchips button{flex:none;height:36px;border:0;border-radius:999px;background:var(--ch2);color:var(--tx2);font-size:13px;font-weight:700;padding:0 13px;position:relative}
   .zchips button::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .zchips button.on{background:var(--vt);color:var(--onv)}
-  #distChips{overflow:visible;gap:5px}#distChips button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px;white-space:nowrap;letter-spacing:-.3px}   /* 11/23 보스: 거리 칸이 화면 밖으로 넘치거나 두 줄 되지 않게 */
+  #distChips{overflow:visible;gap:5px}#distChips button{flex:1 1 auto;min-width:0;padding:0 3px;font-size:var(--dcf,12.5px);white-space:nowrap;letter-spacing:-.3px}   /* 11/23 보스: 거리 칸이 화면 밖으로 넘치거나 두 줄 되지 않게 */
   .morebtn{display:block;width:100%;height:46px;border:0;background:none;color:var(--vtx);font-size:14px;font-weight:800}
   /* 11/17 보스 승인분 */
   #homeScreen .homeTop{gap:8px}
@@ -6313,6 +6313,9 @@ function distChips(){
   box.classList.toggle('hidden', !on); if (!on) return;
   const L = g === 'up' ? DIST_UP : g === 'bike' ? DIST_BIKE : DIST, key = g === 'up' ? 'distU' : g === 'bike' ? 'distB' : 'dist';
   box.innerHTML = L.map(([k, nm]) => '<button data-d="' + k + '" class="' + (k === (DB[key] || 'all') ? 'on' : '') + '">' + nm + '</button>').join('');
+  box.style.flexWrap = ''; box.style.removeProperty('--dcf');   // 12/29 '600~1000m' 글자가 칸 끝을 넘던 것: 칸에 맞게 글자를 조금씩 줄이고(12.5 → 11), 폰 글자를 크게 쓰면 두 줄로
+  if (box.clientWidth){ const over = () => [...box.children].some(b => { const g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect().width > b.clientWidth - 5; });
+    for (let v = 12; over() && v >= 11; v -= .5) box.style.setProperty('--dcf', v + 'px'); if (over()){ box.style.removeProperty('--dcf'); box.style.flexWrap = 'wrap'; } }
   box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { DB[key] = b.dataset.d; saveDB(); distChips(); listOpen = true; bOpen = true; refreshCourses(); refreshBrowse(); });
 }
 const itGrp = (it, g) => it.type !== 'road' ? g === (it.m.kind === 'tower' ? 'stair' : 'mtn') : trailRoad(it.c) ? g === 'mtn' : g === 'bike' ? bikeList(it.c) : g === 'foot' && cfFoot(it.c);   // 코스가 어느 갈래인가 (자전거 전용 길·국토종주 구간은 걷기에서 뺌 · '자전거·조깅' 길은 둘 다)
