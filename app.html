@@ -932,7 +932,7 @@
   #cfX{position:absolute;right:2px;top:16px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:16px}
   body.cfOn #themeBox{min-height:100vh}   /* 결과가 짧아도 검색 칸이 화면 위에 머물러 자판에 안 가리게 */
   #cfN{font-size:13px;margin:10px 2px 6px}#cfN:empty{display:none}
-  body.v3On #distChips,body.v3On #browseSeg,body.v3On #browsePane,body.v3On #regionPane,body.cfOn #v3Seg,body.cfOn #v3List,body.outSite #v3Seg,body.outSite #v3List{display:none!important}
+  body.v3On #distChips,body.v3On #browseSeg,body.v3On #browsePane,body.v3On #regionPane,body.cfOn #v3List,body.outSite #v3List{display:none!important}
   .b3{display:inline-block;padding:0 6px;height:18px;line-height:18px;border-radius:6px;background:var(--vt);color:var(--onv);font-size:11px;font-weight:900;letter-spacing:.2px;vertical-align:2px}.nuT .b3,.nuHero .b3h{position:absolute;right:12px;top:12px;height:28px;line-height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:900;color:#121318;background:var(--vt);z-index:2}.nuSHero .b3h{left:12px;right:auto}
   body.outSite .cfind,body.cfOn #distChips,body.cfOn #browseSeg,body.cfOn #browsePane,body.cfOn #regionPane,body.cfOn #themeBox ~ *{display:none!important}
   .zchips{display:flex;gap:6px;overflow-x:auto;margin-top:2px;padding-bottom:2px;scrollbar-width:none}
@@ -1643,8 +1643,7 @@ var bootStep = (function(){
   <div id="themeBox">
   <div class="cfind"><input id="cFind" class="find" type="search" enterkeyhint="search" placeholder="🔍 코스·지역 이름으로 찾기" data-tp="cf_ph" autocomplete="off"><button id="cfX" class="hidden" aria-label="✕">✕</button></div>   <!-- 12/26 보스 '코스가 많아져 찾기 힘들다' → 걷기·자전거·산·빌딩을 이름·지역으로 한 번에 -->
   <div id="cfHits" class="hidden"><div class="muted" id="cfN"></div><div class="card" id="cfList"></div></div>
-  <div class="seg hidden" id="v3Seg" style="margin-top:10px"></div>   <!-- 12/29 보스 '3D 코스 먼저, 나머지는 지도 코스 칸' -->
-  <div class="card hidden" id="v3List"></div>
+  <div class="card hidden" id="v3List"></div>   <!-- 러닝머신 산길처럼 3D 코스 몇 개뿐인 갈래: 목록을 그대로 펼침 -->
   <div class="seg" id="browseSeg" style="margin-top:10px">
     <button data-br="near" data-t="h_segNear">내 주변</button><button data-br="topic" data-t="h_segTopic">주제별</button><button data-br="region" data-t="h_segRegion">지역별</button>
   </div>
@@ -3129,7 +3128,6 @@ Object.assign(TEXT.vi, {"mr_day": "Ngày", "mr_hrNote": "Cột nhạt là tổng
 Object.assign(TEXT.fr, {"mr_day": "Jour", "mr_hrNote": "Barres claires : total de plusieurs heures réparti (jamais entre 0 h et 6 h)"});
 Object.assign(TEXT.es, {"mr_day": "Día", "mr_hrNote": "Barras claras: total de varias horas repartido (nunca entre las 0 y las 6)"});
 /* 11/30 GPX로 내 코스 추가 · 길 점검 · 공개 신청 '직접 다닌 기록' 동의 (다국어 표) */
-Object.entries({ ko: ['3D 코스', '지도 코스'], en: ['3D courses', 'Map courses'], zh: ['3D路线', '地图路线'], ja: ['3Dコース', '地図コース'], vi: ['Đường 3D', 'Đường bản đồ'], fr: ['Parcours 3D', 'Sur carte'], es: ['Rutas 3D', 'En mapa'] }).forEach(([l, v]) => { TEXT[l].v3_3d = v[0]; TEXT[l].v3_map = v[1]; });
 Object.entries({ ko: '계단', en: 'Stairs', zh: '楼梯', ja: '階段', vi: 'Cầu thang', fr: 'Escaliers', es: 'Escaleras' }).forEach(([l, v]) => { TEXT[l].g_stair = v; });   // 12/29 네 갈래의 '계단'(빌딩)
 Object.assign(TEXT.ko, {"g_add": "📂 GPX 파일로 내 코스 추가", "g_help": "바깥 운동을 마치면 그 길을 내 코스로 저장할 수 있어요 · 트랭글·램블러·가민·스트라바 등에서 내보낸 GPX 파일도 돼요 (폰 안에서만 읽어요)", "g_title": "📂 GPX 내 코스", "g_sum": "{k}km · 오른 높이 {g}m", "g_sumNoEle": "{k}km · 높이 자료 없음", "g_walk": "🚶 걷기·조깅", "g_bike": "🚲 자전거", "g_mtn": "⛰ 산", "g_auto": "종류는 자동으로 골랐어요 · 눌러서 바꿀 수 있어요", "g_ok": "✅ 길 점검 통과 · 공개 신청도 할 수 있어요", "g_mid": "🟡 길 점검: 되짚은 곳이 조금 있어요 ({r}%) · 공개 신청은 확인 후 올라가요", "g_solo": "⚠ 같은 길을 되짚은 곳이 많아요 (되돌림·겹침 {r}%, 엉킴 {x}곳) · 나만 쓰는 코스로 저장돼요", "g_soloPub": "같은 길을 되짚은 곳이 많아 나만 쓰는 코스예요 (되돌림·겹침 {r}%, 엉킴 {x}곳)", "g_save": "⭐ 저장", "g_bad": "GPX 파일을 읽지 못했어요 · 길 기록이 든 .gpx 파일인지 확인해 주세요", "g_short": "길이 너무 짧아요 (1km 이상)", "g_noUp": "산으로 저장하려면 100m 이상 오른 기록이어야 해요", "g_reading": "높이 자료 읽는 중…", "g_saved": "⭐ 「{n}」 저장했어요", "g_defName": "내 길 {k}km ({md})", "h_pubAgree": "<a href=\"terms.html\" target=\"_blank\">이용약관</a>에 동의하고, 내가 직접 다닌 기록이에요"});
 Object.assign(TEXT.en, {"g_add": "📂 Add my course from a GPX file", "g_help": "After an outdoor workout you can save the route as your course · GPX files exported from other apps (Strava, Garmin, etc.) work too (read only on your phone)", "g_title": "📂 GPX course", "g_sum": "{k} km · climbed {g} m", "g_sumNoEle": "{k} km · no elevation data", "g_walk": "🚶 Walk·Jog", "g_bike": "🚲 Bike", "g_mtn": "⛰ Mountain", "g_auto": "Type picked automatically · tap to change", "g_ok": "✅ Route check passed · you can also submit it to share", "g_mid": "🟡 Route check: a little doubling back ({r}%) · sharing needs review", "g_solo": "⚠ Lots of doubling back (back-and-forth {r}%, tangles {x}) · saved as a private course", "g_soloPub": "Lots of doubling back, so this stays a private course (back-and-forth {r}%, tangles {x})", "g_save": "⭐ Save", "g_bad": "Couldn't read the GPX file · check it is a .gpx file with a track", "g_short": "Too short (1 km or more)", "g_noUp": "To save as a mountain, the record must climb 100 m or more", "g_reading": "Reading elevation…", "g_saved": "⭐ Saved “{n}”", "g_defName": "My route {k} km ({md})", "h_pubAgree": "I agree to the <a href=\"terms.html\" target=\"_blank\">Terms of use</a>, and this is a route I actually took"});
@@ -5566,7 +5564,7 @@ function rgKeysOf(it){   // 코스 하나가 들어가는 묶음들
   else out.push('p:' + r.prov);
   return RG_KEYS[k0] = out;
 }
-function rgItems(full){ const all = browseItems(); return isFree() ? all.filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : all.filter(it => grpOK(it) && (full || !is3D(it.c || it.m))); }   // 12/29 3D 코스는 앞의 '3D 코스' 칸에만 · full = 지역 정복 셈(3D 포함, 예전과 같은 숫자)
+function rgItems(){ const all = browseItems(); return isFree() ? all.filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : all.filter(grpOK); }
 function rgDefKey(){   // 저장된 묶음이 없으면 지금 고른 지역에서
   const r = DB.region || {}, big = r.prov === 'long-kr' ? RG_BIG[r.city === 'longwalk' ? 1 : 0] : RG_BIG.find(b => b[1] && b[1] === r.prov);
   return big ? 'g:' + big[0] : r.country === 'm100' ? 'g:m100' : 'p:' + (r.prov || 'gyeongnam');
@@ -5583,7 +5581,7 @@ function rgName(key){
   const n = rgProvNode(id); if (!n) return '';
   return n.c.id === 'mine' ? '⭐ ' + T.j_mine : n.c.id === 'kr' ? (ACTIVE.lang === 'ko' && RG_KO[id] ? RG_KO[id] : rgShort(tr(n.p.name))) : tr(n.c.name) + (n.c.children.length > 1 ? ' · ' + tr(n.p.name) : '');
 }
-function rgConq(key){ const list = rgItems(true).filter(it => rgKeysOf(it).includes(key)); return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
+function rgConq(key){ const list = rgItems().filter(it => rgKeysOf(it).includes(key)); return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
 function renderRegionCards(){
   $('rCityView').classList.add('hidden'); $('rCards').classList.remove('hidden');
   $('rBack').textContent = T.j_closeX; $('rBack').classList.remove('ico'); $('rBack').removeAttribute('aria-label'); $('rName').textContent = T.j_pickRegion;
@@ -5768,24 +5766,19 @@ Object.entries(WORLD.cities).forEach(([cid, ct]) => Object.values(ct.courses || 
 Object.values(ALL_ROADS).forEach(c => { const v = c.video || c.videoHold; if (!v || v.mine) return; c.ytRec = { yt: v.yt, ch: v.ch || '' }; delete c.video; delete c.videoHold; });
 /* 11/26 보스 '직접 찍은 곳과 아닌 곳 구분': 보스가 직접 찍은 영상(video.mine) = 🎬, 남의 영상으로 만든 코스 영상 = 📺 · 영상 자료 하나로 판단 → 앞으로 추가될 코스도 저절로 (실험실 전용 영상은 실험실에서만 보이고 표시도 같이) */
 /* 12/29 보스 '3D가 있으면 그 코스에 표시': 달리는 동안 풍경이 흐르는 3D(길 = L3D_ON 가상 코스, 빌딩 = VT_ON)만. 산 경로 창의 지형 모형은 다른 것이라 안 붙임
-   · 손으로 적는 목록 없음 — 3D를 새로 열면 표시와 '3D 코스' 칸에 저절로. 실험실에만 있는 3D는 실험실 켠 폰에서만 */
+   · 손으로 적는 목록 없음 — 3D를 새로 열면 표시가 저절로 붙음. 실험실에만 있는 3D는 실험실 켠 폰에서만 */
 const is3D = o => { try { if (!o) return false; if (o.kind === 'tower') return VT_ON.includes(o.id) && (!VT_LAB || LAB_ON()) && (LAB_ON() || !mtnLab(o)); const c = L3D_ON[o.id]; return !!c && (!c.lab || LAB_ON()); } catch(e){ return false; } };
 const tag3D = o => is3D(o) ? ' <span class="b3">3D</span>' : '';
-/* '3D 코스 | 지도 코스' 한 칸 고르기: 앱을 새로 열면 3D 먼저, 지도 코스를 고르거나 지도 칸을 누르면 그 자리에 머묾 (앱을 닫을 때까지)
-   · 고른 갈래에 3D가 없으면 칸 없이 지도 코스만, 3D뿐이면(러닝머신 산길) 칸 없이 3D 목록만 */
-let V3V = '3d', V3N = null; try { V3V = sessionStorage.getItem('bgsj_v3') || '3d'; } catch(e){}
-const v3Set = v => { V3V = v; try { sessionStorage.setItem('bgsj_v3', v); } catch(e){} };
-const v3Pick = () => v3Set(is3D(DB.pick.type === 'climb' ? TGT(DB.pick.id) : ALL_ROADS[DB.pick.id]) ? '3d' : 'map');
+/* 12/29 밤 보스 '3D·지도로 나누니 헷갈림, 종전처럼 두고 3D 있는 것만 옆에 표시': 두 칸을 없애고 한 목록. 순서도 종전 그대로(3D를 위로 올리지 않음)
+   · 갈래에 3D 코스 몇 개뿐일 때만(6개까지, 지금은 러닝머신 산길 셋) 지역 고르기 없이 바로 펼침 */
 function v3Items(){ const g = curGrp(), up = isClimb(), A = browseItems().filter(it => (it.type !== 'road') === up && itGrp(it, g) && (it.type === 'road' || LAB_ON() || !mtnLab(it.m)));
   const d3 = A.filter(it => is3D(it.c || it.m)); return { d3, map: A.length - d3.length }; }
 const v3Sort = L => { const ab = it => { const r = regionOf(it.cid); return r && r.country !== 'kr' ? 1 : 0; };   // 국내 먼저, 그다음 해외
   return L.sort((a, b) => ab(a) - ab(b) || (a.type === 'road' ? a.c.lengthM - b.c.lengthM : a.m.gain - b.m.gain)); };
 function refreshV3(){
-  const free = isFree(), out = DB.zone === 'out', x = free || out ? { d3: [], map: 1 } : v3Items(), on = x.d3.length > 0 && (V3V === '3d' || !x.map);
+  const free = isFree(), x = free || DB.zone === 'out' ? { d3: [], map: 1 } : v3Items(), on = !x.map && x.d3.length > 0 && x.d3.length <= 6;
   document.body.classList.toggle('v3On', on); if (!free) $('bStart').classList.toggle('need', !pickOK());
-  $('v3Seg').classList.toggle('hidden', !(x.d3.length && x.map)); $('v3List').classList.toggle('hidden', !on);
-  $('v3Seg').innerHTML = [['3d', T.v3_3d, x.d3.length], ['map', T.v3_map, x.map]].map(([k, nm, n]) => '<button data-v3="' + k + '" class="' + ((k === '3d') === on ? 'on' : '') + '">' + esc(nm) + ' <small>' + n + '</small></button>').join('');
-  $('v3Seg').querySelectorAll('[data-v3]').forEach(b => b.onclick = () => { v3Set(b.dataset.v3); if (b.dataset.v3 === 'map'){ listOpen = true; bOpen = true; } refreshStart(); });
+  $('v3List').classList.toggle('hidden', !on);
   if (!on){ $('v3List').innerHTML = ''; return; }
   const L0 = v3Sort(x.d3);
   $('v3List').innerHTML = L0.map(it => browseRow(it, '', true)).join('');
@@ -6140,7 +6133,7 @@ function refreshBrowse0(){
   $('browseSeg').querySelectorAll('[data-br]').forEach(b => b.classList.toggle('on', b.dataset.br === br));
   $('regionPane').classList.toggle('hidden', br !== 'region'); $('browsePane').classList.toggle('hidden', br === 'region');
   if (br === 'region') return;
-  const items = isFree() ? browseItems().filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : browseItems().filter(it => grpOK(it) && !is3D(it.c || it.m)); let rows = '';
+  const items = isFree() ? browseItems().filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : browseItems().filter(grpOK); let rows = '';
   $('topicChips').classList.toggle('hidden', br !== 'topic'); $('nearNote').classList.toggle('hidden', br !== 'near');
   const mtnTools = br === 'topic' && DB.topic === 'mountain'; $('gpxRow').classList.toggle('hidden', !(br === 'topic' && DB.topic === 'mine')); $('bZones').classList.toggle('hidden', !mtnTools);
   if (br === 'topic'){
@@ -6298,7 +6291,7 @@ $('cFind').onfocus = () => { CF.items = null; };
 $('cFind').onkeydown = e => { if (e.key === 'Enter') $('cFind').blur(); };
 $('cfX').onclick = () => { cfClear(); $('cFind').focus(); };
 /* 12/29 보스 '상단 코스 사진이 자전거와 등산은 없음': 고른 길이 새로 누른 운동과 안 맞으면(내장산 걷기 길 + 자전거) 위 표지가 숨고 출발도 막혔음
-   → 운동마다 마지막 길을 기억(DB.selR — 산·빌딩의 selM·selT와 같은 뜻)해 두고, 그 운동을 누르면 그 길로. 처음이면 3D 코스(3D 칸 맨 위) → 없으면 가까운 길
+   → 운동마다 마지막 길을 기억(DB.selR — 산·빌딩의 selM·selT와 같은 뜻)해 두고, 그 운동을 누르면 그 길로. 처음이면 3D 코스(국내·짧은 것부터) → 없으면 가까운 길
    · 길 코스는 화면을 새로 불러와야 바뀜(pickRoad) → 불러오는 동안 표지는 새 코스를 미리 그리고(GO_C) 출발은 막음. 표지 = 출발하는 코스 */
 let GO_C = null;
 const roadFit = (c, g) => !!c && c.mode === 'distance' && mapOK(c) && itGrp({ type: 'road', c }, g);
@@ -6319,7 +6312,7 @@ function autoRoad(first){   // 바꿀 길이 있으면 바꾸고 true (방구석
   return true;
 }
 function pickRoad(cid, id){
-  DB.pick = { type: 'road', id }; DB.grp = TRAIL_MTN[id] ? 'mtn' : S.act === 'bike' ? 'bike' : 'foot'; if (TRAIL_MTN[id]) DB.mtnAct = 'tread'; if (TRAIL_MTN[id] && S.act !== 'walk') DB.act = S.act = 'tread'; saveDB(); v3Pick();
+  DB.pick = { type: 'road', id }; DB.grp = TRAIL_MTN[id] ? 'mtn' : S.act === 'bike' ? 'bike' : 'foot'; if (TRAIL_MTN[id]) DB.mtnAct = 'tread'; if (TRAIL_MTN[id] && S.act !== 'walk') DB.act = S.act = 'tread'; saveDB();
   if (id === COURSE.id && cid === ACTIVE.city){ applyPick(); return; }
   try { localStorage.setItem('bgsj_course', cid + '/' + id); } catch(e){}
   location.reload();                                       // 길 코스가 바뀌면 화면을 새로 불러옴 (기록은 그대로)
@@ -6330,7 +6323,6 @@ function applyPick(){                                      // 코스 종류에 �
   const a = up ? (isClimb() ? S.act : 'stair') : trail ? (S.act === 'walk' ? 'walk' : 'tread') : (isClimb() ? (DB.roadAct || 'tread') : S.act);
   DB.grp = a === 'bike' ? 'bike' : pickGrp(); if (DB.grp === 'mtn') DB.mtnAct = trail ? 'tread' : 'stair';
   if (up) DB[DB.grp === 'stair' ? 'selT' : 'selM'] = DB.pick.id;   // 등산·계단을 오갈 때 전에 고른 산·빌딩으로
-  if (V3N) v3Pick();
   setAct(a);
 }
 
@@ -9255,7 +9247,7 @@ function nuGo(R, mtn){   // 추천 코스(또는 내 기록 '다녀온 곳')를 
   if (mtn){ DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'climb', id: mtn.id }; DB.climb.sel = mtn.id; DB.tab = mtn.kind === 'tower' ? 'tower' : 'mountain'; saveDB(); applyPick(); zin(); return; }
   if (!R){ zin(); return; }
   DB.zone = 'in'; DB.outSite = false; if (DB.free) DB.free.on = false; DB.pick = { type: 'road', id: R.c.id }; DB.tab = 'road';
-  { const a = bikeOnly(R.c) ? 'bike' : !bikeList(R.c) ? 'tread' : ''; if (a){ DB.roadAct = a; if (DB.act !== a){ DB.act = S.act = a; } } DB.grp = trailRoad(R.c) ? 'mtn' : DB.act === 'bike' ? 'bike' : 'foot'; if (trailRoad(R.c)) DB.mtnAct = 'tread'; } v3Pick();   // 12/26 출시 전 점검: 지난번에 자전거를 탔으면 걷기 추천 코스가 '코스를 먼저 골라 주세요'로 막히던 것 → 코스에 맞는 운동으로
+  { const a = bikeOnly(R.c) ? 'bike' : !bikeList(R.c) ? 'tread' : ''; if (a){ DB.roadAct = a; if (DB.act !== a){ DB.act = S.act = a; } } DB.grp = trailRoad(R.c) ? 'mtn' : DB.act === 'bike' ? 'bike' : 'foot'; if (trailRoad(R.c)) DB.mtnAct = 'tread'; }   // 12/26 출시 전 점검: 지난번에 자전거를 탔으면 걷기 추천 코스가 '코스를 먼저 골라 주세요'로 막히던 것 → 코스에 맞는 운동으로
   saveDB();
   if (R.c.id === COURSE.id && R.cid === ACTIVE.city){ applyPick(); zin(); return; }
   try { localStorage.setItem('bgsj_course', R.cid + '/' + R.c.id); sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
@@ -12863,7 +12855,7 @@ if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 �
   try { const q = new URLSearchParams(location.search); q.delete('c'); q.delete('z'); const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch(e){}
   setTimeout(() => { try { tel('qr', { zone: QR_IN.z, course: QR_IN.cid + '/' + QR_IN.id }); } catch(e){} }, 1800);
 }
-applyPick(); try { remRoad(curGrp()); } catch(e){} V3N = 1;   // V3N: 앱을 여는 첫 번은 3D 칸 그대로
+applyPick(); try { remRoad(curGrp()); } catch(e){}
 /* 12/3 보스 승인 A안: 처음 켜면 환영 한 장(무슨 앱 + 통계 + 약관·방침). '시작하기' = 동의. 언어도 여기서 고름 */
 function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말풍선, 아무 데나 누르면 사라짐
   const z = document.querySelector('#homeScreen .zin'), t = $('wlTip'); if (!z || !t || $('homeScreen').classList.contains('hidden')) return;
