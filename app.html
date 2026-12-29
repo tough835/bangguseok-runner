@@ -105,7 +105,11 @@
      1초에 한 번씩 부드럽게 세 번(3초). 자리는 sigShow 가 잼: 세로 = 다음 거점 칸(#namePill) 바로 위, 가로 = 종료 단추 위 */
   #sigBox{position:fixed;right:12px;bottom:250px;z-index:60;display:flex;align-items:center;justify-content:center;width:54px;height:54px;color:var(--sg);pointer-events:none;opacity:.65;filter:drop-shadow(0 0 4px var(--sg));animation:sgB 1s ease-in-out 3 both}
   #sigBox.hidden{display:none}
-  #sigBox svg{width:54px;height:54px;flex:none}#sigBox .o{stroke:#14161a}#sigBox.iu svg{transform:rotate(-35deg)}#sigBox.id svg{transform:rotate(35deg)}
+  #sigBox svg{width:54px;height:54px;flex:none}#sigBox .o{stroke:#14161a}
+  #sigBox.iu,#sigBox.id{width:auto;gap:3px}   /* 12/29 밤 보스 '비스듬히 말고 위아래로 · Grade % 반영' */
+  #sigBox b{font-size:25px;line-height:26px;font-weight:900;text-align:right;letter-spacing:-.5px;-webkit-text-stroke:4px #14161a;paint-order:stroke fill}#sigBox b i{display:block;-webkit-text-stroke-width:3px;font-style:normal;font-size:13px;line-height:15px;letter-spacing:0}
+  .spdBox .su{position:relative;text-align:left}#spdGr{position:absolute;left:0;bottom:100%;font-size:17px;line-height:18px;font-weight:900;white-space:nowrap}#spdGr i{display:block;font-style:normal;font-size:12px;line-height:13px;font-weight:700}#spdGr.hidden{display:none}html body.l3fs #spdGr{color:#d7f548}   /* 계기판: 지금 맞출 러닝머신 Grade (실제 산 경사 아님) */
+  body.vidOn #spdGr,body.vidOn #spdGr i{display:none}
   #sigBox.sp svg{width:20px;height:32px}#sigBox.sp .h{width:36px;height:36px;margin-left:-6px}
   #sigBox.iu{--sg:#ff7a00}#sigBox.id{--sg:#19d3ff}#sigBox.su{--sg:#c8ff00}#sigBox.sd{--sg:#ff4d6d}
   @keyframes sgB{0%,100%{opacity:.08}50%{opacity:.65}}
@@ -889,6 +893,7 @@
   html body.l3fs.l3bike #l3Line{gap:2px;padding:0 5px 2px}
   html body.l3fs.l3bike #l3Line b{font-size:13px;line-height:18px;letter-spacing:-.3px}
   html body.l3fs.l3bike #hudBottom .ctrl{margin-top:12px}
+  @media (orientation: landscape) and (max-height: 560px){ #spdGr{font-size:14px;line-height:15px}#spdGr i{display:inline;font-size:12px}#spdGr i::after{content:' '} }
   @media (orientation: landscape) and (max-height: 560px){   /* 가로: 한 줄로 — 일시정지 · − · 속도 · ＋ · 종료 */
     html body.l3fs #hudBottom{grid-template-columns:104px 56px minmax(0,1fr) 56px 104px;grid-template-areas:'ps dn sp up en' 'ps dn br up en' 'ps dn ln up en';gap:3px 12px;max-width:660px;padding:36px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
     html body.l3fs.l3bike #hudBottom{grid-template-areas:'ps dn sp up en' 'ps dn br up en' 'ps dn ln up en';gap:3px 12px}
@@ -1441,7 +1446,7 @@ var bootStep = (function(){
   <div class="bar"><i id="progBar"></i></div>
   <div class="spdRow">
     <button id="bDown">−</button>
-    <div class="spdBox"><span id="spdVal">6.0</span><small id="spdUnit">km/h</small></div>
+    <div class="spdBox"><span id="spdVal">6.0</span><div class="su"><b id="spdGr" class="hidden"></b><small id="spdUnit">km/h</small></div></div>
     <button id="bUp">+</button>
   </div>
   <div class="ctrl">
@@ -2046,7 +2051,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612292240';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612292250';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4694,7 +4699,7 @@ function sayM(m){ return m >= 1000 ? sayKm(Math.round(m / 100) / 10) : sayU('u_m
 function voiceReset(){ VOICE.mInc = null; VOICE.km = 0; VOICE.kmT = 0; VOICE.up = 0; VOICE.warn.clear(); VOICE.upEnd = null; }
 function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때, 화면 꺼짐 = GPS 신호 올 때)
   if (!S.running || S.paused) return;   // 꺼 둔 동안에도 셈은 계속 (다시 켰을 때 지난 안내가 몰려 나오지 않게, 말하기는 say()가 막음)
-  const up = isClimb(), now = elapsedNow();
+  const up = isClimb(), now = elapsedNow(); if (up) grShow(null);
   if (!up){   // 1km마다: 거리 · 시간 · 이번 1km 페이스(자전거 = 평균 속도) · 다음 거점
     const km = Math.floor(S.sessionM / 1000);
     if (km > VOICE.km){ VOICE.km = km; const lap = now - VOICE.kmT; VOICE.kmT = now;
@@ -4720,7 +4725,8 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
    12/5 보스 '처음에만 잠깐 나와 헷갈림' → 그 구간을 다 지날 때까지 계속 보이고, 안에 들어가면 '남은 거리'로 바뀜 */
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
 /* 12/29 러닝머신 산길 수신호 (보스: 경사가 나오면 올려·내려, 평지면 속도를 올려 — 글보다 수신호·이모지)
-   · 네 가지: 오른쪽 위로 기운 쌍꺾쇠 = 경사 올리기 / 아래로 기운 것 = 내리기 · 🏃 옆 화살표 = 속도 올리기 / 낮추기. 숫자 없음(12/29 저녁 보스 '%는 기계에서 알 수 없음, 업·다운만') — 숫자는 음성·높이 카드에만
+   · 네 가지: 위로 향한 큰 쌍꺾쇠 + 'Grade 6%' = 경사 올리기 / 아래로 향한 것 = 내리기 · 달리는 사람 옆 작은 겹꺾쇠 = 속도 올리기 / 낮추기
+   · 기계 숫자(0·3·6)는 신호 옆과 계기판(#spdGr) 두 곳에만, 늘 'Grade'를 붙임(12/29 밤 보스 'Grade % 반영' — 러닝머신 화면에 Grade 가 나옴). 음성·위 띠·높이 카드에는 숫자 없음
    · 경사는 바뀌기 약 8초 전에 3초(부드럽게 세 번 반짝). 속도 올리기는 기계 0% 구간이 100m 넘게 남고 지금과 60m 앞이 진짜 평지일 때만(내리막에서는 '속도 주의'와 어긋나므로 안 뜸), 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
    · 응원 카드나 큰 알림이 떠 있으면 끝나기를 기다림 · 소리는 예전 음성 안내 그대로 */
 const SIG = { key: '', inc: 0, seen: new Set(), q: [], until: 0 };
@@ -4729,26 +4735,28 @@ const sigBands = () => mtnIncSegs();   // 구간마다 맞출 기계 경사 [{ f
 const SIG_RUN = (() => { const d = 'M13.5 8.5 10 14l4.5 2.5L13 22M10 14l-2.5 4H3.5M13.5 8.5 8.5 9 6.5 12M13.5 8.5l3 3.5h3.5', h = '<circle cx="16" cy="4" r="2.2" '; return '<svg class="h" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + h + 'class="o" stroke-width="3" fill="none"/><path class="o" stroke-width="4.6" d="' + d + '"/>' + h + 'fill="currentColor"/><path stroke="currentColor" stroke-width="2.6" d="' + d + '"/></svg>'; })();   // 달리는 사람: 그림문자는 밝은 억새밭에서 묻혀 형광 선으로 그림
 function sigPlace(){   // 세로 = 다음 거점 칸 바로 위 · 가로 = 종료 단추 위 · 짧은 폰에서 캐릭터 말풍선이 오면 그 위로
   const e = $('sigBox'), H = innerHeight, a = $(innerWidth > H ? 'bEnd' : 'namePill').getBoundingClientRect(); let b = a.height && a.top > H * .4 ? H - a.top + 8 : 250;
-  const d = $('doorBub'), q = d && !d.classList.contains('hidden') && d.getBoundingClientRect(); if (q && q.width && q.right > innerWidth - 70 && q.bottom > H - b - 54 && q.top < H - b) b = H - q.top + 6;
+  const d = $('doorBub'), q = d && !d.classList.contains('hidden') && d.getBoundingClientRect(); if (q && q.width && q.right > innerWidth - e.offsetWidth - 16 && q.bottom > H - b - 54 && q.top < H - b) b = H - q.top + 6;
   const v = $('bVoice').getBoundingClientRect(), up = v.width && v.right > innerWidth - 70 && H - b - 54 < v.bottom + 4;   // 오른쪽 단추 줄에 닿으면 그 왼쪽으로
   e.style.bottom = Math.round(b) + 'px'; e.style.right = up ? '66px' : '';
 }
 function sigShow(k){
   const e = $('sigBox'), up = k === 'iu' || k === 'su'; e.className = 'hidden'; void e.offsetWidth; e.className = k + (k[0] === 's' ? ' sp' : '');
-  e.innerHTML = k[0] === 'i' ? SIG_A('M4.5 4.5 12 12l-7.5 7.5M12 4.5l7.5 7.5-7.5 7.5', 3.4) : SIG_RUN + SIG_A(up ? 'M4 12l8-8 8 8M4 21l8-8 8 8' : 'M4 3l8 8 8-8M4 12l8 8 8-8', 4.5);
+  e.innerHTML = k[0] === 'i' ? '<b><i>Grade</i>' + SIG.inc + '%</b>' + SIG_A(up ? 'M4.5 12 12 4.5l7.5 7.5M4.5 19.5 12 12l7.5 7.5' : 'M4.5 4.5 12 12l7.5-7.5M4.5 12l7.5 7.5 7.5-7.5', 3.4) : SIG_RUN + SIG_A(up ? 'M4 12l8-8 8 8M4 21l8-8 8 8' : 'M4 3l8 8 8-8M4 12l8 8 8-8', 4.5);
   sigPlace();
-  e.setAttribute('aria-label', (up ? '↑' : '↓') + (k[0] === 'i' ? '' : ' km/h'));
-  SIG.until = Date.now() + 3000; clearTimeout(SIG.tm); SIG.tm = setTimeout(sigOff, 3000); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
+  e.setAttribute('aria-label', (up ? '↑ ' : '↓ ') + (k[0] === 'i' ? 'Grade ' + SIG.inc + '%' : 'km/h'));
+  SIG.until = Date.now() + 3000; clearInterval(SIG.pv); SIG.pv = setInterval(sigPlace, 150); clearTimeout(SIG.tm); SIG.tm = setTimeout(sigOff, 3000); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
 }
-function sigOff(){ $('sigBox').classList.add('hidden'); SIG.until = 0; }
+function sigOff(){ clearInterval(SIG.pv); $('sigBox').classList.add('hidden'); SIG.until = 0; }
 const sigBusy = () => ['popup', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && !e.classList.contains('l3') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });   // 풍경 위 거점 카드(.l3)는 자리가 달라 함께 떠도 됨
+function grShow(m){ const e = $('spdGr'), t = m == null ? '' : '<i>Grade</i>' + m + '%'; if (SIG.gr === t) return; SIG.gr = t; e.innerHTML = t; e.classList.toggle('hidden', !t); }   // 계기판의 'Grade 6%' = 지금 러닝머신에 맞출 값. 신호가 사라져도 남음 (Grade 는 러닝머신 화면의 말 그대로, 7개 언어 같음)
 function sigTick(){
-  if (!mtnIncOn() || S.gps || S.free || S.act === 'bike') return;
+  if (!mtnIncOn() || S.gps || S.free || S.act === 'bike'){ grShow(null); return; }
   if (SIG.key !== S.sessionId){ SIG.key = S.sessionId; SIG.inc = 0; SIG.seen.clear(); SIG.q = []; }
-  if (SIG.until){ if (Date.now() < SIG.until){ sigPlace(); return; } sigOff(); }
   const t = totalNow(), lap = Math.floor(t / L), pos = t - lap * L, v = effSpeed() / 3.6, B = sigBands(), i = Math.max(0, B.findIndex(b => pos < b.to)), cur = B[i], nx = B[i + 1];
   if (lap > lap0() && !COURSE.loop) return;
   const tg = nx && nx.from - pos <= Math.max(12, v * 8) ? nx : cur;   // 곧 들어갈 구간이 가까우면 그 구간
+  grShow(tg.m);
+  if (SIG.until){ if (Date.now() < SIG.until){ sigPlace(); return; } sigOff(); }
   if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id'); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
   if (SIG.q.length){ if (Date.now() - SIG.q[0].t > 15000) SIG.q = []; else { if (sigBusy()) return; sigShow(SIG.q.shift().k); return; } }
   const key = lap + ':' + cur.from;
