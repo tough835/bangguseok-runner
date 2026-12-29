@@ -1302,6 +1302,7 @@ body.vidFull #vfStrip{display:flex;position:fixed;z-index:41;background:#000;col
 #vfStrip .vfR{display:flex;gap:8px}#vfStrip .vfR button{width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.94);color:#1b1c1f;font-size:26px;font-weight:900}
 #vidBar #vidFs{min-width:40px;padding:0 10px;font-size:16px}
 @media (orientation: landscape) and (max-height: 560px){
+  body:not(.vidOn):not(.vidP) #hudTop #gCard{position:fixed;left:max(300px,calc(50% - 47px));top:calc(env(safe-area-inset-top) + 103px);width:232px}   /* 12/29: 띠가 짧아져도 캐릭터 말풍선(왼쪽)에 안 가리게 자리 고정 */
   body.vidOn:not(.vidSw) #vidBox{top:0;bottom:0;left:env(safe-area-inset-left);right:200px}
   body.vidOn:not(.vidSw) #vidTop{display:none!important}
   body.vidOn:not(.vidSw) #vidBar{padding:3px 8px;font-size:12px}
@@ -2040,7 +2041,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291810';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291830';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
