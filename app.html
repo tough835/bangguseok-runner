@@ -2867,8 +2867,20 @@ Object.values(WORLD.cities).forEach(ct => Object.values(ct.courses || {}).forEac
   const last = c.landmarks.reduce((a, l) => l.at > a.at ? l : a, c.landmarks[0]);
   if (out.length === 1 && out[0] === last && last.at <= c.lengthM * 1.1) last.at = c.lengthM - (c.loop ? 1 : 10); else c.lab = true; }));
 /* COURSE_DROP_END */
+/* 12/29 밤 보스 '한 줄로 합치기': 같은 길이 지도 코스와 3D 코스 두 줄로 있던 곳 → 목록엔 지도 코스 하나, 3D는 그 코스 안에서 지도 단추로
+   · at = [지도 코스 m, 3D 풍경 m] — 이 구간에서만 3D가 나옴 · 예전 3D 코스는 지우지 않고 목록에서만 뺌: 쌓인 기록·도장은 그대로, 하다 만 곳은 예전 코스로 이어짐, 다 했거나 안 한 번호(QR 포함)는 합친 코스로 열림
+   · 길 선을 견준 값: 문경새재 = 제1관문부터 0~1m(3D 앞의 잔디광장 308m는 지도 코스 밖) · 남한강 = 최대 6m, 같은 방향 */
+const L3_MERGE = {
+  'mungyeong-saejae-3d-3k4': { city: 'mungyeong', to: 'saejae-gil', at: [[0, 270], [40, 308], [300, 607], [2800, 3107], [2958, 3252], [3140, 3446]],
+    est: { ko: '3D에서 어림한 곳: 집·바위의 자리와 모양 (0.1~1.0km는 특히)', en: 'Approximate in 3D: houses and rocks, especially 0.1–1.0 km', zh: '3D中为估计的部分：房屋和岩石的位置与外形（0.1~1.0km尤其如此）', ja: '3Dで推定した所：家や岩の位置と形（特に0.1~1.0km）', vi: 'Phần ước chừng trong 3D: nhà và đá, nhất là đoạn 0,1–1,0 km', fr: 'Approximatif en 3D : maisons et rochers, surtout de 0,1 à 1,0 km', es: 'Aproximado en 3D: casas y rocas, sobre todo entre 0,1 y 1,0 km' } },
+  'namhan-5k': { city: 'bk-nh', to: 'bk-nh-01', at: [[5810, 0], [9760, 3930], [10613, 4799]] } };
+const merged3D = c => !!(c && L3_MERGE[c.id]);
 try {
-  const c = localStorage.getItem('bgsj_course');
+  let c = localStorage.getItem('bgsj_course');
+  { const o = (c || '').split('/').pop(), M = L3_MERGE[o];   // 예전 번호: 하다 만 자리(30m 넘게)가 있으면 그대로, 없으면 합친 코스로
+    if (M){ let m = 0; try { const D = JSON.parse(localStorage.getItem('bgsj_v2') || '{}'), len = Object.values(WORLD.cities).map(x => x.courses && x.courses[o]).find(Boolean).lengthM;
+        m = Math.max(0, (D.records || []).reduce((a, r) => a + (r.credit && r.credit.course === 'walk' && r.credit.target === o ? r.credit.m : 0), 0) - ((D.base || {})[o] || 0)) % len; } catch(e){}
+      if (m < 30){ c = M.city + '/' + M.to; localStorage.setItem('bgsj_course', c); } } }
   if (c){ const [a, b] = c.includes('/') ? c.split('/') : ['hamyang', c], cc = WORLD.cities[a] && WORLD.cities[a].courses[b];
     if (cc && cc.mode === 'distance'){ ACTIVE.city = a; ACTIVE.course = b; } }
 } catch(e){}
@@ -3012,6 +3024,8 @@ Object.assign(TEXT.fr, {"hrMin":"{h} h {m}","lv0": "Facile", "lv1": "Moyen", "lv
 Object.assign(TEXT.es, {"hrMin":"{h} h {m} min","lv0": "Fácil", "lv1": "Media", "lv2": "Difícil", "steepTag": "⚠ Tramos empinados", "nightOut": "🌙 Ya es de noche. Aún no hay datos de iluminación · ve por calles grandes e iluminadas, evita senderos"});
 /* 11/25 다국어 2단계: 음성 문장 틀(v_)·단위(u_)·운동 중 화면(w_) */
 /* 12/29 빌딩의 지도 단추: 빌딩 그림 ↔ 3D 빌딩 */
+Object.entries({ ko: ['3D는 {a}~{b}km 구간에서 나와요', '여기부터 3D로 볼 수 있어요. 지도 단추를 눌러 보세요', '3D 구간이 끝나 지도로 이어 가요'], en: ['3D view from {a} to {b} km', '3D starts here. Tap the map button', 'End of the 3D section, back to the map'], zh: ['{a}~{b}km路段可看3D', '从这里开始可看3D，请点地图按钮', '3D路段结束，继续显示地图'], ja: ['3Dは{a}~{b}kmの区間で見られます', 'ここから3Dで見られます。地図ボタンを押してください', '3D区間が終わり、地図に戻ります'], vi: ['Có 3D ở đoạn {a}–{b} km', 'Từ đây có 3D. Hãy chạm nút bản đồ', 'Hết đoạn 3D, quay lại bản đồ'], fr: ['Vue 3D de {a} à {b} km', 'La 3D commence ici. Touchez le bouton carte', 'Fin de la section 3D, retour à la carte'], es: ['Vista 3D del km {a} al {b}', 'Aquí empieza el 3D. Toca el botón del mapa', 'Fin del tramo 3D, de vuelta al mapa'] })
+  .forEach(([k, v]) => { if (TEXT[k]) [TEXT[k].vr_part, TEXT[k].vr_in, TEXT[k].vr_out] = v; });   // 12/29 합친 코스의 3D 구간
 Object.entries({ ko: ['🏢 빌딩 그림', '3D 빌딩'], en: ['🏢 Building art', '3D building'], zh: ['🏢 大楼图', '3D 大楼'], ja: ['🏢 ビルの絵', '3D ビル'], vi: ['🏢 Hình tòa nhà', '3D tòa nhà'], fr: ['🏢 Dessin de la tour', '3D de la tour'], es: ['🏢 Dibujo del edificio', '3D del edificio'] }).forEach(([l, v]) => { TEXT[l].w_mTow = v[0]; TEXT[l].w_m3Tow = v[1]; });
 Object.assign(TEXT.ko, {"v_mtAhead": "곧 {d} 동안 실제 산 경사 {g}퍼센트.", "v_mtNow": "지금부터 {d}, 실제 산 경사 {g}퍼센트.", "v_mtUp": " 기계 경사를 올리세요.", "v_mtDn": " 기계 경사를 내리세요.", "v_mtZero": "곧 {d} 동안 완만하거나 내리막이에요. 기계 경사를 평평하게 내리세요.", "gc_mtn": "실제 산 {g}%", "v_finish": "완주했어요. {d}, {t}.", "v_near": "{s} 근처예요. 길에서 {o} 떨어져 있어요.", "v_arrive": "{s} 도착.", "v_stop": "다음 거점", "v_km": "{k}. {t}.", "v_avgKmh": " 평균 시속 {v}.", "v_lap": " 이번 1킬로미터 {t}.", "v_toGoal": " 목표까지 {d}.", "v_toFin": " 완주 지점까지 {d}.", "v_toNext": " 다음 거점 {s}까지 {d}.", "v_up100": "{m} 올랐어요. {t}.", "v_floor": " {f}층,", "v_toTop": " 꼭대기까지 {m}.", "v_toSummit": " 정상까지 {m}.", "v_upEndBike": "오르막 끝. 저항을 낮추세요.", "v_upEnd": "오르막 끝. 기계 경사를 평평하게 내리세요.", "v_upAhead": "앞으로 {d} 오르막, 평균 경사 {g}퍼센트.", "v_upNow": "지금부터 {d} 오르막, 평균 경사 {g}퍼센트.", "v_upBike": " 저항을 올려 보세요.", "v_upTread": " 기계 경사를 올려 보세요.", "v_slow": " 속도는 조금 낮춰도 돼요.", "v_dnAhead": "앞으로 {d} 내리막.", "v_dnNow": "지금부터 {d} 내리막.", "v_dnBike": " 저항을 낮추세요.", "v_dnTread": " 경사는 평평하게 두고 속도를 조금 올려 보세요.", "v_freeGoal": "목표 {g} 달성했어요.", "v_siteHub": "{s} 현장 도장 인증.", "v_pause": "잠시 멈출게요.", "v_resume": "다시 시작해요.", "v_mtnTrail": "{m} 등산로 {s} 왔어요.", "v_summitOk": "{m} 정상 도착. 현장 인증 완료.", "v_bang": "쾅!", "u_h": "{n}시간", "u_h1": "{n}시간", "u_m": "{n}분", "u_m1": "{n}분", "u_s": "{n}초", "u_s1": "{n}초", "u_km": "{n}킬로미터", "u_km1": "{n}킬로미터", "u_mt": "{n}미터", "w_lapGo": "{n}바퀴째 출발", "w_startPt": "출발점", "w_offRoute": "길에서 약 {o}", "w_nearTag": "근처", "w_tooShort": "1분·{d} 미만이라 기록에 남기지 않았어요", "w_base": "출발 지점", "w_summitM": "정상 {h}m", "w_trailKm": "산길 {k}km", "w_resumeAt": "{h}m에서 이어 오름", "w_todayGoal": "🎯 오늘 {g}분 · 끝까지 약 {a}분", "w_aboutMin": "약 {n}분", "w_split": " · 끊어 올라도 이어져요", "w_upToEnd": "약 {n}m 오르면 끝", "w_allMin": " · 끝까지는 약 {a}분", "w_toEndMin": "끝까지 약 {a}분", "w_min": "{n}분", "w_toEnd": "끝까지", "w_trailPos": "길 {a}/{b}km", "w_restMore": " · 남은 건 다음에", "w_goalDone": "목표 달성!", "w_hNow": "지금 높이", "w_gain": "오를 높이 {g}m", "w_nextHub": "🚩 다음 거점 {s} · 약 {n}분", "w_summitMin": "⏱ 정상까지 지금 레벨로 약 {n}분", "w_cooler": "🌡 산 아래보다 {t}℃쯤 선선한 높이", "w_restFoot": "지금 끝내도 다음에 {h}m에서 이어 올라요", "w_more": "자세히 보기 ›", "w_top": "🏙 꼭대기!", "w_summit": "⛰ 정상!", "w_finish": "🏁 완주!", "w_freeGoal": "🎯 목표 달성!", "w_mToon": "🎨 그림 3D", "w_mSat": "🛰 위성", "w_mMap": "🗺 지도", "w_mFlat": "▦ 평면", "w_mMtn": "⛰ 산 그림", "w_calDays": "운동한 날 {n}일", "w_streak": " · 🔥 {n}일 연속", "w_total": "{p} 합계", "w_dayOnly": "{p} 기록만 보는 중", "w_showAll": "전체 보기 ✕"});
 Object.assign(TEXT.en, {"v_mtAhead": "Coming up: {d} at a real mountain grade of {g} percent.", "v_mtNow": "From here, {d} at a real mountain grade of {g} percent.", "v_mtUp": " Raise the machine incline.", "v_mtDn": " Lower the machine incline.", "v_mtZero": "Coming up: {d} of gentle or downhill trail. Lower the machine until it is flat.", "gc_mtn": "Real {g}%", "v_finish": "Course complete. {d}, {t}.", "v_near": "Near {s}. It is {o} off the route.", "v_arrive": "Arrived at {s}.", "v_stop": "the next stop", "v_km": "{k}. {t}.", "v_avgKmh": " Average speed {v} per hour.", "v_lap": " Last kilometer {t}.", "v_toGoal": " {d} to your goal.", "v_toFin": " {d} to the finish.", "v_toNext": " {d} to the next stop, {s}.", "v_up100": "You've climbed {m}. {t}.", "v_floor": " Floor {f}.", "v_toTop": " {m} to the top.", "v_toSummit": " {m} to the summit.", "v_upEndBike": "End of the climb. Lower the resistance.", "v_upEnd": "End of the climb. Lower the machine until it is flat.", "v_upAhead": "Uphill ahead for {d}, average grade {g} percent.", "v_upNow": "Uphill now for {d}, average grade {g} percent.", "v_upBike": " Try raising the resistance.", "v_upTread": " Try raising the incline.", "v_slow": " You can slow down a little.", "v_dnAhead": "Downhill ahead for {d}.", "v_dnNow": "Downhill now for {d}.", "v_dnBike": " Lower the resistance.", "v_dnTread": " Keep the machine flat and speed up a little.", "v_freeGoal": "Goal of {g} reached.", "v_siteHub": "On-site stamp at {s}.", "v_pause": "Paused.", "v_resume": "Resuming.", "v_mtnTrail": "{m} trail: {s} reached.", "v_summitOk": "{m} summit reached. On-site check-in done.", "v_bang": "Bang!", "u_h": "{n} hours", "u_h1": "1 hour", "u_m": "{n} minutes", "u_m1": "1 minute", "u_s": "{n} seconds", "u_s1": "1 second", "u_km": "{n} kilometers", "u_km1": "1 kilometer", "u_mt": "{n} meters", "w_lapGo": "Lap {n} started", "w_startPt": "Start", "w_offRoute": "About {o} off the route", "w_nearTag": "nearby", "w_tooShort": "Under 1 min or {d}, so not saved", "w_base": "Start", "w_summitM": "summit {h}m", "w_trailKm": "trail {k}km", "w_resumeAt": "Resume from {h}m", "w_todayGoal": "🎯 Today {g} min · about {a} min to the end", "w_aboutMin": "About {n} min", "w_split": " · You can stop and resume later", "w_upToEnd": "Done after about {n}m up", "w_allMin": " · about {a} min to the end", "w_toEndMin": "About {a} min to the end", "w_min": "{n} min", "w_toEnd": "To the end", "w_trailPos": "Trail {a}/{b}km", "w_restMore": " · the rest next time", "w_goalDone": "Goal reached!", "w_hNow": "Height now", "w_gain": "climb {g}m", "w_nextHub": "🚩 Next stop {s} · about {n} min", "w_summitMin": "⏱ About {n} min to the summit at this level", "w_cooler": "🌡 About {t}℃ cooler than at the foot", "w_restFoot": "If you stop now, you'll resume from {h}m next time", "w_more": "More ›", "w_top": "🏙 Top!", "w_summit": "⛰ Summit!", "w_finish": "🏁 Finished!", "w_freeGoal": "🎯 Goal reached!", "w_mToon": "🎨 Art 3D", "w_mSat": "🛰 Satellite", "w_mMap": "🗺 Map", "w_mFlat": "▦ Flat", "w_mMtn": "⛰ Mountain art", "w_calDays": "Workout days: {n}", "w_streak": " · 🔥 {n}-day streak", "w_total": "{p} total", "w_dayOnly": "Showing {p} only", "w_showAll": "Show all ✕"});
@@ -4661,7 +4675,7 @@ function loop(now){
       }
     } else { if (v3dOn()) v3dRoad(pos); else if (l3On()) l3Tick(pos, sp); else drawNav(ctx, W, AREA.bot, W / 2 + (NAV.px + pinPan()) * DPR, AREA.bot * 0.66 + NAV.py * DPR, (far ? 600 : 220) * (NAV.zoom || 1), pos, false); drawMiniOverview(pos); }   /* 11/16 보스: 바깥은 큰 화면 = 실제 뛰는 곳, 오른쪽 위 = 가상 테마 길 (누르면 테마 지도 크게) */
   }
-  meterFrame(dt); panTick(); v3dShow(v3dOn()); l3Show(l3On()); if (hudTick % 6 === 0){ v3dBtn(); voiceTick(); wkTick(); fitBig(); doorTick(); }
+  meterFrame(dt); panTick(); l3Zone(); v3dShow(v3dOn()); l3Show(l3On()); if (hudTick % 6 === 0){ v3dBtn(); voiceTick(); wkTick(); fitBig(); doorTick(); }
   if (wallNow - S.lastSave > 15000){ S.lastSave = wallNow; autosave(false); }
 }
 
@@ -5517,9 +5531,10 @@ const MTN_OPEN = new Set(['liberty', 'esb', 'tokyotower', 'eiffel', 'bigben', 'a
 const mtnLab = m => { if (!m || MTN_OPEN.has(m.id)) return false; if (m.lab || m.vlab || (m.kind === 'mountain' && !(m.geo || m.geoP))) return true; const rg = regionOf(m.cityId); return !!(rg && !['kr', 'long', 'm100', 'mine'].includes(rg.country)); };   // 해외 빌딩·산도
 const isLongTrip = c => !!(c && c.cityId !== 'mine' && (c.long || (c.mode === 'distance' && c.lengthM >= TRIP_MIN_KM * 1000)));   // 12/3 보스 B안: 100km 이상 = 장거리 = 첫 화면 '내 여행' 전용 (코스 목록에서 뺌)
 const mapOK = c => !isLongTrip(c) && (LAB_ON() || !roadLab(c));
+const listOK = c => mapOK(c) && !merged3D(c);   // 목록·검색·추천에 내놓는 길 (합친 3D 코스는 번호로만 열림)
 function cityLists(cid0){
   const cid = cid0 || DB.region.city, city = WORLD.cities[cid];
-  return { road: city ? Object.values(city.courses).filter(c => c.mode === 'distance' && mapOK(c)).sort((a, b) => a.seg && b.seg ? a.no - b.no : a.lengthM - b.lengthM) : [],
+  return { road: city ? Object.values(city.courses).filter(c => c.mode === 'distance' && listOK(c)).sort((a, b) => a.seg && b.seg ? a.no - b.no : a.lengthM - b.lengthM) : [],
            mountain: MOUNTAINS.filter(t => inCity(t, cid)), tower: TOWERS.filter(t => inCity(t, cid)) };
 }
 let listOpen = false, rOpenNow = true, bOpenNow = true;   // 지금 목록이 펼쳐져 있는지 (지역별 / 주제별·내 주변)
@@ -5770,7 +5785,7 @@ Object.values(ALL_ROADS).forEach(c => { const v = c.video || c.videoHold; if (!v
 /* 11/26 보스 '직접 찍은 곳과 아닌 곳 구분': 보스가 직접 찍은 영상(video.mine) = 🎬, 남의 영상으로 만든 코스 영상 = 📺 · 영상 자료 하나로 판단 → 앞으로 추가될 코스도 저절로 (실험실 전용 영상은 실험실에서만 보이고 표시도 같이) */
 /* 12/29 보스 '3D가 있으면 그 코스에 표시': 달리는 동안 풍경이 흐르는 3D(길 = L3D_ON 가상 코스, 빌딩 = VT_ON)만. 산 경로 창의 지형 모형은 다른 것이라 안 붙임
    · 손으로 적는 목록 없음 — 3D를 새로 열면 표시가 저절로 붙음. 실험실에만 있는 3D는 실험실 켠 폰에서만 */
-const is3D = o => { try { if (!o) return false; if (o.kind === 'tower') return VT_ON.includes(o.id) && (!VT_LAB || LAB_ON()) && (LAB_ON() || !mtnLab(o)); const c = L3D_ON[o.id]; return !!c && (!c.lab || LAB_ON()); } catch(e){ return false; } };
+const is3D = o => { try { if (!o) return false; if (o.kind === 'tower') return VT_ON.includes(o.id) && (!VT_LAB || LAB_ON()) && (LAB_ON() || !mtnLab(o)); const c = l3Cfg(o.id); return !!c && (!c.lab || LAB_ON()); } catch(e){ return false; } };
 const tag3D = o => is3D(o) ? ' <span class="b3">3D</span>' : '';
 /* 12/29 밤 보스 '3D·지도로 나누니 헷갈림, 종전처럼 두고 3D 있는 것만 옆에 표시': 두 칸을 없애고 한 목록. 순서도 종전 그대로(3D를 위로 올리지 않음)
    · 갈래에 3D 코스 몇 개뿐일 때만(6개까지, 지금은 러닝머신 산길 셋) 지역 고르기 없이 바로 펼침 */
@@ -5875,7 +5890,7 @@ function openRoute(){
   $('routeBox').classList.remove('hidden');
   const W = $('rtMap').clientWidth || 328, r = routeSvg(W, 300, 30, true);
   gpxBtn(COURSE.cityId !== 'mine' && ACTIVE.city !== 'mine' && !roadLab(COURSE) ? { id: COURSE.id, name: tr(COURSE.name), pts: (() => { const o = []; for (let d = 0; d <= L; d += 10) o.push(geoOf(pointAt(Math.min(d, L - 0.01)))); return o; })(), src: COURSE.official || (GEO_NOW && GEO_NOW.src === 'official') ? T.g_srcOfficial : T.g_srcOsm } : null);
-  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = '3D ' + T.vr_open + (l3Lab() ? ' (' + T.l3_lab + ')' : ''); { const e = l3Has() && L3D_ON[COURSE.id].est; $('rtEst').classList.toggle('hidden', !e); $('rtEst').textContent = e ? e[ACTIVE.lang] || e.en : ''; }
+  rtModelOff(); $('rtSeg').classList.add('hidden'); $('rtL3').classList.toggle('hidden', !l3Has()); $('rtL3').textContent = '3D ' + T.vr_open + (l3Lab() ? ' (' + T.l3_lab + ')' : ''); { const e = l3Has() && [l3PartTx(COURSE), (x => x ? x[ACTIVE.lang] || x.en : '')(l3Cfg(COURSE.id).est)].filter(Boolean).join(' · '); $('rtEst').classList.toggle('hidden', !e); $('rtEst').textContent = e || ''; }
   $('rtElev').innerHTML = ''; $('rtMap').style.height = '300px'; $('rtMap').innerHTML = r.html + '<span class="mcr">' + mapCreditT(r.kr) + '</span>';
 }
 /* 산: 지도 위 등산로(받아 둔 등산로 자료) + 큰 창은 아래에 높이 그래프 · 계단 탑은 안 보임 */
@@ -6102,7 +6117,7 @@ function cityCenter(cid){
 }
 const kmBetween = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; };
 function browseItems(){   // 길 + 산 + 빌딩을 한 목록으로
-  const roads = Object.values(ALL_ROADS).filter(c => c.mode === 'distance' && mapOK(c)).map(c => ({ type: 'road', id: c.id, cid: c.cityId, c, topics: topicsOf(c), approx: !c.long && !(c.path && c.path.length) && !c.nearPt,
+  const roads = Object.values(ALL_ROADS).filter(c => c.mode === 'distance' && listOK(c)).map(c => ({ type: 'road', id: c.id, cid: c.cityId, c, topics: topicsOf(c), approx: !c.long && !(c.path && c.path.length) && !c.nearPt,
     pts: c.long ? (c.path || []) : c.nearPts ? c.nearPts : (c.path && c.path.length ? [c.path[0]] : c.nearPt ? [c.nearPt] : (cityCenter(c.cityId) ? [cityCenter(c.cityId)] : [])) }));
   const ups = MOUNTAINS.concat(TOWERS).map(m => ({ type: 'climb', id: m.id, cid: m.cityId, m, topics: m.kind === 'tower' ? ['tower'] : m.cityId === 'mine' ? ['mountain', 'mine'] : ['mountain'], approx: !(Array.isArray(m.peak) && m.peak.length === 2),
     pts: Array.isArray(m.peak) && m.peak.length === 2 ? [m.peak] : (cityCenter(m.cityId) ? [cityCenter(m.cityId)] : []) }));
@@ -6300,9 +6315,9 @@ let GO_C = null;
 const roadFit = (c, g) => !!c && c.mode === 'distance' && mapOK(c) && itGrp({ type: 'road', c }, g);
 function remRoad(g){ if (DB.zone === 'out' || isFree() || DB.pick.type !== 'road' || DB.pick.id !== COURSE.id) return; const c = ALL_ROADS[COURSE.id]; if (roadFit(c, g)) (DB.selR = DB.selR || {})[g] = COURSE.id; }
 function sugRoad(g, first){   // first = 지금 길도 맞지만 전에 고른 길이 있으면 그 길로
-  const c0 = ALL_ROADS[COURSE.id], last = ALL_ROADS[(DB.selR || {})[g]]; if (roadFit(last, g)) return last; if (first && roadFit(c0, g)) return null;
+  const c0 = ALL_ROADS[COURSE.id]; let last = ALL_ROADS[(DB.selR || {})[g]]; if (merged3D(last) && posTotal(last) % last.lengthM < 30) last = ALL_ROADS[L3_MERGE[last.id].to]; if (roadFit(last, g)) return last; if (first && roadFit(c0, g)) return null;
   const twin = g === 'mtn' && Object.keys(TRAIL_MTN).find(k => TRAIL_MTN[k] === (DB.selM || DB.climb.sel)); if (twin && roadFit(ALL_ROADS[twin], g)) return ALL_ROADS[twin];   // 천국의 계단에서 고른 산과 같은 산길
-  const d3 = v3Sort(v3Items().d3).filter(it => it.type === 'road' && roadFit(it.c, g)); if (d3.length) return (g === 'bike' && d3.find(it => bikeOK(it.c)) || d3[0]).c;   // 자전거는 진짜 자전거길 먼저 (걷기 길을 빌려 타는 곳은 그다음)
+  const d3 = v3Sort(v3Items().d3).filter(it => it.type === 'road' && roadFit(it.c, g) && !l3Late(it.c)); if (d3.length) return (g === 'bike' && d3.find(it => bikeOK(it.c)) || d3[0]).c;   // 자전거는 진짜 자전거길 먼저 (걷기 길을 빌려 타는 곳은 그다음)
   const nf = g === 'mtn' ? null : nearFams(1).find(x => x.c && roadFit(x.c, g)); return nf ? nf.c : Object.values(ALL_ROADS).find(c => !c.long && roadFit(c, g)) || null;
 }
 function autoRoad(first){   // 바꿀 길이 있으면 바꾸고 true (방구석 테마에서만)
@@ -6387,7 +6402,7 @@ function nearFams(n){   // 12/1 보스 '등산 고르면 빈 화면': 고른 종
     return keep;
   }
   for (const c of Object.values(ALL_ROADS)){
-    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || (!lab && roadLab(c))) continue;
+    if (c.long || c.cityId === 'mine' || c.mode !== 'distance' || merged3D(c) || (!lab && roadLab(c))) continue;
     if (trailRoad(c) || (g === 'bike' ? !bikeOK(c) : (String(c.cityId || '').indexOf('bk-') === 0 || bikeOnly(c)))) continue;
     const pts = c.nearPts || (c.path && c.path.length ? c.path.filter(p => p && p.length > 1) : c.nearPt ? [c.nearPt] : null); if (!pts || !pts.length) continue;
     out.push({ c, d: Math.min(...pts.filter((p, i) => pts.length < 400 || i % 4 === 0).map(p => kmBetween(base, p))) });
@@ -9117,7 +9132,9 @@ function passSite(k){   // 실제로 간 자료: { 거점 이름: 처음 간 날
   ((DB.finStamps || {})[id] || []).forEach(put); return { hubs, d };
 }
 function passOn(){ return true; }   // 12/29 보스 '검수하고 문제없는 것은 오픈': 지역 여권을 모두에게. false 면 실험실 폰만(예전 엽서첩·현장 도장 줄·여행 도장 줄·지나온 길 칸으로 돌아감)
-function passHide(k){   // 실험실 코스는 일반 폰 여권에 빈 칸으로 내놓지 않음(이미 도장·진행이 있으면 그대로 보임)
+function passHide(k){
+  if (k[0] === 'r' && L3_MERGE[k.slice(2)] && !(DB.conq || {})[k] && !(posTotal(ALL_ROADS[k.slice(2)]) > 0)) return true;   // 12/29 합친 3D 코스: 도장·진행이 있는 사람에게만 예전 칸이 보임
+  // 실험실 코스는 일반 폰 여권에 빈 칸으로 내놓지 않음(이미 도장·진행이 있으면 그대로 보임)
   if (LAB_ON() || (DB.conq || {})[k]) return false; const c = passC(k); if (!c) return true;
   return k[0] === 'r' ? roadLab(c) && !(posTotal(c) > 0) : mtnLab(c) && !(climbTotal(c.id) > 0); }
 function passList(cid){
@@ -9173,7 +9190,7 @@ function passOne(x){
   const c = x.c, road = x.key[0] === 'r', tot = road ? posTotal(c) : 0, hs = road ? passHubs(c) : [];
   $('paBody').innerHTML = passStamp(x) + '<h3>' + esc(x.name) + '</h3><div class="dt">' + ([x.got ? T.pa_home + ' ' + passDay(x.day) : '', x.gold ? T.pa_site + ' ' + passDay(x.gday) : ''].filter(Boolean).map(esc).join('<br>') || esc(T.pa_yet)) + '</div>' +
     (hs.length ? '<div class="hb">' + hs.map(h => { const d = x.hubs[tr(h.name)] || x.hubs[h.name && h.name.ko], on = d || tot >= h.at; return '<div' + (on ? '' : ' class="no"') + '>🚩 ' + esc(tr(h.name)) + (d ? '<span class="gold">📍 ' + passDay(d) + '</span>' : on ? '<span>✓</span>' : '') + (hubDesc(h) ? '<small>' + esc(hubDesc(h)) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '');
-  if (road && (L3D_ON[c.id] || {}).fun){ $('paBody').querySelector('.dt').insertAdjacentHTML('afterend', '<div id="paFun"></div>'); funBook(x); }
+  if (road && (l3Cfg(c.id) || {}).fun){ $('paBody').querySelector('.dt').insertAdjacentHTML('afterend', '<div id="paFun"></div>'); funBook(x); }
   $('paGo').onclick = () => { ['paBox', 'passScreen', 'recScreen', 'endScreen', 'homeScreen'].forEach(id => $(id).classList.add('hidden')); $('startScreen').classList.remove('hidden');
     try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} if (!DB.zone) DB.zone = 'in';   // 화면을 새로 불러와도 바로 시작 화면으로
     if (DB.free) DB.free.on = false; if (!road){ jumpTrail(c.id); return; }
@@ -9228,7 +9245,7 @@ function nuRec(){
   if (NU_REC !== undefined) return NU_REC; NU_REC = null;
   try {
     const keep = sessionStorage.getItem('bgsj_rec');
-    const ok = (cid, c) => { if (!c || c.mode !== 'distance' || c.long || roadLab(c) || cid === 'mine') return false;
+    const ok = (cid, c) => { if (!c || c.mode !== 'distance' || c.long || roadLab(c) || merged3D(c) || cid === 'mine') return false;
       const ll = (c.path || []).filter(p => p && p.length > 1); return ll.length >= 4 && ll.every(p => p[0] > 33 && p[0] < 38.7 && p[1] > 124.5 && p[1] < 131); };
     if (keep){ const [a, b] = keep.split('/'), c = WORLD.cities[a] && WORLD.cities[a].courses[b]; if (ok(a, c)) return NU_REC = { cid: a, c }; }
     const bike = actGrp(S.act) === 'bike', last = localStorage.getItem('bgsj_recLast'), L = [];
@@ -9237,7 +9254,7 @@ function nuRec(){
       if (trailRoad(c) || (bike ? !bikeList(c) : (cid.indexOf('bk-') === 0 || bikeOnly(c)))) return;
       L.push({ cid, c }); }));
     if (!L.length) return null;
-    { const D = []; Object.keys(WORLD.cities).forEach(cid => Object.values(WORLD.cities[cid].courses || {}).forEach(c => { if (ok(cid, c) && is3D(c) && !trailRoad(c) && (bike ? bikeList(c) : !bikeOnly(c))) D.push({ cid, c }); }));   // 12/29 보스 '앱을 열면 3D 코스가 먼저': 추천도 열린 3D 길 코스 가운데서 (둘 이상이면 바로 앞 추천은 피함)
+    { const D = []; Object.keys(WORLD.cities).forEach(cid => Object.values(WORLD.cities[cid].courses || {}).forEach(c => { if (ok(cid, c) && is3D(c) && !l3Late(c) && !trailRoad(c) && (bike ? bikeList(c) : !bikeOnly(c))) D.push({ cid, c }); }));   // 12/29 보스 '앱을 열면 3D 코스가 먼저': 추천도 열린 3D 길 코스 가운데서 (둘 이상이면 바로 앞 추천은 피함)
       const E = D.filter(x => x.cid + '/' + x.c.id !== last); if (D.length) L.splice(0, L.length, ...(E.length ? E : D)); }
     NU_REC = L[Math.floor(Math.random() * L.length)];
     const k = NU_REC.cid + '/' + NU_REC.c.id; sessionStorage.setItem('bgsj_rec', k); localStorage.setItem('bgsj_recLast', k);
@@ -9353,7 +9370,7 @@ function nuStartHero(){
   const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
-  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((up ? m : COURSE) && (up ? m : COURSE).vrNote && is3D(up ? m : COURSE) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(tr((up ? m : COURSE).vrNote)) + '</span>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
+  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
@@ -9644,7 +9661,7 @@ function fillApply(){
   $('apSub').textContent = T.apSub.replace('{a}', amt);
   const city = WORLD.cities[DB.region.city] || CITY;
   const opts = up ? TARGETS.filter(t => inCity(t, DB.region.city) && (LAB_ON() || !mtnLab(t))).map(t => [t.id, (t.kind === 'tower' ? '🏙 ' : '⛰ ') + tr(t.name)])
-                  : Object.values(city.courses).filter(c => c.mode === 'distance' && (LAB_ON() || !roadLab(c))).map(c => [c.id, '🛣 ' + tr(c.name) + (cMarks(c).match(/🎬|📺/) ? ' ' + cMarks(c).match(/🎬|📺/)[0] : '')]);
+                  : Object.values(city.courses).filter(c => c.mode === 'distance' && !merged3D(c) && (LAB_ON() || !roadLab(c))).map(c => [c.id, '🛣 ' + tr(c.name) + (cMarks(c).match(/🎬|📺/) ? ' ' + cMarks(c).match(/🎬|📺/)[0] : '')]);
   if (!opts.length) opts.push(up ? [DB.climb.sel, tr(TGT(DB.climb.sel).name)] : [COURSE.id, tr(COURSE.name)]);
   const def = up ? DB.climb.sel : COURSE.id;
   sel.innerHTML = opts.map(([id, nm]) => '<option value="' + id + '"' + (id === def ? ' selected' : '') + '>' + nm + '</option>').join('');
@@ -11925,19 +11942,35 @@ const L3D_ON = {
   'centralpark-reservoir-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2537, 2536.6]] },
   'seokchon-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
   'sangnim-3k': { dir: 'sangnim-3k-v2', fun: 1, fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
-const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => isClimb() ? T.w_m3Tow : '3D ' + T.vr_name;   // 12/29 밤 보스 '지도 단추를 누를 때마다 위성·그림·3D로 번갈아': 단추에 '3D' 글자가 보이게 (산 지형 모형은 🏔 3D, 실험실만)
-window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, fun: L3D_ON[id].fun, opt: L3D_ON[id].opt, q: L3D_ON[id].q || 0, dir: L3D_ON[id].dir || LAB_ON() && L3D_ON[id].dirLab || '',   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */ fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
+/* 12/29 합친 코스(L3_MERGE): 지도 코스 번호로 물으면 3D 코스의 풍경 + 나오는 구간(part = [처음 m, 끝 m])을 돌려줌. src = 풍경 자료가 든 코스 번호 */
+const L3_PART = {}; Object.entries(L3_MERGE).forEach(([src, M]) => { const c = L3D_ON[src]; if (c && ALL_ROADS[src] && ALL_ROADS[M.to]) L3_PART[M.to] = { ...c, src, fit: M.at, part: [M.at[0][0], M.at[M.at.length - 1][0]], est: M.est || c.est }; });
+function l3Cfg(id){ return L3D_ON[id] || L3_PART[id] || null; }
+function l3Late(c){ const p = (l3Cfg(c.id) || {}).part; return !!p && p[0] > 500; }   // 3D가 한참 뒤에 나오는 코스는 처음 추천에서 뺌
+function l3PartTx(c){ const p = c && (l3Cfg(c.id) || {}).part, k = m => (m / 1000).toFixed(1).replace('.0', ''); return p ? T.vr_part.replace('{a}', k(p[0])).replace('{b}', k(p[1])) : ''; }
+const l3Pos = () => ((totalNow() % L) + L) % L, l3In = () => { const p = (l3Cfg(COURSE.id) || {}).part; if (!p) return true; const m = l3Pos(); return m >= p[0] && m < p[1]; };
+/* 구간에 들어가고 나올 때: 3D를 켜 둔 사람은 저절로 3D ↔ 지도, 아니면 한 번 알려 줌 (운동마다) */
+const L3Z = { id: 0, in: null };
+function l3Zone(){
+  if (!(l3Cfg(COURSE.id) || {}).part || !S.running || S.free || S.gps || isClimb() || L3.bad || LOWP) return; const now = l3In(), was = L3Z.id === S.sessionId ? L3Z.in : null; if (was === now) return; L3Z.id = S.sessionId; L3Z.in = now;
+  if (was === null){ if (!now && l3Pos() < l3Cfg(COURSE.id).part[0]) toastMsg(l3PartTx(COURSE)); return; }
+  showViewMode(true); if (VID.on) return; if (now) { if (!DB.l3d) toastMsg(T.vr_in); } else if (DB.l3d) toastMsg(T.vr_out);
+}
+const l3Has = () => { const c = l3Cfg(COURSE.id); return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(l3Cfg(COURSE.id) || {}).lab, l3Name = () => isClimb() ? T.w_m3Tow : '3D ' + T.vr_name;   // 12/29 밤 보스 '지도 단추를 누를 때마다 위성·그림·3D로 번갈아': 단추에 '3D' 글자가 보이게 (산 지형 모형은 🏔 3D, 실험실만)
+window.l3Info = (id, run) => { const c = l3Cfg(COURSE.id); if (!c || id !== (c.src || COURSE.id)) return null; const o = { fun: c.fun, opt: c.opt, q: c.q || 0, dir: c.dir || LAB_ON() && c.dirLab || '' };   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */
+  if (c.part && run) return { ...o, len: L, part: c.part, fit: c.fit, spots: LMS.map(l => [l.at, tr(l.name)]) };   // 합친 코스를 달릴 때: 앱 거리 그대로, 풍경은 그 구간만
+  if (c.part){ const r = ALL_ROADS[id]; return { ...o, len: r.lengthM, fit: L3D_ON[id].fit, spots: (r.landmarks || []).map(l => [l.at, tr(l.name)]) }; }   // 둘러보기: 3D 구간 처음부터 끝까지
+  return { ...o, len: L, fit: c.fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) }; };
 const L3 = { fr: null, st: null, bad: false };
-const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
+const l3Src = run => 'vrun.html?c=' + (l3Cfg(COURSE.id).src || COURSE.id) + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };
-const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad;
+const l3Able = () => l3Has() && S.running && !S.free && !S.gps && !isClimb() && !LOWP && !NAV.full && !L3.bad && l3In();
 const l3On = () => !!DB.l3d && l3Able() && !VID.on;
 /* 12/27 보스 '지도 코스 조깅·자전거·등산도 3D처럼 코스 위에 계기판': 집 안 코스를 지도(위성·그림·산 지도)로 달릴 때도 같은 계기판(body.l3fs)
    · 영상(유튜브·코스 영상)·전체 경로·바깥(GPS)·빌딩·목표 링 화면은 예전 배치 그대로 */
 const mapDash = () => S.running && !S.free && !S.gps && !VID.on && !NAV.full && !(isClimb() && TGT(DB.climb.sel).kind === 'tower' && !vtAble(TGT(DB.climb.sel)));   // 12/28 빌딩은 3D 로 볼 때만
 function l3Show(on){ const e = $('lake3d'), fs = on || mapDash(), bk = fs && S.act === 'bike', B = document.body.classList;
   if (B.contains('l3fs') !== fs || B.contains('l3bike') !== bk){ B.toggle('l3fs', fs); B.toggle('l3bike', bk); FIT.spdVal = ''; $('spdVal').style.fontSize = ''; AREA = null; hudTick = 5; }   // 숫자·단추 배치를 바꾸고 바로 다시 채움
-  if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on)) l3Off(); }
+  if (L3.st) L3.st.show = on; if (on === e.classList.contains('hidden')) e.classList.toggle('hidden', !on); if (!on && L3.fr && (!DB.l3d || VID.on || !l3In())) l3Off(); }
 /* 백미러 자리(104x112): 왼쪽에 뜬 오르막·길 안내 카드, 거점 설명, 응원 문과 안 겹치는 첫 자리. 없으면 잠깐 감춤 */
 const MIR = { hit: ['sigBox', 'gCard', 'rgCard', 'rgApp', 'popup', 'doorFx', 'doorBub', 'cheer', 'hudTop'], at: null };
 function l3Mir(){
@@ -11964,7 +11997,7 @@ window.l3Now = () => document.hidden ? null : L3.st;                            
    · 모은 것 = DB.fun[코스번호][볼거리 번호] = 만난 횟수 */
 const FUN = { at: 0, D: {} }, funOn = () => performance.now() - FUN.at < 90000 && !!FUN.at, funGot = id => Object.keys((DB.fun || {})[id] || {}).length;
 const funBusy = () => DOOR.on || ['popup', 'cheer', 'cheerFx'].some(id => !$(id).classList.contains('hidden'));   // 문 응원·알림이 떠 있으면 볼거리가 기다림
-const funLoad = id => FUN.D[id] || (FUN.D[id] = fetch('data/vr/' + (L3D_ON[id].dir || id) + '/fun.json?v=' + BUILD).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if (!d) delete FUN.D[id]; return d; }));
+const funLoad = id => FUN.D[id] || (FUN.D[id] = fetch('data/vr/' + (l3Cfg(id).dir || l3Cfg(id).src || id) + '/fun.json?v=' + BUILD).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if (!d) delete FUN.D[id]; return d; }));
 window.l3Fun = (k, d) => {   // 3D 칸이 부름
   const id = COURSE.id, m = (DB.fun || {})[id] || {}; if (k === 'seen') return m;
   if (k === 'on') FUN.at = d ? performance.now() : 0;
@@ -12623,7 +12656,7 @@ $('bVidOff').onclick = e => { e.stopPropagation(); vfillHand(); vidOffNow(); };
 function setMode(n){
   if (vtBtn()){ if (n === 'flat') vtFlat(); else VT.flat = false; showViewMode(true); toastMsg(n === 'flat' ? T.w_mTow : l3Name()); return; }
   if (n === 'l3d'){ DB.l3d = true; saveDB(); showViewMode(true); toastMsg(l3Name() + (l3Lab() ? ' · ' + T.l3_lab : '')); return; }
-  if (DB.l3d) DB.l3d = false;
+  if (DB.l3d && l3In()) DB.l3d = false;   // 3D 구간 밖에서 위성·그림을 바꾸는 것은 3D를 끄는 뜻이 아님
   if (n === '3d' || n === 'toon'){ V3D.hot = false; METER.hz.bad = 0; DB.v3d = true; DB.v3dSty = n === 'toon' ? 'toon' : 'sat'; if (V3D.ready) v3dStyle(n); } else { DB.v3d = false; if (n !== 'flat'){ DB.sat = true; DB.mapSty = n; } }
   saveDB(); showViewMode(true); toastMsg(isClimb() && n === 'flat' ? (climbGeoOn() ? T.w_mMap : T.w_mMtn) : ACTIVE.lang !== 'ko' || MAPL[n].includes('지도') ? MAPL[n] : MAPL[n] + ' 지도'); }
 const topLabel = m => tr(m.name).replace(/\(.*\)/, '') + (m.topName ? ' · ' + m.topName : '');   // 이 길의 가장 높은 봉우리 이름
