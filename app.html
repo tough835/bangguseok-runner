@@ -2051,7 +2051,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612292310';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612292330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2667,7 +2667,8 @@ const WORLD = {
     ] } } },
     cologne: { id: 'cologne', name: { ko: '쾰른' }, country: 'DE', courses: { towers: { id: 'cologne-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'koln', name: { ko: '쾰른 대성당' }, short: { ko: '쾰른 대성당' }, summit: 97, floors: 32, steps: 533, eq: true, peak: [50.94115, 6.95729], photo: null,
-        desc: { ko: '남쪽 탑 전망대까지 533계단, 높이 97m (탑 전체 157m)', en: '533 steps to the South Tower viewing platform, 97m up (tower 157m)', zh: '到南塔观景台共533级台阶，高97m（塔全高157m）', ja: '南塔の展望台まで533段、高さ97m（塔の高さ157m）', vi: '533 bậc thang lên đài quan sát tháp Nam, cao 97m (tháp cao 157m)', fr: '533 marches jusqu’à la plateforme de la tour sud, à 97m (tour de 157m)', es: '533 escalones hasta el mirador de la torre sur, a 97m (torre de 157m)' } }
+        desc: { ko: '남쪽 탑 전망대까지 533계단, 높이 97m (탑 전체 157m)', en: '533 steps to the South Tower viewing platform, 97m up (tower 157m)', zh: '到南塔观景台共533级台阶，高97m（塔全高157m）', ja: '南塔の展望台まで533段、高さ97m（塔の高さ157m）', vi: '533 bậc thang lên đài quan sát tháp Nam, cao 97m (tháp cao 157m)', fr: '533 marches jusqu’à la plateforme de la tour sud, à 97m (tour de 157m)', es: '533 escalones hasta el mirador de la torre sur, a 97m (torre de 157m)' },
+        vrNote: { ko: '실제 계단은 탑 안에 있어요. 바깥 계단은 만든 것이고 전망 난간·장식·둘레 건물은 어림이에요', en: 'The real stairs are inside the tower. The outer stairs are invented; railing, ornaments and nearby buildings are approximate', zh: '真实楼梯在塔内，外部楼梯为虚构；观景栏杆、装饰和周边建筑为大致还原', ja: '実際の階段は塔の中です。外階段は創作で、展望台の手すり・装飾・周りの建物はおおよそです', vi: 'Cầu thang thật nằm trong tháp. Cầu thang ngoài là hư cấu; lan can, hoa văn và nhà xung quanh chỉ là ước lượng', fr: 'Le vrai escalier est dans la tour. L’escalier extérieur est inventé ; balustrade, ornements et bâtiments voisins approximatifs', es: 'La escalera real está dentro de la torre. La exterior es inventada; barandilla, adornos y edificios cercanos son aproximados' } }
     ] } } },
     london: { id: 'london', name: { ko: '런던' }, country: 'GB', courses: { towers: { id: 'london-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'bigben', name: { ko: '빅벤 (엘리자베스 타워)' }, short: { ko: '빅벤' }, summit: 62, floors: 21, steps: 334, eq: true, peak: [51.50070, -0.12457], photo: null,
@@ -9357,7 +9358,7 @@ function nuStartHero(){
   const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
-  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + (!up && COURSE.vrNote && is3D(COURSE) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(tr(COURSE.vrNote)) + '</span>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
+  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((up ? m : COURSE) && (up ? m : COURSE).vrNote && is3D(up ? m : COURSE) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(tr((up ? m : COURSE).vrNote)) + '</span>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
