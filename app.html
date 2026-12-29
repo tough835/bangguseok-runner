@@ -221,9 +221,8 @@
   #doorWho{position:absolute;left:-10px;bottom:-4px;width:139px;height:191px;z-index:2;display:none;pointer-events:none}
   #doorFx.p1 #doorWho,#doorFx.p2 #doorWho,#doorFx.p3 #doorWho,#doorFx.p4 #doorWho{display:block}
   #doorFx .dlf{z-index:3}#doorFx.up #doorWho{z-index:4}   /* 12/29 문이 열리고 닫힐 때는 사람이 문짝 뒤, 다 나온 뒤(up)에는 앞 */
-  /* 12/26 보스 "몸이 자연스럽게 움직이는 것 · 다 되면 앱에 넣어 줘": 관절로 움직이는 영상(img/who/suit/, 때마다 하나, 8.6초) — 걸어 나옴~들어감이 한 번에 이어짐.
-     영상은 위 절반 = 색, 아래 절반 = 투명도 → 캔버스(WebGL)에서 합쳐 그림. 영상이 안 되는 폰은 멈춘 그림(img/who/suit/*.webp) */
-  #doorWho canvas{position:absolute;left:-4px;top:7px;width:144px;height:192px;display:none}
+  /* 12/29 보스 "문밖 캐릭터 동작이 부자연스러 · 슬로우모션": 영상을 트는 대신 3D 캐릭터를 폰이 바로 그림(lib/doorman.js) → 폰이 느려도 시각이 안 밀림. 못 그리는 폰은 멈춘 그림(img/who/suit/*.webp) */
+  #doorWho canvas{position:absolute;left:-24px;top:-12px;width:184px;height:224px;display:none}
   #doorWho img{position:absolute;inset:0;width:139px;height:191px;display:none}
   #doorWho.vid canvas,#doorWho.pic img{display:block}
   #cheer i img.ari{height:78px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
@@ -5220,39 +5219,30 @@ function doorScene(when){   // 한 장면 뽑기 — 바로 앞에 나온 마디
 const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (보관용 옛 그림 · 12/3부터 아리판 img/who/ari/ 12장 = ARI)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
 /* 12/3 보스 그림 '아리판' 12장(img/who/ari/) — 정지 그림을 빨리 갈아 끼우며 짤처럼 · 이전 SVG 캐릭터는 커밋 2bc4dad 에 있음 */
 const ARI = { sleepy: 1, shock: 1, start: 1, thumb: 1, clap: 1, run: 1, arrive: 1, hello: 1, stretch: 1, base: 1, tired: 1, hype: 1 };
-const ARI_V = 2, ariRnd = () => { let l = -1, k; try { l = +(localStorage.bgsj_suit1 || -1); } catch(e){} k = Math.floor(Math.random() * (l < 0 ? 12 : 11)); if (l >= 0 && k >= l) k++; try { localStorage.bgsj_suit1 = k; } catch(e){} return k; };   // 옷 12벌 가운데 하나, 바로 앞에 입은 것만 빼고
+const ARI_V = 3, ariRnd = () => { let l = -1, k; try { l = +(localStorage.bgsj_suit1 || -1); } catch(e){} k = Math.floor(Math.random() * (l < 0 ? 12 : 11)); if (l >= 0 && k >= l) k++; try { localStorage.bgsj_suit1 = k; } catch(e){} return k; };   // 옷 12벌 가운데 하나, 바로 앞에 입은 것만 빼고
 const ARI_NOW = ariRnd(), ariSrc = (k, n = ARI_NOW) => 'img/who/suit/s/' + k + '_' + (n + 1) + '.webp?v=' + ARI_V;   // 12/29 첫 화면·기록·작은 응원 글도 츄리닝. 첫 화면과 기록은 앱을 켤 때마다 바뀜
 { const i = document.querySelector('.nuHi img'); if (i) i.src = ariSrc('hello'); }
 const ARI_CHEER = { start: 'start', q1: 'thumb', half: 'clap', q3: 'run', arr: 'arrive', keep: 'hello' };   // 응원 때 → 그림
 const ARI_ALT = { keep: 'tired' };   // 응원 마디 중간에 번갈아 끼울 그림 (기본 = 12 격한응원 · 안부 = 11 운동하기 싫음)
 const WHO_M = { sleepy: 'sleepy', angry: 'shock', cheer: 'thumb', yawn: 'stretch' };   // 작은 응원 글(산 코스) 얼굴
-const ARI2_V = 1, ari2Src = k => 'img/who/suit/' + k + '.webp?v=' + ARI2_V;   // 12/22 문 응원용: 얼굴 크기·발 위치를 맞춘 12장 (만들기 tools/ari_align.py · 첫 화면·기록·작은 응원 글은 ariSrc)
-/* 관절 영상 10개(img/who/suit/): 응원 때마다 하나, 432×576 두 개를 위아래로 붙임(위 색 · 아래 투명도와 옷 자리), 1초 60칸
-   12/29 보스 "한 동작이 다음 동작으로 중간 이미지가 없이 바로 툭 넘어가니까" → 동작 수를 줄이고 사이를 모두 채움. 점프·눈 비비기·기지개는 뺌.
-   시간표(영상 0초 = 문이 열린 때 0.65초): 0 문 안쪽에서 작게 걸어 나옴 · 2.0 알아봄 · 2.7 두 팔 벌려 버럭 · 3.5 응원 · 6.8 손 흔들며 뒷걸음 · 8.3 문 닫힘 · 8.6 끝 */
-const ARI5 = ['start', 'q1', 'half', 'run', 'walk', 'hike', 'stair', 'bike', 'arr', 'keep'];
-const ARI5_V = 1, ari5Src = k => 'img/who/suit/' + k + '.mp4?v=' + ARI5_V;   // 12/29 츄리닝 12벌: 영상에는 옷 색이 없고 lib/alphavid.js 가 나올 때마다 무작위로 입힘(바로 앞 옷은 뺌)
+const ARI2_V = 2, ari2Src = k => 'img/who/suit/' + k + '.webp?v=' + ARI2_V;   // 12/22 문 응원용: 얼굴 크기·발 위치를 맞춘 12장 (만들기 tools/ari_align.py · 첫 화면·기록·작은 응원 글은 ariSrc)
+/* 문 응원 몸짓(lib/doorman.js 의 DM_PLAY). 12/29 보스 "움직이는 모션이 슬로우모션" → 영상(8.6초)을 버리고 바로 그림. 동작·말풍선 때는 그 표에서 가져옴 */
+const DM_KIND = ['start', 'q1', 'half', 'run', 'walk', 'hike', 'stair', 'bike', 'arr', 'keep'], DM_FACE = 'img/who/face8.webp?v=1';
 const ariRun = () => S.act === 'bike' ? 'bike' : S.act === 'stair' ? 'stair' : S.act === 'hike' ? 'hike' : curSpeed() >= WALK_RUN_LIMIT ? 'run' : 'walk';   // 4분의 3 때 = 지금 하는 운동
-const doorKind = w => w === 'q3' ? ariRun() : ARI5.includes(w) ? w : 'q1';
+const doorKind = w => { const k = w === 'q3' ? ariRun() : w; return DM_KIND.includes(k) ? k : 'q1'; };
 const doorCalm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DOOR = { t: [], on: false, clip: {}, arm: '' };
-function doorLoad(k){   // 영상 하나를 통째로 받아 둠(받은 뒤에만 틀어서 중간에 안 멈춤) · 실패하면 다음에 다시
-  if (DOOR.clip[k]) return DOOR.clip[k].p; const c = DOOR.clip[k] = { buf: null };
-  return c.p = fetch(ari5Src(k)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.buf = b).catch(() => { delete DOOR.clip[k]; return null; });
-}
-const doorLib = () => window.AlphaVid ? Promise.resolve() : DOOR.lib = DOOR.lib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/alphavid.js?v=' + BUILD; s.onload = ok; s.onerror = () => { s.remove(); DOOR.lib = null; no(new Error('lib')); }; document.head.appendChild(s); });
-const doorNoVid = () => doorCalm() || !!(DOOR.av && DOOR.av.dead);   // 영상을 안 쓰는 폰(움직임 줄이기 · 못 푸는 폰) → 멈춘 그림
-function doorArm(k){   // 받아서 재생기에 올려 둠 → 바로 틀 수 있으면 true
-  if (doorNoVid()) return Promise.resolve(false); const q = DOOR.seq = (DOOR.seq || 0) + 1;
-  return Promise.all([doorLoad(k), doorLib()]).then(([b]) => { if (!b || q !== DOOR.seq) return false; DOOR.arm = ''; if (!DOOR.av){ DOOR.av = AlphaVid($('doorWho')); DOOR.av.onrate = doorRate; } return DOOR.av.load(b).then(ok => { if (!ok || q !== DOOR.seq) return false; DOOR.arm = k; return true; }); }).catch(() => false);
+const DOOR = { t: [], on: false, arm: false };
+const doorLib = () => window.DoorMan ? Promise.resolve() : DOOR.lib = DOOR.lib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/doorman.js?v=' + BUILD; s.onload = ok; s.onerror = () => { s.remove(); DOOR.lib = null; no(new Error('lib')); }; document.head.appendChild(s); });
+const doorNoVid = () => doorCalm() || !!(DOOR.av && DOOR.av.dead);   // 움직임 줄이기 · 못 그리는 폰 → 멈춘 그림
+function doorArm(){   // 그릴 준비(코드 23KB + 얼굴 그림 135KB, 한 번만) → 바로 나올 수 있으면 true
+  if (doorNoVid()) return Promise.resolve(false); if (DOOR.arm) return Promise.resolve(true);
+  return doorLib().then(() => { if (!DOOR.av){ DOOR.av = DoorMan($('doorWho')); DOOR.av.onrate = doorRate; } return DOOR.av.load(DM_FACE); }).then(ok => DOOR.arm = ok).catch(() => false);
 }
 /* 12/29 보스 "아직도 끊겨서 넘어가는 느낌": 3D 풍경과 함께 돌면 느린 폰에서 응원 영상이 1초 60칸 중 16칸까지 떨어졌음(가상 폰) → 응원 8초 동안만 풍경을 가볍게.
    단계(DOOR.lite 0~3)는 풍경이 도는 빠르기로 시작하고, 응원이 1초 50칸을 못 그리면 하나씩 올림. 올린 단계는 다음 응원 때 처음부터 씀 */
 function doorRate(r){ if (DOOR.on && r < 50 && (l3On() || VT.st && VT.st.show) && (DOOR.lite || 0) < 3) DOOR.need = DOOR.lite = (DOOR.lite || 0) + 1; }
-function doorPre(){ if (DOOR.arm !== 'start') doorArm('start').then(ok => { DOOR.miss = !ok; }); }   // 방구석 운동 시작 때: 첫 응원 영상 하나만(약 0.7MB). 다음 것은 응원이 끝날 때마다
-const DOOR_NEXT = { start: () => ['q1', 'keep'], q1: () => ['half'], half: () => [ariRun()], q3: () => ['arr'], arr: () => ['keep'], keep: () => [] };
-function doorNext(w){ const [k, k2] = (DOOR_NEXT[w] || DOOR_NEXT.keep)(); if (k) doorArm(k).then(() => k2 && !doorNoVid() && doorLoad(k2)); }
-const doorReady = () => doorNoVid() || DOOR.miss || DOOR.arm === 'start';   // 첫 응원 영상을 바로 틀 수 있나
+function doorPre(){ doorArm().then(ok => { DOOR.miss = !ok; }); }   // 방구석 운동 시작 때 미리
+const doorReady = () => doorNoVid() || DOOR.miss || DOOR.arm;   // 첫 응원을 바로 그릴 수 있나
 function doorFx(lines){
   const el = $('doorFx'), bub = $('doorBub'); if (DOOR.on || !lines) return; DOOR.on = true; S.doorAt = S.elapsed; MTC.last = Date.now();
   const bot = Math.round(innerHeight - (AREA ? AREA.bot / DPR : innerHeight * 0.62) + (l3fs() ? 8 : 2)); el.style.bottom = bot + 'px';
@@ -5260,27 +5250,26 @@ function doorFx(lines){
   const at = (ms, f) => DOOR.t.push(setTimeout(f, ms));
   el.className = 'out'; bub.className = 'hidden'; void el.offsetWidth; el.className = 'p0';
   const cw = lines.w === 'q3' ? ariRun() : ARI_CHEER[lines.w] || 'thumb', alt = ARI_ALT[lines.w] || 'hype';
-  const who = $('doorWho'), t0 = performance.now(), vk = doorKind(lines.w), has = k => (DOOR.clip[k] || {}).buf; who.className = ''; DOOR.w = lines.w;
+  const who = $('doorWho'), t0 = performance.now(), vk = doorKind(lines.w); who.className = '';
   let still = null, pics = false; const pic = k => { still = k; if (!pics) return; const old = [...who.querySelectorAll('img')], im = who.appendChild(new Image()); im.alt = ''; im.src = ari2Src(ARI[k] ? k : 'run'); im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); setTimeout(() => old.forEach(o => o.remove()), 270); };   // 멈춘 그림(영상이 안 될 때만 보임): 앞 그림 위에 겹치며 바뀜
-  const toStill = () => { if (!DOOR.on) return; pics = true; DOOR.arm = ''; who.className = 'pic'; ['base', 'sleepy', 'shock', cw, alt, 'stretch'].forEach(k => { new Image().src = ari2Src(ARI[k] ? k : 'run'); }); pic(still || 'base'); };
-  const play = () => { pics = false; who.className = 'vid'; DOOR.av.play(650 - (performance.now() - t0), toStill); };   // 영상 0초 = 문이 열리는 0.65초
-  const k0 = has(vk) ? vk : ['q1', 'half', 'start'].find(has) || vk;   // 그 때 영상을 아직 못 받았으면 받아 둔 다른 응원으로
-  if (DOOR.arm === k0 && !doorNoVid()) play(); else { toStill(); doorArm(k0).then(ok => { if (ok && DOOR.on && DOOR.t0 === t0 && performance.now() - t0 < 2600) play(); }); }   // 늦어도 버럭(3.37초) 전에 준비되면 그 자리부터 이어서 틂
+  const toStill = () => { if (!DOOR.on) return; pics = true; who.className = 'pic'; ['base', 'sleepy', 'shock', cw, alt, 'stretch'].forEach(k => { new Image().src = ari2Src(ARI[k] ? k : 'run'); }); pic(still || 'base'); };
+  const play = () => { pics = false; who.className = 'vid'; DOOR.av.play(vk, 650 - (performance.now() - t0), () => { DOOR.arm = false; toStill(); }, doorTri() > 110000); };   // 0초 = 문이 열리는 0.65초
+  if (DOOR.arm && !doorNoVid()) play(); else { toStill(); doorArm().then(ok => { if (ok && DOOR.on && DOOR.t0 === t0 && performance.now() - t0 < 1900) play(); }); }   // 늦어도 버럭 전에 준비되면 그 자리부터 이어서
   { const f = window.l3Fps || 60; DOOR.lite = Math.max(DOOR.need || 0, f > 54 ? 0 : f > 40 ? 1 : 2); }   // 문이 열리기 전(0.65초)에 풍경부터 가볍게
-  DOOR.t0 = t0; if (!has(vk) && !doorCalm()) doorLoad(vk);
-  at(650, () => { el.className = 'p1'; pic('base'); });   // 문이 열리며 안쪽에 작게 보임 → 걸어 나오며 커짐
-  at(1000, () => say(lines[0]));
-  at(1550, () => { el.className = 'p1 up'; });
-  at(2300, () => pic('sleepy'));
-  at(3370, () => { el.className = 'p2 up'; pic('shock'); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 두 팔 벌려 버럭
-  at(4850, () => { pic(cw); say(lines[2]); });   // 응원
-  at(6100, () => pic(alt)); at(7000, () => pic(cw));
-  at(7950, () => { el.className = 'p3 up'; pic('stretch'); say(lines[3]); });   // 손 흔들며 뒷걸음
-  at(8800, () => pics && who.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'none' }).finished.then(() => { who.className = ''; }).catch(() => {}));   // 멈춘 그림은 문이 닫히기 전에 사라짐
-  at(8950, () => { el.className = 'p4'; });   // 문 안에 선 채로 문짝이 닫힘
-  at(9180, () => { el.className = ''; say(T.v_bang, true); });
-  at(9900, () => { el.className = 'out'; bub.className = 'hidden'; });
-  at(10300, doorFxHide);
+  DOOR.t0 = t0; const D = window.DM_TIME && DM_TIME(vk) || { say: [.30, 1.36, 2.30, 4.45], out: .42, back: 4.62, shut: 5.02 }, ms = x => 650 + x * 1000;
+  at(650, () => { el.className = 'p1'; pic('base'); });   // 문이 열리며 안에서 뛰어나옴
+  at(ms(D.out), () => { el.className = 'p1 up'; });
+  at(ms(D.say[0]), () => say(lines[0]));
+  at(ms(D.say[1]), () => { el.className = 'p2 up'; pic('shock'); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 버럭
+  at(ms(D.say[2]), () => { pic(cw); say(lines[2]); });   // 응원
+  at(ms((D.say[2] + D.say[3]) / 2), () => pic(alt));
+  at(ms(D.say[3]), () => { el.className = 'p3 up'; pic('stretch'); say(lines[3]); });   // 돌아서서 뛰어 들어감
+  at(ms(D.back), () => { el.className = 'p3'; });
+  at(ms(D.shut) - 150, () => pics && who.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'none' }).finished.then(() => { who.className = ''; }).catch(() => {}));   // 멈춘 그림은 문이 닫히기 전에 사라짐
+  at(ms(D.shut), () => { el.className = 'p4'; });
+  at(ms(D.shut) + 230, () => { el.className = ''; say(T.v_bang, true); });
+  at(ms(D.shut) + 950, () => { el.className = 'out'; bub.className = 'hidden'; });
+  at(ms(D.shut) + 1350, doorFxHide);
 }
 const DOOR_GAP = 300, DOOR_MIN = 40;   // 문 응원 사이 최소 40초 (예전: 5분)
 const doorFree = () => S.elapsed - (S.doorAt == null ? -1e9 : S.doorAt) >= DOOR_MIN;
@@ -5298,6 +5287,7 @@ function doorProg(d){   // 오늘 최종 목표까지 얼마나 왔나 (0~1 이�
   if (d.t1 == null){ d.t0 = t; d.t1 = (S.goalDist || S.goalPick) && S.goalAt > t + 50 ? S.goalAt : t + (L - (((t % L) + L) % L)); }   // 오늘 목표 km · 고른 거점 · 없으면 완주 지점
   return (t - d.t0) / Math.max(1, d.t1 - d.t0);
 }
+const doorTri = () => { try { const f = VT.fr || L3.fr, w = f && f.contentWindow, C = w && (w.course || w.tower); return C ? C.R.info.render.triangles : 0; } catch(e){ return 0; } };   // 지금 3D 풍경이 그리는 삼각형 수
 function doorTick(){   /* 11/22 보스: 출발 직후 · 4분의 1 · 중간 · 4분의 3 · 도착 — 방구석 운동에서만 (밖에서는 화면을 안 봄) */
   if (!S.running || S.paused || S.gps || DOOR.on || funOn()) return;   // 깜짝 볼거리가 나와 있는 동안(20초쯤)은 문 응원을 미룸
   const d = S.door || (S.door = { seen: {} }), e = Math.floor(S.elapsed); if (e === d.e) return; d.e = e;
@@ -5312,17 +5302,18 @@ function doorTick(){   /* 11/22 보스: 출발 직후 · 4분의 1 · 중간 · 
   if (!want) return;
   if (want === 'start' && e > 90){ d.seen.start = 1; return; }   // 놓친 출발 인사는 건너뜀
   if (want === 'start' && e < 45 && !doorReady()) return;   // 느린 통신: 그림이 올 때까지 첫 인사를 미룸(45초까지) → 빈 문이 안 열림
+  if (d.hw !== want){ d.hw = want; d.hv = e; } if (doorTri() > 115000 && e - d.hv < (want === 'arr' ? 20 : 70)) return;   // 풍경이 가장 무거운 자리에서는 70초(도착은 20초)까지 지나가기를 기다림(캐릭터까지 12만 안). 11만이 넘으면 캐릭터를 가볍게 그림(doorFx)
   const shown = id => !$(id).classList.contains('hidden');
   let busy = !doorFree() || ['popup', 'cheerFx', 'lapBox', 'confirmBox', 'restBox', 'vidBox'].some(shown);   // 영상 중엔 문 응원 쉼 (영상 위에 겹치면 유튜브 규칙 위반)
   if (!busy && shown('cheer')){ if (want === 'arr') cheerHide(); else busy = true; }   // 도착 인사는 작은 응원 글을 치우고 나옴
   if (busy){ if (want === 'arr'){ d.pend = d.pend || e; if (e - d.pend < 60) return; } else return; }   // 도착 인사는 1분까지 기다렸다가, 그래도 바쁘면 건너뜀
-  d.at = e;
+  d.at = e; d.hw = '';
   if (p == null){ d.seen[want === 'keep' ? 'early' : want] = 1; if (want !== 'start') d.next = e + 900; }
   else if (want !== 'keep') ['start', 'q1', 'half', 'q3', 'arr'].some(k => { d.seen[k] = 1; return k === want; });   // 지나친 앞 단계는 함께 지움
   if (!busy) doorFx(doorScene(want === 'early' ? 'keep' : want));
   if (want === 'arr'){ const keepDone = d.done, kb = d.base; S.door = { seen: { start: 1, early: 1 }, next: e + 900, lap: true, e, at: e, done: keepDone, base: isClimb() && S.goalSec > 0 ? null : kb }; }   // 다음 목표(다음 바퀴·다음 정상)로
 }
-function doorFxHide(){ DOOR.t.forEach(clearTimeout); DOOR.t = []; const on = DOOR.on; DOOR.on = false; $('doorWho').className = ''; if (on){ DOOR.av && DOOR.av.stop(); if (S.running) doorNext(DOOR.w); } $('doorFx').className = 'hidden out'; $('doorBub').className = 'hidden'; }
+function doorFxHide(){ DOOR.t.forEach(clearTimeout); DOOR.t = []; const on = DOOR.on; DOOR.on = false; $('doorWho').className = ''; if (on && DOOR.av) DOOR.av.stop(); $('doorFx').className = 'hidden out'; $('doorBub').className = 'hidden'; }
 function cheerFxHide(){ const el = $('cheerFx'); clearTimeout(MTC.t2); if (el.classList.contains('hidden')) return; el.classList.add('out'); setTimeout(() => el.classList.add('hidden'), 500); }
 function cheerShow(c){
   const el = $('cheer'); cheerFxHide(); if (WHO_M[c.emo]) $('chEmo').innerHTML = '<img class="ari" src="' + ariSrc(WHO_M[c.emo], ariRnd()) + '" alt="">'; else $('chEmo').textContent = c.emo; $('chTx').textContent = c.tx; $('chRest').classList.toggle('hidden', !c.rest);
