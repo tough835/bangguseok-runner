@@ -1,0 +1,38 @@
+아라 자전거길 아라폭포 구간 가상 코스 재료 출처 / Sources
+
+길 선: 행정안전부 국토종주 자전거길 DB(2024-02-29) 노선
+물길·찻길·다리·건물·공원·주차장 자리: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+산 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+바위·폭포·전망대·다리·정자·담·장독대·유람선·안내판·새의 모양과 그림: 직접 만듦 (로드뷰와 남의 사진·영상은 재료로 쓰지 않음)
+소개 글(시설과 사실, 생김새 참고): 인천시 관광 누리집 글 셋, 한국관광공사 관광지 자료(매화동산, 시천공원, 아라뱃길), 공항철도 블로그(2021-08), 서울신문(2017-10-25), 세계일보(2024-03-29)
+철과 시각: 6월 낮 11시 40분(폭포 가동. 폭포는 4월부터 11월까지 정해진 시각에만 흐름)
+어림해서 만든 곳(실제와 다를 수 있음)
+  바위 비탈 모양, 폭포 물줄기 수와 자리와 폭, 아라마루 받침, 다리 높이와 기둥 간격, 목상교 활 높이
+  매화동산 담·정자·장독대·불로문의 자리, 시천가람터 무대 지붕, 유람선과 나루 모양, 새 찻길 다리 모양
+  둑과 비탈 높이, 길바닥 색, 나무·의자·가로등·그늘막 자리, 안내판과 이정표의 글과 자리
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
