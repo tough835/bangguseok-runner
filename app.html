@@ -11941,13 +11941,13 @@ const VT = { fr: null, id: '', st: null, bad: false, flat: false };
 const vtCan = m => (!VT_LAB || LAB_ON()) && !VT.bad && !!m && m.kind === 'tower' && VT_ON.includes(m.id) && S.running && !S.free && !LOWP && !NAV.full;
 const vtAble = m => vtCan(m) && !VT.flat && !VID.on;
 const vtBtn = () => isClimb() && vtCan(TGT(DB.climb.sel));   // 지도 단추로 빌딩 그림 ↔ 3D (빌딩엔 위성·그림 지도가 원래 없어 있는 둘끼리만)
-function vtOff(){ if (VT.fr){ const f = VT.fr; VT.fr = null; l3Free(f); } VT.st = null; VT.id = ''; const e = $('tow3d'); if (e) e.classList.add('hidden'); }
+function vtOff(){ if (VT.fr){ const f = VT.fr; VT.fr = null; l3Free(f); } VT.st = null; VT.id = ''; FUN.at = 0; const e = $('tow3d'); if (e) e.classList.add('hidden'); }
 function vtTop(st){ try { const t = VT.st && VT.st.show && VT.fr && VT.fr.contentWindow.tower; return !!t && t.h >= st.m.gain * .9 && st.climbed <= st.m.gain * .5; } catch(e){ return false; } }   // 꼭대기 풍경을 보는 20초: 다음 바퀴를 세고 있어도 숫자·막대·작은 그림은 꼭대기로
 function vtTopHud(st){ try { if (!vtTop(st)) return; $('notePill').classList.add('hidden'); $('progBar').style.width = '100%'; $('altiPill').textContent = st.m.eq ? st.m.summit + 'm' : st.m.floors + T.floorUnit; if (l3fs()){ $('l3D').textContent = st.m.summit + ' m'; $('l3R').textContent = '0 m'; } } catch(e){} }
 function vtTick(st){
   const e = $('tow3d'), on = vtAble(st.m); if (!on){ if (VT.st) VT.st.show = false; e.classList.add('hidden'); if (VT.fr && (VT.flat || VT.bad || VT.id !== st.m.id)) vtOff(); return false; }
   if (VT.fr && VT.id !== st.m.id) vtOff();
-  VT.st = { show: true, snd: DB.voice !== false, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60, lite: DOOR.on ? DOOR.lite || 0 : 0 }; e.classList.remove('hidden');
+  VT.st = { show: true, busy: funBusy(), snd: DB.voice !== false, hb: VAR_HB, m: st.climbed, v: S.paused ? 0 : climbMpm() / 60, lite: DOOR.on ? DOOR.lite || 0 : 0 }; e.classList.remove('hidden');
   if (!VT.fr){ const f = document.createElement('iframe'); f.title = '3D'; f.src = 'vtower.html?c=' + st.m.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + '&run=1'; e.prepend(f); VT.fr = f; VT.id = st.m.id; }
   return true;
 }
@@ -12046,7 +12046,7 @@ window.l3Fun = (k, d) => {   // 3D 칸이 부름
   const id = COURSE.id, m = (DB.fun || {})[id] || {}; if (k === 'seen') return m;
   if (k === 'on') FUN.at = d ? performance.now() : 0;
   if (k === 'line'){ let p = null, near = null; try { p = doorProg(S.door || { seen: {} }); const w = doorScene([['q1', .25], ['half', .5], ['q3', .75]].reduce((k, x) => p != null && Math.abs(p - x[1]) < .04 ? x[0] : k, 'keep'))[2].split('<small class="dsub">'); const c = x => x.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ''); near = w[1] ? [c(w[0]), c(w[1])] : c(w[0]); } catch(e){} return { p: p == null || p >= 1 ? .5 : p, near }; }   // 맞은편에서 오는 캐릭터(lib/vmeet.js)의 말: 문 응원과 같은 지역 말투. '딱 반이다'처럼 숫자가 든 말은 그 언저리에서만, 목표를 넘긴 뒤엔 처음·끝 말을 안 함
-  if (!S.running || !L3.fr) return;
+  if (!S.running || !L3.fr && !VT.fr) return;
   if (k === 'hit'){ try { navigator.vibrate && navigator.vibrate(35); } catch(e){} }   // 손뼉
   if (k === 'show'){ showPopup('✨ ' + tr(d.name), tr(d.line), false); say(tr(d.line)); }
   if (k === 'meet'){ const first = !m[d.id]; DB.fun = DB.fun || {}; DB.fun[id] = { ...m, [d.id]: (m[d.id] || 0) + 1 }; saveDB(); if (first) funLoad(id).then(D => { if (D) toastMsg('✨ ' + T.fn_t + ' ' + funGot(id) + '/' + D.list.length); }); }

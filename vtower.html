@@ -13,6 +13,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#7fa9d6;color:var(--in
 #load i{display:block;width:200px;height:6px;border-radius:3px;background:#fff3;overflow:hidden}#load b{display:block;height:100%;width:0;background:#d7f548}
 #cr{position:fixed;left:8px;right:8px;bottom:8px;margin:0;font-size:10px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;opacity:.85}#cr u{pointer-events:auto;padding:12px 6px;margin:-12px 0}
 #tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 16px;border-radius:20px;background:#000a;color:#fff;font-size:15px;font-weight:700;text-align:center;pointer-events:none}#tip[hidden]{display:none}
+#bub{position:fixed;left:0;top:0;margin:0;padding:6px 12px;border-radius:16px;background:#fff;color:#1b1c1f;border:2px solid #1b1c1f;font-size:17px;line-height:1.25;font-weight:800;width:max-content;max-width:min(250px,calc(100vw - 24px));text-align:center;overflow-wrap:anywhere;pointer-events:none}#bub small{display:block;margin-top:3px;padding-top:3px;border-top:1px dashed #0004;font-size:12.5px;font-weight:600;opacity:.78}#bub[hidden]{display:none}#bub:after{content:'';position:absolute;left:50%;bottom:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border-right:2px solid #1b1c1f;border-bottom:2px solid #1b1c1f;transform:rotate(45deg)}
 #dock{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--paper);border-radius:18px 18px 0 0}
 #pos{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
 input{width:100%;height:28px;margin:0;accent-color:var(--on)}
@@ -21,7 +22,7 @@ button[aria-pressed=true]{background:var(--on);color:var(--onx)}
 .run #dock{display:none}body:not(.run) #cr{display:none}#src{margin:0;font-size:11px;line-height:1.5;opacity:.8}
 @media(orientation:landscape) and (max-height:560px){#dock{left:auto;margin:0;width:320px;border-radius:18px 0 0 0}}
 </style></head><body>
-<canvas id="gl"></canvas><p id="tip" role="status" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Copernicus Sentinel 2025–2026 · Mapzen <u id="flat"></u></p>
+<canvas id="gl"></canvas><p id="tip" role="status" hidden></p><p id="bub" aria-hidden="true" hidden></p><p id="cr">© OpenStreetMap · Overture Maps · Copernicus Sentinel 2025–2026 · Mapzen <u id="flat"></u></p>
 <section id="dock"><div id="pos"><span id="km"></span><span id="kl"></span></div><input id="bar" type="range" min="0" max="1000" value="0"><div class="row" id="sp"></div>
 <p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Contains modified Copernicus Sentinel data 2025–2026 · Terrain Tiles (Mapzen) · three.js (MIT)</p></section>
 <div id="load"><span id="msg"></span><i><b id="pb"></b></i></div>
