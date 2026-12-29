@@ -951,10 +951,17 @@
   #startScreen .sum{display:none}                                   /* A1 '오늘' 줄: 첫 화면·걸음수와 겹침 */
   #actTitle{display:none!important}                                 /* A3 '운동' 제목 */
   #actChips{margin-top:12px}
+  .mtnIc{width:1.3em;height:1.06em;vertical-align:-.14em;display:inline-block}   /* 직접 그린 초록 산 (폰 글꼴에 안 기댐) */
   #actChips button{height:56px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;padding:0 4px}
   #actChips button b{display:inline;font-size:20px}
-  #actChips.four{gap:6px}#actChips.four button{flex-direction:column;gap:1px;height:62px;padding:0 2px;font-size:12.5px;letter-spacing:-.3px;line-height:1.15;min-width:0}#actChips.four button span{max-width:100%;overflow-wrap:anywhere}
-  #macSeg{margin-top:8px}#macSeg button{height:44px;font-size:14px;line-height:1.15}
+  #actChips.four{gap:6px}#actChips.four button{flex-direction:column;gap:1px;height:auto;min-height:62px;padding:3px 2px;font-size:12.5px;letter-spacing:-.3px;line-height:1.15;min-width:0}#actChips.four button span{max-width:100%;overflow-wrap:anywhere}
+  /* 12/29 등산 기구 두 단추: 등산 단추(넷 중 셋째 = 62.5% 자리) 아래에서 선으로 이어진 테두리 칸 */
+  #startScreen #macSeg{position:relative;margin-top:12px;padding:5px;gap:5px;border:2px solid var(--vtx);border-radius:18px;overflow:visible;height:auto}
+  #startScreen #macSeg::before{content:"";position:absolute;left:62.5%;top:-14px;width:3px;height:13px;margin-left:-1.5px;background:var(--vtx);border-radius:2px}
+  #startScreen #macSeg button{flex:1 1 0;min-width:0;height:auto;min-height:54px;padding:6px 4px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;line-height:1.2;text-align:left}
+  #startScreen #macSeg button.on{background:var(--vt);color:var(--onv)}
+  #macSeg i{font-style:normal;font-size:21px;white-space:nowrap;flex:none}#macSeg .upIc{width:.72em;height:.72em;fill:none;stroke:#35a862;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}#macSeg .on .upIc{stroke:#14653a}
+  #macSeg span{min-width:0;overflow-wrap:anywhere}#macSeg b{display:block;font-size:14px;font-weight:800}#macSeg small{display:block;font-size:11.5px;font-weight:600;opacity:.8;margin-top:1px}
   #startScreen #speedTitle,#startScreen #presets{display:none}       /* A5 출발 전 속도 칸: 작은 한 줄 (운동 화면에 큰 ±가 있음) */
   #startScreen .speedRow{margin-top:14px}
   #startScreen .speedRow button{width:48px;height:48px;font-size:22px;border-radius:14px}
@@ -3304,6 +3311,8 @@ Object.assign(TEXT.ja, {"lx_gnd": "地上 {e}m", "lx_more": "詳しく", "lx_toG
 Object.assign(TEXT.vi, {"lx_gnd": "Cao {e} m so với mặt đất", "lx_more": "Chi tiết", "lx_toGoal": "Còn tới mục tiêu", "lx_none": "Khu vực này chưa có cung {f}{a}.", "lx_near": "Xem cung {a} gần tôi", "lx_climbH": "độ cao {h}", "lx_steps": "{n} bậc thang", "lx_avg": "trung bình {v} km/h", "lx_rng": "Hãy nhập 0,5–42 km (đang tìm với {k} km)", "lx_zoomD": "{n}× · kéo để di chuyển", "lx_zoom": "{n}×", "lx_lapN": "{n} vòng", "lx_elev": "độ cao {e} m", "lx_from": "cách điểm đầu {k} km", "lx_toTop": "còn ↑{m} m tới đỉnh", "lx_at": "tại km {k}", "lx_floors": "Số tầng đã leo", "lx_pub": "Đăng ký chia sẻ cung này", "lx_pubW": "(đã gửi)", "lx_trail": "đường mòn", "lx_height": "cao khoảng {m} m", "lx_top": "Đã chinh phục đỉnh!", "lx_stamp": "Đã nhận dấu tại chỗ", "lx_saveM": "Lưu làm cung núi của tôi", "lx_loop": "Vòng", "lx_fin": "Đích", "lx_vErr": "Lỗi phát video {e}", "lx_vBlock": "Video này chỉ xem được trên YouTube · 🎬 Đổi", "lx_vLoad": "Không tải được video (kiểm tra mạng)", "lx_ytNo": "Nội dung đã sao chép không có liên kết YouTube", "lx_ytHold": "Nhấn giữ ô để dán rồi nhấn lại", "lx_ytPlay": "Phát", "lx_speed": "tốc độ {n}×", "lx_pubAg": "Đã gửi rồi · gửi lại sẽ tạo yêu cầu mới", "lx_fbC": "Báo cáo cung", "lx_fbT": "Gửi góp ý · sự cố", "lx_fbCs": "Hãy ghi vấn đề (đường nguy hiểm, đất tư, thông tin sai…)", "lx_fbS": "Chỉ vài chữ cũng rất hữu ích", "lx_win": "Ngoài cửa sổ = ảnh hàng không thật", "lx_winF": "Từ khoảng tầng {n} sẽ thấy ảnh hàng không thật", "lx_fixA": "{v} km trong {t} phút là {k} km/h.", "lx_fixB": "Nếu máy hiện tổng hôm nay, trừ {p} km trước đó còn <b>{s} km</b>.", "lx_fixC": "Hãy kiểm tra lại con số.", "lx_fixS": "Đặt thành {s} km", "lx_fixK": "Giữ {v} km", "lx_kg0": "chỉ cần cân nặng là chính xác hơn nhiều", "lx_kg2": "đã tính cả năng lượng khi nghỉ", "lx_kg1": "thêm chiều cao, tuổi, giới tính để tính cả lúc nghỉ (chênh 1–3%)"});
 Object.assign(TEXT.fr, {"lx_gnd": "{e} m au-dessus du sol", "lx_more": "Détails", "lx_toGoal": "Avant l’objectif", "lx_none": "Aucun parcours {f}{a} dans cette région.", "lx_near": "Voir les parcours {a} près de moi", "lx_climbH": "de {h} de montée", "lx_steps": "{n} marches", "lx_avg": "moy. {v} km/h", "lx_rng": "Entrez entre 0,5 et 42 km (recherche avec {k} km)", "lx_zoomD": "{n}× · glissez pour déplacer", "lx_zoom": "{n}×", "lx_lapN": "{n} tour(s)", "lx_elev": "alt. {e} m", "lx_from": "à {k} km du départ", "lx_toTop": "↑{m} m jusqu’au sommet", "lx_at": "au km {k}", "lx_floors": "Étages montés", "lx_pub": "Proposer ce parcours à tous", "lx_pubW": "(envoyé)", "lx_trail": "sentier", "lx_height": "altitude env. {m} m", "lx_top": "Sommet atteint !", "lx_stamp": "Tampon sur place obtenu", "lx_saveM": "Enregistrer comme mon parcours", "lx_loop": "Boucle", "lx_fin": "Arrivée", "lx_vErr": "Erreur vidéo {e}", "lx_vBlock": "Vidéo visible seulement sur YouTube · 🎬 Changer", "lx_vLoad": "Vidéo non chargée (vérifiez Internet)", "lx_ytNo": "Aucun lien YouTube dans le texte copié", "lx_ytHold": "Appui long pour coller, puis touchez à nouveau", "lx_ytPlay": "Lire", "lx_speed": "vitesse {n}×", "lx_pubAg": "Déjà envoyé · renvoyer crée une nouvelle demande", "lx_fbC": "Signaler un parcours", "lx_fbT": "Envoyer un avis · problème", "lx_fbCs": "Décrivez le problème (route dangereuse, terrain privé, erreur…)", "lx_fbS": "Même quelques mots nous aident", "lx_win": "Dehors = vraie photo aérienne", "lx_winF": "Vraie photo aérienne dès l’étage {n} environ", "lx_fixA": "{v} km en {t} min, soit {k} km/h.", "lx_fixB": "Si l’écran affiche le total du jour, moins {p} km déjà faits : <b>{s} km</b>.", "lx_fixC": "Vérifiez encore le chiffre.", "lx_fixS": "Mettre {s} km", "lx_fixK": "Garder {v} km", "lx_kg0": "le poids seul améliore déjà beaucoup", "lx_kg2": "inclut l’énergie au repos", "lx_kg1": "ajoutez taille, âge et sexe pour inclure le repos (écart 1–3 %)"});
 Object.assign(TEXT.es, {"lx_gnd": "{e} m sobre el suelo", "lx_more": "Detalles", "lx_toGoal": "Hasta la meta", "lx_none": "No hay rutas {f}{a} en esta zona.", "lx_near": "Ver rutas {a} cerca de mí", "lx_climbH": "de {h} de subida", "lx_steps": "{n} escalones", "lx_avg": "media {v} km/h", "lx_rng": "Introduce entre 0,5 y 42 km (ahora busca con {k} km)", "lx_zoomD": "{n}× · arrastra para mover", "lx_zoom": "{n}×", "lx_lapN": "{n} vuelta(s)", "lx_elev": "{e} m de altitud", "lx_from": "a {k} km de la salida", "lx_toTop": "↑{m} m hasta la cima", "lx_at": "en el km {k}", "lx_floors": "Pisos subidos", "lx_pub": "Proponer esta ruta a todos", "lx_pubW": "(enviada)", "lx_trail": "sendero", "lx_height": "altura aprox. {m} m", "lx_top": "¡Cima alcanzada!", "lx_stamp": "Sello en el lugar conseguido", "lx_saveM": "Guardar como mi ruta de montaña", "lx_loop": "Circular", "lx_fin": "Meta", "lx_vErr": "Error de vídeo {e}", "lx_vBlock": "Este vídeo solo se ve en YouTube · 🎬 Cambiar", "lx_vLoad": "No se cargó el vídeo (revisa Internet)", "lx_ytNo": "No hay enlace de YouTube en el texto copiado", "lx_ytHold": "Mantén pulsado para pegar y toca otra vez", "lx_ytPlay": "Reproducir", "lx_speed": "velocidad {n}×", "lx_pubAg": "Ya enviada · enviar de nuevo crea otra solicitud", "lx_fbC": "Reportar una ruta", "lx_fbT": "Enviar opinión · problema", "lx_fbCs": "Cuéntanos el problema (camino peligroso, terreno privado, datos erróneos…)", "lx_fbS": "Aunque sea breve, ayuda mucho", "lx_win": "Fuera = foto aérea real", "lx_winF": "Foto aérea real desde el piso {n} aprox.", "lx_fixA": "{v} km en {t} min son {k} km/h.", "lx_fixB": "Si muestra el total de hoy, restando {p} km anteriores son <b>{s} km</b>.", "lx_fixC": "Revisa el número otra vez.", "lx_fixS": "Ajustar a {s} km", "lx_fixK": "Dejar {v} km", "lx_kg0": "solo con el peso ya es mucho más preciso", "lx_kg2": "incluye el gasto en reposo", "lx_kg1": "añade altura, edad y sexo para incluir el reposo (1–3 % de diferencia)"});
+/* 12/29 등산 기구 두 단추의 짧은 글 */
+Object.entries({ ko: ['경사로 걷기', '계단 밟기'], en: ['Walk uphill', 'Climb steps'], zh: ['坡道步行', '踩台阶'], ja: ['坂道を歩く', '階段を踏む'], vi: ['Đi bộ lên dốc', 'Bước bậc thang'], fr: ['Marche en pente', 'Monter des marches'], es: ['Andar en cuesta', 'Subir escalones'] }).forEach(([l, v]) => Object.assign(TEXT[l], { mc_tread: v[0], mc_stair: v[1] }));
 const T = Object.assign({}, TEXT.ko, ACTIVE.lang === 'ko' ? {} : TEXT[ACTIVE.lang]);   // 빠진 글자는 한국어
 if (SHORT_I18N[ACTIVE.lang]) Object.assign(T, SHORT_I18N[ACTIVE.lang]);
 const HANGUL = /[가-힣]/;
@@ -6008,7 +6017,7 @@ function climbRow(m, o){
     ' · <b class="km">' + T.approx + ' ' + Math.max(1, Math.round(m.gain / climbMpm())) + T.min + '</b>' + (m.kind === 'mountain' ? ' · ' + lvTag(mtnLv(m)) : '') + (o.extra ? ' · <span class="nw">' + o.extra + '</span>' : '');   // 11/20 보스 "10분·20분 하는 경우도": 지금 레벨로 걸리는 시간 · 덧붙는 말은 낱말 가운데서 안 끊기게
   const sibs = peakTrails(m).filter(t => t.id !== m.id), showSibs = o.sel && o.open && sibs.length;   // 11/18 A10: '다른 길' 버튼은 목록을 펼쳤을 때만
   const others = showSibs ? '<div class="sibs">' + T.otherTrails + ' ' + sibs.map(t => '<button data-jump="' + t.id + '">🥾 ' + tr(t.trailName) + ' · ' + regionName(t.cityId) + (climbTotal(t.id) >= t.gain ? ' ✅' : '') + '</button>').join('') + '</div>' : '';
-  return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + (o.icon ? (m.kind === 'tower' ? '🏢 ' : '⛰ ') : '') + tr(m.name) + '</b>' + tag3D(m) + (LAB_ON() && mtnLab(m) ? ' <span class="mk">🧪</span>' : '') + (m.trailName ? ' <span class="trl">' + tr(m.trailName) + '</span>' : '') +
+  return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + (o.icon ? (m.kind === 'tower' ? '🏢 ' : MTN_IC + ' ') : '') + tr(m.name) + '</b>' + tag3D(m) + (LAB_ON() && mtnLab(m) ? ' <span class="mk">🧪</span>' : '') + (m.trailName ? ' <span class="trl">' + tr(m.trailName) + '</span>' : '') +
     '<br><span class="muted">' + info + (sibs.length && !showSibs ? ' · ' + T.trailsN.replace('{n}', sibs.length + 1) : '') + '</span>' + others + '</div>' + (o.sel ? mtnThumb(m) : '') +
     '<div class="r">' + (peakDone(m) ? '<span class="stamp">🏁 ' + T.peakStamp + '</span><br>' : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (done ? '<br>✅ ' + done + T.times : '') + (real ? '<br><span class="real">⛰ ' + real + '</span>' : '') + '</div></div>';
 }
@@ -6396,7 +6405,7 @@ function nearFamLine(){
   const note = HERE ? '' : '<div class="muted" style="font-size:12.5px;line-height:1.5;margin:-2px 2px 2px">' + (HERE_ERR ? T.o_nearBase.replace('{s}', regionName(nearBaseCity()) || '함양') : T.nearWait) + '</div>';
   const selM = M.filter(x => DB.free && DB.free.route === x.m.id), restM = M.filter(x => !selM.includes(x));
   const card = (b, i) => b.m
-    ? '<button class="nfc" data-nf="' + i + '"><span><b>⛰ ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(trPlace(b.m.area)) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small></span><i>›</i></button>'
+    ? '<button class="nfc" data-nf="' + i + '"><span><b>' + MTN_IC + ' ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(trPlace(b.m.area)) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small></span><i>›</i></button>'
     : '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (g === 'bike' ? '🚲 ' : '') + km(b.c.lengthM || 0) + from(b.d) + '</small>' + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>';
   el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + note + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + shown.map(card).join('') + (shown.length < L3.length ? '<button class="morebtn" id="nfMore">' + T.j_moreNear.replace('{n}', L3.length - shown.length) + '</button>' : '') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
   if ($('nfMore')) $('nfMore').onclick = () => { nfMore = true; nearFamLine(); };
@@ -6411,6 +6420,10 @@ function nfPick(b){   // 고르면 그 코스 길 안내 (현장 코스) · 12/1
     DB.grp = actGrp(S.act); DB.tab = 'road'; listOpen = false;
     DB.free.on = false; DB.outSite = true; DB.browse = 'near'; const r = regionOf(b.c.cityId); if (r) DB.region = r; saveDB(); pickRoad(b.c.cityId, b.c.id);
 }
+/* 12/29 보스 '산 이모지 하얀색 → 다른 색': '⛰'는 폰 글꼴에 따라 흰 글자로 나옴 → 어느 폰에서나 같은 초록 산을 직접 그림 */
+const MTN_IC = '<svg class="mtnIc" viewBox="0 2.4 24 19.6" aria-hidden="true"><path d="M8.2 21 16 6.2 23.4 21z" fill="#1f7a46"/><path d="M.6 21 8.6 3.4 17 21z" fill="#35a862"/><path d="M8.6 3.4 5.6 10l1.7 1.3 1.4-1.4 1.6 1.5 1.5-1.3z" fill="#fff"/><path d="m16 6.2-1.5 2.9 1.3 2.6 1-.9 1.2.9.6-.6z" fill="#e4f2ea"/></svg>';
+const UP_IC = d => '<svg class="upIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11.5 12 4.5l7 7" transform="rotate(' + d + ' 12 12)"/></svg>';   // ↗ ⬆ 도 폰마다 흰 글자가 되기 쉬워 직접 그림
+/* 12/29 보스 '세 단계 그림 견본 앱에 넣어 줘': 등산을 고르면 바로 아래 선으로 이어진 칸에 기구 둘 (그림 + 아주 짧은 글) */
 function setGrp(g){   // 12/29 네 갈래 고르기 (방구석 테마)
   if (GO_C) return;
   const g0 = curGrp(); if (g0 !== g) remRoad(g0);
@@ -6446,13 +6459,13 @@ function setAct(a, sw){   // sw = 다른 갈래에서 막 넘어옴
   const up = isClimb(), tower = !free && up && TGT(DB.climb.sel).kind === 'tower';
   /* 12/29 테마 방구석 = 네 갈래(걷기·조깅 / 자전거 / 등산 / 계단), 등산 안에서만 기계 고르기. 일반은 산이 없으니 기계 그대로 셋, 바깥은 빌딩 코스가 없어 셋 */
   const four = !free && !out, g4 = curGrp();
-  const list = four ? [['foot', '🏃', T.aFoot], ['bike', '🚲', T.aBike], ['mtn', '⛰', T.aHike], ['stair', '🪜', T.g_stair]]
-             : out ? [['walk', '🏃', T.aWalkOut], ['bike', '🚲', T.aBike], ['hike', '⛰', T.aHike]] : [['tread', '🏃', T.aFoot], ['bike', '🚲', T.aBike], ['stair', '🪜', T.aStair]];
+  const list = four ? [['foot', '🏃', T.aFoot], ['bike', '🚲', T.aBike], ['mtn', MTN_IC, T.aHike], ['stair', '🏢', T.g_stair]]
+             : out ? [['walk', '🏃', T.aWalkOut], ['bike', '🚲', T.aBike], ['hike', MTN_IC, T.aHike]] : [['tread', '🏃', T.aFoot], ['bike', '🚲', T.aBike], ['stair', '🪜', T.aStair]];
   $('actChips').innerHTML = list.map(([k, ic, nm]) => '<button data-act="' + k + '" class="' + (k === (four ? g4 : a) ? 'on' : '') + '"><b>' + ic + '</b><span>' + nm + '</span></button>').join('');
   $('actChips').classList.toggle('four', four);
   $('actChips').querySelectorAll('[data-act]').forEach(b => b.onclick = () => four ? setGrp(b.dataset.act) : setAct(b.dataset.act));
   $('macSeg').classList.toggle('hidden', !(four && g4 === 'mtn' && trailOn()));
-  $('macSeg').innerHTML = [['tread', '🏃 ' + T.j_tread], ['stair', '🪜 ' + T.aStair]].map(([k, nm]) => '<button data-mac="' + k + '" class="' + (k === a ? 'on' : '') + '">' + nm + '</button>').join('');
+  $('macSeg').innerHTML = [['tread', '🚶' + UP_IC(45), T.j_tread, T.mc_tread], ['stair', '🪜' + UP_IC(0), T.aStair, T.mc_stair]].map(([k, ic, nm, sb]) => '<button data-mac="' + k + '" class="' + (k === a ? 'on' : '') + '"><i>' + ic + '</i><span><b>' + nm + '</b><small>' + sb + '</small></span></button>').join('');
   $('macSeg').querySelectorAll('[data-mac]').forEach(b => b.onclick = () => { if (GO_C) return; DB.grp = 'mtn'; DB.mtnAct = b.dataset.mac; setAct(b.dataset.mac); });
   $('actChips').classList.toggle('hidden', list.length < 2); $('actTitle').classList.toggle('hidden', list.length < 2);
   if (!free && !pickOK()) $('bStart').classList.add('need');
@@ -6628,11 +6641,11 @@ function fillEnd(){
   if (isClimb()){
     const st = climbState(), tower = st.m.kind === 'tower';
     $('endSummary').innerHTML = T.todayUp + ' <b>' + Math.round(S.sessionM) + ' m' + (tower && !st.m.eq ? ' (' + upFloors(st.m, S.sessionM) + T.floorUnit + ')' : '') + '</b> · ' + fmtTime(S.elapsed) + '<br>' +
-      (tower ? '🏙 ' : '⛰ ') + tr(st.m.name) + ' <b>' + Math.floor(st.ratio * 100) + '%</b>' + (st.done ? ' · ✅ ' + st.done + T.times : '');
+      (tower ? '🏙 ' : MTN_IC + ' ') + tr(st.m.name) + ' <b>' + Math.floor(st.ratio * 100) + '%</b>' + (st.done ? ' · ✅ ' + st.done + T.times : '');
     $('fixLabel').textContent = T.fixFloors; $('fixIn').placeholder = T.floorUnit;
   } else {
     const pos = totalNow() % L;
-    $('endSummary').innerHTML = (trailRoad(COURSE) && S.act !== 'bike' ? '⛰ ' + T.aHike : a.icon + ' ' + T[a.key]) + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
+    $('endSummary').innerHTML = (trailRoad(COURSE) && S.act !== 'bike' ? MTN_IC + ' ' + T.aHike : a.icon + ' ' + T[a.key]) + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
       '<br>' + tr(COURSE.short || COURSE.name) + ' <b>' + (S.lapFin ? T.j_finished + ' ' + (L/1000) + ' / ' + (L/1000) : (pos/1000).toFixed(2) + ' / ' + (L/1000)) + ' km</b>';
     $('fixLabel').textContent = S.gps ? T.fixGps : T.fixKm; $('fixIn').placeholder = 'km';
   }
@@ -8879,7 +8892,7 @@ function drawGeoProfile(g, x0, x1, top, bot, st, mini){
 }
 function updateInfoClimb(st){
   const m = st.m, tower = m.kind === 'tower';
-  $('ipPhoto').innerHTML = typeof m.photo === 'string' ? photoHtml(m.photo, 0, true) : '<span class="noph">' + (tower ? '🏙' : '⛰') + '</span>'; $('ipPhoto').classList.toggle('empty', typeof m.photo !== 'string');
+  $('ipPhoto').innerHTML = typeof m.photo === 'string' ? photoHtml(m.photo, 0, true) : '<span class="noph">' + (tower ? '🏙' : MTN_IC) + '</span>'; $('ipPhoto').classList.toggle('empty', typeof m.photo !== 'string');
   $('ipView').classList.add('hidden');
   $('ipName').textContent = (tower ? '🏙 ' : '⛰ ') + tr(m.name);
   const w = ipCv.width = Math.round(ipCv.clientWidth * DPR || 200 * DPR), h = ipCv.height = Math.round(36 * DPR), g = ipCtx;
