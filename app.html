@@ -102,15 +102,15 @@
   /* 12/1 보스 "오르막·내리막을 말로만 하니 안 들림 · 잠깐만 보이게": 경사가 바뀌기 직전 7초 카드 = 앞 구간 높이 그림 + 내 위치 점 + 숫자(거리·평균 경사·높이 차) */
   #hudTop #gCard{order:5;flex-basis:100%;max-width:232px;box-sizing:border-box;padding:7px 10px 6px;border-radius:14px;background:rgba(20,22,25,.9);color:#fff;pointer-events:none;transition:opacity .45s,transform .45s}
   /* 12/29 보스 '경사 올려 주세요·내려 주세요는 글보다 수신호·이모지로': 큰 손짓 + 그림 + 맞출 숫자 하나. 5초 뜨고 사라짐 */
-  #sigBox{position:fixed;left:50%;top:32%;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;min-width:216px;height:112px;padding:0 20px;border-radius:30px;background:rgba(20,22,25,.92);color:#fff;border:3px solid var(--sg);pointer-events:none;transform:translateX(-50%);transition:opacity .3s;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  #sigBox{position:fixed;left:12px;right:82px;max-width:330px;top:calc(env(safe-area-inset-top,0px) + 108px);box-sizing:border-box;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;height:112px;padding:0 12px;border-radius:30px;background:rgba(20,22,25,.92);color:#fff;border:3px solid var(--sg);pointer-events:none;transition:opacity .3s;box-shadow:0 8px 28px rgba(0,0,0,.35)}
   #sigBox.hidden{display:none}#sigBox.off{opacity:0}
   #sigBox .h{font-size:60px;line-height:1;animation:sgU .7s ease-in-out infinite alternate}#sigBox.dn .h{animation-name:sgD}#sigBox.sp .h{font-size:56px}
-  #sigBox b{font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--sg);font-variant-numeric:tabular-nums}#sigBox svg{width:58px;height:58px;flex:none;color:var(--sg)}
+  #sigBox b{white-space:nowrap;font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--sg);font-variant-numeric:tabular-nums}#sigBox svg{width:58px;height:58px;flex:none;color:var(--sg)}
   #sigBox.iu{--sg:#ffb04d}#sigBox.id{--sg:#62b4ff}#sigBox.su{--sg:#d7f548}#sigBox.sd{--sg:#ff8a7a}
   html[data-skin=light] #sigBox{background:rgba(255,255,255,.96);color:#1b1c1f}html[data-skin=light] #sigBox.iu{--sg:#d9660b}html[data-skin=light] #sigBox.id{--sg:#1c6fc4}html[data-skin=light] #sigBox.su{--sg:#5d7a00}html[data-skin=light] #sigBox.sd{--sg:#c9402f}
   @keyframes sgU{from{transform:translateY(9px)}to{transform:translateY(-9px)}}@keyframes sgD{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
   @media (prefers-reduced-motion:reduce){#sigBox .h{animation:none}}
-  @media (orientation:landscape){#sigBox{top:14%}}
+  @media (orientation:landscape){#sigBox{left:auto;right:calc(env(safe-area-inset-right,0px) + 122px);width:264px;top:calc(env(safe-area-inset-top,0px) + 10px);height:92px}}
   body.sigOn #hudTop #gCard{visibility:hidden}
   #hudTop #gCard.off{opacity:0;transform:translateY(-6px)}
   #gcT{display:block;font-size:17px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -943,7 +943,7 @@
   #bStart.need{background:var(--ch3);color:var(--mut);justify-content:center!important;box-shadow:none}
   #bStart.need .bsN{display:none}
   #bStart.need .bsG{font-size:0}
-  #bStart.need .bsG::after{content:'↑ 코스를 먼저 골라 주세요';font-size:16px;font-weight:800}
+  #bStart.need .bsG::after{content:var(--pf,'↑ 코스를 먼저 골라 주세요');font-size:16px;font-weight:800}
   #startScreen:has(#bStart.need) #liveBox{display:none}   /* 11/17: 운동 칸은 목록 위로 옮겨서 늘 보임 */
   #hudBottom:not(.hidden) ~ #toast{top:auto;bottom:calc(300px + env(safe-area-inset-bottom))}
   .nw{white-space:nowrap}
@@ -2035,7 +2035,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291440';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291520';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4673,9 +4673,9 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
    12/5 보스 '처음에만 잠깐 나와 헷갈림' → 그 구간을 다 지날 때까지 계속 보이고, 안에 들어가면 '남은 거리'로 바뀜 */
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
 /* 12/29 러닝머신 산길 수신호 (보스: 경사가 나오면 올려·내려, 평지면 속도를 올려 — 글보다 수신호·이모지)
-   · 네 가지: ☝️ 경사 올리기 / 👇 경사 내리기 (맞출 숫자 0·3·6%) · 🏃💨 속도 올리기 / ✋ 속도 낮추기 (숫자 없음 — 알맞은 빠르기는 사람마다 달라 권하지 않음)
+   · 네 가지: 👆 경사 올리기 / 👇 경사 내리기 (맞출 숫자 0·3·6%) · 🏃💨 속도 올리기 / ✋ 속도 낮추기 (숫자 없음 — 알맞은 빠르기는 사람마다 달라 권하지 않음)
    · 경사는 바뀌기 약 8초 전에 5초. 속도 올리기는 평지(0%)가 100m 넘게 이어질 때만, 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
-   · 뜨는 동안 경사 카드(#gCard)는 숨김, 거점 카드·응원이 떠 있으면 끝나기를 기다림 · 소리는 예전 음성 안내 그대로 */
+   · 뜨는 동안 경사 카드(#gCard)는 숨김, 거점 카드·응원 카드가 떠 있으면 끝나기를 기다림(문 여는 사람은 자리가 달라 함께 떠도 됨) · 소리는 예전 음성 안내 그대로 */
 const SIG = { key: '', inc: 0, seen: new Set(), q: [], until: 0 };
 const SIG_W = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (up ? '<path d="M6 50h48L54 24z" fill="currentColor" fill-opacity=".28"/><path d="M20 22V6M13 12l7-7 7 7" stroke-width="5"/>' : '<path d="M6 50h48"/><path d="M8 40 52 26" stroke-opacity=".35"/><path d="M30 4v16M23 14l7 7 7-7" stroke-width="5"/>') + '</svg>';
 const SIG_C = up => '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (up ? 'M12 30 30 13l18 17M12 50 30 33l18 17' : 'M12 11 30 28l18-17M12 31 30 48l18-17') + '"/></svg>';
@@ -4687,16 +4687,16 @@ function sigShow(k, n){
   document.body.classList.add('sigOn'); SIG.until = Date.now() + 5000; clearTimeout(SIG.tm); SIG.tm = setTimeout(() => { if (SIG.until) sigOff(); }, 5400); try { if (!document.hidden && navigator.vibrate) navigator.vibrate(up ? [90, 60, 90] : 160); } catch(e2){}
 }
 function sigOff(){ $('sigBox').classList.add('hidden'); document.body.classList.remove('sigOn'); SIG.until = 0; }
-const sigBusy = () => ['popup', 'doorFx', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });
+const sigBusy = () => ['popup', 'cheer'].some(id => { const e = $(id); return e && !e.classList.contains('hidden') && e.getClientRects().length > 0 && getComputedStyle(e).opacity !== '0'; });
 function sigTick(){
   if (!mtnIncOn() || S.gps || S.free || S.act === 'bike') return;
   if (SIG.key !== S.sessionId){ SIG.key = S.sessionId; SIG.inc = 0; SIG.seen.clear(); SIG.q = []; }
   if (SIG.until){ if (Date.now() > SIG.until - 300) $('sigBox').classList.add('off'); if (Date.now() < SIG.until) return; sigOff(); }
   const t = totalNow(), lap = Math.floor(t / L), pos = t - lap * L, v = effSpeed() / 3.6, B = sigBands(), i = Math.max(0, B.findIndex(b => pos < b.to)), cur = B[i], nx = B[i + 1];
-  if (lap > 0 && !COURSE.loop) return;
+  if (lap > lap0() && !COURSE.loop) return;
   const tg = nx && nx.from - pos <= Math.max(12, v * 8) ? nx : cur;   // 곧 들어갈 구간이 가까우면 그 구간
-  if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id', tg.m); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', b: tg }]; else SIG.q = []; return; }
-  if (SIG.q.length){ if (sigBusy()) return; sigShow(SIG.q.shift().k); return; }
+  if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id', tg.m); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
+  if (SIG.q.length){ if (Date.now() - SIG.q[0].t > 15000) SIG.q = []; else { if (sigBusy()) return; sigShow(SIG.q.shift().k); return; } }
   const key = lap + ':' + cur.from;
   if (cur.m === 0 && tg === cur && SIG.inc === 0 && pos - cur.from >= 20 && cur.to - pos >= 100 && cur.from > 0 && effSpeed() < 7 && !SIG.seen.has(key) && !sigBusy()){ SIG.seen.add(key); sigShow('su'); }
 }
@@ -4739,6 +4739,7 @@ function gradeCardDraw(){
 /* 12/29 보스 '러닝머신 경사 안내를 0·3·6%로 줄이기, 화면에는 실제 산 경사와 기계 경사를 함께': 감투산·대봉산 두 산길만.
    200m마다 실제 경사를 재고 그 30%를 0·3·6 가운데 가까운 값으로(내리막 0). 같은 값이 이어지면 한 구간. 구간이 바뀌기 약 20초 앞에서 한 번 말함. 다른 코스는 예전 그대로 */
 const MTN_SEG = { id: '', L: 0, list: [] };
+const lap0 = () => Math.floor(((S.startTotal || 0) + 0.5) / L);   // 이번 운동을 시작한 바퀴
 function mtnIncOn(){ return !!(COURSE && TRAIL_MTN[COURSE.id]) && S.act !== 'bike'; }
 function mtnIncSegs(){
   if (MTN_SEG.id === COURSE.id && MTN_SEG.L === L) return MTN_SEG.list;
@@ -4752,7 +4753,7 @@ function mtnIncSegs(){
 function mtnIncAt(pos){ return mtnIncSegs().find(x => pos >= x.from && pos < x.to) || null; }
 function mtnIncCoach(){
   const tot = totalNow(), pos = ((tot % L) + L) % L, lap = Math.floor(tot / L), SG = mtnIncSegs(), sp = effSpeed(), lead = Math.max(15, Math.min(60, sp / 3.6 * 20));
-  if (lap > 0 && !COURSE.loop) return;   // 한 방향 길은 끝난 뒤 다시 말하지 않음
+  if (lap > lap0() && !COURSE.loop) return;   // 한 방향 길은 끝난 뒤 다시 말하지 않음 (12/29: 전에 완주한 길을 다시 걸을 때는 말함)
   const tell = (x, now) => { VOICE.warn.add(lap + ':' + x.from); const d = now ? x.to - pos : x.to - x.from; VOICE.mInc = x.m;
     let t = x.m ? fillT(now ? 'v_mtNow' : 'v_mtAhead', { d: sayM(d), g: Math.max(1, x.g), m: x.m }) : fillT('v_mtZero', { d: sayM(d) });
     if (x.m >= 6 && sp >= 8) t += T.v_slow;
@@ -5486,7 +5487,7 @@ function rgKeysOf(it){   // 코스 하나가 들어가는 묶음들
   else out.push('p:' + r.prov);
   return RG_KEYS[k0] = out;
 }
-function rgItems(){ const all = browseItems(); return isFree() ? all.filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : all.filter(it => grpOK(it) && !is3D(it.c || it.m)); }   // 12/29 3D 코스는 앞의 '3D 코스' 칸에만
+function rgItems(full){ const all = browseItems(); return isFree() ? all.filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : all.filter(it => grpOK(it) && (full || !is3D(it.c || it.m))); }   // 12/29 3D 코스는 앞의 '3D 코스' 칸에만 · full = 지역 정복 셈(3D 포함, 예전과 같은 숫자)
 function rgDefKey(){   // 저장된 묶음이 없으면 지금 고른 지역에서
   const r = DB.region || {}, big = r.prov === 'long-kr' ? RG_BIG[r.city === 'longwalk' ? 1 : 0] : RG_BIG.find(b => b[1] && b[1] === r.prov);
   return big ? 'g:' + big[0] : r.country === 'm100' ? 'g:m100' : 'p:' + (r.prov || 'gyeongnam');
@@ -5503,13 +5504,13 @@ function rgName(key){
   const n = rgProvNode(id); if (!n) return '';
   return n.c.id === 'mine' ? '⭐ ' + T.j_mine : n.c.id === 'kr' ? (ACTIVE.lang === 'ko' && RG_KO[id] ? RG_KO[id] : rgShort(tr(n.p.name))) : tr(n.c.name) + (n.c.children.length > 1 ? ' · ' + tr(n.p.name) : '');
 }
-function rgConq(list){ return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
+function rgConq(key){ const list = rgItems(true).filter(it => rgKeysOf(it).includes(key)); return { d: list.filter(it => it.type === 'road' ? posTotal(it.c) >= it.c.lengthM : climbTotal(it.id) >= it.m.gain).length, n: list.length }; }
 function renderRegionCards(){
   $('rCityView').classList.add('hidden'); $('rCards').classList.remove('hidden');
   $('rBack').textContent = T.j_closeX; $('rBack').classList.remove('ico'); $('rBack').removeAttribute('aria-label'); $('rName').textContent = T.j_pickRegion;
   const items = rgItems(), cnt = {};
   items.forEach(it => rgKeysOf(it).forEach(k => { (cnt[k] = cnt[k] || []).push(it); }));
-  const card = k => { const l = cnt[k]; if (!l || !l.length) return ''; const q = rgConq(l);
+  const card = k => { const l = cnt[k]; if (!l || !l.length) return ''; const q = rgConq(k);
     return '<button class="rcard' + (k === DB.rgKey ? ' on' : '') + '" data-rk="' + k + '"><b>' + rgName(k) + '</b><small>' + fillT('w_nCourse', { n: l.length }) + (q.d ? '<span style="float:right">🏴 ' + q.d + '</span>' : '') + '</small></button>'; };
   const sec = (lbl, keys) => { const h = keys.map(card).join(''); return h ? '<div class="rcgrp">' + lbl + '</div>' + h : ''; };
   const provs = c => (WORLD.regions.find(x => x.id === c) || { children: [] }).children.map(p => 'p:' + p.id);
@@ -5538,7 +5539,7 @@ function refreshRgList(){
   if (!listOpen && !list.some(bSel)){ const it = rgItems().find(bSel), k = it && rgKeysOf(it)[0]; if (k && k !== DB.rgKey){ DB.rgKey = k; saveDB(); list = rgList(k); } }   // 11/30 보스 '오늘 만든 내 코스가 안 보임': 고른 코스(방금 저장한 ⭐ 내 코스 등)가 예전 묶음(경남)에 없으면 그 코스 묶음으로
   if (!list.length){ rView = 'cards'; refreshCourses(); return; }   // 고른 운동 코스가 없는 묶음 → 고르기 카드로
   $('rName').textContent = rgName(DB.rgKey); $('tabSeg').classList.add('hidden'); $('passLine').classList.add('hidden');
-  const q0 = rgConq(list), el = $('conqLine');
+  const q0 = rgConq(DB.rgKey), el = $('conqLine');
   if (q0.d && !isFree()){ el.innerHTML = '🏴 ' + rgName(DB.rgKey) + ' ' + q0.d + ' / ' + q0.n + '<div class="bar"><b style="width:' + Math.round(q0.d / q0.n * 100) + '%"></b></div>'; el.classList.remove('hidden'); } else el.classList.add('hidden');
   const selIt = list.find(bSel), ok = !!selIt && (isFree() || pickOK()), open = listOpen || !ok; rOpenNow = open;
   $('bStart').classList.toggle('need', !isFree() && !pickOK());
@@ -5705,7 +5706,8 @@ function refreshV3(){
   $('v3Seg').innerHTML = [['3d', T.v3_3d, x.d3.length], ['map', T.v3_map, x.map]].map(([k, nm, n]) => '<button data-v3="' + k + '" class="' + ((k === '3d') === on ? 'on' : '') + '">' + esc(nm) + ' <small>' + n + '</small></button>').join('');
   $('v3Seg').querySelectorAll('[data-v3]').forEach(b => b.onclick = () => { v3Set(b.dataset.v3); if (b.dataset.v3 === 'map'){ listOpen = true; bOpen = true; } refreshStart(); });
   if (!on){ $('v3List').innerHTML = ''; return; }
-  const L0 = x.d3.sort((a, b) => a.type === 'road' ? a.c.lengthM - b.c.lengthM : a.m.gain - b.m.gain);
+  const ab = it => { const r = regionOf(it.cid); return r && r.country !== 'kr' ? 1 : 0; };   // 국내 먼저, 그다음 해외
+  const L0 = x.d3.sort((a, b) => ab(a) - ab(b) || (a.type === 'road' ? a.c.lengthM - b.c.lengthM : a.m.gain - b.m.gain));
   $('v3List').innerHTML = L0.map(it => browseRow(it, '', true)).join('');
   $('v3List').querySelectorAll('[data-bid]').forEach(r => r.onclick = e => { if (e.target.closest('[data-rpt]')) return; const it = L0.find(i => i.type === r.dataset.bt && i.id === r.dataset.bid); if (!it || bSel(it)) return;
     const rg = regionOf(it.cid); if (rg){ DB.region = rg; DB.rgKey = null; } bOpen = false; listOpen = false;
@@ -6235,6 +6237,7 @@ const mineC = c => !!c && c.kind === '내 코스';   // 직접 다닌 길 = 걷�
 const VR_BIKE = { 'sangnim-3k': 0, 'seokchon-3k': 0, 'goldengate-3k': 0, 'centralpark-reservoir-3k': 0, 'kokyo-5k': 0, 'champselysees-2k': 0 };   // 1 = 가상 코스가 아직 실험실인 곳 → 실험실 켠 폰만   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
 const bikeList = c => bikeOK(c) || mineC(c) || !!(c && c.id in VR_BIKE && (!VR_BIKE[c.id] || LAB_ON()) && DB.zone !== 'out');
 const actGrp = a => a === 'bike' ? 'bike' : (ACTS[a] && ACTS[a].kind === 'up') ? 'up' : 'foot';   // 걷기·조깅 / 자전거 / 등산·계단
+try { document.documentElement.style.setProperty('--pf', JSON.stringify('↑ ' + T.j_pickFirst)); } catch(e){}   // 출발 단추의 '코스를 먼저' 글자도 고른 언어로
 const GRP_NAME = { foot: T.aFoot, bike: T.aBike, mtn: T.aHike, stair: T.g_stair };
 const LE = v => T.j_le.replace('{v}', v), GE = v => T.j_ge.replace('{v}', v);   // 11/25 다국어
 bootStep(36);
@@ -6508,7 +6511,7 @@ function clearPopups(){ if (S.running && PIN.card && PIN.card.note) pinCardClose
 $('bStart').onclick = () => {
   if (!S.running && DB.zone === 'out' && !DB.locOk && gpsUsable() && !(isClimb() && !(hikeGpsOK() || thikeOK()))){ locGate(true).then(() => $('bStart').click(), () => {}); return; }   // 12/3 A안: 바깥 첫 출발 = 위치 안내 한 장 먼저
   S.goT = Date.now(); S.didFin = false; S.telTop = false; S.telCC = null; S.endRes = null;   // 11/26 보스 '출발하자마자 끝낼까요 창': 출발 바와 종료 버튼이 같은 자리 → 출발 누른 손가락이 바로 종료로 눌림
-  if (rView === 'cards' && DB.browse === 'region' && !isFree()){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
+  if (rView === 'cards' && DB.browse === 'region' && !isFree() && !document.body.classList.contains('v3On')){ rView = 'city'; refreshCourses(); startLabel(); $('rHead').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }   // 11/25: 지역 고르기가 열린 채 출발 → 먼저 닫고 고른 코스를 보여 줌 (안 보이는 코스로 바로 출발하지 않게)
   if ($('bStart').classList.contains('need') && !isFree()){ toastMsg(T.j_pickFirst); $('startScreen').scrollTop = 0; return; }
   if (!rsPass && askResume()) return;   // 완주 안 한 코스 → 이어서 / 처음부터 먼저 고르기
   rsPass = false;
@@ -6577,7 +6580,7 @@ function fillEnd(){
     $('fixLabel').textContent = T.fixFloors; $('fixIn').placeholder = T.floorUnit;
   } else {
     const pos = totalNow() % L;
-    $('endSummary').innerHTML = a.icon + ' ' + T[a.key] + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
+    $('endSummary').innerHTML = (trailRoad(COURSE) && S.act !== 'bike' ? '⛰ ' + T.aHike : a.icon + ' ' + T[a.key]) + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
       '<br>' + tr(COURSE.short || COURSE.name) + ' <b>' + (S.lapFin ? T.j_finished + ' ' + (L/1000) + ' / ' + (L/1000) : (pos/1000).toFixed(2) + ' / ' + (L/1000)) + ' km</b>';
     $('fixLabel').textContent = S.gps ? T.fixGps : T.fixKm; $('fixIn').placeholder = 'km';
   }
@@ -9125,7 +9128,7 @@ function nuRec(){
       if (trailRoad(c) || (bike ? !bikeList(c) : (cid.indexOf('bk-') === 0 || bikeOnly(c)))) return;
       L.push({ cid, c }); }));
     if (!L.length) return null;
-    { const D = []; Object.keys(WORLD.cities).forEach(cid => Object.values(WORLD.cities[cid].courses || {}).forEach(c => { if (ok(cid, c) && is3D(c) && !trailRoad(c)) D.push({ cid, c }); }));   // 12/29 보스 '앱을 열면 3D 코스가 먼저': 추천도 열린 3D 길 코스 가운데서 (둘 이상이면 바로 앞 추천은 피함)
+    { const D = []; Object.keys(WORLD.cities).forEach(cid => Object.values(WORLD.cities[cid].courses || {}).forEach(c => { if (ok(cid, c) && is3D(c) && !trailRoad(c) && (bike ? bikeList(c) : !bikeOnly(c))) D.push({ cid, c }); }));   // 12/29 보스 '앱을 열면 3D 코스가 먼저': 추천도 열린 3D 길 코스 가운데서 (둘 이상이면 바로 앞 추천은 피함)
       const E = D.filter(x => x.cid + '/' + x.c.id !== last); if (D.length) L.splice(0, L.length, ...(E.length ? E : D)); }
     NU_REC = L[Math.floor(Math.random() * L.length)];
     const k = NU_REC.cid + '/' + NU_REC.c.id; sessionStorage.setItem('bgsj_rec', k); localStorage.setItem('bgsj_recLast', k);
