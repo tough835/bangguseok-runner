@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291210';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291220';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5283,7 +5283,7 @@ function checkConquest(only){   // 새로 정복한 코스가 있으면 축하 �
   const f = fresh[0], l = conqList(f.cid), allDone = l.every(x => x.done), cityNm = tr(WORLD.cities[f.cid].name);
   const cnt = allDone ? '🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length;
   if (!$('endScreen').classList.contains('hidden')){   /* 11/21 검수 A5: 완주 창 → 끝 화면 → 정복 창(3겹)이던 것 → 끝 화면 맨 위 한 줄 */
-    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : '') + (LAB_ON() ? ' · <u style="white-space:nowrap">' + esc(T.pa_open) + ' ›</u>' : ''); e.onclick = LAB_ON() ? () => passOpen(f.cid) : null; e.classList.remove('hidden'); $('endRes').classList.add('hidden'); { const es = $('endSummary'); if (es && T.j_finished) es.innerHTML = es.innerHTML.split(T.j_finished + ' ').join('🏁 '); } conqLine(); return; }   /* 12/10 다듬기: 정복 줄이 뜨면 위 기록 줄의 '완주' 글자는 뺌(🏁만) — 같은 말 한 번만 */   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
+    const e = $('endConq'); e.innerHTML = '🏴 <b>' + T.tm_conq + '</b> ' + esc(f.name) + ' · ' + esc(cnt) + (fresh.length > 1 ? ' · ' + T.tm_conqMore.replace('{n}', fresh.length - 1) : '') + (passOn() ? ' · <u style="white-space:nowrap">' + esc(T.pa_open) + ' ›</u>' : ''); e.onclick = passOn() ? () => passOpen(f.cid) : null; e.classList.remove('hidden'); $('endRes').classList.add('hidden'); { const es = $('endSummary'); if (es && T.j_finished) es.innerHTML = es.innerHTML.split(T.j_finished + ' ').join('🏁 '); } conqLine(); return; }   /* 12/10 다듬기: 정복 줄이 뜨면 위 기록 줄의 '완주' 글자는 뺌(🏁만) — 같은 말 한 번만 */   // 12/3: 정복 줄이 뜨면 위 '기록에 남았어요' 띠는 숨김(정복 = 저장됨)
   $('cqName').textContent = f.name;
   $('cqSub').textContent = now + ' ' + T.tm_conqW + (allDone ? '\n🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : '\n' + cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length + ' ' + T.tm_conqW) + (fresh.length > 1 ? '\n(' + T.tm_conqMore.replace('{n}', fresh.length - 1) + ')' : '');
   $('conqBox').classList.remove('hidden');
@@ -7103,7 +7103,7 @@ document.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { DB.goa
 /* 지나온 길: 거점(🚩)마다 그 앞에서 지나온 명소(🔖 스티커)를 묶어서 보여 줌. 누르면 간단한 소개 */
 function refreshStamps(){
   const wt = walkTotal(); let hg = 0, sg = 0, sAll = 0;
-  $('stampBox').classList.toggle('hidden', wt <= 0 || LAB_ON()); if (wt <= 0 || LAB_ON()) return;   /* 11/16 보스: 그 코스로 달린 기록이 있을 때만 '지나온 길' 표시 (기록을 지우면 같이 사라짐) */
+  $('stampBox').classList.toggle('hidden', wt <= 0 || passOn()); if (wt <= 0 || passOn()) return;   /* 11/16 보스: 그 코스로 달린 기록이 있을 때만 '지나온 길' 표시 (기록을 지우면 같이 사라짐) */
   /* 11/22 보스 "밖에서 실제로 할 때는 거점에 실제로 가야 도장 인증": 📍 = GPS로 그 거점 80m 안에 실제로 들어간 곳만 (r.siteHubs)
      예전 기록(11/22 이전, 지역 단위 현장 확인)은 그대로 둠 */
   const siteNames = new Set(DB.records.filter(r => creditOf(r, COURSE)).flatMap(r => r.siteHubs ? r.siteHubs : (r.site && new Date(r.date) < SITE_STRICT ? (r.passed || []) : [])));
@@ -8185,7 +8185,7 @@ function refreshRec(){
   try { nuRecFill(); } catch(e){ console.warn('nuRecFill', e); }   // 12/11 새 화면 2차
   if (REC.day){ REC.sv = 'day'; REC.dk = REC.day; REC.day = ''; }   // 11/28: 날짜 팝업 '그날 기록 보기' = 일 탭
   const dayF = REC.sv === 'day' ? (REC.dk || dayKey()) : '';
-  refreshStamps(); $('stampBox').classList.toggle('hidden', DB.pick.type === 'climb' || LAB_ON());
+  refreshStamps(); $('stampBox').classList.toggle('hidden', DB.pick.type === 'climb' || passOn());
   document.querySelectorAll('[data-per]').forEach(b => b.classList.toggle('on', b.dataset.per === REC.per && !REC.day));
   document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === REC.f));
   const from = periodStart(REC.per);
@@ -8839,7 +8839,7 @@ function homeTrip(){
 let REC_TRIP_OPEN = false;
 function recTripFill(){
   const el = $('recTrip'); if (!el) return; const st = ['w', 'b', 'm'].reduce((a, kd) => a.concat((((DB[TRIP_KEY[kd]] || {}).st) || []).map(x => [x[0], x[1], x[2]])), []).filter(x => tripGoal(x[0])).sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-  el.classList.toggle('hidden', !st.length || LAB_ON()); if (!st.length || LAB_ON()) return;   // 실험실 = 지역 여권이 대신함
+  el.classList.toggle('hidden', !st.length || passOn()); if (!st.length || passOn()) return;   // 실험실 = 지역 여권이 대신함
   const md = d => { const p2 = String(d).split('-'); return (+p2[1]) + '/' + (+p2[2]); };
   el.innerHTML = '<button id="recTripBtn">' + esc(fillT('tp_done', { n: st.length })) + ' ' + (REC_TRIP_OPEN ? '▴' : '▾') + '</button>' +
     (REC_TRIP_OPEN ? '<div class="rfl">' + st.slice().reverse().map(x => { const q = tripGoal(x[0]), kd = tripKind(x[0]); return kI(TRIP_KI[kd]) + '<b>' + esc(q.nm) + '</b> · ' + Math.round(q.len).toLocaleString() + (kd === 'm' ? 'm' : 'km') + ' · ' + (x[2] ? md(x[2]) + ' ~ ' : '') + md(x[1]); }).join('<br>') + '</div>' : '');
@@ -8861,8 +8861,12 @@ function passSite(k){   // 실제로 간 자료: { 거점 이름: 처음 간 날
   DB.records.forEach(r => { if (!creditOf(r, c)) return; const l = r.siteHubs || (r.site && new Date(r.date) < SITE_STRICT ? r.passed || [] : []); l.forEach(n => { put(r.date); if (!hubs[n] || new Date(r.date) < new Date(hubs[n])) hubs[n] = r.date; }); });
   ((DB.finStamps || {})[id] || []).forEach(put); return { hubs, d };
 }
+function passOn(){ return true; }   // 12/29 보스 '검수하고 문제없는 것은 오픈': 지역 여권을 모두에게. false 면 실험실 폰만(예전 엽서첩·현장 도장 줄·여행 도장 줄·지나온 길 칸으로 돌아감)
+function passHide(k){   // 실험실 코스는 일반 폰 여권에 빈 칸으로 내놓지 않음(이미 도장·진행이 있으면 그대로 보임)
+  if (LAB_ON() || (DB.conq || {})[k]) return false; const c = passC(k); if (!c) return true;
+  return k[0] === 'r' ? roadLab(c) && !(posTotal(c) > 0) : mtnLab(c) && !(climbTotal(c.id) > 0); }
 function passList(cid){
-  return conqList(cid).filter((x, i, a) => a.findIndex(y => y.key === x.key) === i).map((x, i) => { const c = passC(x.key), g = passSite(x.key), got = x.done || !!(DB.conq || {})[x.key], road = x.key[0] === 'r', full = road ? c.lengthM : c.gain, cur = road ? posTotal(c) : climbTotal(c.id);
+  return conqList(cid).filter((x, i, a) => a.findIndex(y => y.key === x.key) === i && !passHide(x.key)).map((x, i) => { const c = passC(x.key), g = passSite(x.key), got = x.done || !!(DB.conq || {})[x.key], road = x.key[0] === 'r', full = road ? c.lengthM : c.gain, cur = road ? posTotal(c) : climbTotal(c.id);
     return { ...x, c, i, got, gold: !!g.d, hubs: g.hubs, day: (DB.conq || {})[x.key] || '', gday: g.d, r: got ? 1 : Math.min(.99, cur / (full || 1)) }; })
     .sort((a, b) => (b.gold - a.gold) || (b.got - a.got) || (b.r - a.r) || (a.i - b.i));
 }
@@ -9159,7 +9163,7 @@ function nuRecFill(){
       '<div class="lg"><span><i class="foot"></i>' + esc(T.aFoot || '') + '</span><span><i class="bike"></i>' + esc(T.aBike || '') + '</span><span><i class="up"></i>' + esc(T.fUpAct || '') + '</span></div></div>' +
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
     medalShelf() +
-    (LAB_ON() ? passCard() : '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>')) +
+    (passOn() ? passCard() : '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>')) +
     '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
   { const lg = box.querySelector('.nuCal .lg'); if (lg){ let f = 11; while (f > 8 && lg.scrollWidth > lg.clientWidth + 1){ f -= .5; lg.style.fontSize = f + 'px'; } } }   // 12/16 글자 큰 폰·긴 언어도 한 줄: 넘치면 글자만 조금 줄임
   if ($('nuPass')){ $('nuPass').onclick = () => passOpen(); }
@@ -10476,7 +10480,7 @@ function nickRowFill(){
 let REC_FIN_OPEN = false;
 function recFinFill(){
   const el = $('recFin'), st = DB.finStamps || {}, ids = Object.keys(st).filter(k => (st[k] || []).length);
-  el.classList.toggle('hidden', !ids.length || LAB_ON()); if (!ids.length || LAB_ON()) return;
+  el.classList.toggle('hidden', !ids.length || passOn()); if (!ids.length || passOn()) return;
   const md = d => { const t = new Date(d); return (t.getMonth() + 1) + '/' + t.getDate(); };
   el.innerHTML = '<button id="recFinBtn">' + fillT('o_finCount', { n: ids.length }).replace(/^/, '🏅 ') + ' ' + (REC_FIN_OPEN ? '▴' : '▾') + '</button>' +
     (REC_FIN_OPEN ? '<div class="rfl">' + ids.map(k => '🏅 <b>' + esc(roadName(k) || k) + '</b> · ' + st[k].map(md).join(', ')).join('<br>') + '</div>' : '');
