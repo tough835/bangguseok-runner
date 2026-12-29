@@ -2041,7 +2041,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291740';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291750';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4703,7 +4703,7 @@ function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때,
 const GC = { a: 0, b: 0, up: true, col: '', t0: 0, iv: null };
 /* 12/29 러닝머신 산길 수신호 (보스: 경사가 나오면 올려·내려, 평지면 속도를 올려 — 글보다 수신호·이모지)
    · 네 가지: ↑ 경사 올리기 / ↓ 경사 내리기 · 🏃 옆 겹화살표 = 속도 올리기 / 낮추기. 숫자 없음(12/29 저녁 보스 '%는 기계에서 알 수 없음, 업·다운만') — 숫자는 음성·높이 카드에만
-   · 경사는 바뀌기 약 8초 전에 3초(부드럽게 세 번 반짝). 속도 올리기는 평지(0%)가 100m 넘게 이어질 때만, 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
+   · 경사는 바뀌기 약 8초 전에 3초(부드럽게 세 번 반짝). 속도 올리기는 기계 0% 구간이 100m 넘게 남고 지금과 60m 앞이 진짜 평지일 때만(내리막에서는 '속도 주의'와 어긋나므로 안 뜸), 속도 낮추기는 6% 앞에서 시속 6 이상일 때만
    · 응원 카드나 큰 알림이 떠 있으면 끝나기를 기다림 · 소리는 예전 음성 안내 그대로 */
 const SIG = { key: '', inc: 0, seen: new Set(), q: [], until: 0 };
 const SIG_A = (d, w) => '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="o" stroke-width="' + (w + 2) + '" d="' + d + '"/><path stroke="currentColor" stroke-width="' + w + '" d="' + d + '"/></svg>';   // 얇은 어두운 테두리 + 형광 줄
@@ -4726,7 +4726,7 @@ function sigTick(){
   if (tg.m !== SIG.inc){ if (sigBusy()) return; const up = tg.m > SIG.inc; SIG.inc = tg.m; sigShow(up ? 'iu' : 'id'); if (up && tg.m >= 6 && effSpeed() >= 6) SIG.q = [{ k: 'sd', t: Date.now() }]; else SIG.q = []; return; }
   if (SIG.q.length){ if (Date.now() - SIG.q[0].t > 15000) SIG.q = []; else { if (sigBusy()) return; sigShow(SIG.q.shift().k); return; } }
   const key = lap + ':' + cur.from;
-  if (cur.m === 0 && tg === cur && SIG.inc === 0 && pos - cur.from >= 20 && cur.to - pos >= 100 && cur.from > 0 && effSpeed() < 7 && !SIG.seen.has(key) && !sigBusy()){ SIG.seen.add(key); sigShow('su'); }
+  if (cur.m === 0 && tg === cur && SIG.inc === 0 && pos - cur.from >= 20 && cur.to - pos >= 100 && cur.from > 0 && effSpeed() < 7 && [pos, pos + 60].every(d => Math.abs(gradeAt(d)) <= 2.5) && !SIG.seen.has(key) && !sigBusy()){ SIG.seen.add(key); sigShow('su'); }
 }
 function gradeCard(isUp, from, to, g, mi){
   if (S.gps || !$('gCard')) return;
