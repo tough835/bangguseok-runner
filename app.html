@@ -2051,7 +2051,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612292330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612292350';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -11971,7 +11971,9 @@ const funLoad = id => FUN.D[id] || (FUN.D[id] = fetch('data/vr/' + (L3D_ON[id].d
 window.l3Fun = (k, d) => {   // 3D 칸이 부름
   const id = COURSE.id, m = (DB.fun || {})[id] || {}; if (k === 'seen') return m;
   if (k === 'on') FUN.at = d ? performance.now() : 0;
+  if (k === 'line'){ let p = null, near = null; try { p = doorProg(S.door || { seen: {} }); const w = doorScene([['q1', .25], ['half', .5], ['q3', .75]].reduce((k, x) => p != null && Math.abs(p - x[1]) < .04 ? x[0] : k, 'keep'))[2].split('<small class="dsub">'); const c = x => x.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ''); near = w[1] ? [c(w[0]), c(w[1])] : c(w[0]); } catch(e){} return { p: p == null || p >= 1 ? .5 : p, near }; }   // 맞은편에서 오는 캐릭터(lib/vmeet.js)의 말: 문 응원과 같은 지역 말투. '딱 반이다'처럼 숫자가 든 말은 그 언저리에서만, 목표를 넘긴 뒤엔 처음·끝 말을 안 함
   if (!S.running || !L3.fr) return;
+  if (k === 'hit'){ try { navigator.vibrate && navigator.vibrate(35); } catch(e){} }   // 손뼉
   if (k === 'show'){ showPopup('✨ ' + tr(d.name), tr(d.line), false); say(tr(d.line)); }
   if (k === 'meet'){ const first = !m[d.id]; DB.fun = DB.fun || {}; DB.fun[id] = { ...m, [d.id]: (m[d.id] || 0) + 1 }; saveDB(); if (first) funLoad(id).then(D => { if (D) toastMsg('✨ ' + T.fn_t + ' ' + funGot(id) + '/' + D.list.length); }); }
 };
