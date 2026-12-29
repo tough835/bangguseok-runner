@@ -1186,6 +1186,7 @@
   .nuHero .nuMap{position:absolute;inset:0;background:#2b3a2a}.nuHero .nuMap svg path+path{stroke:#d7f548;stroke-width:3.5}
   .nuHero .nuMap .mapbg{position:absolute;inset:0;overflow:hidden}.nuHero .nuMap .mapbg img{max-width:none}
   .nuHero .nuMap svg{position:absolute;left:0;top:0}
+  .nuHero .nuCr{position:absolute;right:14px;bottom:3px;z-index:1;font-size:8.5px;line-height:1.2;color:#fff;opacity:.7;pointer-events:none}
   .nuHero .nuGr{position:absolute;left:14px;right:14px;top:34px}
   .nuHero .nuSh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.06) 26%,rgba(0,0,0,.06) 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
   .nuHero.plain .nuSh{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)}
@@ -9222,7 +9223,7 @@ function nuGo(R, mtn){   // 추천 코스(또는 내 기록 '다녀온 곳')를 
 }
 function nuCoverC(el, c, W, H, mapH){   // 지금 불러온 코스가 아닐 때의 표지: 사진 → 위성 지도 위 길 선 → 그림
   const ph = (c.landmarks || []).filter(l => l.photo).pop();
-  el.style.backgroundImage = ph ? 'url(' + ph.photo + ')' : ''; if (ph) return { bg: '', cls: '' };
+  el.style.backgroundPosition = ''; el.style.backgroundImage = ph ? 'url(' + ph.photo + ')' : ''; if (ph) return { bg: '', cls: '' };
   try { const ll = nuPts(c), M = mapFit(ll, W, H, 22, { sat: true, pb: H - mapH }), d = 'M' + ll.map(q => M.xy(q[0], q[1]).map(v => v.toFixed(1)).join(' ')).join(' L'), a = M.xy(ll[0][0], ll[0][1]);
     return { bg: '<div class="nuMap">' + M.tiles + '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + d + '" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><path d="' + d + '" stroke="#5d9a1f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="3.5" fill="#e8574a" stroke="#fff" stroke-width="1.5"/></svg></div>', cls: '' }; } catch(e){}
   return { bg: '<div class="nuIco">' + nuI('map') + '</div>', cls: ' plain' };
@@ -9270,8 +9271,15 @@ function nuDongInit(){
   sel.onchange = () => { DB.dong = sel.value; saveDB(); try { localStorage.removeItem('bgsj_wx'); } catch(e){} NU_WX = null; NU_KEY = ''; };
 }
 /* 표지 한 칸: 사진 → 없으면 전체 길 그림(지도 위) → 산은 높이 그래프 → 다 없으면 선 그림 하나. 글자와 안 겹치게 길은 오른쪽 위, 그래프는 위쪽 */
+/* 12/29 보스 '계단 코스 카드: 선 그림 대신 우리 3D 빌딩 그림': 그 빌딩의 3D 화면을 미리 찍어 둔 그림(한 장 10~41KB, 고른 빌딩만 받음)
+   · 새 빌딩: node tools/tower_card.js <id> → data/vt/<id>/card.webp, 아래 목록에 id 추가. 목록에 없거나 그림을 못 받으면 예전 선 그림
+   · is3D 로 거르므로 실험실에만 있는 빌딩 그림은 일반 화면에 안 나옴 */
+const VT_CARD = new Set(["lotte", "b63", "nseoul", "lct", "busantower", "t83", "gjtower", "solar", "wando", "chilsan", "esb", "tokyotower", "burj", "eiffel", "pisatower", "bigben", "arc"]);
 function nuCover(el, up, m, W, H, mapH, grH, retry){
-  let photo = '', G = null, bg = '';
+  let photo = '', G = null, bg = ''; el.style.backgroundPosition = '';
+  if (up && m && m.kind === 'tower' && VT_CARD.has(m.id) && is3D(m)){
+    const u = 'data/vt/' + m.id + '/card.webp', im = new Image(); im.onerror = () => { VT_CARD.delete(m.id); if (retry) retry(); }; im.src = u;
+    el.style.backgroundImage = 'url(' + u + ')'; el.style.backgroundPosition = '50% 15%'; return { bg: '<small class="nuCr">© OpenStreetMap · Overture · Sentinel</small>', cls: '' }; }
   if (!up){ const ph = (COURSE.landmarks || []).filter(l => l.photo); if (ph.length) photo = ph[ph.length - 1].photo; }
   else if (m && m.kind === 'mountain') G = mtnGeo(m);
   el.style.backgroundImage = photo ? 'url(' + photo + ')' : '';
