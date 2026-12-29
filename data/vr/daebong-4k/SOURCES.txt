@@ -1,19 +1,20 @@
-[2026-12-27 더한 것: 길 갈래, 이정표, 삼각점]
-길 갈래 자리: Overture Maps 2026-12 길 자료 (OpenStreetMap 바탕, © OpenStreetMap contributors, ODbL)
-이정표 글: 산행 글과 신문에 적힌 표지판 글을 확인해 새로 씀. 글씨 그림은 AI(ChatGPT)로 이 앱을 위해 만듦
-삼각점: 국토지리정보원 삼각점 일반형을 보고 새로 그림. 이 산의 실제 삼각점은 확인 못 함
-
 함양 대봉산 (빼빼재 → 감투산 → 계관봉) 가상 코스 재료 출처 / Sources
 
-길·건물·물·숲: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation
-길: 산림청 전국등산로표준데이터
+길·건물·물·숲·갈래: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation 2026-12
+길·헬기장 넷·갈림길·통신시설·정상 자리: 산림청 전국등산로표준데이터 (2016-12-31 기준, 488700301 괘관산·488703901 대봉산)
 길 높이: Copernicus GLO-30 (© DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, EU·ESA 제공)
 둘레 땅 높이: Terrain Tiles (Mapzen, AWS Open Data)
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT)
-길·헬기장 넷·갈림길·안테나·정상 자리: 산림청 전국등산로표준데이터(2016-12-31 기준, 488700301 괘관산·488703901 대봉산)
-밧줄·바위·이정표·정상석·쉬는 등산객·새 모양: 직접 만듦. 정상석·밧줄·억새 자리는 산행 글로 어림
-걷는 사람 그림: 방구석일주가 AI로 만든 그림. 실제 인물이 아님
+나무 모양: ez-tree (MIT) 잎 사진으로 직접 만듦. 억새, 산죽, 싸리 그림은 직접 그림
+안내판·이정표·구조 말뚝·정상석·리본·헬기장 표시·통신시설·바위: 직접 만듦
+
+화면의 철: 10월 하순
+사실 확인에 쓴 글(글과 사진은 화면에 넣지 않음)
+- 100대명산 산행 글 (2025-12-29 산행): 이정표 글, 헬기장 어귀의 소나무, 구조 말뚝 번호, 통신시설, 산죽, 계관봉 정상석
+- 경남신문 산행 기사 둘: 헬기장 넷과 조망, 허리 넘는 억새와 싸리, 바위 지대, 닭 볏에서 온 산 이름
+- 오마이뉴스 (2025-07), 경남일보: 감투산 구간
+어림: 구간마다 섞인 나무와 억새, 헬기장 표시의 닳은 정도, 통신시설과 철탑 모양, 바위·뿌리·리본 자리, 노란 안내판의 작은 글
 로드뷰와 남의 영상은 쓰지 않음
 
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
