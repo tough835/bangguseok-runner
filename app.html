@@ -4589,7 +4589,7 @@ function loop(now){
     const gOn = !!st.geo; CLIMB_SLOW = gOn && !NAV.full && v3dOn();
     if (NAV.full){ drawClimbView(st); if (gOn){ drawClimbMap(mctx, mapCv.width, mapCv.height, st, true); miniTag(T.tagReal); } else { drawClimbNav(mctx, 0, 0, mapCv.width, mapCv.height, st, true); miniTag(T.tagHere); } }
     else if (gOn){ if (v3dOn()) v3dClimb(st); else drawClimbMap(ctx, W, AREA.bot, st, false); drawClimbMini(st); }
-    else { drawClimbNav(ctx, 0, 0, W, AREA.bot, st, false); drawClimbMini(st); }
+    else { drawClimbNav(ctx, 0, 0, W, AREA.bot, st, false); drawClimbMini(vtTop(st) ? { ...st, ratio: 1, climbed: st.m.gain, floor: st.m.floors } : st); }
   } else {
     const sp = effSpeed();
     if (!S.paused){ S.elapsed += dt; if (!autoActive() && !S.gps) advance(sp / 3.6 * dt); S.phase += dt * (sp >= WALK_RUN_LIMIT ? 2.7 : 1.8) * Math.PI; }
@@ -11770,7 +11770,8 @@ const VT_LAB = false, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't
 const VT = { fr: null, id: '', st: null, bad: false, flat: false };
 const vtAble = m => (!VT_LAB || LAB_ON()) && !VT.bad && !VT.flat && !!m && m.kind === 'tower' && VT_ON.includes(m.id) && S.running && !S.free && !LOWP && !NAV.full && !VID.on;
 function vtOff(){ if (VT.fr){ const f = VT.fr; VT.fr = null; l3Free(f); } VT.st = null; VT.id = ''; const e = $('tow3d'); if (e) e.classList.add('hidden'); }
-function vtTopHud(st){ try { const t = VT.st && VT.st.show && VT.fr && VT.fr.contentWindow.tower; if (!t || t.h < st.m.gain * .9 || st.climbed > st.m.gain * .5) return; $('altiPill').textContent = st.m.eq ? st.m.summit + 'm' : st.m.floors + T.floorUnit; if (l3fs()){ $('l3D').textContent = st.m.summit + ' m'; $('l3R').textContent = '0 m'; } } catch(e){} }
+function vtTop(st){ try { const t = VT.st && VT.st.show && VT.fr && VT.fr.contentWindow.tower; return !!t && t.h >= st.m.gain * .9 && st.climbed <= st.m.gain * .5; } catch(e){ return false; } }   // 꼭대기 풍경을 보는 20초: 다음 바퀴를 세고 있어도 숫자·막대·작은 그림은 꼭대기로
+function vtTopHud(st){ try { if (!vtTop(st)) return; $('progBar').style.width = '100%'; $('altiPill').textContent = st.m.eq ? st.m.summit + 'm' : st.m.floors + T.floorUnit; if (l3fs()){ $('l3D').textContent = st.m.summit + ' m'; $('l3R').textContent = '0 m'; } } catch(e){} }
 function vtTick(st){
   const e = $('tow3d'), on = vtAble(st.m); if (!on){ if (VT.st) VT.st.show = false; e.classList.add('hidden'); if (VT.fr && (VT.flat || VT.bad || VT.id !== st.m.id)) vtOff(); return false; }
   if (VT.fr && VT.id !== st.m.id) vtOff();
