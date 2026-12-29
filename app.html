@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291140';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4292,9 +4292,9 @@ try { const o = 'haeundae-5k', n = 'haeundae-dongbaek';   // 11/24 보스: 옛 �
 /* 11/25 보스 "상림 영상처럼 시험 중인 영상은 실험실에서만": video.lab 인 영상은 실험실 폰(LAB_ON)이 아니면 숨김 (자료는 videoHold로 보관) */
 /* 11/26 보스 폰 '지도 탭에 영상이 안 나옴': 실험실을 켜고 끌 때도 바로 반영 (예전엔 앱을 다시 켜야 영상이 돌아옴) */
 function labVideos(){ Object.values(ALL_ROADS).forEach(c => { if (!DB.meterShow && c.video && c.video.lab){ c.videoHold = c.video; delete c.video; } else if (DB.meterShow && c.videoHold){ c.video = c.videoHold; delete c.videoHold; } }); }
-/* 12/28 상림 새 풍경(보스 영상과 맞댄 판)은 실험실에서만 → 그에 맞춘 거점 자리와 높낮이도 실험실 폰에서만. 실험실을 켜고 끈 뒤에는 앱을 다시 열 때 바뀜 */
+/* 12/28 상림 새 풍경(보스 영상과 맞댄 판)에 맞춘 거점 자리와 높낮이 · 12/29 보스 '검수하고 문제없는 것은 오픈': 새 풍경과 함께 모두에게 */
 const LAB_FIT = { 'sangnim-3k': { at: { 'sangnim-history': 757 }, elev: [[0,178],[610,178],[710,178],[810,180],[910,182],[1010,184],[1510,184],[1710,183],[1820,181],[1920,179],[2020,178],[2380,178]] } };
-if (DB.meterShow && LAB_FIT[COURSE.id]){ const f = LAB_FIT[COURSE.id]; COURSE.elev = f.elev; COURSE.landmarks.forEach(l => { if (f.at[l.id]) l.at = f.at[l.id]; }); }
+if (LAB_FIT[COURSE.id]){ const f = LAB_FIT[COURSE.id]; COURSE.elev = f.elev; COURSE.landmarks.forEach(l => { if (f.at[l.id]) l.at = f.at[l.id]; }); }
 bootStep(26);
 labVideos();
 if (!DB.pick || !DB.pick.type) DB.pick = { type: 'road', id: COURSE.id };
@@ -11639,9 +11639,9 @@ const L3D_ON = {
   'goldengate-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2756, 2755.2]] },   // 한 방향(끝에서 끝남) · 다리라서 가장 무거움(삼각형 약 20만)
   'centralpark-reservoir-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2537, 2536.6]] },
   'seokchon-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
-  'sangnim-3k': { dirLab: 'sangnim-3k-lab', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
+  'sangnim-3k': { dir: 'sangnim-3k-v2', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
 const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => '🏞 ' + T.vr_name;
-window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, dir: LAB_ON() && L3D_ON[id].dirLab || '', fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
+window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, dir: L3D_ON[id].dir || LAB_ON() && L3D_ON[id].dirLab || '',   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */ fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
 const L3 = { fr: null, st: null, bad: false };
 const l3Src = run => 'vrun.html?c=' + COURSE.id + '&v=' + BUILD + '&lang=' + ACTIVE.lang + '&skin=' + (document.documentElement.dataset.skin === 'light' ? 'light' : 'dark') + (run ? '&run=1' : '');
 const l3Frame = (box, run) => { const f = document.createElement('iframe'); f.title = '3D'; f.src = l3Src(run); $(box).prepend(f); return f; };

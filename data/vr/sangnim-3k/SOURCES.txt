@@ -1,11 +1,11 @@
 상림 한 바퀴 가상 코스 재료 출처 / Sources
 
-길 모양: 보스 GPS 걷기 기록 (2026-11-21)
+길 모양: 방구석일주가 현장에서 걸으며 남긴 GPS 기록 (2026-11-21)
 숲·물길·찻길·건물: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
 산 높이: Terrain Tiles (Mapzen, AWS Open Data)
 하늘·낙엽·땅 사진: Poly Haven (CC0)
 잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
-거점 사진: 보스 촬영
+거점 사진: 방구석일주 직접 촬영
 사람 그림: 방구석일주가 AI로 만든 그림. 실제 인물이 아님
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
 
