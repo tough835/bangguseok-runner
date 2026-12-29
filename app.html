@@ -205,7 +205,7 @@
   #doorFx{position:fixed;left:8px;z-index:23;pointer-events:none;width:96px;height:132px;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s}
   #doorFx.out{transform:translateY(30px) scale(.6);opacity:0}
   #doorFx .dfr{position:absolute;inset:0;border:5px solid #5b4a3a;border-bottom:none;border-radius:8px 8px 0 0;background:#0d0d0f;overflow:hidden;transition:background .2s}
-  #doorFx.p1 .dfr,#doorFx.p2 .dfr,#doorFx.p3 .dfr{background:#fff3c4;box-shadow:0 0 18px rgba(255,220,120,.5)}
+  #doorFx.p1 .dfr,#doorFx.p2 .dfr,#doorFx.p3 .dfr,#doorFx.p4 .dfr{background:#fff3c4;box-shadow:0 0 18px rgba(255,220,120,.5)}
   #doorFx .dlf{position:absolute;top:5px;bottom:0;left:5px;width:86px;background:linear-gradient(90deg,#8a6a4a,#a47e58);border-radius:3px;transform-origin:left center;transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
   #doorFx .dlf:before{content:"ㅂ";position:absolute;left:0;right:0;top:14px;text-align:center;color:#d7f548;font-weight:900;font-size:20px}
   #doorFx .dlf:after{content:"";position:absolute;right:7px;top:52%;width:8px;height:8px;border-radius:50%;background:#d7f548;box-shadow:0 0 0 1.5px #1b1c1f}
@@ -214,9 +214,10 @@
   /* 12/3 보스 그림 '아리판'(드라이브 캐릭터_아리 12장) · 12/22 보스 "이미지가 연결이 부자연스럼" → 그림을 얼굴 크기·발 위치 한 규격(img/who/ari2/, 360×495)으로 맞추고,
      그림을 바꿀 때 12장을 겹쳐 두고 '움츠렸다(발은 그대로) → 새 그림으로 펴짐'으로 이음. 몸짓은 끊김(steps) 대신 발을 땅에 둔 채 부드럽게 */
   #doorWho{position:absolute;left:-10px;bottom:-4px;width:139px;height:191px;z-index:2;display:none;pointer-events:none}
-  #doorFx.p1 #doorWho,#doorFx.p2 #doorWho,#doorFx.p3 #doorWho{display:block}
-  /* 12/26 보스 "몸이 자연스럽게 움직이는 것 · 다 되면 앱에 넣어 줘": 관절로 움직이는 영상(img/who/ari5/, 때마다 하나, 7.75초) — 걸어 나옴~들어감이 한 번에 이어짐.
-     영상은 위 절반 = 색, 아래 절반 = 투명도 → 캔버스(WebGL)에서 합쳐 그림. 영상이 안 되는 폰은 멈춘 그림(ari2) */
+  #doorFx.p1 #doorWho,#doorFx.p2 #doorWho,#doorFx.p3 #doorWho,#doorFx.p4 #doorWho{display:block}
+  #doorFx .dlf{z-index:3}#doorFx.up #doorWho{z-index:4}   /* 12/29 문이 열리고 닫힐 때는 사람이 문짝 뒤, 다 나온 뒤(up)에는 앞 */
+  /* 12/26 보스 "몸이 자연스럽게 움직이는 것 · 다 되면 앱에 넣어 줘": 관절로 움직이는 영상(img/who/suit/, 때마다 하나, 8.6초) — 걸어 나옴~들어감이 한 번에 이어짐.
+     영상은 위 절반 = 색, 아래 절반 = 투명도 → 캔버스(WebGL)에서 합쳐 그림. 영상이 안 되는 폰은 멈춘 그림(img/who/suit/*.webp) */
   #doorWho canvas{position:absolute;left:-4px;top:7px;width:144px;height:192px;display:none}
   #doorWho img{position:absolute;inset:0;width:139px;height:191px;display:none}
   #doorWho.vid canvas,#doorWho.pic img{display:block}
@@ -1591,7 +1592,7 @@ var bootStep = (function(){
     <button class="zout" data-zone="out"><i>🌳</i><b data-t="zOut"></b><em data-t="zOutSub"></em><small data-t="zOutEx"></small></button>
   </div>
   <div class="homeToday" id="homeToday"></div>
-  <div class="nuHi nuOnly"><img src="img/who/ari/hello.webp" alt=""><div class="nuBub" id="nuSay"></div></div>   <!-- 12/11 새 화면: 응원 캐릭터 한 줄 -->
+  <div class="nuHi nuOnly"><img alt=""><div class="nuBub" id="nuSay"></div></div>   <!-- 12/11 새 화면: 응원 캐릭터 한 줄 -->
   <div class="nuHero nuOnly" id="nuHero"></div>   <!-- 12/11 새 화면: 이어서 갈 코스 표지 (사진 → 없으면 전체 길 그림 · 산은 높이 그래프) + 방구석·바깥 -->
   <button class="nuSteps nuOnly" id="nuSteps"></button>   <!-- 12/11 새 화면: 오늘 걸음 크게 -->
   <div id="homeTrip" class="hidden"></div>   <!-- 12/2 보스 '적용해': 걸은 거리로 서울→부산 여행 -->
@@ -2045,7 +2046,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612292130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612292150';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5117,15 +5118,18 @@ function doorScene(when){   // 한 장면 뽑기 — 바로 앞에 나온 마디
 const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (보관용 옛 그림 · 12/3부터 아리판 img/who/ari/ 12장 = ARI)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
 /* 12/3 보스 그림 '아리판' 12장(img/who/ari/) — 정지 그림을 빨리 갈아 끼우며 짤처럼 · 이전 SVG 캐릭터는 커밋 2bc4dad 에 있음 */
 const ARI = { sleepy: 1, shock: 1, start: 1, thumb: 1, clap: 1, run: 1, arrive: 1, hello: 1, stretch: 1, base: 1, tired: 1, hype: 1 };
-const ARI_V = 1, ariSrc = k => 'img/who/ari/' + k + '.webp?v=' + ARI_V;
+const ARI_V = 2, ariRnd = () => { let l = -1, k; try { l = +(localStorage.bgsj_suit1 || -1); } catch(e){} k = Math.floor(Math.random() * (l < 0 ? 12 : 11)); if (l >= 0 && k >= l) k++; try { localStorage.bgsj_suit1 = k; } catch(e){} return k; };   // 옷 12벌 가운데 하나, 바로 앞에 입은 것만 빼고
+const ARI_NOW = ariRnd(), ariSrc = (k, n = ARI_NOW) => 'img/who/suit/s/' + k + '_' + (n + 1) + '.webp?v=' + ARI_V;   // 12/29 첫 화면·기록·작은 응원 글도 츄리닝. 첫 화면과 기록은 앱을 켤 때마다 바뀜
+{ const i = document.querySelector('.nuHi img'); if (i) i.src = ariSrc('hello'); }
 const ARI_CHEER = { start: 'start', q1: 'thumb', half: 'clap', q3: 'run', arr: 'arrive', keep: 'hello' };   // 응원 때 → 그림
 const ARI_ALT = { keep: 'tired' };   // 응원 마디 중간에 번갈아 끼울 그림 (기본 = 12 격한응원 · 안부 = 11 운동하기 싫음)
 const WHO_M = { sleepy: 'sleepy', angry: 'shock', cheer: 'thumb', yawn: 'stretch' };   // 작은 응원 글(산 코스) 얼굴
-const ARI2_V = 1, ari2Src = k => 'img/who/ari2/' + k + '.webp?v=' + ARI2_V;   // 12/22 문 응원용: 얼굴 크기·발 위치를 맞춘 12장 (만들기 tools/ari_align.py · ariSrc 옛 칸은 첫 화면·기록·작은 응원 글이 계속 씀)
-/* 12/26 관절 영상 10개(img/who/ari5/): 응원 때마다 하나, 432×576 두 개를 위아래로 붙임(위 색 · 아래 투명도), 1초 60칸
-   시간표(영상 0초 = 문이 열린 때 0.65초): 0 걸어 나옴 · 0.8 졸림 · 1.5 깜짝 버럭 · 3.15 응원 · 6.45 기지개 · 7.1 손 흔들며 뒷걸음 · 7.75 끝(문 닫힘) */
+const ARI2_V = 1, ari2Src = k => 'img/who/suit/' + k + '.webp?v=' + ARI2_V;   // 12/22 문 응원용: 얼굴 크기·발 위치를 맞춘 12장 (만들기 tools/ari_align.py · 첫 화면·기록·작은 응원 글은 ariSrc)
+/* 관절 영상 10개(img/who/suit/): 응원 때마다 하나, 432×576 두 개를 위아래로 붙임(위 색 · 아래 투명도와 옷 자리), 1초 60칸
+   12/29 보스 "한 동작이 다음 동작으로 중간 이미지가 없이 바로 툭 넘어가니까" → 동작 수를 줄이고 사이를 모두 채움. 점프·눈 비비기·기지개는 뺌.
+   시간표(영상 0초 = 문이 열린 때 0.65초): 0 문 안쪽에서 작게 걸어 나옴 · 2.0 알아봄 · 2.7 두 팔 벌려 버럭 · 3.5 응원 · 6.8 손 흔들며 뒷걸음 · 8.3 문 닫힘 · 8.6 끝 */
 const ARI5 = ['start', 'q1', 'half', 'run', 'walk', 'hike', 'stair', 'bike', 'arr', 'keep'];
-const ARI5_V = 1, ari5Src = k => 'img/who/ari5/' + k + '.mp4?v=' + ARI5_V;
+const ARI5_V = 1, ari5Src = k => 'img/who/suit/' + k + '.mp4?v=' + ARI5_V;   // 12/29 츄리닝 12벌: 영상에는 옷 색이 없고 lib/alphavid.js 가 나올 때마다 무작위로 입힘(바로 앞 옷은 뺌)
 const ariRun = () => S.act === 'bike' ? 'bike' : S.act === 'stair' ? 'stair' : S.act === 'hike' ? 'hike' : curSpeed() >= WALK_RUN_LIMIT ? 'run' : 'walk';   // 4분의 3 때 = 지금 하는 운동
 const doorKind = w => w === 'q3' ? ariRun() : ARI5.includes(w) ? w : 'q1';
 const doorCalm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -5155,23 +5159,26 @@ function doorFx(lines){
   el.className = 'out'; bub.className = 'hidden'; void el.offsetWidth; el.className = 'p0';
   const cw = lines.w === 'q3' ? ariRun() : ARI_CHEER[lines.w] || 'thumb', alt = ARI_ALT[lines.w] || 'hype';
   const who = $('doorWho'), t0 = performance.now(), vk = doorKind(lines.w), has = k => (DOOR.clip[k] || {}).buf; who.className = ''; DOOR.w = lines.w;
-  let still = null, pics = false; const pic = k => { still = k; if (!pics) return; const im = who.querySelector('img') || who.appendChild(new Image()); im.alt = ''; im.src = ari2Src(ARI[k] ? k : 'run'); };   // 멈춘 그림(영상이 안 될 때만 보임)
+  let still = null, pics = false; const pic = k => { still = k; if (!pics) return; const old = [...who.querySelectorAll('img')], im = who.appendChild(new Image()); im.alt = ''; im.src = ari2Src(ARI[k] ? k : 'run'); im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); setTimeout(() => old.forEach(o => o.remove()), 270); };   // 멈춘 그림(영상이 안 될 때만 보임): 앞 그림 위에 겹치며 바뀜
   const toStill = () => { if (!DOOR.on) return; pics = true; DOOR.arm = ''; who.className = 'pic'; ['base', 'sleepy', 'shock', cw, alt, 'stretch'].forEach(k => { new Image().src = ari2Src(ARI[k] ? k : 'run'); }); pic(still || 'base'); };
   const play = () => { pics = false; who.className = 'vid'; DOOR.av.play(650 - (performance.now() - t0), toStill); };   // 영상 0초 = 문이 열리는 0.65초
   const k0 = has(vk) ? vk : ['q1', 'half', 'start'].find(has) || vk;   // 그 때 영상을 아직 못 받았으면 받아 둔 다른 응원으로
-  if (DOOR.arm === k0 && !doorNoVid()) play(); else { toStill(); doorArm(k0).then(ok => { if (ok && DOOR.on && DOOR.t0 === t0 && performance.now() - t0 < 2050) play(); }); }   // 늦어도 버럭(2.15초) 전에 준비되면 그 자리부터 이어서 틂
+  if (DOOR.arm === k0 && !doorNoVid()) play(); else { toStill(); doorArm(k0).then(ok => { if (ok && DOOR.on && DOOR.t0 === t0 && performance.now() - t0 < 2600) play(); }); }   // 늦어도 버럭(3.37초) 전에 준비되면 그 자리부터 이어서 틂
   { const f = window.l3Fps || 60; DOOR.lite = Math.max(DOOR.need || 0, f > 54 ? 0 : f > 40 ? 1 : 2); }   // 문이 열리기 전(0.65초)에 풍경부터 가볍게
   DOOR.t0 = t0; if (!has(vk) && !doorCalm()) doorLoad(vk);
-  at(650, () => { el.className = 'p1'; pic('base'); who.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 200 }); say(lines[0]); });   // 문 안에서 걸어 나옴 → 눈 비비며 졸림
-  at(1350, () => pic('sleepy'));
-  at(2150, () => { el.className = 'p2'; pic('shock'); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 깜짝 버럭
-  at(3800, () => { pic(cw); say(lines[2]); });   // 응원 3.3초: 때 그림 → 격한 응원 → 때 그림 (12/22: 0.5초마다 네 번 바뀌던 것을 두 번으로)
-  at(4900, () => pic(alt)); at(6000, () => pic(cw));
-  at(7100, () => { el.className = 'p3'; pic('stretch'); say(lines[3]); });   // 기지개
-  at(8280, () => who.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120 }));   // 뒷걸음으로 문 안에 들어간 뒤 문이 닫힘
-  at(8400, () => { el.className = ''; say(T.v_bang, true); });
-  at(9200, () => { el.className = 'out'; bub.className = 'hidden'; });
-  at(9600, doorFxHide);
+  at(650, () => { el.className = 'p1'; pic('base'); });   // 문이 열리며 안쪽에 작게 보임 → 걸어 나오며 커짐
+  at(1000, () => say(lines[0]));
+  at(1550, () => { el.className = 'p1 up'; });
+  at(2300, () => pic('sleepy'));
+  at(3370, () => { el.className = 'p2 up'; pic('shock'); say(lines[1]); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} });   // 두 팔 벌려 버럭
+  at(4850, () => { pic(cw); say(lines[2]); });   // 응원
+  at(6100, () => pic(alt)); at(7000, () => pic(cw));
+  at(7950, () => { el.className = 'p3 up'; pic('stretch'); say(lines[3]); });   // 손 흔들며 뒷걸음
+  at(8800, () => pics && who.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'none' }).finished.then(() => { who.className = ''; }).catch(() => {}));   // 멈춘 그림은 문이 닫히기 전에 사라짐
+  at(8950, () => { el.className = 'p4'; });   // 문 안에 선 채로 문짝이 닫힘
+  at(9180, () => { el.className = ''; say(T.v_bang, true); });
+  at(9900, () => { el.className = 'out'; bub.className = 'hidden'; });
+  at(10300, doorFxHide);
 }
 const DOOR_GAP = 300, DOOR_MIN = 40;   // 문 응원 사이 최소 40초 (예전: 5분)
 const doorFree = () => S.elapsed - (S.doorAt == null ? -1e9 : S.doorAt) >= DOOR_MIN;
@@ -5216,7 +5223,7 @@ function doorTick(){   /* 11/22 보스: 출발 직후 · 4분의 1 · 중간 · 
 function doorFxHide(){ DOOR.t.forEach(clearTimeout); DOOR.t = []; const on = DOOR.on; DOOR.on = false; $('doorWho').className = ''; if (on){ DOOR.av && DOOR.av.stop(); if (S.running) doorNext(DOOR.w); } $('doorFx').className = 'hidden out'; $('doorBub').className = 'hidden'; }
 function cheerFxHide(){ const el = $('cheerFx'); clearTimeout(MTC.t2); if (el.classList.contains('hidden')) return; el.classList.add('out'); setTimeout(() => el.classList.add('hidden'), 500); }
 function cheerShow(c){
-  const el = $('cheer'); cheerFxHide(); if (WHO_M[c.emo]) $('chEmo').innerHTML = '<img class="ari" src="' + ariSrc(WHO_M[c.emo]) + '" alt="">'; else $('chEmo').textContent = c.emo; $('chTx').textContent = c.tx; $('chRest').classList.toggle('hidden', !c.rest);
+  const el = $('cheer'); cheerFxHide(); if (WHO_M[c.emo]) $('chEmo').innerHTML = '<img class="ari" src="' + ariSrc(WHO_M[c.emo], ariRnd()) + '" alt="">'; else $('chEmo').textContent = c.emo; $('chTx').textContent = c.tx; $('chRest').classList.toggle('hidden', !c.rest);
   { let pt = 0; ['map', 'hudTop', 'infoPanel'].forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); }); if (pt) el.style.top = Math.round(pt + 8) + 'px'; }   // 거점 알림과 같은 자리(위쪽 칸 바로 아래) — 화살표(내 위치)를 가리지 않게
   el.classList.remove('hidden', 'out'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';   // 뜰 때마다 통통 튀게
   try { if (!document.hidden) navigator.vibrate && navigator.vibrate(60); } catch(e){}
@@ -9417,7 +9424,7 @@ function nuRecFill(){
     (pl ? '<div class="nuPlH">' + esc(T.nu_places || '') + '</div><div class="nuPls">' + pl + '</div>' : '') +
     medalShelf() +
     (passOn() ? passCard() : '<div class="nuPlH">' + esc(pcHead) + '</div>' + (pc ? '<div class="nuPls">' + pc + '</div>' : '<div class="nuPcH">' + (ko ? '길 코스를 한 번 완주하면 엽서를 받아요. 실제로 가서 거점을 지나면 금박이 돼요' : 'Finish a trail course once to get its postcard. Visit it for real to make it gold') + '</div>')) +
-    '<div class="nuCheer"><img src="img/who/ari/clap.webp" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
+    '<div class="nuCheer"><img src="' + ariSrc('clap') + '" alt=""><span>' + esc(wk.size ? fillT('nu_wk', { n: wk.size }) : T.nu_wk0) + '</span></div>';
   { const lg = box.querySelector('.nuCal .lg'); if (lg){ let f = 11; while (f > 8 && lg.scrollWidth > lg.clientWidth + 1){ f -= .5; lg.style.fontSize = f + 'px'; } } }   // 12/16 글자 큰 폰·긴 언어도 한 줄: 넘치면 글자만 조금 줄임
   if ($('nuPass')){ $('nuPass').onclick = () => passOpen(); }
   box.querySelectorAll('[data-md]').forEach(d => d.onclick = () => medalOpen(d.dataset.md[0], d.dataset.md.slice(2)));
