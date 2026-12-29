@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291210';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4456,7 +4456,7 @@ function advanceClimb(dm){
    · 100m 시간이 없는 옛 기록은 평균 속도로. 앞 기록이 없으면 아무것도 안 보임. 지난번 운동 시간이 끝나면 사라짐 */
 const GH = { on: false, t: null, sec: 0, m: 0, d: 0, go: 0, kmh: 0, side: 0, said: 0, sp: null };
 const ghStore = () => { try { return JSON.parse(localStorage.getItem('bgsj_pace')) || {}; } catch(e){ return {}; } };
-const ghOk = () => LAB_ON() && S.running && !S.free && !S.gps && !isClimb();
+const ghOk = () => S.running && !S.free && !S.gps && !isClimb();   // 12/29 보스 '검수하고 문제없는 것은 오픈': 모두에게(전엔 실험실 폰만)
 const ghAt = (t, M, m) => { const i = Math.min(t.length - 2, Math.floor(m / 100)), a = i * 100, b = Math.min(M, a + 100); return i < 0 ? 0 : t[i] + (t[i + 1] - t[i]) * Math.min(1, (m - a) / Math.max(1, b - a)); };   // t[i] = i × 100m 를 지난 때(초), 마지막 = 지금(M미터)
 function ghStart(){
   Object.assign(GH, { on: false, t: null, d: 0, go: 0, kmh: 0, side: 0, said: 0, sp: { t: [0], m: 0, el: 0 } });
@@ -4485,7 +4485,7 @@ const ghTxt = () => Math.abs(GH.d) < 3 ? [T.gh_even, '0 m'] : [GH.d < 0 ? T.gh_a
 function ghDot(g, q, r){ g.fillStyle = '#b9ec1f'; g.strokeStyle = '#1d2a06'; g.lineWidth = 1.6 * DPR; g.beginPath(); g.arc(q[0], q[1], r * DPR, 0, 7); g.fill(); g.stroke(); }   // 지도의 점 = 3D의 연두 옷
 const ghPos = pos => (((pos + GH.d) % L) + L) % L;
 function ghSave(final){
-  const p = GH.sp; if (!p || !LAB_ON() || S.free || S.gps || isClimb()) return;
+  const p = GH.sp; if (!p || S.free || S.gps || isClimb()) return;
   if (S.elapsed < p.el){ p.t = p.t.filter(x => x <= S.elapsed); p.m = S.sessionM; p.el = S.elapsed; }   // 완주 창에서 끝내면 완주한 때까지만
   const o = ghStore(), t = p.t.slice(1).map(Math.round), id = S.sessionId;
   if (!t.length || final && S.elapsed < 60) delete o[id]; else o[id] = { m: Math.round(p.m), t: t.map((x, i) => x - (i ? t[i - 1] : 0)) };
