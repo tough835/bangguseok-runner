@@ -2042,7 +2042,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291720';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6260,7 +6260,7 @@ function remRoad(g){ if (DB.zone === 'out' || isFree() || DB.pick.type !== 'road
 function sugRoad(g, first){   // first = 지금 길도 맞지만 전에 고른 길이 있으면 그 길로
   const c0 = ALL_ROADS[COURSE.id], last = ALL_ROADS[(DB.selR || {})[g]]; if (roadFit(last, g)) return last; if (first && roadFit(c0, g)) return null;
   const twin = g === 'mtn' && Object.keys(TRAIL_MTN).find(k => TRAIL_MTN[k] === (DB.selM || DB.climb.sel)); if (twin && roadFit(ALL_ROADS[twin], g)) return ALL_ROADS[twin];   // 천국의 계단에서 고른 산과 같은 산길
-  const d3 = v3Sort(v3Items().d3).filter(it => it.type === 'road' && roadFit(it.c, g)); if (d3.length) return d3[0].c;
+  const d3 = v3Sort(v3Items().d3).filter(it => it.type === 'road' && roadFit(it.c, g)); if (d3.length) return (g === 'bike' && d3.find(it => bikeOK(it.c)) || d3[0]).c;   // 자전거는 진짜 자전거길 먼저 (걷기 길을 빌려 타는 곳은 그다음)
   const nf = g === 'mtn' ? null : nearFams(1).find(x => x.c && roadFit(x.c, g)); return nf ? nf.c : Object.values(ALL_ROADS).find(c => !c.long && roadFit(c, g)) || null;
 }
 function autoRoad(first){   // 바꿀 길이 있으면 바꾸고 true (방구석 테마에서만)
