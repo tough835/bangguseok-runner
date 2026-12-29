@@ -1119,7 +1119,9 @@
     #map.big ~ #infoPanel,#infoPanel{right:420px}
     #hudBottom:not(.hidden) ~ #toast{bottom:20px;left:calc(50% - 150px)}
     #popup:not(.l3),#cheer{left:calc(50% - 150px)}
+    #popup.l3{left:172px;width:min(314px,calc(100vw - 172px - 126px))}   /* 12/29 검수: 가로 화면은 왼쪽 단추 줄(지도·소리·유튜브) 옆, 이름 칸 바로 아래 → 사진이 있는 카드도 속도 칸 위에서 끝남 */
   }
+  @media (orientation: landscape) and (max-height: 340px){ #popup.l3 .ph{height:40px} }   /* 12/29 검수: 아주 낮은 가로 화면은 사진을 낮춰 속도 칸을 안 덮음 */
   /* ── 12/10 보스 '날렵하고 세련되게': 공통 값 한 벌 (배치·크기·기능은 그대로, 굵기·선·글자 다듬기만) ──
      · 굵기 3단계: 큰 숫자 900 / 제목·큰 버튼 800 / 버튼·라벨 700  (전엔 글자마다 900이 섞여 무거워 보였음)
      · 카드 = 한 색 + 가는 선 1px, 강조 테두리는 얇고 옅게
@@ -2014,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612281650';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291130';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3834,8 +3836,8 @@ function fmtTime(sec){ sec = Math.floor(sec); const h = Math.floor(sec/3600), m 
 let popupOut = 0, popupQueue = [], popupTimer = null, popupPos = 0, popupAt = null;
 function placePopup(){   // 위쪽 칸(작은 지도·알약·정보창) 바로 아래에 놓기
   const pp = $('popup'); if (pp.classList.contains('hidden')){ clearInterval(popupPos); return; }
-  const v3 = l3On(); pp.classList.toggle('l3', v3);   // 12/26 가상 코스·석촌호수 3D 위에서는 작은 지도 왼쪽 하늘 자리에 → 길과 오른쪽 단추를 안 가림
-  let pt = v3 ? 2 : 0; (v3 ? landUI() ? ['hudTop', 'b3d'] : ['hudTop'] : ['map', 'hudTop', 'infoPanel']).forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden')) pt = Math.max(pt, e.getBoundingClientRect().bottom); });
+  const v3 = l3On() || document.body.classList.contains('l3fs'); pp.classList.toggle('l3', v3);   // 12/26 가상 코스·석촌호수 3D 위에서는 작은 지도 왼쪽 하늘 자리에 → 길과 오른쪽 단추를 안 가림 · 12/29 검수: 계기판을 코스 위에 얹은 지도·빌딩 3D 화면도 같은 자리(전엔 카드가 오른쪽 단추를, 가로 화면에선 속도 칸을 덮었음)
+  let pt = v3 ? 2 : 0; (v3 ? landUI() ? ['namePill', 'altiPill', 'notePill', 'gCard', 'rgCard', 'rgApp'] : ['hudTop'] : ['map', 'hudTop', 'infoPanel']).forEach(id => { const e = $(id); if (e && !e.classList.contains('hidden') && !e.classList.contains('off')) pt = Math.max(pt, e.getBoundingClientRect().bottom); });
   pp.style.top = pt === 2 ? 'calc(10px + env(safe-area-inset-top))' : pt ? Math.round(pt + 8) + 'px' : '';
 }
 function reopenHub(){ const p = S.lastHub; if (!p || !S.running) return; clearTimeout(popupTimer); popupTimer = null; popupQueue.unshift(p); nextPopup(); }   // 거점 칸을 누르면 마지막 거점 소개를 다시
