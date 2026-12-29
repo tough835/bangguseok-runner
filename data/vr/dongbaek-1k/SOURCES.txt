@@ -1,0 +1,39 @@
+부산 동백섬 한 바퀴 가상 코스 재료 출처 / Sources
+
+길·건물·물가·바위·숲 자리·계단·광안대교 선: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+먼 산 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+누리마루·등대·출렁다리·인어상·정자·바위·데크·갈매기·배·안내판·동백꽃 모양과 그림: 직접 만듦 (로드뷰와 남의 영상은 쓰지 않음)
+사진(생김새 참고만, 재료로 쓰지 않음): 위키미디어 공용
+  Dongbaek Island 20200522 001~019, Carved Stone in Haeundae 20200522 001~002 (Mobius6, 2020-05-22, CC BY-SA 4.0)
+  분류 Dongbaek Island 와 Nurimaru APEC House 의 사진 (Christophe95, 2018-09-28 · H. Y. Shin, 2018-12-30, CC BY 4.0 · Brit in Seoul, 2024-05-15, CC BY-SA 4.0)
+소개 글(시설과 사실): 한국민족문화대백과사전, 부산시 누리마루 안내, 서울신문(2005-11-11), 머니S(2017-01), news-wa.com(2026-09-18), 부산 여행 글 다섯 곳
+철: 2월 말(동백꽃)
+어림해서 만든 곳(실제와 다를 수 있음)
+  길 높이와 계단 수, 누리마루의 높이와 기둥 굵기, 출렁다리의 폭과 문 높이, 등대 높이, 인어상의 자세와 크기
+  바위·나무·의자·가로등의 자리, 안내판과 이정표의 글과 자리, 갈매기와 배
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
