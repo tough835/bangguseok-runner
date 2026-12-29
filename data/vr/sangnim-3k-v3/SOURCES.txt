@@ -1,0 +1,59 @@
+상림 한 바퀴 가상 코스 재료 출처 / Sources
+
+길 모양: 방구석일주가 현장에서 걸으며 남긴 GPS 기록 (2026-11-21)
+숲·물길·찻길·건물: © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright), Overture Maps Foundation (https://overturemaps.org)
+산 높이: Terrain Tiles (Mapzen, AWS Open Data)
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, 아래 전문)
+거점 사진: 방구석일주 직접 촬영
+사람 그림: 방구석일주가 AI로 만든 그림. 실제 인물이 아님
+명소 이름과 자리: 함양군 문화관광 상림안내도, 디지털함양문화대전, 열린관광 모두의 여행(한국관광공사), 위키미디어 공용. 사진은 넣지 않고 모양만 보고 새로 그림
+구조물 자리와 모양, 길바닥: 방구석일주가 현장에서 걸으며 찍은 영상(2026-11-21)을 보고 새로 그림. 영상 그림은 넣지 않음
+안내판과 비석 겉면: 직접 그림. 읽히는 글자만 적음
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+
+상림 초가을 판(9월 하순 모습, 2026-12-29)
+· 꽃과 연잎, 수수, 꽃무릇 그림(fl.webp)과 꽃밭: 이 앱을 위해 코드로 직접 그림. 바깥 사진·그림 없음
+· 푸른 나무와 잎 그림: ez-tree(MIT) 재료로 직접 만듦
+· 산책로와 칸 나눔: © OpenStreetMap contributors (ODbL)
+· 꽃 이름과 피는 때(사실만 확인): 쿠키뉴스 2023-09-20 https://www.kukinews.com/article/view/kuk202309190275 · 한국금융경제신문 2026-09-28 https://www.kfenews.co.kr/news/articleView.html?idxno=665398 · 아던트뉴스 2026-09-13 https://www.ardentnews.co.kr/news/articleView.html?idxno=19122 · 투어톡톡 2026-09-24 https://www.tourtoctoc.com/news/articleView.html?idxno=13313 · 뉴시스 2023-09-12 https://www.newsis.com/view/NISX20230912_0002447194
+· 수수밭: 이 고장 사람이 알려 준 것
+· 어림한 것: 칸마다 심은 꽃 종류, 수수밭 자리, 빅토리아연꽃 못 자리
+
+--- ez-tree ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+상림 구조물 모형 11가지(권석도 장군 동상, 사운정, 네모 정자, 둥근 창 화장실, 바퀴 모양 등 2, 말뚝 2, 만세기념비, 신도비, 이은리 석불): AI(ChatGPT)로 이 앱을 위해 만든 것. 모양과 그림을 줄여 props.json 의 tm 과 sg.webp 아래 반에 넣음.
+
+깜짝 볼거리 (12/29, fun.json · lib/vfun.js · lib/vfunk.js · img/fun/sangnim-3k.webp)
+· 볼거리 일곱 가지와 함께 뛰는 캐릭터의 모양과 움직임: 이 앱을 위해 코드로 직접 만듦. 바깥 모형·사진·그림 없음. 나뭇잎은 이 코스 풍경의 잎 그림을 같이 씀
+· img/who/face3.webp: 앱의 응원 캐릭터 얼굴에서 뽑음
+· 글의 출처(사실만 확인하고 문장은 새로 씀):
+  - 금호미, 학: 함양군 문화관광 https://www.hygn.go.kr/01240/01241/01272.web
+  - 금호미다리: 함양군 상림안내도 https://www.hygn.go.kr/01240/01241/01251.web
+  - 원앙 가족: 함양군 제공 사진(2016-05-18), 경향신문 https://www.khan.co.kr/article/201605181616001
+  - 수달: 함양군 제공 사진(2019-11-28), 뉴스1 https://www.news1.kr/photos/3940408
+  - 다람쥐와 도토리: 함양군 도토리 채취 금지 안내(2019-10), 뉴시스 https://www.newsis.com/view/NISX20191007_0000790862
+  - 꽃무릇: 함양군 문화관광 https://www.hygn.go.kr/01240/01241/01279.web
+  - 연리목, 흉년의 도토리: 한국관광공사 대한민국 구석구석 https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=fa7f3424-5837-4f55-a31f-70202c9968a3
+  - 연리목을 사랑나무라고 부름: 한국관광공사 https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=61c5b40a-da42-4c62-93e4-8701ccb2b7d7
