@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291430';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291440';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5966,7 +5966,7 @@ function refreshBrowse0(){
   $('browseSeg').querySelectorAll('[data-br]').forEach(b => b.classList.toggle('on', b.dataset.br === br));
   $('regionPane').classList.toggle('hidden', br !== 'region'); $('browsePane').classList.toggle('hidden', br === 'region');
   if (br === 'region') return;
-  const items = isFree() ? browseItems() : browseItems().filter(grpOK); let rows = '';
+  const items = isFree() ? browseItems().filter(it => it.type === 'road' || LAB_ON() || !mtnLab(it.m)) : browseItems().filter(grpOK); let rows = '';
   $('topicChips').classList.toggle('hidden', br !== 'topic'); $('nearNote').classList.toggle('hidden', br !== 'near');
   const mtnTools = br === 'topic' && DB.topic === 'mountain'; $('gpxRow').classList.toggle('hidden', !(br === 'topic' && DB.topic === 'mine')); $('bZones').classList.toggle('hidden', !mtnTools);
   if (br === 'topic'){
@@ -9402,8 +9402,8 @@ function fillApply(){
   const amt = up ? Math.round(S.sessionM) + 'm' : (S.sessionM / 1000).toFixed(2) + 'km';
   $('apSub').textContent = T.apSub.replace('{a}', amt);
   const city = WORLD.cities[DB.region.city] || CITY;
-  const opts = up ? TARGETS.filter(t => inCity(t, DB.region.city)).map(t => [t.id, (t.kind === 'tower' ? '🏙 ' : '⛰ ') + tr(t.name)])
-                  : Object.values(city.courses).filter(c => c.mode === 'distance').map(c => [c.id, '🛣 ' + tr(c.name) + (cMarks(c).match(/🎬|📺/) ? ' ' + cMarks(c).match(/🎬|📺/)[0] : '')]);
+  const opts = up ? TARGETS.filter(t => inCity(t, DB.region.city) && (LAB_ON() || !mtnLab(t))).map(t => [t.id, (t.kind === 'tower' ? '🏙 ' : '⛰ ') + tr(t.name)])
+                  : Object.values(city.courses).filter(c => c.mode === 'distance' && (LAB_ON() || !roadLab(c))).map(c => [c.id, '🛣 ' + tr(c.name) + (cMarks(c).match(/🎬|📺/) ? ' ' + cMarks(c).match(/🎬|📺/)[0] : '')]);
   if (!opts.length) opts.push(up ? [DB.climb.sel, tr(TGT(DB.climb.sel).name)] : [COURSE.id, tr(COURSE.name)]);
   const def = up ? DB.climb.sel : COURSE.id;
   sel.innerHTML = opts.map(([id, nm]) => '<option value="' + id + '"' + (id === def ? ' selected' : '') + '>' + nm + '</option>').join('');
@@ -11864,15 +11864,16 @@ function vidSync(v, kmh){
    · 가상 코스를 늘 보는 사람(출발 때 이미 가상 코스)은 예전처럼 그대로 · 지도 단추로 직접 바꾸면 그 뒤로는 손대지 않음(VFILL.on = false)
    · 메우려고 잠깐 켠 가상 코스는 영상으로 넘어가거나 운동이 끝나면 원래대로(VFILL.tmp) */
 const VFILL = { on: false, st: '', tmp: false };
-function vfillHand(){ VFILL.on = false; VFILL.tmp = false; }   // 사람이 직접 화면을 바꿈
-function vfillEnd(){ if (VFILL.tmp){ DB.l3d = false; saveDB(); } VFILL.on = false; VFILL.tmp = false; VFILL.st = ''; }
+try { if (DB.l3tmp){ DB.l3d = false; delete DB.l3tmp; } } catch(e){}   // 메우는 중에 앱이 꺼졌으면 잠깐 켠 가상 코스 설정을 되돌림
+function vfillHand(){ if (VFILL.tmp){ DB.l3d = false; delete DB.l3tmp; } VFILL.on = false; VFILL.tmp = false; }   // 사람이 직접 화면을 바꿈
+function vfillEnd(){ if (VFILL.tmp){ DB.l3d = false; delete DB.l3tmp; saveDB(); } VFILL.on = false; VFILL.tmp = false; VFILL.st = ''; }
 function vfillTick(){
   if (!VFILL.on) return; const v = COURSE.video; if (!S.running || S.gps || S.free || !v || !v.mine || !v.sync) return;
   const t = vidTab(v), m = ((totalNow() % L) + L) % L, lead = Math.max(8, effSpeed() / 3.6 * 6), a = t[0][1], b = t[t.length - 1][1];
   const z = m < a - lead || m >= b ? 'out' : 'in'; if (z === VFILL.st) return; VFILL.st = z;
-  if (z === 'in'){ if (VFILL.tmp){ DB.l3d = false; VFILL.tmp = false; saveDB(); } if (!VID.on) vidOn(); return; }
+  if (z === 'in'){ if (VFILL.tmp){ DB.l3d = false; delete DB.l3tmp; VFILL.tmp = false; saveDB(); } if (!VID.on) vidOn(); return; }
   if (VID.on && !VID.mine) vidOffNow();
-  if (l3Able() && !DB.l3d){ DB.l3d = true; VFILL.tmp = true; }
+  if (l3Able() && !DB.l3d){ DB.l3d = true; DB.l3tmp = 1; VFILL.tmp = true; }
   showViewMode(true); toastMsg('🎬 ' + T.tm_vidGap.replace('{m}', Math.ceil(m < a ? a - m : L - m + a)));
 }
 function vidTick(kmh){
