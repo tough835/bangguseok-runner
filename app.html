@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291410';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6112,7 +6112,7 @@ function applyPick(){                                      // 코스 종류에 �
 /* ---- 3) 운동 + 4) 방식(지금 운동 | 기록만 입력) ---- */
 const bikeOK = c => /자전거/.test((c && c.kind) || '');
 const mineC = c => !!c && c.kind === '내 코스';   // 직접 다닌 길 = 걷기·조깅·자전거 어디서나 보임
-const VR_BIKE = { 'sangnim-3k': 0, 'seokchon-3k': 1, 'goldengate-3k': 0, 'centralpark-reservoir-3k': 0, 'kokyo-5k': 0, 'champselysees-2k': 0 };   // 1 = 가상 코스가 아직 실험실인 곳 → 실험실 켠 폰만   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
+const VR_BIKE = { 'sangnim-3k': 0, 'seokchon-3k': 0, 'goldengate-3k': 0, 'centralpark-reservoir-3k': 0, 'kokyo-5k': 0, 'champselysees-2k': 0 };   // 1 = 가상 코스가 아직 실험실인 곳 → 실험실 켠 폰만   // 12/26 보스 '자전거를 선택하고 그 코스를 하게 되면 핸들이 나오게': 가상 코스가 있는 걷기 길은 방구석에서만 자전거로도 고를 수 있음(현장은 걷는 숲길이라 그대로 막음)
 const bikeList = c => bikeOK(c) || mineC(c) || !!(c && c.id in VR_BIKE && (!VR_BIKE[c.id] || LAB_ON()) && DB.zone !== 'out');
 const actGrp = a => a === 'bike' ? 'bike' : (ACTS[a] && ACTS[a].kind === 'up') ? 'up' : 'foot';   // 걷기·조깅 / 자전거 / 등산·계단
 const GRP_NAME = { foot: T.aFoot, bike: T.aBike, up: T.fUpAct };
@@ -11644,7 +11644,7 @@ const L3D_ON = {
   'gamtusan-1k': { lab: 1, opt: { common: 1, own: ['trees', 'near', 'leaves'], lamp: false, props: 1 }, fit: [[0, 0], [951, 950.5]] },   // 오르막이 있는 첫 코스(809 → 1,033m)
   'goldengate-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2756, 2755.2]] },   // 한 방향(끝에서 끝남) · 다리 · 12/29 잰 삼각형 최대 11.7만
   'centralpark-reservoir-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 0], [2537, 2536.6]] },
-  'seokchon-3k': { lab: 1, opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
+  'seokchon-3k': { opt: { common: 1, own: ['trees', 'near'], lamp: false, props: 1 }, fit: [[0, 1405], [1020, 2422], [1400, 2798.4], [2000, 3398.4], [2570, 3962.4]] },   // 풍경 자료는 동호 쪽에서 시작 → 우리 출발점 = 풍경 1405m
   'sangnim-3k': { dir: 'sangnim-3k-v2', fit: [[0, 0], [680, 676], [1200, 1224], [1970, 1965], [2120, 2113], [2340, 2313], [2380, 2360.2]] } };
 const l3Has = () => { const c = L3D_ON[COURSE.id]; return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => !!(L3D_ON[COURSE.id] || {}).lab, l3Name = () => '🏞 ' + T.vr_name;
 window.l3Info = id => id === COURSE.id && L3D_ON[id] ? { len: L, opt: L3D_ON[id].opt, q: L3D_ON[id].q || 0, dir: L3D_ON[id].dir || LAB_ON() && L3D_ON[id].dirLab || '',   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */ fit: L3D_ON[id].fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) } : null;
