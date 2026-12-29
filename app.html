@@ -2016,7 +2016,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612291150';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612291200';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -11603,8 +11603,8 @@ function bld3dTick(st){
 /* ---- 12/28 보스 '빌딩들도 3D 재작업': 빌딩 바깥 계단을 오르며 도시를 내려다봄 (실험실만) ----
    · vtower.html + lib/vtrun.js + lib/vtower.js + data/vt/<빌딩 id>/ + data/vt/*.webp(함께 쓰는 외벽 그림) — 빌딩을 오를 때만 받음
    · 화면은 오른 높이만큼만 움직임(스스로 돌지 않음). 층 표지는 앱의 층수와 같은 셈(오른 높이 ÷ 한 층 높이)
-   · 실제 회원에게 열 때: VT_LAB = false */
-const VT_LAB = true, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't83', 'gjtower', 'esb', 'tokyotower', 'burj', 'eiffel', 'pisatower'];
+   · 실제 회원에게 열 때: VT_LAB = false · 12/29 보스 '검수하고 문제없는 것은 오픈': 12곳 모두 열림 확인 뒤 모두에게(실험실로 되돌리려면 true) */
+const VT_LAB = false, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't83', 'gjtower', 'esb', 'tokyotower', 'burj', 'eiffel', 'pisatower'];
 const VT = { fr: null, id: '', st: null, bad: false, flat: false };
 const vtAble = m => (!VT_LAB || LAB_ON()) && !VT.bad && !VT.flat && !!m && m.kind === 'tower' && VT_ON.includes(m.id) && S.running && !S.free && !LOWP && !NAV.full && !VID.on;
 function vtOff(){ if (VT.fr){ const f = VT.fr; VT.fr = null; l3Free(f); } VT.st = null; VT.id = ''; const e = $('tow3d'); if (e) e.classList.add('hidden'); }
