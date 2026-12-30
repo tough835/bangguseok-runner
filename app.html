@@ -10492,7 +10492,8 @@ function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·�
 }
 function gpsDenied(){   // 위치 거부: 운동을 기록 없이 접고 안내 창
   if (!S.running) return; S.telStart = null;
-  S.sessionM = 0; doEnd(); $('endScreen').classList.add('hidden'); try { $('bHome').click(); } catch(e){}
+  if (S.sessionM >= (isClimb() ? 5 : 100) && S.elapsed >= 60){ doEnd(); }   // 12/30: 한참 걷다가 권한이 꺼진 경우는 평소처럼 끝내 기록을 남김(예전엔 그때까지 기록이 통째로 지워짐)
+  else { S.sessionM = 0; doEnd(); $('endScreen').classList.add('hidden'); try { $('bHome').click(); } catch(e){} }
   $('permSet').classList.toggle('hidden', !BG); $('permBox').classList.remove('hidden');
 }
 $('permOk').onclick = () => $('permBox').classList.add('hidden');
