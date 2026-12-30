@@ -894,6 +894,7 @@
   html body.l3fs.l3bike #hudBottom .bar{margin:0 14px}
   html body.l3fs.l3bike #l3Line{gap:2px;padding:0 5px 2px}
   html body.l3fs.l3bike #l3Line b{font-size:13px;line-height:18px;letter-spacing:-.3px}
+  @media (max-width:340px){ html body.l3fs.l3bike #l3Line{gap:1px;padding:0 2px 2px}html body.l3fs.l3bike #l3Line b{font-size:12px;letter-spacing:-.6px}html body.l3fs.l3bike #l3Line span{font-size:10px;letter-spacing:-.3px} }   /* 12/30 폭 320: 속도계 안 거리 숫자가 잘려 옆 숫자와 붙던 것 */
   html body.l3fs.l3bike #hudBottom .ctrl{margin-top:12px}
   @media (orientation: landscape) and (max-height: 560px){ #spdGr{font-size:14px;line-height:15px}#spdGr i{display:inline;font-size:12px}#spdGr i::after{content:' '} }
   @media (orientation: landscape) and (max-height: 560px){   /* 가로: 한 줄로 — 일시정지 · − · 속도 · ＋ · 종료 */
@@ -991,6 +992,7 @@
   #startScreen .speedRow .val::before{display:none}   /* 버튼이 커져 칸이 좁음: '속도' 글자는 빼고 숫자·단위만 */
   #startScreen #bAuto.auto{max-width:84px;padding:0 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #startScreen #bAuto.auto{height:64px}
+  @media (max-width:340px){ #startScreen .speedRow{gap:6px}#startScreen .speedRow #sMinus,#startScreen .speedRow #sPlus{width:52px}#startScreen #bAuto.auto{max-width:72px} }   /* 12/30 폭 320: 속도 숫자 옆 km/h 가 잘리던 것 — 좁은 폰에서만 －·＋ 단추 폭을 줄여 숫자 칸을 넓힘 */
   #bStart{height:68px;border-radius:18px}
   #bStart .bsN{font-size:16px;font-weight:800;opacity:.85}   /* 11/26 보스 '출발 왼쪽 글귀 너무 작다' */
   #bStart .bsG{font-size:27px;letter-spacing:-.5px}
@@ -7861,7 +7863,7 @@ function updateAutoUI(){
 function spdFit(){
   const n = $('speedVal'), v = n.parentNode, a = $('bAuto'); n.style.fontSize = ''; a.style.padding = a.style.fontSize = '';
   if (a.clientWidth) for (const f of [13, 12, 11]){ if (a.scrollWidth <= a.clientWidth) break; a.style.padding = '0 4px'; a.style.fontSize = f + 'px'; }
-  if (v.clientWidth) for (let f = parseFloat(getComputedStyle(n).fontSize) || 44; f > 26 && v.scrollWidth > v.clientWidth; f--) n.style.fontSize = (f - 1) + 'px';
+  if (v.clientWidth) for (let f = parseFloat(getComputedStyle(n).fontSize) || 44; f > 22 && v.scrollWidth > v.clientWidth; f--) n.style.fontSize = (f - 1) + 'px';
 }
 try { new ResizeObserver(() => spdFit()).observe($('speedVal').parentNode); new MutationObserver(() => spdFit()).observe($('speedVal').parentNode, { childList: true, characterData: true, subtree: true }); } catch(e){}
 $('bAuto').onclick = () => { DB.autoSensor = !DB.autoSensor; saveDB(); updateAutoUI(); if (S.running){ if (DB.autoSensor) sensorStart(); else { sensorStop(); refreshSpeedBox(false); } } };
