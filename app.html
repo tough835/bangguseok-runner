@@ -2065,7 +2065,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612301800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612301900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -7824,6 +7824,13 @@ function updateAutoUI(){
   if (!S.running) $('speedArea').classList.toggle('hidden', autoUse || DB.zone === 'out');
   $('autoNote').textContent = S.act === 'stair' ? T.autoNoteUp : T.autoNote; $('autoNote').classList.toggle('hidden', !autoUse || S.running);   // 자동이면 출발 전 속도 칸은 숨김 (걸음으로 잼)
 }
+/* 12/30 시작 화면 속도 칸이 좁아 'km/h' 끝이 잘리던 것(베트남어, 그리고 모든 언어의 10km/h 이상): 넘칠 때만 숫자를 1px씩 줄임. '자동' 단추 글자도 넘칠 때만 옆 여백·글자를 줄임 */
+function spdFit(){
+  const n = $('speedVal'), v = n.parentNode, a = $('bAuto'); n.style.fontSize = ''; a.style.padding = a.style.fontSize = '';
+  if (a.clientWidth) for (const f of [13, 12, 11]){ if (a.scrollWidth <= a.clientWidth) break; a.style.padding = '0 4px'; a.style.fontSize = f + 'px'; }
+  if (v.clientWidth) for (let f = parseFloat(getComputedStyle(n).fontSize) || 44; f > 26 && v.scrollWidth > v.clientWidth; f--) n.style.fontSize = (f - 1) + 'px';
+}
+try { new ResizeObserver(() => spdFit()).observe($('speedVal').parentNode); new MutationObserver(() => spdFit()).observe($('speedVal').parentNode, { childList: true, characterData: true, subtree: true }); } catch(e){}
 $('bAuto').onclick = () => { DB.autoSensor = !DB.autoSensor; saveDB(); updateAutoUI(); if (S.running){ if (DB.autoSensor) sensorStart(); else { sensorStop(); refreshSpeedBox(false); } } };
 
 
