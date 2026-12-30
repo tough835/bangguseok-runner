@@ -9088,7 +9088,8 @@ function mrDayFill(){
     (LAB_ON() ? '<div class="muted" style="font-size:11px;margin:4px 2px 0">🧪 시간 자료 ' + ({ hc: '삼성(헬스 커넥트)', sh: '폰 15분 칸', hs: '앱 켜둔 때', none: '없음' }[hsx.src] || '-') + ' · 모름 ' + Math.round((hsx.u || 0) * 100) + '%' + (HC.apk ? ' · APK ' + HC.apk : '') + '</div>' : '') +
 
     (td ? '' : '<div class="mrSum"><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div><div><small>' + T.mr_kcSum + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b>' + kcBarOnly(x.kt) + '</div></div>');   // 12/2 보스 승인(아미 추천 '같은 숫자 하나 줄이기'): 일 칸 아래 줄 — 오늘이면 위 '오늘' 카드와 같은 걸은 거리·칼로리라 뺌, '앱 운동 N번'은 바로 아래 'N일 합계'의 운동 N번과 같아 늘 뺌
-  const go = n => { const a = new Date(y, m - 1, d + n, 12); if (a > new Date()) return; REC.dk = calKey(a); refreshRec(); };
+  const go = n => { const a = new Date(y, m - 1, d + n, 12); if (new Date(y, m - 1, d + n) > new Date()) return;   // 12/30 점검: 날짜만 견줌 (낮 12시와 견줘 오전에는 어제에서 오늘로 못 넘어갔음)
+  REC.dk = calKey(a); refreshRec(); };
   $('wkPrev').onclick = () => go(-1); $('wkNext').onclick = () => { if (!td) go(1); };
 }
 function monStat(yy, mm){   // 12/4: 한 달 걸음·칼로리·운동 (월 그래프 막대·고른 달 합계 같이 씀)
