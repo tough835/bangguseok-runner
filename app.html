@@ -4696,7 +4696,8 @@ function sessionRecord(){
     passed: S.passed.slice(), site: S.free ? undefined : (siteOK(sitePlace().key) || undefined), siteHubs: S.gps && !S.free && !up ? (S.siteHubs || []).slice() : undefined, meter: METER.res || undefined, siteFin: S.siteFin || undefined };
 }
 function autosave(final){ try { ghSave(final); } catch(e){}
-  if (final && (S.elapsed < 60 || S.sessionM < (isClimb() ? 5 : 100))){ DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); if (S.sessionM >= 1 || S.elapsed >= 5) S.endRes = 'short'; return; }   // 11/23 보스: 시험으로 눌렀다 끈 운동은 안 남김 (전: 20초·30m 둘 다 미만일 때만)   // 11/19 검수 #2: 몇 초짜리가 '운동 1번'으로 쌓이던 것
+  if (final && !(S.didFin || S.telTop || S.freeHit) && (S.elapsed < 60 || S.sessionM < (isClimb() ? 5 : 100))){   // 12/30: 완주·정상·목표 달성이면 짧아도 남김(결승 60m 앞에서 이어 걸어 완주했는데 '짧아서 안 남음'이던 것)
+    DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); if (S.sessionM >= 1 || S.elapsed >= 5) S.endRes = 'short'; return; }   // 11/23 보스: 시험으로 눌렀다 끈 운동은 안 남김 (전: 20초·30m 둘 다 미만일 때만)   // 11/19 검수 #2: 몇 초짜리가 '운동 1번'으로 쌓이던 것
   if (S.sessionM >= 1){ upsertRecord(sessionRecord()); if (final) S.endRes = S.didFin || S.freeHit ? 'fin' : 'saved'; }
   else if (final){ S.endRes = 'short'; DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); }   // 움직인 게 없으면 빈 기록을 남기지 않음
 }
