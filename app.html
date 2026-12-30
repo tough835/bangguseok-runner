@@ -8712,8 +8712,20 @@ const recWhere = r => recWhere0(r) + (lapsOf(r) >= 1 ? ' · 🔁 ' + fillT('lx_l
 const recAmt = r => (ACTS[r.act] || ACTS.tread).kind === 'up' ? (r.upM || 0).toLocaleString() + 'm' : ((r.distM || 0) / 1000).toFixed(2) + 'km';
 function recLine(r){ const d = new Date(r.date), a = ACTS[r.act] || ACTS.tread;
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + a.icon + ' ' + recAmt(r) + ' ' + recWhere(r) + (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : ''); }
+/* 12/30 '처음부터'(DB.base) 앞의 옛 기록을 지우거나 줄이면 합계만 줄고 기준은 그대로라 진행이 0에 묶여 한동안 안 올라가던 것
+   → 그 기록에서 '처음부터' 앞에 든 몫만큼 기준도 같이 줄임. 기록을 바꾸기 전에 부름(newM = 바뀐 뒤 반영 거리, 지우면 0) */
+function baseFit(r, newM){ try {
+  const c = r && r.credit; if (!c || !DB.base) return;
+  const kOf = q => !q ? null : q.course === 'climb' ? (q.target ? 'c:' + q.target : null) : q.course === 'walk' ? q.target : q.course === 'sangnim' ? 'sangnim-3k' : null;
+  const key = kOf(c), b = key ? +DB.base[key] || 0 : 0; if (!b) return;
+  const old = +c.m || 0, cut = old - (+newM || 0); if (!(cut > 0)) return;
+  let before = 0; DB.records.forEach(x => { if (x !== r && x.id < r.id && kOf(x.credit) === key) before += +x.credit.m || 0; });
+  const part = Math.max(0, Math.min(old, b - before));   // 이 기록 가운데 '처음부터' 앞에 든 몫
+  DB.base[key] = Math.max(0, b - Math.min(cut, part));
+} catch(e){} }
 function applyEdit(r, amt, min){
   const up = (ACTS[r.act] || ACTS.tread).kind === 'up';
+  baseFit(r, up ? amt : Math.round(amt * 1000));
   if (up){ r.upM = Math.round(amt); if (r.credit) r.credit.m = amt; }
   else { r.distM = Math.round(amt * 1000); if (r.credit) r.credit.m = r.distM; }
   if (min != null) r.sec = Math.round(min * 60);
@@ -8901,7 +8913,7 @@ function refreshRec(){
   $('recList').querySelectorAll('[data-del]').forEach(el => el.onclick = () => {
     const id = +el.dataset.del;
     if (REC.delId !== id){ REC.delId = id; refreshRec(); return; }   // 한 번 더 누르면 지움
-    DB.records = DB.records.filter(x => x.id !== id); REC.delId = null; saveDB(); refreshRec();
+    baseFit(DB.records.find(x => x.id === id), 0); DB.records = DB.records.filter(x => x.id !== id); REC.delId = null; saveDB(); refreshRec();
   });
   resetLabel();
 }
@@ -9177,7 +9189,7 @@ $('edSave').onclick = () => {
 };
 $('edDel').onclick = () => {
   if (!REC.delArm){ REC.delArm = true; $('edDel').textContent = T.delAsk.split('?')[0] + '?'; toastMsg(T.delAsk); return; }
-  DB.records = DB.records.filter(x => x !== REC.edit); saveDB(); $('editBox').classList.add('hidden'); refreshRec();
+  baseFit(REC.edit, 0); DB.records = DB.records.filter(x => x !== REC.edit); saveDB(); $('editBox').classList.add('hidden'); refreshRec();
 };
 $('edClose').onclick = () => $('editBox').classList.add('hidden');
 document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { REC.per = b.dataset.per; REC.day = ''; refreshRec(); });
