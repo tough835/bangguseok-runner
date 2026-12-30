@@ -434,6 +434,7 @@
   .wlFine a{color:var(--mut);text-decoration:underline}
   #wlTip{position:fixed;z-index:34;left:16px;right:16px;margin:0 auto;max-width:328px;background:var(--vt);color:#1b1c1f;font-weight:800;font-size:15px;padding:10px 14px;border-radius:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
   #wlTip:after{content:'';position:absolute;left:var(--ax,25%);margin-left:-8px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--vt)}
+  #wlTip.up:after{top:auto;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--vt)}
   .modal{z-index:35;position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
   .modal .sb{width:min(88vw,360px);background:#1b1c1f;border-radius:20px;padding:20px}
   #pubBox .sb{max-height:90vh;overflow:auto}#pubBox .form input{font-size:17px;height:48px}.pubNote{margin:12px 0 4px;font-size:12.5px;line-height:1.5;word-break:keep-all}
@@ -13312,9 +13313,10 @@ if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 �
 applyPick(); try { remRoad(curGrp()); } catch(e){}
 /* 12/3 보스 승인 A안: 처음 켜면 환영 한 장(무슨 앱 + 통계 + 약관·방침). '시작하기' = 동의. 언어도 여기서 고름 */
 function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말풍선, 아무 데나 누르면 사라짐
-  const z = document.querySelector('#homeScreen .zin'), t = $('wlTip'); if (!z || !t || $('homeScreen').classList.contains('hidden')) return;
-  const r = z.getBoundingClientRect(); t.style.top = (r.bottom + 12) + 'px'; t.classList.remove('hidden');
-  const q = t.getBoundingClientRect(); t.style.setProperty('--ax', Math.max(22, Math.min(q.width - 22, r.left + r.width / 2 - q.left)) + 'px');
+  const z = [...document.querySelectorAll('#nuHero [data-nz=in],#homeScreen .zin')].find(e => e.getBoundingClientRect().width > 0), t = $('wlTip'); if (!z || !t || $('homeScreen').classList.contains('hidden')) return;   // 12/30 새 첫 화면의 보이는 '방구석' 단추를 가리킴(숨은 옛 단추를 잡아 화면 맨 위에 뜨던 것)
+  const r = z.getBoundingClientRect(); t.classList.remove('up'); t.style.top = (r.bottom + 12) + 'px'; t.classList.remove('hidden');
+  let q = t.getBoundingClientRect(); if (q.bottom > innerHeight - 8){ t.classList.add('up'); t.style.top = Math.max(8, r.top - 12 - q.height) + 'px'; q = t.getBoundingClientRect(); }   // 아래에 자리가 없으면(눕힌 화면) 단추 위에
+  t.style.setProperty('--ax', Math.max(22, Math.min(q.width - 22, r.left + r.width / 2 - q.left)) + 'px');
   const off = () => { t.classList.add('hidden'); removeEventListener('pointerdown', off, true); };
   setTimeout(() => addEventListener('pointerdown', off, true), 300); setTimeout(off, 15000);
 }
