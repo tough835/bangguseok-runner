@@ -11027,12 +11027,16 @@ function rankSend(c, sec, day){
   try { localStorage.setItem('bgsj_rankq', JSON.stringify(q.slice(-30))); } catch(e){}
   delete RANK.cache[k]; return rankFlush();
 }
+let RANK_BUSY = null;
 function rankFlush(){
+  if (RANK_BUSY) return RANK_BUSY;   // 12/30: 보내는 중에 또 부르면(다시 이어짐 신호 + 5초 뒤 보내기) 같은 줄이 두 번 가던 것
   if (!rankOn() || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || !navigator.onLine) return Promise.resolve(false);
   let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_rankq') || '[]'); } catch(e){} if (!q.length) return Promise.resolve(true);
-  return Promise.all(q.map(x => fetch(RANK_URL, { method: 'POST', headers: { apikey: TEL.key, Authorization: 'Bearer ' + TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(x), keepalive: true })
+  return RANK_BUSY = Promise.all(q.map(x => fetch(RANK_URL, { method: 'POST', headers: { apikey: TEL.key, Authorization: 'Bearer ' + TEL.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(x), keepalive: true })
     .then(r => r.ok || r.status === 400 || r.status === 409 || r.status === 403).catch(() => false)))   // 409 = 같은 기록 이미 있음 · 400/403 = 서버가 거른 기록(다시 안 보냄)
-    .then(ok => { const left = q.filter((x, i) => !ok[i]); try { localStorage.setItem('bgsj_rankq', JSON.stringify(left)); } catch(e){} return !left.length; });
+    .then(ok => { const sent = new Set(q.filter((x, i) => ok[i]).map(x => JSON.stringify(x))); let cur = q; try { cur = JSON.parse(localStorage.getItem('bgsj_rankq') || '[]'); } catch(e){}   // 보내는 사이 새로 쌓인 줄은 지킴
+      const left = cur.filter(x => !sent.has(JSON.stringify(x))); try { localStorage.setItem('bgsj_rankq', JSON.stringify(left)); } catch(e){} return !left.length; })
+    .finally(() => { RANK_BUSY = null; });
 }
 window.addEventListener('online', () => { try { rankFlush(); } catch(e){} });
 setTimeout(() => { try { rankFlush(); } catch(e){} }, 5000);
@@ -11114,7 +11118,7 @@ function rankFill(c){   // 고른 코스 카드의 🏆 칸 채우기 (서버 �
       const sec = Math.round(m.first.sec * c.lengthM / (m.lengthM || c.lengthM));   // 1바퀴 = 공식 코스 길이 기준
       const act0 = /bike/.test(m.act || '') ? 'bike' : 'foot', k = c.id + '|' + act0; DB.rankMine = DB.rankMine || {}; if (!DB.rankMine[k] || sec < DB.rankMine[k]) DB.rankMine[k] = sec; saveDB();
       let q = []; try { q = JSON.parse(localStorage.getItem('bgsj_rankq') || '[]'); } catch(e2){}
-      q.push({ course: c.id, act: act0, day: m.first.day, sec, nick: nickNow(), build: String(BUILD).slice(0, 20) }); try { localStorage.setItem('bgsj_rankq', JSON.stringify(q)); } catch(e2){}
+      q.push({ course: c.id, act: act0, day: m.first.day, sec, nick: nickNow(), build: String(BUILD).slice(0, 20) }); try { localStorage.setItem('bgsj_rankq', JSON.stringify(q.slice(-30))); } catch(e2){}
       RANK.cache = {}; rankFlush().then(() => { toastMsg(T.rk_pioDone); setTimeout(() => rankFill(c), 600); }); };
   }));
 }
