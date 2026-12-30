@@ -4023,7 +4023,7 @@ function nextPopup(){
   popupAt = S.running ? totalNow() : null;   // 11/26: 거점을 지나 200m 더 가면 닫힘 (9초 전이라도)
   popupTimer = setTimeout(nextPopup, 9000);   // 11/19 검수 #6: 5.5초는 너무 짧음
 }
-$('popup').onclick = () => { clearTimeout(popupTimer); nextPopup(); };
+/* 12/30 점검: 여기 있던 $('popup').onclick 은 뺌 — 위의 누름 처리(사진은 빼고 닫기)와 겹쳐 한 번 누르면 다음 알림까지 넘어갔음 */
 
 function advance(dm){
   const before = totalNow();
