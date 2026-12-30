@@ -6653,7 +6653,7 @@ function pickRoad(cid, id){
   DB.pick = { type: 'road', id }; DB.grp = TRAIL_MTN[id] ? 'mtn' : S.act === 'bike' ? 'bike' : 'foot'; if (TRAIL_MTN[id]) DB.mtnAct = 'tread'; if (TRAIL_MTN[id] && S.act !== 'walk') DB.act = S.act = 'tread'; saveDB();
   if (id === COURSE.id && cid === ACTIVE.city){ applyPick(); return; }
   try { localStorage.setItem('bgsj_course', cid + '/' + id); } catch(e){}
-  location.reload();                                       // 길 코스가 바뀌면 화면을 새로 불러옴 (기록은 그대로)
+  appReload();                                       // 길 코스가 바뀌면 화면을 새로 불러옴 (기록은 그대로)
 }
 function applyPick(){                                      // 코스 종류에 맞는 운동으로 맞춤
   if (DB.pick.type === 'road' && S.act === 'bike' && DB.zone !== 'out' && !isFree() && !bikeList(ALL_ROADS[DB.pick.id])) S.act = 'tread';   // 12/29 QR·여권·검색으로 고른 걷기 길이 지난번 자전거와 안 맞으면 길을 지키고 운동을 맞춤
@@ -6757,7 +6757,7 @@ function mineDupSet(){   // 같은 길 공식 코스가 있는 내 코스 (가�
 }
 function mineRunOut(id){ const m = MINE.find(x => x.id === id); if (!m) return;
   DB.zone = 'out'; DB.outSite = false; DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = true; DB.free.route = id; DB.free.km = Math.round((m.lengthM || 0) / 100) / 10; saveDB();
-  try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload(); }
+  try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); }
 const nfKm = m => m < 1 ? Math.round(m * 1000) + 'm' : m.toFixed(1) + 'km';
 function nearMineRow(x, i){
   const on = DB.free && DB.free.route === x.m.id;
@@ -7278,6 +7278,16 @@ function telBtn(){ const b = $('bTel'); if (!b) return; b.classList.add('swrow')
 $('bTel').onclick = () => { DB.tel = DB.tel === false ? true : false; saveDB(); telBtn(); toastMsg(DB.tel === false ? T.j_telOffT : T.j_telOnT); };
 bootStep(39);
 /* 12/30 점검: 앱 열기(open)는 한 번 켠 동안 한 번만 — 코스를 바꿀 때 화면을 새로 불러와도 또 세지 않음(sessionStorage 표시) */
+/* 12/30 점검: 화면 새로 부르기는 여기로 모음 — 인터넷이 끊긴 채 새로 부르면 브라우저·앱의 오류 화면에 갇혀 다시 이어져도 못 돌아옴
+   · 끊겼으면 새로 부르지 않고 표시만(📡 ✕), 고른 것은 이미 저장돼 있어 다시 이어지면 그때 새로 부름(운동 중이면 다음에 열 때) */
+let RELOAD_PEND = false;
+function appReload(){
+  if (navigator.onLine === false){ RELOAD_PEND = true; try { toastMsg('📡 ✕', 4000); } catch(e){} return false; }
+  location.reload(); return true;
+}
+window.addEventListener('online', () => { if (RELOAD_PEND && !S.running){ RELOAD_PEND = false; location.reload(); } });
+/* 새로 부르지 못한 동안은 화면의 코스와 저장된 고름이 다를 수 있어 출발을 막음: 이어졌으면 그때 새로 부르고, 아직 끊겼으면 표시만 */
+setTimeout(() => { const b = $('bStart'); if (b) b.addEventListener('click', e => { if (!RELOAD_PEND || S.running) return; e.stopImmediatePropagation(); e.preventDefault(); if (navigator.onLine === false) toastMsg('📡 ✕', 4000); else { RELOAD_PEND = false; location.reload(); } }, true); }, 0);
 function telOpen(){ if (!telOk()) return; try { if (sessionStorage.getItem('bgsj_telo') === '1') return; sessionStorage.setItem('bgsj_telo', '1'); } catch(e){} tel('open', { zone: DB.zone || null }); }
 /* QR 로 들어온 것(qr): 길 파일을 처음 받으며 화면을 새로 불러오거나 아직 동의 전이면 사라지던 것 → 적어 두었다가 보낼 수 있을 때 한 번 */
 function telQr(){ if (!telOk()) return; let o = null; try { o = JSON.parse(sessionStorage.getItem('bgsj_telqr') || 'null'); sessionStorage.removeItem('bgsj_telqr'); } catch(e){} if (o && o.course) tel('qr', { zone: o.zone, course: o.course }); }
@@ -7410,7 +7420,7 @@ if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.
 })();
 $('bAgain').onclick = () => { $('endScreen').classList.add('hidden'); $('bStart').click(); };
 $('bHome').onclick = () => {
-  if (window.MINE_NEW){ try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload(); return; }   // 방금 저장한 ⭐ 내 코스가 목록에 바로 보이게
+  if (window.MINE_NEW){ try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); return; }   // 방금 저장한 ⭐ 내 코스가 목록에 바로 보이게
   $('endScreen').classList.add('hidden'); $('startScreen').classList.remove('hidden'); refreshStart(); drawIdle(); };
 
 /* ---- 시작 화면 채우기 ---- */
@@ -9607,7 +9617,7 @@ function nuGo(R, mtn){   // 추천 코스(또는 내 기록 '다녀온 곳')를 
   saveDB();
   if (R.c.id === COURSE.id && R.cid === ACTIVE.city){ applyPick(); zin(); return; }
   try { localStorage.setItem('bgsj_course', R.cid + '/' + R.c.id); sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
-  location.reload();
+  appReload();
 }
 function nuCoverC(el, c, W, H, mapH){   // 지금 불러온 코스가 아닐 때의 표지: 사진 → 위성 지도 위 길 선 → 그림
   const ph = (c.landmarks || []).filter(l => l.photo).pop();
@@ -10078,7 +10088,7 @@ function importBackup(){
   saveDB();
   $('bkMsg').textContent = T.bkDone.replace('{a}', added).replace('{b}', kept) + (fresh ? '\n' + T.bkFresh : '');
   try { refreshRec(); refreshSteps(); refreshStart(); } catch(e){}
-  if (fresh) setTimeout(() => { try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload(); }, 1600);
+  if (fresh) setTimeout(() => { try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); }, 1600);
 }
 
 (async function keepRestore(){   // 처음 켜질 때: 기록이 비어 있고 거울 파일이 있으면 되살림 → 그 뒤부터 거울 저장 시작
@@ -10659,7 +10669,7 @@ function geoReload(){   /* 길 모양을 받으면 화면을 한 번 새로 고�
   const quiet = !!COURSE.official;   /* 11/21 검수 A6: 우리 노선 파일(바로 옴)은 알림 없이 바로 — 첫 실행 때 '길 모양을 받았어요' 알림·늦은 새로 고침 없앰 */
   if (!quiet) toastMsg(T.geoGot);
   setTimeout(() => { if (S.running || document.querySelector('.modal:not(.hidden), #gallery:not(.hidden), #stepBox:not(.hidden)')) return;
-    try { if ($('homeScreen').classList.contains('hidden')) sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload(); }, quiet ? 0 : 1800);
+    try { if ($('homeScreen').classList.contains('hidden')) sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); }, quiet ? 0 : 1800);
 }
 function geoRetry(){ if (GEO_NOW) return; delete RGEO[GEO_ID]; saveGeo(); snapRoads(); }
 setTimeout(snapRoads, COURSE.official && !GEO_NOW ? 0 : 2500);   // 11/21 검수 A6: 우리 노선 파일은 표식 화면이 떠 있는 동안 바로
@@ -11323,7 +11333,7 @@ $('myGo').onclick = () => {   // 방금 저장한 내 코스로 바로: 방구�
   const id = $('myGo').dataset.id; if (!id) return;
   DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; DB.zone = 'in'; DB.outSite = false; DB.pick = { type: 'road', id }; DB.region = regionOf('mine') || DB.region; saveDB();   // 11/30: 내 코스는 방구석에서 다시 걷기
   try { localStorage.setItem('bgsj_course', 'mine/' + id); sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
-  location.reload();
+  appReload();
 };
 function fillTrack(){
   fillMine();
@@ -12925,7 +12935,7 @@ $('gpxYes').onclick = () => {
   if (m.type === 'mtn'){ DB.pick = { type: 'climb', id }; DB.climb = DB.climb || {}; DB.climb.sel = id; DB.tab = 'mountain'; }
   else { DB.pick = { type: 'road', id }; try { localStorage.setItem('bgsj_course', 'mine/' + id); } catch(e){} }
   saveDB(); try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
-  setTimeout(() => location.reload(), 700);   // 내 코스 목록은 켤 때 만들어짐 → 새로 불러와 바로 그 코스
+  setTimeout(() => appReload(), 700);   // 내 코스 목록은 켤 때 만들어짐 → 새로 불러와 바로 그 코스
 };
 function v3dBtn(){   // 11/23 14:25 보스: 영상은 지도 버튼과 분리 — 지도 버튼 = 지도·위성·3D만, 🎬 영상은 오른쪽 따로
   const vOK = S.running && !S.gps;
@@ -13228,11 +13238,11 @@ document.querySelectorAll('[data-ta]').forEach(el => { if (T[el.dataset.ta]) el.
 /* 11/25 다국어: 언어 고르기 (내 기록 → ⚙️ 설정, 화면 색 바로 아래) · 처음엔 폰 언어 따라감 */
 (() => { const s = $('langSel'); if (!s) return; let saved = ''; try { saved = localStorage.getItem('bgsj_lang') || ''; } catch(e){}
   s.innerHTML = '<option value="">' + T.j_langAuto + '</option>' + LANGS.map(l => '<option value="' + l[0] + '">' + l[1] + '</option>').join(''); s.value = saved;
-  s.onchange = () => { try { if (s.value) localStorage.setItem('bgsj_lang', s.value); else localStorage.removeItem('bgsj_lang'); } catch(e){} location.reload(); }; })();
+  s.onchange = () => { try { if (s.value) localStorage.setItem('bgsj_lang', s.value); else localStorage.removeItem('bgsj_lang'); } catch(e){} appReload(); }; })();
 /* 11/25 보스 "코스 주행 중 언어를 바꿔도 한국어 그대로": 폰 언어를 바꾸면(언어 = 폰 언어 따라가기일 때) 바로 새 언어로 다시 불러옴
    · 운동 중이면 지금 운동 기록이 둘로 나뉘지 않게 끝난 뒤 바꿈 (알림 한 번) */
 const LANG_PEND = { on: false };
-const langReload = () => { try { if ($('homeScreen').classList.contains('hidden')) sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} location.reload(); };   // 첫 화면이 아니면 다시 열어도 시작 화면으로
+const langReload = () => { try { if ($('homeScreen').classList.contains('hidden')) sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); };   // 첫 화면이 아니면 다시 열어도 시작 화면으로
 addEventListener('languagechange', () => { let saved = ''; try { saved = localStorage.getItem('bgsj_lang') || ''; } catch(e){} if (saved) return;
   const want = pickLang(); if (want === ACTIVE.lang) return;
   if (!S.running) return langReload();
@@ -13258,7 +13268,7 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
 (() => { if (DB.welOk) return;
   const s = $('wlLang'); let saved = ''; try { saved = localStorage.getItem('bgsj_lang') || ''; } catch(e){}
   s.innerHTML = LANGS.map(l => '<option value="' + l[0] + '">🌐 ' + l[1] + '</option>').join(''); s.value = saved || ACTIVE.lang;
-  s.onchange = () => { try { localStorage.setItem('bgsj_lang', s.value); } catch(e){} location.reload(); };
+  s.onchange = () => { try { localStorage.setItem('bgsj_lang', s.value); } catch(e){} appReload(); };
   $('welBox').classList.remove('hidden');
   $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden'); try { telOpen(); setTimeout(() => { try { telQr(); } catch(e){} }, 1200); } catch(e){}   // 12/30: 통계는 동의한 지금부터 (qr 은 open 이 나간 뒤에)
     if (fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500); };
