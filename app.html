@@ -1565,6 +1565,13 @@ var bootStep = (function(){
     <div class="mbtn"><button id="cqOk" data-t="h_ok" class="go">확인</button></div>
   </div>
 </div>
+<div id="awayBox" class="modal hidden">   <!-- 12/30 앱을 30분 넘게 떠났다 왔을 때 -->
+  <div class="sb">
+    <div class="st" id="awTitle"></div>
+    <div class="muted" id="awSub"></div>
+    <div class="mbtn"><button id="awNo" onclick="awayDone(false)"></button><button id="awYes" class="go" onclick="awayDone(true)"></button></div>
+  </div>
+</div>
 <div id="resumeBox" class="modal hidden">
   <div class="sb">
     <div class="st" data-t="rsTitle">이어서 할까요?</div>
@@ -4772,11 +4779,15 @@ function frameGap(now){
   if (isClimb()) return CLIMB_SLOW ? 250 : 66;   // 11/19 보스 폰 "산 3D 배터리 소모 많음": 산 3D 지도는 1초에 1m쯤 움직임 → 초당 4번이면 충분 (계단 그림·평면 지도는 그대로 15번)
   return effSpeed() >= 20 ? 50 : 66;
 }
+function awayAsk(g){ S.awayHold = true; S.awayG = g; $('awTitle').textContent = fillT('lx_awayT', { m: Math.round(g / 60) }); $('awSub').textContent = T.lx_awayQ; $('awNo').textContent = T.lx_awayNo; $('awYes').textContent = T.lx_awayYes; $('awayBox').classList.remove('hidden'); }
+function awayDone(yes){ if (yes && S.awayHold && S.running) S.awayAdd = S.awayG || 0; S.awayHold = false; S.awayG = 0; S.lastT = Date.now(); $('awayBox').classList.add('hidden'); }
 function loop(now){
   raf = requestAnimationFrame(loop);
   const gap = frameGap(now); FPS_T = Math.round(1000 / gap);
   if (now - lastFrame < gap - 2) return;
-  const wallNow = Date.now(), dt = Math.min((wallNow - S.lastT) / 1000, 6 * 3600); S.lastT = wallNow; lastFrame = now;
+  const wallNow = Date.now(); let dt = Math.min((wallNow - S.lastT) / 1000, 6 * 3600); S.lastT = wallNow; lastFrame = now;
+  /* 12/30 보스: 방구석 운동 중 앱을 30분 넘게 떠났다 오면 그 사이를 저절로 달린 것으로 세지 않고 한 번 물음(예전엔 최대 6시간이 그대로 더해짐). 바깥(GPS)은 실제 위치로 세므로 그대로 */
+  if (S.awayHold) dt = 0; else if (S.awayAdd){ dt += S.awayAdd; S.awayAdd = 0; } else if (dt >= 1800 && !S.paused && !S.gps){ awayAsk(dt); dt = 0; }
   if (S.free){   // 일반: 목표 링 화면
     if (!S.paused){ S.elapsed += dt; if (isClimb()){ if (!autoActive()) advanceClimb(climbMpm() / 60 * dt); } else if (!autoActive() && !S.gps) advance(effSpeed() / 3.6 * dt); }
     if (++hudTick % 6 === 0) hudFree();
@@ -7358,6 +7369,7 @@ function endResLine(){ const e = $('endRes'), k = S.endRes || 'short';
   e.className = 'endRes ' + k; e.textContent = k === 'short' ? fillT('er_short', { d: isClimb() ? '5m' : '100m' }) : T.er_saved;
   if (k !== 'short' && SAVE_BAD){ e.className = 'endRes short'; e.textContent = T.lx_saveBad; } }   // 12/3 재검수(메인 지시): 끝 화면 '완주'가 네 번 → 위 띠는 저장 결과만, 완주는 기록 줄·정복 줄에서
 function doEnd(){
+  try { if (S.awayHold) awayDone(false); S.awayAdd = 0; } catch(e){}
   try { vfillEnd(); vidOffNow(); } catch(e){}
   try { rgStop(); } catch(e){}
   meterEnd(); try { panReset(); } catch(e){}
