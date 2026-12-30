@@ -5849,7 +5849,7 @@ Object.values(ALL_ROADS).forEach(c => { if (VERIFY_LAB.has(c.id)) c.vlab = true;
 TARGETS.forEach(t => { if (VERIFY_LAB_MTN.has(t.id) || MTN_STD_LAB.has(t.id)) t.vlab = true; });   // 11/30 고침: 위 줄 주석에 붙어 산 실험실 표시가 꺼져 있었음
 /* 12/9 보스 "코스 전체 처음부터 다시 점검" → 지도 사진 눈 확인에서 안 맞은 일반 코스를 실험실로 (기록·진행 그대로, 목록에서 빼면 복구)
    판정표 /mnt/project-files/코스재점검_1209/ · 도구 tools/recheck_1209.py(길 밖 최장 구간·자동차 전용·비법정 탐방로) */
-const RECHECK_LAB = new Set(["kt-hp-32", "kt-np-61", "kt-np-12", "kt-dmz-32-1", "kt-dmz-33", "bk-sm-03", "kt-hp-06"]);   // 강·바다를 다리 없이 곧게 건넘(해파랑32·남파랑61·12·DMZ32-1) · 길 없이 곧게 550m(DMZ33) · 자전거길에서 강가로 1km 벗어남(섬진강 향가→횡탄) · 자동차 전용도로(이예로) 위 100m(해파랑6)
+const RECHECK_LAB = new Set(["kt-hp-32", "kt-np-61", "kt-np-12", "kt-dmz-32-1", "kt-dmz-33", "bk-sm-03", "kt-hp-06", "dw18184377"]);   // 12/30 보스 "치악산 빼 줘": 원주 치악산바람길(dw18184377)은 공식 길이 옛 철길 8km로 바뀌었는데 앱은 예전 11.2km → 새 길 확인할 때까지 실험실 · 강·바다를 다리 없이 곧게 건넘(해파랑32·남파랑61·12·DMZ32-1) · 길 없이 곧게 550m(DMZ33) · 자전거길에서 강가로 1km 벗어남(섬진강 향가→횡탄) · 자동차 전용도로(이예로) 위 100m(해파랑6)
 const RECHECK_LAB_MTN = new Set(["std-428201701"]);   // 신선봉: 설악산 '비법정 탐방로'(국립공원 출입 금지 길) 약 1.9km
 bootStep(33);
 Object.values(ALL_ROADS).forEach(c => { if (RECHECK_LAB.has(c.id)) c.lab = true; });
