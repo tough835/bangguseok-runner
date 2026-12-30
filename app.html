@@ -9120,11 +9120,12 @@ const kcSplit = x => { const t = x.kt; if (!t || !(t.b > 0 || t.m > 0 || t.s > 0
 const mr2Html = x => '<div class="mr2"><div data-kc><small>' + T.mr_kcal + '</small><b>' + x.kc.toLocaleString() + '<i>kcal</i></b>' + kcSplit(x) + '</div><div><small>' + T.mr_km + '</small><b>' + x.km.toFixed(1) + '<i>km</i></b></div></div>';
 function mrTodayFill(){
   const now = new Date(), x = dayAll(calKey(now)), free = stepFree(), road = DB.pick.type !== 'climb';
-  $('mrToday').innerHTML = '<div class="mrH"><span>' + T.mr_today + ' · ' + mrDate(now, true) + '</span><a id="mrFix">' + T.mr_fix + '</a></div>' +
+  const hcOn = (() => { try { return !!HC.ok; } catch(e){ return false; } })();   // 12/30 보스: 삼성 헬스(헬스 커넥트)를 연결한 폰은 그 숫자를 그대로 써서 맞춘 값이 안 먹음 → 링크를 감춤
+  $('mrToday').innerHTML = '<div class="mrH"><span>' + T.mr_today + ' · ' + mrDate(now, true) + '</span>' + (hcOn ? '' : '<a id="mrFix">' + T.mr_fix + '</a>') + '</div>' +
     '<div class="mrN"><b>' + x.n.toLocaleString() + '</b><span>' + T.kcSteps + '</span></div>' + mr2Html(x) +
     (road && free >= 10 ? '<button class="mrApply" id="mrApply">' + T.stApply.replace('{n}', free.toLocaleString()).replace('{d}', (free * (DB.stride.walk || 0.7) / 1000).toFixed(2)) + '</button>' : '');
   $('mrToday').querySelector('[data-kc]').onclick = () => $('bBody').click();   // 칼로리를 누르면 내 몸 정보 (예전 칼로리 칸과 같음)
-  $('mrFix').onclick = () => { stepsPermission(); STFIX = true; $('stInput').value = ''; $('stepBox').classList.remove('hidden'); refreshSteps(); };   // 숫자 맞추기는 예전 걸음 창 그대로
+  if ($('mrFix')) $('mrFix').onclick = () => { stepsPermission(); STFIX = true; $('stInput').value = ''; $('stepBox').classList.remove('hidden'); refreshSteps(); };   // 숫자 맞추기는 예전 걸음 창 그대로
   if ($('mrApply')) $('mrApply').onclick = () => { $('stApply').onclick(); refreshRec(); };
 }
 function mrWeekFill(){
