@@ -5914,7 +5914,7 @@ const MTN_KM0 = { darangswi: 0.64 };
 const mtnKm = m => +m.distKm || (m.trail && +((/\(([\d.]+)\s*km/.exec(m.trail.ko || '') || [])[1])) || MTN_KM0[m.id] || 0;
 const mtnLv = m => { const e = mtnKm(m) + (m.gain || 0) / 100; return e <= 6 ? 0 : e <= 12 ? 1 : 2; };
 const lvTag = lv => '<span class="lv ' + LV_CLS[lv] + '">' + T['lv' + lv] + '</span>';
-function roadFactTxt(c){ const f = roadFacts(c); if (!f) return ''; return (f.up >= 5 ? '↗' + f.up + 'm · ' : '') + T.approx + ' ' + (f.min >= 120 ? fmtT('hrMin', { h: Math.floor(f.min / 60), m: Math.round(f.min % 60 / 10) * 10 }).replace(/ 0분| 0 min|0分$/, '') : f.min + T.min) + ' · ' + lvTag(f.lv) + (f.steep ? ' · <span class="stp">' + T.steepTag + '</span>' : ''); }
+function roadFactTxt(c){ const f = roadFacts(c); if (!f) return ''; return (f.up >= 5 ? '↗' + f.up + 'm · ' : '') + T.approx + ' ' + (f.min >= 120 ? fmtT('hrMin', { h: Math.floor(Math.round(f.min / 10) * 10 / 60), m: Math.round(f.min / 10) * 10 % 60 }).replace(/ 0분| 0 min|0分$/, '') : f.min + T.min) + ' · ' + lvTag(f.lv) + (f.steep ? ' · <span class="stp">' + T.steepTag + '</span>' : ''); }
 /* 12/30 COURSE_DESC_START 거점 이름이 없는 길 코스의 설명 한 줄 [ko|en|zh|ja|vi|fr|es]
    · 두루누비·한국관광공사·지자체·국립공원 글을 읽고 새로 쓴 문장. 근거를 못 찾은 코스는 넣지 않음(빈 줄). 근거 표: 프로젝트 파일 코스설명_1230/ */
 const COURSE_DESC = {
