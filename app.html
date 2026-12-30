@@ -4627,7 +4627,7 @@ function advance(dm){
     const st = stickersBefore(p.lm).map(l => tr(l.name));
     const goalHit = S.running && !S.goalDist && S.goalName === p.name && totalNow() >= S.goalAt;
     const off = p.lm.off || 0;   /* 11/22 보스 "근처라도 거점이 있다면 안내": 길에서 조금 떨어진 명소는 '도착' 대신 '근처' + 얼마나 떨어졌는지 */
-    say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : fillT('v_arrive', { s: sayName(p.name) }) + hubStory(p.lm));
+    say(off ? fillT('v_near', { s: sayName(p.name), o: off >= 1000 ? sayKm((off / 1000).toFixed(1)) : sayU('u_mt', off) }) : (sayName(p.name).trim() === T.arrive ? T.arrive : fillT('v_arrive', { s: sayName(p.name) })) + hubStory(p.lm));   // 12/30 점검: 거점 이름이 '도착'이면 "도착 도착"으로 들리던 것
     const pinM = pinOn() && !S.gps && !l3On() && pinLm(p.lm);   // 12/16 실험실 거점 사진: 70m 앞 말풍선 카드로 이미 보여 줌 → 도착 큰 알림은 목표 도착일 때만(사진 없이)
     if (pinM && !goalHit) return;
     showPopup((goalHit ? '🎯 ' : '🚩 ') + p.name + ' ' + (off ? T.w_nearTag : T.arrive),
@@ -4799,7 +4799,7 @@ const elapsedNow = () => S.elapsed + (S.paused ? 0 : Math.max(0, (Date.now() - S
 const sayU = (k, n) => (n === 1 && T[k + '1'] ? T[k + '1'] : T[k]).replace('{n}', n);   // 단위: 1 minute / 2 minutes
 function sayDur(sec){ sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return [h ? sayU('u_h', h) : '', m ? sayU('u_m', m) : '', h ? '' : sayU('u_s', s)].filter(Boolean).join(' '); }
 const sayKm = k => sayU('u_km', k);
-function sayM(m){ return m >= 1000 ? sayKm(Math.round(m / 100) / 10) : sayU('u_mt', Math.round(m / 10) * 10); }
+function sayM(m){ return m >= 995 ? sayKm(Math.round(m / 100) / 10) : sayU('u_mt', Math.round(m / 10) * 10); }
 function voiceReset(){ VOICE.mInc = null; VOICE.km = 0; VOICE.kmT = 0; VOICE.up = 0; VOICE.warn.clear(); VOICE.upEnd = null; }
 function voiceTick(){   // 운동 중 수시로 (화면 켜짐 = 그림 돌 때, 화면 꺼짐 = GPS 신호 올 때)
   if (!S.running || S.paused) return;   // 꺼 둔 동안에도 셈은 계속 (다시 켰을 때 지난 안내가 몰려 나오지 않게, 말하기는 say()가 막음)
@@ -6451,7 +6451,7 @@ function askHere(){
   if (Date.now() - hereT < (HERE && !HERE_OLD ? 600000 : 30000)) return; hereT = Date.now();
   if (!HERE) $('nearNote').textContent = T.nearWait;
   lpHere().then(ll => { HERE = ll; HERE_OLD = false; HERE_ERR = ''; try { localStorage.setItem('bgsj_here2', JSON.stringify({ ll, t: Date.now() })); } catch(e){} refreshBrowse(); try { NU_SKEY = ''; nuStartHero(); } catch(e){} try { nearFamLine(); } catch(e){} },
-    e => { HERE_ERR = e && (e.code === 1 || /권한|denied|NOT_AUTHORIZED/i.test(String(e.message || e.code || ''))) ? 'perm' : 'fail'; if (!HERE) refreshBrowse(); });
+    e => { HERE_ERR = e && (e.code === 1 || /권한|denied|NOT_AUTHORIZED/i.test(String(e.message || e.code || ''))) ? 'perm' : 'fail'; if (!HERE){ refreshBrowse(); try { nearFamLine(); } catch(e2){} } });   // 12/30 점검: 못 받았으면 바깥 시작 화면의 '위치를 찾는 중…' 줄도 고침
 }
 const nearBaseCity = () => { const c = DB.region && DB.region.city, rg = c && regionOf(c); return rg && rg.country === 'kr' ? c : 'hamyang'; };
 function browseRow(it, extra, folded){   // 주제별·내 주변의 한 줄 — 지역별과 같은 모양(roadRow·climbRow)에 지역 이름만 더함
@@ -6973,8 +6973,9 @@ $('bStart').onclick = () => {
   try { rgStart(); } catch(e){ RG.on = false; }   // 12/19 바깥 코스 길 안내
   /* 12/19 보스 '이 코스는 직접 촬영 영상이 있는데 왜 안 나오지?': 영상이 ▶ 칸 안 맨 위 한 줄에만 있어 눌러야 나왔음 → 보스가 직접 찍은 속도 맞춤 영상(video.mine·sync, 지금은 실험실 폰만)은 출발하면 바로 영상 화면으로 (🗺 지도 버튼으로 끔) */
   if (!S.gps && !S.free && !isClimb() && COURSE.video && COURSE.video.mine && COURSE.video.sync) setTimeout(() => { if (S.running && !VID.on && !l3On()) try { VFILL.on = true; VFILL.st = ''; VFILL.tmp = false; vfillTick(); } catch(e){} }, 900);
-  try { tel('start', { zone: DB.zone, act: S.act, course: telCourse() }); } catch(e){}
-  try { S.telCC = telCC(); if (S.telCC) tel('start_c', { zone: DB.zone, act: S.act, course: S.telCC }); } catch(e){}   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
+  { const z = DB.zone, a = S.act, tc = (() => { try { return telCourse(); } catch(e){ return null; } })(); S.telCC = null; try { S.telCC = telCC(); } catch(e){} const cc = S.telCC;
+    S.telStart = () => { S.telStart = null; try { tel('start', { zone: z, act: a, course: tc }); if (cc) tel('start_c', { zone: z, act: a, course: cc }); } catch(e){} };
+    if (!S.gps) S.telStart(); }   // 12/30 점검: 바깥 운동은 위치가 처음 올 때(gpsFix) 보냄 — 위치 거절로 접힌 운동이 시작 수에 들어가던 것   // 12/10 B2: 코스별 시작 수(완주율의 분모) = '도시/코스번호'
   S.startTotal = S.free ? 0 : isClimb() ? climbTotal(DB.climb.sel) : walkTotal();
   S.skip = 0; S.skipLap = false; if (S3.on && !S.free && !S.gps && !isClimb() && l3Late(COURSE)){ const to = Math.floor(S.startTotal / L) * L + l3Cfg(COURSE.id).part[0] + 1; S.skip = to - S.startTotal; S.startTotal = to; S.skipLap = true; }   // 3D 구간부터: 화면 자리만 옮김. 기록(credit)은 sessionM 이라 건너뛴 거리는 안 들어감
   S.goalAt = null; if (!isClimb() && !S.free) startGoal(); try { ghStart(); } catch(e){ GH.on = false; }
@@ -10466,6 +10467,7 @@ function rgFix(lat, lon){   // GPS 한 번마다 (gpsFix에서, 화면이 꺼져
   } else rgCard(null);
 }
 function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·앱 공통)
+  if (S.running && S.telStart) S.telStart();
   acc = Math.round(acc || 99); const now = { lat, lon, t: t || Date.now() };
   $('gpsPill').textContent = (acc <= 20 ? T.gpsOk : T.gpsWeak).replace('{a}', acc);
   if (acc > 35 || !S.running) return;
@@ -10488,7 +10490,7 @@ function gpsFix(lat, lon, acc, t){   // 위치 한 번 받을 때마다 (웹·�
   if (document.hidden) voiceTick();   // 화면 꺼짐: 그림이 멈추므로 GPS 신호 때 음성 확인
 }
 function gpsDenied(){   // 위치 거부: 운동을 기록 없이 접고 안내 창
-  if (!S.running) return;
+  if (!S.running) return; S.telStart = null;
   S.sessionM = 0; doEnd(); $('endScreen').classList.add('hidden'); try { $('bHome').click(); } catch(e){}
   $('permSet').classList.toggle('hidden', !BG); $('permBox').classList.remove('hidden');
 }
