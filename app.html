@@ -4711,7 +4711,7 @@ function sessionRecord(){
 function autosave(final){ try { ghSave(final); } catch(e){}
   if (final && !(S.didFin || S.telTop || S.freeHit) && (S.elapsed < 60 || S.sessionM < (isClimb() ? 5 : 100))){   // 12/30: 완주·정상·목표 달성이면 짧아도 남김(결승 60m 앞에서 이어 걸어 완주했는데 '짧아서 안 남음'이던 것)
     DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); if (S.sessionM >= 1 || S.elapsed >= 5) S.endRes = 'short'; return; }   // 11/23 보스: 시험으로 눌렀다 끈 운동은 안 남김 (전: 20초·30m 둘 다 미만일 때만)   // 11/19 검수 #2: 몇 초짜리가 '운동 1번'으로 쌓이던 것
-  if (S.sessionM >= 1){ upsertRecord(sessionRecord()); if (final) S.endRes = S.didFin || S.freeHit ? 'fin' : 'saved'; }
+  if (S.sessionM >= 1 && (final || S.didFin || S.telTop || S.freeHit || (S.elapsed >= 60 && S.sessionM >= (isClimb() ? 5 : 100)) || DB.records.some(r => r.id === S.sessionId))){ upsertRecord(sessionRecord()); if (final) S.endRes = S.didFin || S.freeHit ? 'fin' : 'saved'; }   // 12/30: 중간 저장도 1분·100m를 넘은 뒤부터(그 전에 앱이 꺼지면 21초·35m 같은 기록이 남던 것) · 이미 남긴 기록(끝내고 '이어서 운동')은 계속 고쳐 씀
   else if (final){ S.endRes = 'short'; DB.records = DB.records.filter(r => r.id !== S.sessionId); saveDB(); }   // 움직인 게 없으면 빈 기록을 남기지 않음
 }
 
@@ -7039,7 +7039,7 @@ function fillEnd(){
       (tower ? '🏙 ' : MTN_IC + ' ') + tr(st.m.name) + ' <b>' + Math.floor(st.ratio * 100) + '%</b>' + (st.done ? ' · ✅ ' + st.done + T.times : '');
     $('fixLabel').textContent = T.fixFloors; $('fixIn').placeholder = T.floorUnit;
   } else {
-    const pos = (totalNow() - (S.skip || 0)) % L;   // 3D 구간부터 출발했으면 건너뛴 거리를 뺀 진행
+    const pos = ((S.endRes === 'short' ? S.startTotal + (S.startTotal < 0 ? L : 0) : totalNow()) - (S.skip || 0)) % L;   // 3D 구간부터 출발했으면 건너뛴 거리를 뺀 진행 · 12/30: 짧아서 안 남은 운동은 진행에도 안 더해 보임(저장된 진행과 같게)
     $('endSummary').innerHTML = (trailRoad(COURSE) && S.act !== 'bike' ? MTN_IC + ' ' + T.aHike : a.icon + ' ' + T[a.key]) + ' <b>' + (S.sessionM / 1000).toFixed(2) + ' km</b> · ' + fmtTime(S.elapsed) + paceTxt() +
       '<br>' + tr(COURSE.short || COURSE.name) + ' <b>' + (S.lapFin ? T.j_finished + ' ' + (L/1000) + ' / ' + (L/1000) : (pos/1000).toFixed(2) + ' / ' + (L/1000)) + ' km</b>';
     $('fixLabel').textContent = S.gps ? T.fixGps : T.fixKm; $('fixIn').placeholder = 'km';
