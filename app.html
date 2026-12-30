@@ -10080,8 +10080,20 @@ function importBackup(){
     const useV = (v.setT || 0) > (t.setT || 0);
     DB.steps[k] = { n: Math.max(t.n || 0, v.n || 0), run: Math.max(t.run || 0, v.run || 0), used: Math.max(t.used || 0, v.used || 0),
       set: useV ? v.set : t.set, setBase: useV ? v.setBase : t.setBase, setT: useV ? v.setT : t.setT, native: t.native };
-    ['hc', 'hh', 'sh', 'hs', 'fix'].forEach(f => { const x = t[f] != null ? t[f] : v[f]; if (x != null) DB.steps[k][f] = x; }); });   // 11/30: 시간대 걸음·삼성 숫자도 옮김 (이 폰 것 우선)
+    ['hc', 'hh', 'sh', 'hs', 'hg', 'fix'].forEach(f => { const x = t[f] != null ? t[f] : v[f]; if (x != null) DB.steps[k][f] = x; }); });   // 11/30: 시간대 걸음·삼성 숫자도 옮김 (이 폰 것 우선)
   if (src.site && (!DB.site || new Date(src.site.day) > new Date(DB.site.day))) DB.site = src.site;
+  /* 12/30 도장류도 옮김(예전엔 기록만 옮겨 새 폰에서 여권 도장 날짜가 바뀌거나 현장 완주·발견 도장이 사라짐). 합치기: 이 폰 것은 지키고 없는 것만 더함 → 두 번 가져와도 그대로
+     · 정복 도장 = 더 이른 날짜 · 현장 완주 = 날짜 합집합 · 발견 도장 = 없는 곳만 · 통계 끔은 가져온 쪽이 꺼져 있으면 꺼짐 · 몸 정보는 안 옮김(보스 결정) */
+  try {
+    const isO = x => x && typeof x === 'object' && !Array.isArray(x);
+    if (isO(src.conq)){ DB.conq = DB.conq || {}; Object.entries(src.conq).forEach(([k, d]) => { if (typeof d === 'string' && d && (!DB.conq[k] || d < DB.conq[k])) DB.conq[k] = d; }); }
+    if (isO(src.finStamps)){ DB.finStamps = DB.finStamps || {}; Object.entries(src.finStamps).forEach(([k, a]) => { if (!Array.isArray(a)) return; const t = DB.finStamps[k] = Array.isArray(DB.finStamps[k]) ? DB.finStamps[k] : []; a.forEach(d => { if (typeof d === 'string' && d && !t.includes(d)) t.push(d); }); }); }
+    if (isO(src.found)){ DB.found = DB.found || {}; Object.entries(src.found).forEach(([k, v]) => { if (isO(v) && !DB.found[k]) DB.found[k] = v; }); }
+    if (src.tel === false) DB.tel = false;
+    if (typeof src.nick === 'string' && src.nick && !DB.nick){ let bad = true; try { bad = !!nickBad(src.nick); } catch(e){} if (!bad) DB.nick = src.nick; }
+    if (typeof src.dong === 'string' && src.dong && !DB.dong) DB.dong = src.dong;
+    if (fresh) ['trip', 'tripB', 'tripM'].forEach(k => { if (isO(src[k]) && src[k].id) DB[k] = src[k]; });   // 내 여행(가던 길·받은 여행 도장)은 새 폰일 때만 통째로 — 쓰던 폰의 여행은 건드리지 않음
+  } catch(e){}
   let reload = false;
   if (fresh){
     ['region', 'pick', 'climb', 'tab', 'act', 'roadAct', 'zone', 'stride', 'spd', 'level'].forEach(k => { if (src[k] !== undefined) DB[k] = src[k]; });
