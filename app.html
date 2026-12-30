@@ -10144,7 +10144,7 @@ function mineCap(list){ const out = list.slice(0, 30), lost = list.slice(30);
 function backupCode(){ let course = ''; try { course = localStorage.getItem('bgsj_course') || ''; } catch(e){}
   // 11/18: 직접 다닌 길(⭐ 내 코스 · '이 코스 지도로 쓰기')도 함께 → 새 폰으로 옮기기 + 아미에게 보내 공식 노선 만들기
   const gps = {}; Object.entries(RGEO).forEach(([k, v]) => { if (v && v.src === 'gps') gps[k] = v; });
-  return 'BGSJ1:' + enc64(JSON.stringify({ v: 1, at: new Date().toISOString(), course, db: DB, mine: MINE, gps })); }
+  return 'BGSJ1:' + enc64(JSON.stringify({ v: 1, at: new Date().toISOString(), course, db: Object.assign({}, DB, { body: undefined }), mine: MINE, gps })); }   // 12/30 보스: 몸 정보(체중·키·나이·성별)는 코드에 안 넣음 — 받는 쪽도 원래 안 썼음. 예전 코드는 그대로 읽힘
 function openBackup(){
   const code = backupCode();
   $('bkOut').value = code; $('bkIn').value = ''; $('bkMsg').textContent = '';
