@@ -5620,7 +5620,7 @@ function checkConquest(only){   // 새로 정복한 코스가 있으면 축하 �
   if (fresh.length) saveDB();
   if (typeof only === 'string') fresh = fresh.filter(x => x.key === only);
   if (!fresh.length) return;
-  try { fresh.forEach(x => tel('conquer', { course: x.name })); } catch(e){}
+  try { fresh.forEach(x => tel('conquer', { course: telMine(String(x.key).slice(2)) ? '내 코스' : x.name })); } catch(e){}
   const f = fresh[0], l = conqList(f.cid), allDone = l.every(x => x.done), cityNm = tr(WORLD.cities[f.cid].name);
   const cnt = allDone ? '🏆 ' + T.tm_conqAll.replace('{c}', cityNm) : cityNm + ' ' + l.filter(x => x.done).length + ' / ' + l.length;
   if (!$('endScreen').classList.contains('hidden')){   /* 11/21 검수 A5: 완주 창 → 끝 화면 → 정복 창(3겹)이던 것 → 끝 화면 맨 위 한 줄 */
@@ -7341,7 +7341,9 @@ function telDay(ev, cc){
   if (m._d !== d) m = { _d: d }; if (m[k]) return; m[k] = 1; try { localStorage.setItem('bgsj_teld', JSON.stringify(m)); } catch(e){}
   setTimeout(() => { try { tel(ev, { course: cc, at: new Date(d + 'T00:00:00').toISOString() }); } catch(e){} }, 0);
 }
-const telCourse = () => S.free ? '일반' : isClimb() ? tr((TGT(DB.climb.sel) || {}).name || { ko: '' }) : tr(COURSE.short || COURSE.name);
+/* 12/30: 사용자가 직접 지은 내 코스 이름은 통계에 보내지 않음 — '내 코스'로만 (예전엔 지은 이름이 그대로 감) */
+const telMine = id => { try { return MINE.some(m => m.id === id); } catch(e){ return false; } };
+const telCourse = () => S.free ? '일반' : isClimb() ? (telMine(DB.climb.sel) ? '내 코스' : tr((TGT(DB.climb.sel) || {}).name || { ko: '' })) : (telMine(COURSE.id) || COURSE.kind === '내 코스' || COURSE.cityId === 'mine') ? '내 코스' : tr(COURSE.short || COURSE.name);
 setTimeout(() => { if (!DB.welOk || DB.telSeen || DB.tel === false) return;   // 12/3 A안: 새로 설치하면 환영 한 장이 통계를 알림
   DB.telSeen = true; saveDB(); toastMsg(T.j_telFirst, 7000); }, 3500);   // 11/21 검수 A6: 2.6초면 못 읽음 → 7초   // 11/19 검수: 첫 실행 알림 없던 것
 function telBtn(){ const b = $('bTel'); if (!b) return; b.classList.add('swrow'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', DB.tel !== false); b.innerHTML = swHtml(T.j_telName || '📊', DB.tel !== false); }
