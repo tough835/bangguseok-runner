@@ -467,7 +467,7 @@
   .sum4 div{background:rgba(var(--ink),.08);border-radius:14px;padding:10px 12px}
   .sum4 .kc{grid-column:span 2}
   .kcday{background:rgba(var(--ink),.08);border-radius:14px;padding:10px 14px;margin:12px 0 4px}.kcday .kt{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-bottom:4px}.kcday .kl{display:flex;justify-content:space-between;font-size:14px;opacity:.85;padding:3px 0}.kcday .kl b{font-weight:700}
-  #tGoal{margin:4px 0 2px;min-width:0}#tGoal .seg button{white-space:nowrap}.mrow .muted{word-break:keep-all}.mrow .nw{white-space:nowrap}#tGoal .tgl{font-size:15px;font-weight:700;opacity:.75;margin-bottom:8px}#tGoal .tgn{font-size:13px;margin-top:6px;line-height:1.5}
+  #tGoal{margin:4px 0 2px;min-width:0}#tGoal .seg button{white-space:nowrap}#tGoal .seg.two button{line-height:1.2}#tGoal .seg.two .gk{display:block}.mrow .muted{word-break:keep-all}.mrow .nw{white-space:nowrap}#tGoal .tgl{font-size:15px;font-weight:700;opacity:.75;margin-bottom:8px}#tGoal .tgn{font-size:13px;margin-top:6px;line-height:1.5}
   .kbasis{margin-top:10px;font-size:13.5px;line-height:1.6;word-break:keep-all}.kbasis summary{cursor:pointer;padding:8px 0;font-weight:700;color:var(--vtx)}.kbasis p{margin:8px 0;color:var(--tx2)}.kbasis b{color:var(--tx)}
   #bodyBox .sb{max-height:88vh;overflow:auto}
   .bodyrow{display:flex;align-items:center;gap:8px;margin:6px 0}.bodyrow label{width:44px}.bodyrow input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:0;font-size:17px}
@@ -2065,7 +2065,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612301700';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612301800';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5371,13 +5371,23 @@ function roadGoalOpts(){
 const roadGoalNow = () => { const g = DB.roadKm || 0; return roadGoalOpts().some(o => o.v === g) ? g : 0; };   // 지금 칸에 없는 값(예전 5km)은 '끝까지'로
 function tGoalRoad(){
   const opts = roadGoalOpts(), g = roadGoalNow(), seg = $('tGoalSeg'), key = 'road:' + opts.map(o => o.v + o.t).join(',');
-  if (seg.dataset.mode !== key){ seg.dataset.mode = key; seg.innerHTML = opts.map(o => '<button data-g="' + o.v + '">' + o.t + '</button>').join(''); tGoalBind(); }
+  if (seg.dataset.mode !== key){ seg.dataset.mode = key; seg.innerHTML = opts.map(o => '<button data-g="' + o.v + '">' + o.t.replace(/ ?([\d.]+ ?km)$/, m => '<span class="gk">' + m + '</span>') + '</button>').join(''); tGoalBind(); tGoalFit(); }
   seg.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', +b.dataset.g === g));
   const left = roadLeft();
   const sp = Math.max(1, effSpeed() || 6), mm = k => Math.max(1, Math.round(k / sp * 60));
   $('tGoalNote').textContent = !left ? '' : g ? (g * 1000 < left - 50 ? T.j_restNext.replace('{m}', mm(g)).replace('{k}', (left / 1000).toFixed(1)) : T.j_rtMin.replace('{m}', mm(g)))
     : T.j_rtMin.replace('{m}', mm(left / 1000));
 }
+/* 12/30 외국어 글자가 길어 거리 단추가 오른쪽으로 삐져나오던 것: 넘칠 때만 ①옆 여백 줄임 ②글자를 1px씩(18→13) ③끝 칸을 두 줄(말 / 거리)로. 안 넘치면(한국어 등) 손대지 않음 */
+function tGoalFit(){
+  const seg = $('tGoalSeg'), bs = [...seg.children]; if (!seg.clientWidth || !bs.length) return;
+  const set = (pad, fs) => bs.forEach(b => { b.style.padding = pad; b.style.fontSize = fs; });
+  const over = () => seg.scrollWidth > seg.clientWidth || bs[bs.length - 1].getBoundingClientRect().right > seg.getBoundingClientRect().right - 2;
+  seg.classList.remove('two'); set('', ''); if (!over()) return;
+  for (let f = parseFloat(getComputedStyle(bs[0]).fontSize) || 18; f >= 13; f--){ set('0 4px', f + 'px'); if (!over()) return; }
+  seg.classList.add('two');
+}
+try { new ResizeObserver(() => tGoalFit()).observe($('tGoalSeg')); } catch(e){}
 function tGoalBind(){ $('tGoalSeg').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const v = +b.dataset.g;
   if (String($('tGoalSeg').dataset.mode).startsWith('road')) DB.roadKm = v; else { DB.climb = DB.climb || {}; DB.climb.goal = v; } saveDB(); tGoalUI(); }); }
 function tGoalUI(){
@@ -5385,7 +5395,7 @@ function tGoalUI(){
   const road = !isFree() && !isClimb() && !S.running && typeof COURSE !== 'undefined' && COURSE && COURSE.mode === 'distance' && !COURSE.long;
   const on = !isFree() && isClimb() && !S.running && DB.zone !== 'out';   // 11/23: 바깥 산은 다녀온 기록 넣기라 '10·20·30분'(계단 기계용) 안 보임
   box.classList.toggle('hidden', !on && !road); if (road){ tGoalRoad(); return; } if (!on) return;
-  const seg0 = $('tGoalSeg'); if (seg0.dataset.mode !== 'climb'){ seg0.dataset.mode = 'climb'; seg0.innerHTML = CGOAL.map(k => '<button data-g="' + k + '">' + (k ? fillT('w_min', { n: k }) : T.w_toEnd) + '</button>').join(''); tGoalBind(); }
+  const seg0 = $('tGoalSeg'); if (seg0.dataset.mode !== 'climb'){ seg0.dataset.mode = 'climb'; seg0.innerHTML = CGOAL.map(k => '<button data-g="' + k + '">' + (k ? fillT('w_min', { n: k }) : T.w_toEnd) + '</button>').join(''); tGoalBind(); tGoalFit(); }
   const g = (DB.climb && DB.climb.goal) || 0;
   $('tGoalSeg').querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', +b.dataset.g === g));
   let m = null; try { m = TGT(DB.climb.sel); } catch(e){}
