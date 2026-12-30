@@ -8303,7 +8303,7 @@ function lpSave(i){   /* 11/16 보스: 추천 코스는 '일반'에서 쓰고, �
   const pl = placeName(LP.here), name = c.dest ? (pl ? pl + ' ' : '') + '→ ' + c.destName + ' ' + (c.len / 1000).toFixed(1) + 'km' : (pl ? pl + ' ' : '') + T.lx_loop + ' ' + (c.len / 1000).toFixed(1) + 'km' + (conds ? ' · ' + conds : '');   // 12/12 가는 길: '상림 → 함화루 5.1km'   // 11/30 보스: '상림 순환 3.9km'처럼
   const id = 'my-' + Date.now().toString(36), L0 = Math.round(c.len);
   const list = MINE.slice(); list.unshift({ id, name, loop: !c.dest, act: S.act, lengthM: L0, path: thinPath(c.path, 600), scene: LP.cond.has('water') ? 'river' : LP.cond.has('green') ? 'forest' : 'road', note: fillT('lx_recDay', { d: calFmt(d) }) });
-  MINE = list.slice(0, 30);
+  MINE = mineCap(list);
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
   DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = true; DB.free.route = id; DB.free.km = Math.round(L0 * (c.laps || 1) / 100) / 10; saveDB();   // 11/30 여러 바퀴면 목표 = 한 바퀴 × 바퀴 수
   $('loopBox').classList.add('hidden'); refreshStart(); try { refreshFree(); } catch(e){} freeRouteNote(); toastMsg(T.lpSet.replace('{n}', name));
@@ -10137,6 +10137,10 @@ $('apNo').onclick = () => { $('applyBox').querySelector('b').textContent = T.apL
    · 받는 쪽에 실제 기록이 없으면 설정(지역·코스·보폭 등)까지 통째로 옮김
    ===================================================================== */
 const enc64 = t => btoa(unescape(encodeURIComponent(t))), dec64 = t => decodeURIComponent(escape(atob(t)));
+/* 12/30 보스: 내 코스는 30개까지 — 28개부터 미리 알리고, 넘어서 빠질 때는 빠진 이름을 알림(예전엔 말없이 빠짐) */
+function mineCap(list){ const out = list.slice(0, 30), lost = list.slice(30);
+  setTimeout(() => { try { if (lost.length) toastMsg(fillT('lx_mineOut', { n: lost[0].name || '' }), 7000); else if (out.length >= 28) toastMsg(fillT('lx_mineNear', { n: out.length }), 6000); } catch(e){} }, 2800);
+  return out; }
 function backupCode(){ let course = ''; try { course = localStorage.getItem('bgsj_course') || ''; } catch(e){}
   // 11/18: 직접 다닌 길(⭐ 내 코스 · '이 코스 지도로 쓰기')도 함께 → 새 폰으로 옮기기 + 아미에게 보내 공식 노선 만들기
   const gps = {}; Object.entries(RGEO).forEach(([k, v]) => { if (v && v.src === 'gps') gps[k] = v; });
@@ -10973,7 +10977,7 @@ function fillHike(){
 }
 function saveMyMtn(){
   const h = S.hikeP, id = 'my-' + Date.now().toString(36), name = ($('myName').value || '').trim() || T.myMtnName.replace('{top}', h.top).replace('{md}', '');
-  MINE = [{ id, type: 'mtn', name, p: h.p, summit: h.top, base: h.base, lengthM: h.len, note: '직접 오른 길 ' + new Date().toLocaleDateString('ko-KR') }].concat(MINE).slice(0, 30);
+  MINE = ([{ id, type: 'mtn', name, p: h.p, summit: h.top, base: h.base, lengthM: h.len, note: '직접 오른 길 ' + new Date().toLocaleDateString('ko-KR') }].concat(MINE)); MINE = mineCap(MINE);
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
   window.MINE_NEW = true; S.hikeP = null;
   $('myTitle').textContent = T.myDone.replace('{n}', name); $('myYes').disabled = true; $('myNo').disabled = true; $('myPub').dataset.id = id; $('myPub').classList.remove('hidden');
@@ -11439,7 +11443,7 @@ function mineFromTrack(t, tt, t0, act, name, recId, when){   // 11/30: 끝 화�
   const ix = thinIdx(t.length, 800); tt = tt || [];
   const r0 = DB.records.find(x => x.id === recId), sec0 = Math.round(recId === S.sessionId && S.elapsed ? S.elapsed : r0 && r0.sec ? r0.sec : 0);
   const first = sec0 >= 60 ? { day: localYmd(when || new Date()), sec: sec0, nick: nickNow() } : undefined;   // 11/30 보스 '오늘 만든 코스는 내가 첫 주자': 만든 그 운동 = 🚩 개척 기록 (폰 안 · 공개 승인되면 서버 첫 기록으로)
-  MINE = [{ id, name, lengthM: d, path: ix.map(i => t[i]), ts: tt.length === t.length ? ix.map(i => tt[i]) : undefined, t0: t0 ? new Date(t0).toISOString() : undefined, act, loop, scene: 'road', note: '직접 뛴 길 ' + (when || new Date()).toLocaleDateString('ko-KR'), first, best: first ? first.sec : undefined, runs: first ? 1 : 0 }].concat(MINE).slice(0, 30);
+  MINE = ([{ id, name, lengthM: d, path: ix.map(i => t[i]), ts: tt.length === t.length ? ix.map(i => tt[i]) : undefined, t0: t0 ? new Date(t0).toISOString() : undefined, act, loop, scene: 'road', note: '직접 뛴 길 ' + (when || new Date()).toLocaleDateString('ko-KR'), first, best: first ? first.sec : undefined, runs: first ? 1 : 0 }].concat(MINE)); MINE = mineCap(MINE);
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return null; }
   window.MINE_NEW = true;
   const r = DB.records.find(x => x.id === recId); if (r && !r.credit){ r.credit = { course: 'walk', target: id, m: r.distM || d }; saveDB(); }
@@ -13050,7 +13054,7 @@ $('gpxYes').onclick = () => {
     m = { id, name, lengthM: L, path: thinPath(part.p, 800), act: G.kind === 'bike' ? 'bike' : 'walk', loop: part.loop, scene: 'road', note, src: 'gpx', elev };
   }
   if (G.au && G.au.grade === '불량') m.solo = true;
-  MINE = [m].concat(MINE).slice(0, 30);
+  MINE = mineCap([m].concat(MINE));
   try { localStorage.setItem('bgsj_mine', JSON.stringify(MINE)); } catch(e){ toastMsg(T.lpErr); return; }
   window.MINE_NEW = true; G.g = null; $('gpxBox').classList.add('hidden'); toastMsg(T.g_saved.replace('{n}', name));
   DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; DB.browse = 'topic'; DB.topic = 'mine'; DB.region = { country: 'mine', prov: 'mine-p', city: 'mine' };
