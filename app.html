@@ -5075,6 +5075,7 @@ const baseNm = m => { const n = m.baseName ? tr(m.baseName) : T.w_base; return A
 const mtnRun = () => S.running && isClimb() && !S.free && TGT(DB.climb.sel).kind !== 'tower';
 function cheerPush(id, grp, rest, vars){
   if (MTC.seen.has(id)) return; MTC.seen.add(id);
+  if (!(mtcDl()[grp] || MTC_TX[grp] || []).length) return;   // 12/30 점검: 글이 없는 응원(p75)은 오류 없이 넘어감
   const d = mtcDl(), l = d[grp] || MTC_TX[grp], x = l[Math.floor(Math.random() * l.length)], fill = s => Object.keys(vars || {}).reduce((a, k) => a.replace('{' + k + '}', vars[k]), s), sy = (d.say || MTC_SAY)[grp] || MTC_SAY[grp];   // 11/22 지역 말투
   MTC.q.push({ door: null, emo: x[0], tx: fill(x[1]), big: x[2] || '', bits: MTC_BITS[grp], rest: !!rest, say: sy ? fill(sy) : '', at: Date.now() });
 }
