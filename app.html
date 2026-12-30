@@ -437,6 +437,7 @@
   #wlTip.up:after{top:auto;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--vt)}
   .modal{z-index:35;position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
   .modal .sb{width:min(88vw,360px);background:#1b1c1f;border-radius:20px;padding:20px}
+  .modal .sb{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain}   /* 12/30 낮은 화면(눕힌 폰·작은 폰)에서 창 아래 단추가 화면 밖으로 나가던 것: 창 안에서 스크롤 */
   #pubBox .sb{max-height:90vh;overflow:auto}#pubBox .form input{font-size:17px;height:48px}.pubNote{margin:12px 0 4px;font-size:12.5px;line-height:1.5;word-break:keep-all}
   .modal .st{font-size:21px;font-weight:900;margin-bottom:8px}
   .modal .rs{font-size:16px;line-height:1.7;white-space:pre-line}
