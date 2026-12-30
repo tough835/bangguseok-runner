@@ -1536,7 +1536,7 @@ var bootStep = (function(){
     <div class="seg hidden" id="rtSeg"><button data-rv="map" data-t="m3_map" class="on">지도</button><button data-rv="model" data-t="m3_model">지형 모형</button></div>   <!-- 12/26 산 코스 지형 모형 -->
     <div id="rtMap"></div>
     <button id="rtL3" class="toggle hidden" data-t="vr_open" style="margin-top:10px;width:100%">가상 코스 둘러보기</button>   <!-- 12/26 가상 코스 -->
-    <div class="muted hidden" id="rtEst" style="font-size:13px;line-height:1.5;margin-top:6px;word-break:keep-all"></div>   <!-- 12/29 3D에서 어림한 곳 (L3D_ON 의 est) -->
+    <div class="muted hidden" id="rtEst" style="font-size:13px;line-height:1.5;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere"></div>   <!-- 12/29 3D에서 어림한 곳 (L3D_ON 의 est) -->
     <div id="rtElev"></div>
     <div id="rtLeg"></div>
     <button id="rtGpx" class="toggle hidden" data-t="g_export" style="margin-top:10px;width:100%">⬇ GPX로 내보내기</button>   <!-- 11/30 우리 코스 → 다른 앱·시계로 현장 길 안내 -->
@@ -7327,7 +7327,10 @@ bootStep(39);
    · 끊겼으면 새로 부르지 않고 표시만(📡 ✕), 고른 것은 이미 저장돼 있어 다시 이어지면 그때 새로 부름(운동 중이면 다음에 열 때) */
 let RELOAD_PEND = false;
 function appReload(){
-  if (navigator.onLine === false){ RELOAD_PEND = true; try { toastMsg('📡 ✕', 4000); } catch(e){} return false; }
+  if (navigator.onLine === false){   // 폰이 '끊김'이라 해도 틀릴 수 있어 작은 파일을 한 번 받아 봄(3초) — 받아지면 평소처럼 새로 부름
+    RELOAD_PEND = true; let done = false; const no = () => { if (done) return; done = true; try { toastMsg('📡 ✕', 4000); } catch(e){} };
+    try { fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (done) return; if (r.ok){ done = true; RELOAD_PEND = false; location.reload(); } else no(); }).catch(no); } catch(e){ no(); }
+    setTimeout(no, 3000); return false; }
   location.reload(); return true;
 }
 window.addEventListener('online', () => { if (RELOAD_PEND && !S.running){ RELOAD_PEND = false; location.reload(); } });
