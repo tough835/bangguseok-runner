@@ -13318,8 +13318,8 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
   const r = z.getBoundingClientRect(); t.classList.remove('up'); t.style.top = (r.bottom + 12) + 'px'; t.classList.remove('hidden');
   let q = t.getBoundingClientRect(); if (q.bottom > innerHeight - 8){ t.classList.add('up'); t.style.top = Math.max(8, r.top - 12 - q.height) + 'px'; q = t.getBoundingClientRect(); }   // 아래에 자리가 없으면(눕힌 화면) 단추 위에
   t.style.setProperty('--ax', Math.max(22, Math.min(q.width - 22, r.left + r.width / 2 - q.left)) + 'px');
-  const off = () => { t.classList.add('hidden'); removeEventListener('pointerdown', off, true); };
-  setTimeout(() => addEventListener('pointerdown', off, true), 300); setTimeout(off, 15000);
+  const off = () => { t.classList.add('hidden'); removeEventListener('pointerdown', off, true); removeEventListener('click', off, true); };
+  setTimeout(() => { addEventListener('pointerdown', off, true); addEventListener('click', off, true); }, 300); setTimeout(off, 15000);   // click 도: 화면 읽기 도구·키보드로 탭을 옮겨도 닫힘
 }
 (() => { if (DB.welOk) return;
   const s = $('wlLang'); let saved = ''; try { saved = localStorage.getItem('bgsj_lang') || ''; } catch(e){}
