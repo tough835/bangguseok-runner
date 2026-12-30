@@ -29,7 +29,7 @@
   textarea{font-family:inherit}   /* 11/26 출시 점검: 의견 칸만 다른 글꼴(고정폭)이던 것 */
   #bkBox textarea{font-family:ui-monospace,monospace}
   .langrow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 4px;font-size:15px;font-weight:700}   /* 11/25 다국어: 언어 고르기 */
-  .langrow span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .langrow span{flex:0 1 auto;min-width:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.25}   /* 12/30 긴 외국어 이름표는 잘리지 않고 두 줄로 */
   .modal a{color:var(--vtx)}   /* 12/26: 어두운 화면에서 남색 링크가 안 보이던 것 */
   #setScreen .titlebar{justify-content:flex-start;gap:12px}   /* 12/26: '내 기록' 제목처럼 왼쪽으로 */
   .langrow select{flex:0 1 auto;max-width:62%;min-width:0;height:44px;border-radius:12px;border:2px solid rgba(var(--ink),.22);background:var(--ch2,#26282c);color:var(--tx);font-size:15px;font-weight:600;padding:0 8px}
@@ -9151,7 +9151,7 @@ function mrMonFill(){
   for (let i = 5; i >= 0; i--){ const a = new Date(now.getFullYear(), now.getMonth() - i - 6 * off, 1); ms.push(monStat(a.getFullYear(), a.getMonth())); }
   const mx = Math.max(50000, ...ms.map(x => x.n)) * 1.08, H = 128;
   const sm = ms.find(x => x.sel) || monStat(REC.mon[0], REC.mon[1]);   // 12/4 보스 '합계가 아래 목록과 같은 기간': 6달 합 → 고른 달
-  const lab = x => ko ? (x.mm + 1) + '월' : calFmt(new Date(x.yy, x.mm, 15), { month: 'short' });
+  const lab = x => ko ? (x.mm + 1) + '월' : ACTIVE.lang === 'vi' ? 'T' + (x.mm + 1) : calFmt(new Date(x.yy, x.mm, 15), { month: 'short' });
   const yr = x => ko ? x.yy + '년 ' + (x.mm + 1) + '월' : calFmt(new Date(x.yy, x.mm, 15), { year: 'numeric', month: 'short' });
   $('mrWeek').innerHTML = '<div class="calh"><button id="wkPrev" aria-label="&lsaquo;">‹</button><span>' + yr(ms[0]) + ' ~ ' + (ko && ms[0].yy === ms[5].yy ? (ms[5].mm + 1) + '월' : yr(ms[5])) + '</span><button id="wkNext" aria-label="&rsaquo;"' + (off ? '' : ' style="opacity:.25"') + '>›</button></div>' +
     '<div class="mrBars">' + ms.map(x => '<div data-mo="' + x.yy + '-' + x.mm + '" class="' + (x.sel ? 'td' : '') + '">' + (x.runs ? '<span class="r">' + x.exIc + '</span>' : '') + '<span class="v">' + (x.n ? (x.n >= 100000 ? Math.round(x.n / 1000).toLocaleString() + 'k' : x.n.toLocaleString()) : '') + '</span><div class="c" style="height:' + Math.round(x.n / mx * H) + 'px">' + exSeg(x.stT, x.n) + '</div></div>').join('') + '</div>' +
