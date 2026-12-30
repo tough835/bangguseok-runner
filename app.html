@@ -4539,9 +4539,13 @@ function cachePrune(all){ try {
   live.sort((x, y) => y[0] - x[0]).slice(20).forEach(x => localStorage.removeItem(x[1]));
   if (all){ localStorage.removeItem('bgsj_wiki'); localStorage.removeItem('bgsj_wx'); try { WIKI = {}; } catch(e){} }
 } catch(e){} }
+/* 12/30 보스: 저장이 끝내 실패하면 알림(1분에 한 번) — 기록은 켜 둔 동안 앱 안에 있어 '기록 옮기기' 코드로는 건질 수 있음. 끝 화면 띠도 '남았어요' 대신 이 글 */
+var SAVE_BAD = false, SAVE_WARN_T = 0;
+function saveWarn(){ if (Date.now() - SAVE_WARN_T < 60000) return; SAVE_WARN_T = Date.now(); setTimeout(() => { try { toastMsg(T.lx_saveBad, 9000); } catch(e){} }, 300); }
 function saveDB(){
   try { localStorage.setItem(STORE_KEY2, JSON.stringify(DB)); }
-  catch(e){ cachePrune(true); try { localStorage.setItem(STORE_KEY2, JSON.stringify(DB)); } catch(e2){} }   // 저장 칸이 찼으면 다시 받을 수 있는 것부터 비우고 한 번 더
+  catch(e){ cachePrune(true); try { localStorage.setItem(STORE_KEY2, JSON.stringify(DB)); SAVE_BAD = false; } catch(e2){ SAVE_BAD = true; saveWarn(); } keepSoon(); return; }
+  SAVE_BAD = false;   // 저장 칸이 찼으면 다시 받을 수 있는 것부터 비우고 한 번 더
   keepSoon(); }
 setTimeout(cachePrune, 6000);
 /* 11/23 기록 지키기 (보스 폰 시험: 앱을 지우고 다시 깔면 기록이 비어 '기록 옮기기'로만 되살아남)
@@ -7351,7 +7355,8 @@ setTimeout(() => { telBtn(); telOpen(); }, 1500); setTimeout(() => { try { telQr
 window.addEventListener('online', telFlush);
 /* 11/27 보스 결정: '완료'가 저장 버튼처럼 읽힘 → 버튼은 '닫기', 저장 결과는 끝 화면 맨 위에 고정 한 줄 (기준: 1분 이상·100m 이상, 계단·등산 5m) */
 function endResLine(){ const e = $('endRes'), k = S.endRes || 'short';
-  e.className = 'endRes ' + k; e.textContent = k === 'short' ? fillT('er_short', { d: isClimb() ? '5m' : '100m' }) : T.er_saved; }   // 12/3 재검수(메인 지시): 끝 화면 '완주'가 네 번 → 위 띠는 저장 결과만, 완주는 기록 줄·정복 줄에서
+  e.className = 'endRes ' + k; e.textContent = k === 'short' ? fillT('er_short', { d: isClimb() ? '5m' : '100m' }) : T.er_saved;
+  if (k !== 'short' && SAVE_BAD){ e.className = 'endRes short'; e.textContent = T.lx_saveBad; } }   // 12/3 재검수(메인 지시): 끝 화면 '완주'가 네 번 → 위 띠는 저장 결과만, 완주는 기록 줄·정복 줄에서
 function doEnd(){
   try { vfillEnd(); vidOffNow(); } catch(e){}
   try { rgStop(); } catch(e){}
