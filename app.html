@@ -772,7 +772,8 @@
   #nearGo .ngB span{font-size:12px;color:var(--mut)}
   #nearGo .ngI i{font-style:normal;color:var(--mut);font-size:18px}
   #nearGo .ngC{font-size:10.5px;color:var(--mut);margin-top:4px}
-  #uphBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:24px;padding:11px 18px;font-size:15px;font-weight:800;background:#f6c445;color:#222;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #uphBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--hbH,290px) + 78px);z-index:60;border:0;border-radius:24px;padding:11px 18px;font-size:15px;font-weight:800;background:#f6c445;color:#222;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 12/30 아래 숫자판(진행 막대·속도 칸)을 덮지 않게 숫자판·알림 위로 */
+  @media (orientation:landscape) and (max-height:560px){ #uphBtn{left:calc(14px + env(safe-area-inset-left));transform:none;bottom:66px;max-width:44vw} }   /* 눕힌 화면: 오른쪽 숫자판을 피해 왼쪽 아래 빈자리 */
   #uphSheet{z-index:90}
   #uphSheet .sb{max-height:92vh;overflow:auto;width:min(92vw,400px)}
   #uphSheet .st{font-size:17px;font-weight:900;margin-bottom:8px}
