@@ -10019,7 +10019,7 @@ function drawRealMap(rt, ring){
   ctx.font = (10 * DPR) + 'px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.75)';
   ctx.fillText(mapCredit(), 8 * DPR, bot - 14 * DPR);
   // 목표 진행 작은 원
-  if (ring && S.freeGoal){ const r = 26 * DPR, ox = W - r - 14 * DPR, oy = 70 * DPR + r, ratio = Math.min(1, S.sessionM / freeGoalM());
+  if (ring && S.freeGoal){ const r = 26 * DPR, ox = W - r - 14 * DPR, oy = Math.max(70, (document.body.classList.contains('rcol') && RCOL_B) || 0) * DPR + r, ratio = Math.min(1, S.sessionM / freeGoalM());
     ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(ox, oy, r + 8 * DPR, 0, 7); ctx.fill();
     ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 6 * DPR; ctx.beginPath(); ctx.arc(ox, oy, r, 0, 7); ctx.stroke();
     ctx.strokeStyle = S.freeHit ? '#ffd27a' : '#7fcf8a'; ctx.beginPath(); ctx.arc(ox, oy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.01, ratio)); ctx.stroke();
