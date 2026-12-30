@@ -8773,6 +8773,17 @@ function recLine(r){ const d = new Date(r.date), a = ACTS[r.act] || ACTS.tread;
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + a.icon + ' ' + recAmt(r) + ' ' + recWhere(r) + (r.sec >= 30 ? ' · ' + Math.round(r.sec / 60) + T.min : ''); }
 /* 12/30 '처음부터'(DB.base) 앞의 옛 기록을 지우거나 줄이면 합계만 줄고 기준은 그대로라 진행이 0에 묶여 한동안 안 올라가던 것
    → 그 기록에서 '처음부터' 앞에 든 몫만큼 기준도 같이 줄임. 기록을 바꾸기 전에 부름(newM = 바뀐 뒤 반영 거리, 지우면 0) */
+/* 12/30 보스: 기록을 지워 그 코스 합계가 완주에 못 미치게 되면 그 기록으로 받은 여권 도장(DB.conq)도 함께 지움(메달과 같게). 지우기 전 확인 글에 적음
+   · 이 기록을 지우기 전에는 채워져 있고 지운 뒤에는 모자랄 때만 — 다른 까닭으로 있는 도장(옮겨 온 것 등)은 건드리지 않음 · 현장 완주 🏅·발견 도장은 그대로 */
+function conqLoses(r){ try {
+  const c = r && r.credit; if (!c || !DB.conq) return null;
+  const key = c.course === 'climb' ? (c.target ? 'c:' + c.target : null) : c.course === 'walk' ? (c.target ? 'r:' + c.target : null) : c.course === 'sangnim' ? 'r:sangnim-3k' : null;
+  if (!key || !DB.conq[key]) return null;
+  let sum, need;
+  if (key[0] === 'c'){ const t = TGT(c.target); if (!t || !(t.gain > 0)) return null; need = t.gain; sum = DB.records.reduce((a, x) => a + (x.credit && x.credit.course === 'climb' && x.credit.target === c.target ? +x.credit.m || 0 : 0), 0); }
+  else { const rc = ALL_ROADS[key.slice(2)]; if (!rc || !(rc.lengthM > 0)) return null; need = rc.lengthM; sum = courseTotal(rc); }
+  return sum >= need && sum - (+c.m || 0) < need ? key : null;
+} catch(e){ return null; } }
 function baseFit(r, newM){ try {
   const c = r && r.credit; if (!c || !DB.base) return;
   const kOf = q => !q ? null : q.course === 'climb' ? (q.target ? 'c:' + q.target : null) : q.course === 'walk' ? q.target : q.course === 'sangnim' ? 'sangnim-3k' : null;
@@ -8973,8 +8984,9 @@ function refreshRec(){
   });
   $('recList').querySelectorAll('[data-del]').forEach(el => el.onclick = () => {
     const id = +el.dataset.del;
-    if (REC.delId !== id){ REC.delId = id; refreshRec(); return; }   // 한 번 더 누르면 지움
-    baseFit(DB.records.find(x => x.id === id), 0); DB.records = DB.records.filter(x => x.id !== id); REC.delId = null; saveDB(); refreshRec();
+    const dr = DB.records.find(x => x.id === id), ck = conqLoses(dr);
+    if (REC.delId !== id){ REC.delId = id; refreshRec(); if (ck) toastMsg(T.lx_delStamp, 5000); return; }   // 한 번 더 누르면 지움 · 12/30 여권 도장도 지워지면 미리 알림
+    baseFit(dr, 0); DB.records = DB.records.filter(x => x.id !== id); if (ck) delete DB.conq[ck]; REC.delId = null; saveDB(); refreshRec();
   });
   resetLabel();
 }
@@ -9255,8 +9267,9 @@ $('edSave').onclick = () => {
   applyEdit(REC.edit, same ? null : amt, sameMin ? null : m); $('editBox').classList.add('hidden'); refreshRec();
 };
 $('edDel').onclick = () => {
-  if (!REC.delArm){ REC.delArm = true; $('edDel').textContent = T.delAsk.split('?')[0] + '?'; toastMsg(T.delAsk); return; }
-  baseFit(REC.edit, 0); DB.records = DB.records.filter(x => x !== REC.edit); saveDB(); $('editBox').classList.add('hidden'); refreshRec();
+  const ck = conqLoses(REC.edit);
+  if (!REC.delArm){ REC.delArm = true; $('edDel').textContent = T.delAsk.split('?')[0] + '?'; toastMsg(T.delAsk + (ck ? ' · ' + T.lx_delStamp : ''), ck ? 6000 : 0); return; }
+  baseFit(REC.edit, 0); DB.records = DB.records.filter(x => x !== REC.edit); if (ck) delete DB.conq[ck]; saveDB(); $('editBox').classList.add('hidden'); refreshRec();
 };
 $('edClose').onclick = () => $('editBox').classList.add('hidden');
 document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { REC.per = b.dataset.per; REC.day = ''; refreshRec(); });
