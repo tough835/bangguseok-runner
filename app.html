@@ -7220,7 +7220,8 @@ function tel(ev, o){
   try { localStorage.setItem('bgsj_telq', JSON.stringify(q)); } catch(e2){}
   telFlush();
 }
-const telOk = () => !(DB.tel === false || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+/* 12/30 점검: '시작하기'(동의, DB.welOk)를 누르기 전에는 쌓지도 보내지도 않음 — 방침 "'시작하기'를 누르면 동의"와 맞춤. 누른 뒤 telOpen()·telQr() 이 한 번 보냄 */
+const telOk = () => !(!DB.welOk || DB.tel === false || DB.meterShow || /[?&](debug|notel)/.test(location.search) || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
 /* 12/10 지자체 보고 보완 B1: 예전엔 서버가 묶음 중 하나만 거절해도(400) 묶음 전체를 버림 → 같은 묶음의 앱 열기·시작·완료까지 사라짐
    · 칸 모양이 같은 것끼리 묶어 보냄(서버는 한 묶음 안 칸 이름이 다르면 거절)
    · 묶음이 거절되면 하나씩 다시 보냄 → 받아 준 것은 쌓이고, 거절된 것만 남김
@@ -7275,7 +7276,11 @@ setTimeout(() => { if (!DB.welOk || DB.telSeen || DB.tel === false) return;   //
 function telBtn(){ const b = $('bTel'); if (!b) return; b.classList.add('swrow'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', DB.tel !== false); b.innerHTML = swHtml(T.j_telName || '📊', DB.tel !== false); }
 $('bTel').onclick = () => { DB.tel = DB.tel === false ? true : false; saveDB(); telBtn(); toastMsg(DB.tel === false ? T.j_telOffT : T.j_telOnT); };
 bootStep(39);
-setTimeout(() => { telBtn(); tel('open', { zone: DB.zone || null }); }, 1500);
+/* 12/30 점검: 앱 열기(open)는 한 번 켠 동안 한 번만 — 코스를 바꿀 때 화면을 새로 불러와도 또 세지 않음(sessionStorage 표시) */
+function telOpen(){ if (!telOk()) return; try { if (sessionStorage.getItem('bgsj_telo') === '1') return; sessionStorage.setItem('bgsj_telo', '1'); } catch(e){} tel('open', { zone: DB.zone || null }); }
+/* QR 로 들어온 것(qr): 길 파일을 처음 받으며 화면을 새로 불러오거나 아직 동의 전이면 사라지던 것 → 적어 두었다가 보낼 수 있을 때 한 번 */
+function telQr(){ if (!telOk()) return; let o = null; try { o = JSON.parse(sessionStorage.getItem('bgsj_telqr') || 'null'); sessionStorage.removeItem('bgsj_telqr'); } catch(e){} if (o && o.course) tel('qr', { zone: o.zone, course: o.course }); }
+setTimeout(() => { telBtn(); telOpen(); }, 1500); setTimeout(() => { try { telQr(); } catch(e){} }, 1800);
 window.addEventListener('online', telFlush);
 /* 11/27 보스 결정: '완료'가 저장 버튼처럼 읽힘 → 버튼은 '닫기', 저장 결과는 끝 화면 맨 위에 고정 한 줄 (기준: 1분 이상·100m 이상, 계단·등산 5m) */
 function endResLine(){ const e = $('endRes'), k = S.endRes || 'short';
@@ -13237,7 +13242,7 @@ if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 �
   DB.zone = QR_IN.z; DB.pick = { type: 'road', id: QR_IN.id }; DB.tab = 'road'; DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; DB.outSite = QR_IN.z === 'out'; if (DB.outSite) DB.browse = 'near';
   const r = regionOf(QR_IN.cid); if (r) DB.region = r; saveDB();
   try { const q = new URLSearchParams(location.search); q.delete('c'); q.delete('z'); const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch(e){}
-  setTimeout(() => { try { tel('qr', { zone: QR_IN.z, course: QR_IN.cid + '/' + QR_IN.id }); } catch(e){} }, 1800);
+  try { sessionStorage.setItem('bgsj_telqr', JSON.stringify({ zone: QR_IN.z, course: QR_IN.cid + '/' + QR_IN.id })); } catch(e){}   // 12/30: 보내기는 telQr() (새로 불러오거나 동의 전이어도 안 사라지게)
 }
 applyPick(); try { remRoad(curGrp()); } catch(e){}
 /* 12/3 보스 승인 A안: 처음 켜면 환영 한 장(무슨 앱 + 통계 + 약관·방침). '시작하기' = 동의. 언어도 여기서 고름 */
@@ -13253,7 +13258,7 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
   s.innerHTML = LANGS.map(l => '<option value="' + l[0] + '">🌐 ' + l[1] + '</option>').join(''); s.value = saved || ACTIVE.lang;
   s.onchange = () => { try { localStorage.setItem('bgsj_lang', s.value); } catch(e){} location.reload(); };
   $('welBox').classList.remove('hidden');
-  $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden');
+  $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden'); try { telOpen(); setTimeout(() => { try { telQr(); } catch(e){} }, 1200); } catch(e){}   // 12/30: 통계는 동의한 지금부터 (qr 은 open 이 나간 뒤에)
     if (fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500); };
 })();
 /* 12/11 새 화면 3차: 아래 탭 — 홈 · 코스(방구석 시작 화면의 코스 목록) · 기록 · 설정. 보이는 화면에 맞춰 켜고 끔 */
