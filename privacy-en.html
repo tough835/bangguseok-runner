@@ -58,7 +58,7 @@
       <li>When you open the map from the 'visit the real place' card on the finish screen, or export a course as a GPX file: course name or ID</li>
       <li>When you open the app from a QR code on a sign: course ID</li>
     </ul></td></tr>
-  <tr><th>Workouts on your own courses</th><td>If you work out on or conquer a course you made, <b>the name you gave it</b> is sent as the course name. Please do not put your real name or home address in a course name. The route itself (GPS) is not sent.</td></tr>
+  <tr><th>Workouts on your own courses</th><td>If you work out on or conquer a course you made, <b>only the words '내 코스' (my course)</b> are sent as the course name. The name you gave it and the route (GPS) are not sent. However, versions of the app before the 30 December 2026 update did send the name. Names sent then may remain in the statistics until the keeping period below ends.</td></tr>
   <tr><th>Outdoor workouts are handled differently</th><td>So that statistics never show that 'this phone was at this place at this time', outdoor statistics that include a course use <b>the same value ('anon') for every phone</b> instead of the phone's number, and only <b>the date</b> instead of the time. Completing a course outdoors is counted this way too, even if 'Share on-site finishes' (section 1-3) is off. If you do not want this, turn statistics off (section 6).</td></tr>
   <tr><th>Purpose</th><td>Understanding how many people use the app and how (daily and weekly users, completion rate, return rate), finding popular courses, giving local governments total numbers only, and fixing errors</td></tr>
   <tr><th>Kept for</th><td>Deleted 1 year after collection. When you are offline, statistics wait on your phone and are sent later. They are discarded if they cannot be sent within a week.</td></tr>
@@ -68,7 +68,6 @@
 <h2>1-1. Submitting a course for publication (only when you tap)</h2>
 <table>
   <tr><th>Information</th><td>The course route (GPS, with <b>200 m along the route cut off at both the start and the end</b>), the coordinates of the middle point of the cut route, the elapsed time at each point (<b>only if you also send a YouTube link</b>, to match the video; the start date and time are not sent), course name, the pioneer name (nickname) you enter, workout type and distance, a YouTube link and short message if you add them, app version, and the random number created for your phone</td></tr>
-  <!-- ★ 앱이 바뀐 뒤 동작에 맞춘 글: 700m 미만 코스 공개 신청 막기 -->
   <tr><th>Please note</th><td>The 200 m is measured along the route. On a winding route, or one that comes back the same way, the part that is sent may be closer than 200 m in a straight line to where you started or finished. If the route starts at your home, please think once more before submitting. Courses shorter than 700 m cannot be submitted, because the start and end are hard to hide.</td></tr>
   <tr><th>Purpose</th><td>Reviewing the course and publishing it for other users, and showing 'Pioneer: nickname' on it</td></tr>
   <tr><th>Who can see it</th><td>The route, name, nickname and video of an approved course are visible to everyone who uses the app.</td></tr>
@@ -97,7 +96,6 @@
 <h2>1-4. Course rankings (only when you turn on 1-3 or tap 'Register as pioneer')</h2>
 <table>
   <tr><th>Information</th><td>Course ID, workout type (walking/running or cycling), finish date (day only), time for one lap (seconds), your nickname, app version</td></tr>
-  <!-- ★ 앱이 바뀐 뒤 동작에 맞춘 글: 개척자 등록이 설정을 켜 두지 않음 -->
   <tr><th>Register as pioneer</th><td>If a route you made becomes an official course, a 'Register as pioneer' button may appear. Tapping it sends <b>only one record</b>, your first time on that route, with the information above. It does not turn on 'Share on-site finishes', and later finishes are not sent.</td></tr>
   <tr><th>When you view rankings</th><td>To show rankings on a course card, the app asks the server using the course ID and workout type. If you have shared a time before, your best time (seconds) is also sent to work out your rank. Your phone's number and nickname are not sent, and this request is not stored as ranking data.</td></tr>
   <tr><th>Nickname</th><td>A name to tell people apart, not your real name. You start with an automatic nickname such as '러너1234' and can change it in Settings. The app blocks text that looks like a phone number, email or address, and offensive words.</td></tr>
@@ -138,8 +136,7 @@
   <li>If there is a backup, your workout records may come back when you reinstall the app or change phones with the same Google account. Some information, such as body information and photos, may not come back.</li>
   <li>If you do not want this, turn off Google backup in your phone's settings.</li>
   <li>If there is no backup, or you use the web version, your records are lost when you delete the app or browser data or change phones.</li>
-  <!-- ★ 앱이 바뀐 뒤 동작에 맞춘 글: 기록 옮기기 코드에서 몸 정보 빼기 -->
-  <li><b>Moving your records</b>: the code or file made with 'Move records · Backup' in the app contains your workout records, step counts, stamps, nickname and <b>the routes you took (GPS)</b>. It does not contain body information (weight, height, age or sex). It leaves your phone only when you move it yourself, so please do not send it to other people.</li>
+  <li><b>Moving your records</b>: the code or file made with 'Move records · Backup' in the app contains your workout records, step counts, stamps, nickname and <b>the routes you took (GPS)</b>. It does not contain body information (weight, height, age or sex). However, codes made with versions of the app before the 30 December 2026 update may contain it. It leaves your phone only when you move it yourself, so please do not send it to other people.</li>
 </ul>
 
 <h2>3. App permissions</h2>
