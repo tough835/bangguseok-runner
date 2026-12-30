@@ -8738,9 +8738,11 @@ function baseFit(r, newM){ try {
 } catch(e){} }
 function applyEdit(r, amt, min){
   const up = (ACTS[r.act] || ACTS.tread).kind === 'up';
-  baseFit(r, up ? amt : Math.round(amt * 1000));
-  if (up){ r.upM = Math.round(amt); if (r.credit) r.credit.m = amt; }
-  else { r.distM = Math.round(amt * 1000); if (r.credit) r.credit.m = r.distM; }
+  if (amt != null){   // 12/30: amt null = 양은 안 고침(수정 창을 열고 그대로 저장하면 762m가 760m로 바뀌던 것)
+    baseFit(r, up ? amt : Math.round(amt * 1000));
+    if (up){ r.upM = Math.round(amt); if (r.credit) r.credit.m = amt; }
+    else { r.distM = Math.round(amt * 1000); if (r.credit) r.credit.m = r.distM; }
+  }
   if (min != null) r.sec = Math.round(min * 60);
   r.fixed = true; saveDB();
 }
@@ -9179,7 +9181,7 @@ function edActs(){
   $('edActs').innerHTML = list.map(([k, ic, nm]) => '<button data-ea="' + k + '" class="' + (k === cur ? 'on' : '') + '">' + ic + ' ' + nm + '</button>').join('');
   $('edActs').querySelectorAll('[data-ea]').forEach(b => b.onclick = () => {
     const was = ACTS[REC.edAct].kind; REC.edAct = b.dataset.ea; const now = ACTS[REC.edAct].kind;
-    if (was !== now){ $('edAmtLabel').textContent = now === 'up' ? T.fUp : T.fKm; $('edAmt').value = now === 'up' ? (r.upM || 0) : ((r.distM || 0) / 1000).toFixed(2); }
+    if (was !== now){ $('edAmtLabel').textContent = now === 'up' ? T.fUp : T.fKm; $('edAmt').value = now === 'up' ? (r.upM || 0) : ((r.distM || 0) / 1000).toFixed(2); REC.edAmt0 = null; }
     $('edTitle').textContent = ACTS[REC.edAct].icon + ' ' + recWhere(r); edActs(); });
 }
 function openEdit(id){
@@ -9192,13 +9194,19 @@ function openEdit(id){
   $('edAmtLabel').textContent = up ? T.fUp : T.fKm;
   $('edAmt').value = up ? (r.upM || 0) : ((r.distM || 0) / 1000).toFixed(2);
   $('edMin').value = r.sec ? Math.round(r.sec / 60) : '';
+  REC.edAmt0 = $('edAmt').value; REC.edMin0 = $('edMin').value; REC.edAct0 = r.act;   // 처음 채운 값 — 그대로면 그 항목은 안 건드림
   $('editBox').classList.remove('hidden');
 }
 $('edSave').onclick = () => {
   const amt = parseFloat($('edAmt').value); if (!(amt >= 0)) return;
   const m = $('edMin').value === '' ? null : parseFloat($('edMin').value);
+  const k0 = (ACTS[REC.edit.act] || ACTS.tread).kind;
   if (REC.edAct && REC.edAct !== REC.edit.act) REC.edit.act = REC.edAct;   // 운동 방식 바꿈 → 양(거리/오른 높이)은 바뀐 종류 기준
-  applyEdit(REC.edit, amt, m); $('editBox').classList.add('hidden'); refreshRec();
+  const k1 = (ACTS[REC.edit.act] || ACTS.tread).kind, same = k0 === k1 && REC.edAmt0 != null && $('edAmt').value === REC.edAmt0;
+  if (k0 !== k1){ if (k1 === 'up') REC.edit.distM = 0; else REC.edit.upM = 0; }   // 12/30: 거리 ↔ 높이로 종류를 바꾸면 안 쓰는 쪽 옛 숫자를 비움(합계에 둘 다 잡히던 것)
+  const sameMin = $('edMin').value === REC.edMin0, actSame = REC.edAct0 === REC.edit.act;
+  if (same && sameMin && actSame){ $('editBox').classList.add('hidden'); return; }   // 아무것도 안 바꿨으면 그대로 닫음
+  applyEdit(REC.edit, same ? null : amt, sameMin ? null : m); $('editBox').classList.add('hidden'); refreshRec();
 };
 $('edDel').onclick = () => {
   if (!REC.delArm){ REC.delArm = true; $('edDel').textContent = T.delAsk.split('?')[0] + '?'; toastMsg(T.delAsk); return; }
