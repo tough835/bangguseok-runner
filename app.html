@@ -2742,7 +2742,9 @@ const WORLD = {
       { id: 'arc', name: { ko: '개선문' }, short: { ko: '개선문' }, summit: 50, floors: 17, steps: 284, eq: true, peak: [48.87378, 2.29504], photo: null,
         desc: { ko: '샤를 드골 광장 · 샹젤리제 거리가 곧게 보이는 옥상까지' } },
       { id: 'eiffel', name: { ko: '에펠탑 (2층까지)', zh: '埃菲尔铁塔（到第二层）', ja: 'エッフェル塔（2階まで）' }, short: { ko: '에펠탑' }, summit: 115, floors: 38, steps: 674, eq: true, peak: [48.8584, 2.2945], photo: null,
-        desc: { ko: '계단 674개로 높이 115m 2층까지 실제로 걸어 오를 수 있어요 (탑 전체 330m)' } }
+        desc: { ko: '계단 674개로 높이 115m 2층까지 실제로 걸어 오를 수 있어요 (탑 전체 330m)' } },
+      { id: 'eiffeltop', name: { ko: '에펠탑 (꼭대기까지)', en: 'Eiffel Tower (to the top)', zh: '埃菲尔铁塔（到塔顶）', ja: 'エッフェル塔（頂上まで）', vi: 'Tháp Eiffel (lên đỉnh)', fr: 'Tour Eiffel (jusqu’au sommet)', es: 'Torre Eiffel (hasta la cima)' }, short: { ko: '에펠탑 꼭대기' }, summit: 276, floors: 92, steps: 1665, eq: true, peak: [48.8584, 2.2945], photo: null,
+        desc: { ko: '과학자 72명의 이름, 유리 바닥, 에펠의 사무실 (탑 전체 330m)', en: 'The names of 72 scientists, the glass floor and Eiffel’s office (330 m tall)', zh: '72位科学家的名字、玻璃地板、埃菲尔的办公室（全高330米）', ja: '科学者72人の名前、ガラスの床、エッフェルの執務室（全高330m）', vi: 'Tên 72 nhà khoa học, sàn kính, văn phòng của Eiffel (cao 330 m)', fr: 'Les 72 savants, le plancher de verre, le bureau d’Eiffel (330 m)', es: 'Los 72 científicos, el suelo de cristal y el despacho de Eiffel (330 m)' } }
     ] } } },
     florence: { id: 'florence', name: { ko: '피렌체' }, country: 'IT', courses: { towers: { id: 'florence-towers', mode: 'climb', kind: 'tower', segments: [
       { id: 'duomo', name: { ko: '피렌체 대성당 돔' }, short: { ko: '피렌체 대성당' }, summit: 92, floors: 31, steps: 463, eq: true, est: true, peak: [43.77312, 11.25694], photo: null,
@@ -4264,6 +4266,7 @@ const TW_NOTE = {
   homigot: { ko: '실제 계단은 안쪽에 있어요. 바깥 계단은 만든 것이고 난간 높이·둘레 건물은 어림이에요', en: 'The real stairs are inside. The outer stairs are invented; railing height and nearby buildings are approximate', zh: '真实楼梯在内部，外部楼梯为虚构；栏杆高度和周边建筑为大致还原', ja: '実際の階段は内側です。外階段は創作で、手すりの高さ・周りの建物はおおよそです', vi: 'Cầu thang thật ở bên trong. Cầu thang ngoài là hư cấu; độ cao lan can và nhà xung quanh chỉ là ước lượng', fr: 'Le vrai escalier est à l’intérieur. L’escalier extérieur est inventé ; hauteur de la balustrade et bâtiments voisins approximatifs', es: 'La escalera real está dentro. La exterior es inventada; altura de la barandilla y edificios cercanos aproximados' },
   hanbit: { ko: '바깥 계단은 앱에서 만든 것이고, 탑 굵기와 둘레 건물은 어림이에요', en: 'The outer stairs are invented; tower width and nearby buildings are approximate', zh: '外部楼梯为虚构；塔身粗细和周边建筑为大致还原', ja: '外階段は創作で、塔の太さ・周りの建物はおおよそです', vi: 'Cầu thang ngoài là hư cấu; độ dày của tháp và nhà xung quanh chỉ là ước lượng', fr: 'L’escalier extérieur est inventé ; largeur de la tour et bâtiments voisins approximatifs', es: 'La escalera exterior es inventada; grosor de la torre y edificios cercanos aproximados' },
   arc: { ko: '실제 계단은 안쪽에 있어요. 바깥 계단은 만든 것이고, 기둥의 큰 조각은 자세와 사람 수가 어림이에요', en: 'The real stairs are inside. The outer stairs are invented; the large pillar sculpture is redrawn, so poses and figures differ', zh: '真实楼梯在内部，外部楼梯为虚构；柱上大型雕塑为重新绘制，姿态和人数与实物不同', ja: '実際の階段は内側です。外階段は創作で、柱の大彫刻の姿勢と人数はおおよそです', vi: 'Cầu thang thật ở bên trong. Cầu thang ngoài là hư cấu; tượng lớn trên trụ được vẽ lại nên dáng và số người khác thật', fr: 'Le vrai escalier est à l’intérieur, l’extérieur est inventé. Grande sculpture du pilier redessinée : poses et nombre de figures diffèrent', es: 'La escalera real está dentro; la exterior es inventada. La gran escultura del pilar está redibujada: poses y figuras difieren' },
+  eiffeltop: { ko: '실제로는 2층부터 꼭대기까지 보통 승강기로 가요. 감아 오르는 계단은 앱에서 만든 것이고, 사람과 장면의 자리는 어림이에요', en: 'In reality the lift is the usual way from the 2nd floor to the top. The winding stairs are invented for this app, and scenes are placed approximately', zh: '现实中从二层到塔顶通常乘电梯。盘旋楼梯为本应用虚构，人物与场景位置为大致位置', ja: '実際は2階から頂上までふつうエレベーターで上ります。巻いて上る階段はこのアプリの創作で、人物や場面の位置はおよそです', vi: 'Thực tế từ tầng 2 lên đỉnh thường đi thang máy. Cầu thang vòng này do ứng dụng dựng nên, vị trí người và cảnh chỉ là ước chừng', fr: 'En réalité, on prend d’ordinaire l’ascenseur du 2e étage au sommet. Cet escalier tournant est inventé pour l’appli, et l’emplacement des scènes est approximatif', es: 'En realidad, del 2.º piso a la cima se sube normalmente en ascensor. Esta escalera envolvente es inventada y la posición de las escenas es aproximada' },
   eiffel: { ko: '실제 계단은 남쪽 다리에 있어요. 감아 오르는 계단은 앱에서 만든 것이에요', en: 'The real stairs are in the south leg. These winding stairs are invented for this app', zh: '真实楼梯在南侧塔脚，盘旋楼梯为本应用虚构', ja: '実際の階段は南の脚にあります。巻いて上る階段はこのアプリの創作です', vi: 'Cầu thang thật ở chân tháp phía nam. Cầu thang vòng này là do ứng dụng dựng nên', fr: 'Le vrai escalier est dans le pilier sud. Cet escalier tournant est inventé pour l’appli', es: 'La escalera real está en el pilar sur. Esta escalera envolvente es inventada para la app' },
   tokyotower: { ko: '실제로도 바깥 계단이 있어요. 앱의 계단 모양과 자리는 만든 것이에요', en: 'The tower does have outdoor stairs, but their shape and position here are invented', zh: '东京塔确有室外楼梯，但此处的形状和位置为虚构', ja: '実際にも外階段があります。アプリの階段の形と位置は創作です', vi: 'Tháp có cầu thang ngoài trời thật, nhưng hình dáng và vị trí ở đây là hư cấu', fr: 'La tour a bien un escalier extérieur, mais sa forme et sa place ici sont inventées', es: 'La torre sí tiene escalera exterior, pero su forma y posición aquí son inventadas' }
 };
@@ -5690,7 +5693,7 @@ const mapOK0 = c => !!(c && (c.official || (c.path && c.path.length) || ROUTE_PT
    실험실 것 = 해외 코스·해외 장거리·지도 없는 길·등산로 없는 산·시험 영상 코스 → 일반 사용자 목록·지역 고르기에서 안 보임 (자료는 그대로) */
 const LAB_ON = () => !!(typeof DB !== 'undefined' && DB.meterShow);
 const roadLab = c => !!(c && (c.lab || c.vlab || c.cityId === 'longworld' || !mapOK0(c)));
-const MTN_OPEN = new Set(['liberty', 'esb', 'tokyotower', 'eiffel', 'bigben', 'arc', 'pisatower', 'burj', 'koln', 'duomo', 'stpauls', 'ulm', 'wamo']);   // 12/29 보스 '해외도 반영해줘': 3D가 있는 해외 빌딩만 모두에게(여기서 빼면 그곳만 다시 실험실). 3D 없는 해외 빌딩·해외 산은 그대로 실험실
+const MTN_OPEN = new Set(['liberty', 'esb', 'tokyotower', 'eiffel', 'eiffeltop', 'bigben', 'arc', 'pisatower', 'burj', 'koln', 'duomo', 'stpauls', 'ulm', 'wamo']);   // 12/29 보스 '해외도 반영해줘': 3D가 있는 해외 빌딩만 모두에게(여기서 빼면 그곳만 다시 실험실). 3D 없는 해외 빌딩·해외 산은 그대로 실험실
 const mtnLab = m => { if (!m || MTN_OPEN.has(m.id)) return false; if (m.lab || m.vlab || (m.kind === 'mountain' && !(m.geo || m.geoP))) return true; const rg = regionOf(m.cityId); return !!(rg && !['kr', 'long', 'm100', 'mine'].includes(rg.country)); };   // 해외 빌딩·산도
 const isLongTrip = c => !!(c && c.cityId !== 'mine' && (c.long || (c.mode === 'distance' && c.lengthM >= TRIP_MIN_KM * 1000)));   // 12/3 보스 B안: 100km 이상 = 장거리 = 첫 화면 '내 여행' 전용 (코스 목록에서 뺌)
 const mapOK = c => !isLongTrip(c) && (LAB_ON() || !roadLab(c));
@@ -9791,7 +9794,7 @@ function nuDongInit(){
 /* 12/29 보스 '계단 코스 카드: 선 그림 대신 우리 3D 빌딩 그림': 그 빌딩의 3D 화면을 미리 찍어 둔 그림(한 장 10~41KB, 고른 빌딩만 받음)
    · 새 빌딩: node tools/tower_card.js <id> → data/vt/<id>/card.webp, 아래 목록에 id 추가. 목록에 없거나 그림을 못 받으면 예전 선 그림
    · is3D 로 거르므로 실험실에만 있는 빌딩 그림은 일반 화면에 안 나옴 */
-const VT_CARD = new Set(["lotte", "b63", "nseoul", "lct", "busantower", "t83", "gjtower", "solar", "wando", "chilsan", "esb", "tokyotower", "burj", "eiffel", "pisatower", "bigben", "arc", "liberty", "hanbit", "homigot", "koln", "duomo", "ulsantower", "stpauls", "ulm", "jnj", "wamo", "sokcho"]);
+const VT_CARD = new Set(["lotte", "b63", "nseoul", "lct", "busantower", "t83", "gjtower", "solar", "wando", "chilsan", "esb", "tokyotower", "burj", "eiffel", "eiffeltop", "pisatower", "bigben", "arc", "liberty", "hanbit", "homigot", "koln", "duomo", "ulsantower", "stpauls", "ulm", "jnj", "wamo", "sokcho"]);
 function nuCover(el, up, m, W, H, mapH, grH, retry){
   let photo = '', G = null, bg = ''; el.style.backgroundPosition = '';
   if (up && m && m.kind === 'tower' && VT_CARD.has(m.id) && is3D(m)){
@@ -12388,7 +12391,7 @@ function bld3dTick(st){
    · vtower.html + lib/vtrun.js + lib/vtower.js + data/vt/<빌딩 id>/ + data/vt/*.webp(함께 쓰는 외벽 그림) — 빌딩을 오를 때만 받음
    · 화면은 오른 높이만큼만 움직임(스스로 돌지 않음). 층 표지는 앱의 층수와 같은 셈(오른 높이 ÷ 한 층 높이)
    · 실제 회원에게 열 때: VT_LAB = false · 12/29 보스 '검수하고 문제없는 것은 오픈': 12곳 모두 열림 확인 뒤 모두에게(실험실로 되돌리려면 true) */
-const VT_LAB = false, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't83', 'gjtower', 'esb', 'tokyotower', 'burj', 'eiffel', 'pisatower', 'solar', 'bigben', 'wando', 'chilsan', 'arc', 'liberty', 'hanbit', 'homigot', 'koln', 'duomo', 'ulsantower', 'stpauls', 'ulm', 'jnj', 'wamo', 'sokcho'];
+const VT_LAB = false, VT_ON = ['lotte', 'b63', 'nseoul', 'lct', 'busantower', 't83', 'gjtower', 'esb', 'tokyotower', 'burj', 'eiffel', 'eiffeltop', 'pisatower', 'solar', 'bigben', 'wando', 'chilsan', 'arc', 'liberty', 'hanbit', 'homigot', 'koln', 'duomo', 'ulsantower', 'stpauls', 'ulm', 'jnj', 'wamo', 'sokcho'];
 const VT = { fr: null, id: '', st: null, bad: false, flat: false };
 const vtCan = m => (!VT_LAB || LAB_ON()) && !VT.bad && !!m && m.kind === 'tower' && VT_ON.includes(m.id) && S.running && !S.free && !LOWP && !NAV.full;
 const vtAble = m => vtCan(m) && !VT.flat && !VID.on;
