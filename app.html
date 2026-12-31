@@ -1208,6 +1208,10 @@
   .nuHero .nuT span{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.4)}
   .nuHero .nuT .nuNt{white-space:normal;font-size:11.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
   .nuHero .nuT .nu3s{display:inline-block;margin-top:8px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:#d9f84a;color:#141a08;font-size:13px;font-weight:800}
+  .s3k{white-space:nowrap}
+  .s3c{display:block;margin:8px 0 6px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--vt);color:var(--onv);font:inherit;font-size:14px;font-weight:800}
+  /* 12/31 3D 구간·단추는 한 화면에 한 곳: 고른 코스 카드가 목록에 보이면 카드에만, 목록에 없거나 넷째 줄 아래로 멀 때만 위 표지에 */
+  body:not(.cfOn):not(.v3On) #startScreen:has(#regionPane:not(.hidden) #rCityView:not(.hidden) .mrow:nth-child(-n+3) .s3k,#browsePane:not(.hidden) .mrow:nth-child(-n+3) .s3k) #nuSHero .s3h,body.cfOn #startScreen:has(#cfList .s3k) #nuSHero .s3h{display:none}
   .nuHero .nuZb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
   .nuHero .nuZb button{min-width:0;height:52px;border-radius:16px;border:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 10px}
   .nuHero .nuZb button small{font-size:13px;font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis}
@@ -2077,7 +2081,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612311510';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612311730';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -6223,8 +6227,8 @@ function rowDesc(c){
 function roadRow(c, o){
   if (o.sel && c.id === COURSE.id) telDay('view', c.cityId + '/' + c.id); else if (!o.sel && evMark(c)) telDay('promo_v', c.cityId + '/' + c.id);   // 12/10 B3: 고른 코스 카드 = 본 수 · 목록의 🎁 = 딱지 본 수
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
-  const mk = cMarks(c);
-  return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + tag3D(c) + (mk ? ' <span class="mk">' + mk + '</span>' : '') + '<br><span class="muted"><b class="km">' +
+  const mk = cMarks(c), s3 = o.sel && c.id === COURSE.id && DB.zone !== 'out' && !isFree() && is3D(c) ? l3PartKm(c) : '';   // 12/31 보스 '3d가 안됨': 3D가 일부 구간에만 있는 코스는 고른 카드에 구간과 '3D 구간부터 출발'을 보임
+  return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + (s3 ? ' <span class="b3 s3k">3D ' + s3 + '</span>' : tag3D(c)) + (mk ? ' <span class="mk">' + mk + '</span>' : '') + (s3 && l3Late(c) ? '<button class="s3c" onclick="event.stopPropagation();s3Go()">' + esc(T.s3_btn) + ' ▸</button>' : '<br>') + '<span class="muted"><b class="km">' +
     (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (roadFactTxt(c) ? roadFactTxt(c) + ' · ' : '') + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : fillT('hubsN', { n: hubs })) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span>' + (kindIcon(c) === '🚶 ' && ACTS[S.act] && ACTS[S.act].key === 'aFoot' ? '' : '<span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>') +   /* 12/10 다듬기: 위에서 '걷기·조깅'을 고른 목록이면 줄마다 붙던 '🚶 걷기·조깅' 딱지는 뺌(같은 말 반복) */
     (o.sel ? rowDesc(c) + promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') + (o.sel && c.id === COURSE.id ? (c.cityId === 'mine' ? mineSlot(c) : myRecSlot(c) + rankSlot(c)) : '') +
     '<div class="r">' + (!o.sel && evMark(c) ? '<span class="evm">🎁</span>' + (pct ? '<br>' : '') : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (laps ? '<br>✅ ' + fillT('rk_nRuns', { n: laps }) : '') + '</div></div>';
@@ -9829,7 +9833,7 @@ function nuStartHero(){
   const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
-  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + (!up && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE) ? '<button class="nu3s">' + esc(T.s3_btn) + ' ▸</button>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
+  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt' + (pt ? ' s3h' : '') + '">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + (!up && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE) ? '<button class="nu3s s3h">' + esc(T.s3_btn) + ' ▸</button>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   { const b = el.querySelector('.nu3s'); if (b) b.onclick = e => { e.stopPropagation(); s3Go(); }; }
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
@@ -12439,6 +12443,7 @@ const L3D_ON = {
 const L3_PART = {}; Object.entries(L3_MERGE).forEach(([src, M]) => { const c = L3D_ON[src]; if (c && ALL_ROADS[src] && ALL_ROADS[M.to]) L3_PART[M.to] = { ...c, src, fit: M.at, part: [M.at[0][0], M.at[M.at.length - 1][0]], est: M.est || c.est }; });
 function l3Cfg(id){ return L3D_ON[id] || L3_PART[id] || null; }
 function l3Late(c){ const p = (l3Cfg(c.id) || {}).part; return !!p && p[0] > 500; }   // 3D가 한참 뒤에 나오는 코스는 처음 추천에서 뺌
+function l3PartKm(c){ const p = (l3Cfg(c.id) || {}).part, k = m => (m / 1000).toFixed(1).replace('.0', ''); return p ? k(p[0]) + (['ko', 'zh', 'ja'].includes(ACTIVE.lang) ? '~' : '–') + k(p[1]) + 'km' : ''; }   // 카드 표시용 '7.9~11.1km'
 function l3PartTx(c){ const p = c && (l3Cfg(c.id) || {}).part, k = m => (m / 1000).toFixed(1).replace('.0', ''); return p ? T.vr_part.replace('{a}', k(p[0])).replace('{b}', k(p[1])) : ''; }
 const l3Pos = () => ((totalNow() % L) + L) % L, l3In = () => { const p = (l3Cfg(COURSE.id) || {}).part; if (!p) return true; const m = l3Pos(); return m >= p[0] && m < p[1]; };
 /* 구간에 들어가고 나올 때: 3D를 켜 둔 사람은 저절로 3D ↔ 지도, 아니면 한 번 알려 줌 (운동마다) */
