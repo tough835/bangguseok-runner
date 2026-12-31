@@ -811,6 +811,14 @@
   .nuPl .pcB.g{background:#e6b84a;color:#222}
   .nuPcH{font-size:12px;color:var(--mut);margin:2px 2px 6px}
   #visitCard .vov{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px}
+  /* 12/31 집 → 실제 브릿지 */
+  #brEnd{margin:10px 0 6px;background:var(--ch2);border:1px solid rgba(var(--ink),.08);border-radius:16px;overflow:hidden}#brEnd .vbd{padding:12px 14px 14px}#brEnd .vt1{font-size:16px;font-weight:900;word-break:keep-all}#brEnd .vr{margin-top:3px;font-size:13px;color:var(--mut)}
+  .brP{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin:10px 0 2px}.brP>div{flex:0 1 118px;min-width:0;text-align:center}.brP svg{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 6px;border-radius:50%;background:#f5eedc;padding:4px}.brP b{display:block;font-size:13.5px}.brP span{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--tx2);word-break:keep-all;overflow-wrap:anywhere}.brP>i{flex:none;width:30px;margin-top:38px;color:var(--mut)}.brP>i svg{width:30px;background:none;padding:0;border-radius:0;margin:0}
+  .brB{display:block;width:100%;min-height:48px;margin-top:12px;padding:8px 12px;border:0;border-radius:12px;background:var(--ch3);color:var(--tx);font-size:15px;font-weight:800;line-height:1.3;word-break:keep-all}
+  .brOne{margin-top:10px;text-align:center}.brOne p{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.5;word-break:keep-all}.brOne small{font-size:12.5px;font-weight:600;color:var(--tx2)}.brL{display:block;margin-top:8px;padding:12px;border-radius:12px;background:var(--ch3);color:var(--tx);font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;word-break:keep-all}
+  .nfc .brT,.nuHero .brT{display:block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--vtx)}.nuHero .brT{color:#ffe08a}#paPage .rl.brS{margin-top:2px;font-weight:800;color:#7a5608}
+  #brCert .sb{padding:16px}#brCB{position:relative;overflow:hidden;padding:18px 14px 14px;border-radius:14px;background:#f5eedc;color:#2c2a25;text-align:center;box-shadow:inset 0 0 0 1px #d8ccae,inset 0 0 0 5px #f5eedc,inset 0 0 0 6px #e2d7bb}#brCB>*{position:relative}#brCB:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,214,102,.5),transparent);animation:brSh 3.2s linear infinite}@keyframes brSh{to{left:120%}}
+  #brCB svg{display:block;width:132px;margin:8px auto}#brCB h3{margin:0;font-size:21px;font-weight:900;word-break:keep-all}#brCB em{font-style:normal;font-size:13px;color:#6b6350}#brCB .dy{margin-top:8px;font-size:18px;font-weight:900}#brCB>span,#brCB small{display:block;font-size:12.5px;font-weight:700;color:#5a5240;margin-top:3px}#brCB .hh{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0 6px}#brCB .hh span{padding:3px 8px;border-radius:9px;font-size:12px;font-weight:700;color:#7d745f;border:1px dashed #c9bd9d}#brCB .hh .on{color:#4a3405;background:#efd68a;border-color:#efd68a}#brCB .ck{margin-top:8px;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}#brCB p{margin:4px 0 0;font-size:11.5px;line-height:1.45;color:#6b6350;word-break:keep-all}
   #visitCard .vbd{padding:10px 14px 12px}
   #visitCard .vt1{font-size:16px;font-weight:900}
   #visitCard .vr{margin-top:5px;font-size:13px;color:var(--mut)}
@@ -1769,6 +1777,7 @@ var bootStep = (function(){
   <div id="paPage"></div>
 </div>
 <div id="paBox" class="modal hidden"><div class="sb"><div id="paBody"></div><div class="mbtn"><button id="paX" data-t="close">닫기</button><button id="paGo" class="go" data-t="pa_go">이 코스로 가기</button></div></div></div>
+<div id="brCert" class="modal hidden"><div class="sb"><div id="brCB"></div><a id="brCO" class="brL hidden" target="_blank" rel="noopener"></a><div class="mbtn"><button id="brCX" data-t="close">닫기</button></div></div></div>   <!-- 12/31 방문 확인 -->
 <div id="spotCard" class="hidden">
   <div class="sc">
     <div class="t" id="scTitle"></div>
@@ -2040,7 +2049,8 @@ var bootStep = (function(){
   <button id="endMedal" class="hidden"></button>   <!-- 12/26 보스 '앱에 반영': 이번에 완주한 코스의 메달 (누르면 크게·뒷면) -->
   <div class="card" id="endSummary"></div>
   <div id="endConq" class="hidden"></div>
-  <a id="visitCard" class="hidden" target="_blank" rel="noopener"></a>
+  <div id="visitCard" class="hidden"></div>
+  <div id="brEnd" class="hidden"></div>   <!-- 12/31 바깥 운동 끝: 집 기록과 나란히 -->
   <div id="nearGo" class="hidden"></div>   <!-- 12/17 보스 승인: 코스 밖 명소는 끝 화면에만 (최대 3곳) -->
    <!-- 11/25 보스 승인: 방구석 운동 끝 → 진짜 그곳 가 보기 (현장 도장 · 방문 혜택) -->   <!-- 11/21 검수 A5: 새로 정복하면 창 대신 끝 화면 한 줄 -->
   <div class="muted hidden" id="endMeter" style="font-size:12px;margin:-4px 2px 8px"></div>   <!-- 11/17 측정 (측정 보기를 켠 폰만) -->
@@ -2082,7 +2092,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202612312300';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202612312330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3407,6 +3417,30 @@ Object.assign(TEXT.fr, {"nu_chg": "Changer de parcours", "nu_calT": "Tampons de 
 Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "nu_places": "Lugares de este mes", "nu_wk": "{n} días de ejercicio esta semana. ¡Sigue así!", "nu_wk0": "¿Empezamos hoy el primer ejercicio de la semana?"});
 /* 12/26 석촌호수 3D (실험실) */ Object.assign(TEXT.ko, {"l3_lab": "실험실"}); Object.assign(TEXT.en, {"l3_lab": "lab"}); Object.assign(TEXT.zh, {"l3_lab": "实验室"}); Object.assign(TEXT.ja, {"l3_lab": "実験室"}); Object.assign(TEXT.vi, {"l3_lab": "thử nghiệm"}); Object.assign(TEXT.fr, {"l3_lab": "labo"}); Object.assign(TEXT.es, {"l3_lab": "laboratorio"});
 /* 12/29 깜짝 볼거리 */ Object.entries({"fn_n": ["볼거리", "surprises", "惊喜", "お楽しみ", "điều bất ngờ", "surprises", "sorpresas"], "fn_t": ["깜짝 볼거리", "Surprises", "惊喜看点", "サプライズ", "Điều bất ngờ", "Surprises", "Sorpresas"], "fn_tap": ["그림을 누르면 이야기가 나와요.", "Tap a picture for its story.", "点图片看故事。", "絵を押すとお話が出ます。", "Chạm vào hình để xem câu chuyện.", "Touchez une image pour lire son histoire.", "Toca una imagen para ver su historia."], "fn_how": ["3D 풍경으로 달리면 2~3분마다 하나씩 나타나요.", "One appears every 2 to 3 minutes in the 3D view.", "在3D风景中运动时，每2~3分钟出现一个。", "3Dの風景で走ると2~3分ごとに一つ現れます。", "Khi chạy trong cảnh 3D, cứ 2-3 phút lại xuất hiện một điều.", "En vue 3D, il en apparaît une toutes les 2 à 3 minutes.", "En la vista 3D aparece una cada 2 o 3 minutos."], "fn_leg": ["전설", "Legend", "传说", "伝説", "Truyền thuyết", "Légende", "Leyenda"], "fn_real": ["실제", "Real", "真实", "実話", "Có thật", "Réel", "Real"], "fn_src": ["출처", "Source", "来源", "出典", "Nguồn", "Source", "Fuente"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
+/* 12/31 집 → 실제 브릿지 */ Object.entries({
+"br_wait": ["실제로 가면 금색 도장이 찍혀요", "Go there in person and your stamp turns gold", "亲自到访，就能盖上金色印章", "実際に行くと金色のスタンプが押されます", "Đến tận nơi để nhận dấu vàng", "Allez-y en vrai pour obtenir le tampon or", "Ve en persona y consigue el sello dorado"],
+"br_been": ["직접 다녀온 길이에요", "You have been here in person", "这条路线您已亲自到访", "実際に訪れたコースです", "Bạn đã đến tận nơi này", "Vous y êtes déjà allé en vrai", "Ya has estado aquí en persona"],
+"br_home": ["집에서", "At home", "在家", "家で", "Ở nhà", "À la maison", "En casa"],
+"br_real": ["실제로", "In person", "实地", "現地で", "Tại nơi thật", "Sur place", "En persona"],
+"br_n": ["완주 {n}번", "Finished {n}×", "完成{n}次", "完走 {n}回", "Hoàn thành {n} lần", "Terminé {n}×", "Completado {n}×"],
+"br_empty": ["아직 빈 자리", "Still empty", "尚未盖章", "まだ空いています", "Còn trống", "Encore vide", "Aún vacío"],
+"br_far": ["지난 위치에서 약 {d}", "About {d} from your last location", "距上次位置约{d}", "前回の位置から約{d}", "Cách vị trí gần nhất khoảng {d}", "À environ {d} de votre dernière position", "A unos {d} de tu última ubicación"],
+"br_open": ["바깥에서 이 길 열기", "Open this course outdoors", "在户外打开这条路线", "屋外でこのコースを開く", "Mở cung đường này ngoài trời", "Ouvrir ce parcours en extérieur", "Abrir esta ruta al aire libre"],
+"br_again": ["바깥에서 다시 열기", "Open outdoors again", "再次在户外打开", "屋外でもう一度開く", "Mở lại ngoài trời", "Rouvrir en extérieur", "Abrir de nuevo al aire libre"],
+"br_tag": ["집에서 {n}번 완주", "Finished {n}× at home", "在家完成{n}次", "家で{n}回完走", "Hoàn thành {n} lần ở nhà", "Terminé {n}× à la maison", "Completado {n}× en casa"],
+"br_ran": ["집에서 달린 길", "You did this at home", "在家跑过的路线", "家で走ったコース", "Đã chạy ở nhà", "Déjà fait à la maison", "Ya la hiciste en casa"],
+"br_sum": ["가면 금색이 되는 도장 {n}개", "Stamps you can turn gold: {n}", "到访后可变金色的印章：{n}个", "行くと金色になるスタンプ {n}個", "Dấu có thể thành vàng: {n}", "Tampons à passer en or : {n}", "Sellos que puedes volver dorados: {n}"],
+"br_say": ["집에서 달린 {c}, 약 {d} 거리예요. 실제로 걸어 볼까요?", "You did {c} at home. It is about {d} away. Walk it?", "在家跑过的{c}就在约{d}外，去实地走走？", "家で走った{c}まで約{d}。実際に歩いてみませんか？", "{c} bạn chạy ở nhà cách khoảng {d}. Đi thật nhé?", "{c}, déjà fait à la maison, est à environ {d}. On y va ?", "Hiciste {c} en casa. Está a unos {d}. ¿Vamos?"],
+"br_arr": ["집에서 달린 길에 실제로 왔어요! {s} 금색 도장", "You are really here! Gold stamp: {s}", "在家跑过的路线，您真的来了！{s} 金色印章", "家で走ったコースに本当に来ました！{s} 金色スタンプ", "Bạn đã đến nơi thật! Dấu vàng: {s}", "Vous y êtes en vrai ! Tampon or : {s}", "¡Has llegado de verdad! Sello dorado: {s}"],
+"v_brArr": ["집에서 달린 길에 실제로 왔어요. {s}, 금색 도장이 찍혔어요.", "You ran this at home, and now you are really here. Gold stamp at {s}.", "在家跑过的路线，您真的来了。{s}，盖上了金色印章。", "家で走ったコースに本当に来ました。{s}、金色のスタンプが押されました。", "Bạn đã chạy đường này ở nhà, giờ bạn đã đến nơi thật. Dấu vàng ở {s}.", "Vous l'avez fait à la maison, et vous y êtes en vrai. Tampon or à {s}.", "Lo hiciste en casa y ahora estás aquí de verdad. Sello dorado en {s}."],
+"br_done": ["집에서 달린 길을 실제로 다녀왔어요", "From home to the real place", "从家里走到了真实的路线", "家で走ったコースを実際に訪れました", "Từ ở nhà đến nơi thật", "De la maison au vrai lieu", "De casa al lugar real"],
+"br_gold": ["금색 도장이 찍혔어요", "You earned a gold stamp", "盖上了金色印章", "金色のスタンプが押されました", "Bạn đã nhận dấu vàng", "Vous avez obtenu un tampon or", "Has conseguido un sello dorado"],
+"br_cert": ["방문 확인 화면 보기", "Show visit record", "查看到访记录", "訪問記録を見る", "Xem ghi nhận đã đến", "Voir la preuve de visite", "Ver registro de visita"],
+"br_cert0": ["방문 확인", "Visit record", "到访记录", "訪問記録", "Ghi nhận đã đến", "Preuve de visite", "Registro de visita"],
+"br_day": ["{d} 방문", "Visited {d}", "{d} 到访", "{d} 訪問", "Đã đến {d}", "Visité le {d}", "Visitado el {d}"],
+"br_days": ["모두 {n}일 다녀왔어요", "{n} days visited in total", "共到访{n}天", "合計{n}日訪問", "Tổng cộng {n} ngày", "{n} jours de visite au total", "{n} días de visita en total"],
+"br_note": ["이 폰의 위치 기록(GPS)으로 만든 화면이에요.", "Made from the location record (GPS) on this phone.", "本画面根据此手机的位置记录（GPS）生成。", "このスマホの位置記録（GPS）から作った画面です。", "Tạo từ dữ liệu vị trí (GPS) trên điện thoại này.", "Établi à partir des positions (GPS) de ce téléphone.", "Creado con el registro de ubicación (GPS) de este teléfono."]
+}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/27 지역 여권 */ Object.entries({"pa_t": ["지역 여권", "Local passport", "地区护照", "地域パスポート", "Hộ chiếu địa phương", "Passeport local", "Pasaporte local"], "pa_sum": ["지역 {a}곳 · 도장 {b}개 · 금색 {c}개", "Regions {a} · Stamps {b} · Gold {c}", "地区{a} · 印章{b} · 金色{c}", "地域 {a} · スタンプ {b} · 金色 {c}", "Khu vực {a} · Dấu {b} · Dấu vàng {c}", "Régions {a} · Tampons {b} · Or {c}", "Regiones {a} · Sellos {b} · Oro {c}"], "pa_pg": ["도장 {a} / {b}", "Stamps {a} / {b}", "印章 {a} / {b}", "スタンプ {a} / {b}", "Dấu {a} / {b}", "Tampons {a} / {b}", "Sellos {a} / {b}"], "pa_rule": ["방에서 완주하면 색 도장, 실제로 가면 금색이에요", "Finish at home for a colour stamp. Go there in person for a gold one", "在家完成得彩色印章，亲自到访得金色印章", "家で完走するとカラー、実際に訪れると金色のスタンプです", "Hoàn thành ở nhà được dấu màu, đến tận nơi được dấu vàng", "Terminé à la maison : tampon couleur. Sur place : tampon or", "En casa, sello de color. Si vas en persona, sello dorado"], "pa_home": ["완주", "Finished", "完成", "完走", "Hoàn thành", "Terminé", "Completado"], "pa_site": ["실제로 다녀옴", "Visited in person", "亲自到访", "実際に訪問", "Đã đến tận nơi", "Visité sur place", "Visitado en persona"], "pa_yet": ["아직 도장이 없어요", "No stamp yet", "还没有印章", "まだスタンプがありません", "Chưa có dấu", "Pas encore de tampon", "Aún sin sello"], "pa_more": ["빈 칸 {n}개 더 보기", "Show {n} more", "再显示{n}个", "あと{n}個を見る", "Xem thêm {n} ô", "Voir {n} de plus", "Ver {n} más"], "pa_go": ["이 코스로 가기", "Go to this course", "前往此路线", "このコースへ", "Đến cung đường này", "Aller à ce parcours", "Ir a esta ruta"], "pa_trip": ["완주한 여행", "Finished journeys", "完成的旅程", "完走した旅", "Hành trình đã xong", "Voyages terminés", "Viajes completados"], "pa_ex": ["혜택 자리 (시연용 예시)", "Perk slot (demo example)", "优惠位（演示示例）", "特典の枠（デモ用の例）", "Chỗ ưu đãi (ví dụ minh họa)", "Espace avantage (exemple de démo)", "Espacio de ventajas (ejemplo)"], "pa_open": ["여권 보기", "Open passport", "查看护照", "パスポートを見る", "Xem hộ chiếu", "Voir le passeport", "Ver pasaporte"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/27 어제의 나와 달리기 */ Object.entries({"gh_ahead": ["지난번보다 앞", "Ahead of last", "领先上次", "前回より前", "Đang dẫn trước", "En avance", "Por delante"], "gh_behind": ["지난번보다 뒤", "Behind last", "落后上次", "前回より後ろ", "Đang tụt sau", "En retard", "Por detrás"], "gh_even": ["지난번과 나란히", "Level with last", "与上次持平", "前回と並走", "Ngang nhau", "À égalité", "Igualado"], "gh_start": ["지난번의 나와 함께 출발해요 (연두색)", "Starting with your last run (lime)", "与上次的自己一起出发（浅绿色）", "前回の自分と一緒にスタートします（黄緑）", "Xuất phát cùng bạn của lần trước (xanh chanh)", "Départ avec vous-même de la dernière fois (vert citron)", "Sales junto a tu última vez (verde lima)"], "gh_pass": ["지난번의 나를 앞질렀어요", "You passed your last run", "超过了上次的自己", "前回の自分を追い抜きました", "Bạn đã vượt chính mình lần trước", "Vous avez dépassé votre dernière fois", "Has adelantado a tu última vez"], "gh_lost": ["지난번의 내가 앞질러 갔어요", "Your last run passed you", "上次的自己超过了你", "前回の自分に追い抜かれました", "Bạn của lần trước đã vượt lên", "Votre dernière fois vous a dépassé", "Tu última vez te ha adelantado"], "gh_end": ["지난번의 나는 여기까지 달렸어요", "Your last run ended here", "上次的自己到这里结束", "前回の自分はここまででした", "Lần trước bạn dừng ở đây", "La dernière fois s’arrêtait ici", "Tu última vez terminó aquí"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/26 가상 코스 */ Object.assign(TEXT.ko, {"l3_t": "시간", "l3_d": "달린 거리", "l3_r": "남은 거리", "vr_name": "가상 코스", "vr_open": "가상 코스 둘러보기"}); Object.assign(TEXT.en, {"l3_t": "Time", "l3_d": "Distance", "l3_r": "Left", "vr_name": "Virtual course", "vr_open": "Look around the virtual course"}); Object.assign(TEXT.zh, {"l3_t": "时间", "l3_d": "已跑", "l3_r": "剩余", "vr_name": "虚拟路线", "vr_open": "浏览虚拟路线"}); Object.assign(TEXT.ja, {"l3_t": "時間", "l3_d": "走った距離", "l3_r": "残り", "vr_name": "バーチャルコース", "vr_open": "バーチャルコースを見て回る"}); Object.assign(TEXT.vi, {"l3_t": "Thời gian", "l3_d": "Đã đi", "l3_r": "Còn lại", "vr_name": "Đường chạy ảo", "vr_open": "Xem đường chạy ảo"}); Object.assign(TEXT.fr, {"l3_t": "Temps", "l3_d": "Parcouru", "l3_r": "Restant", "vr_name": "Parcours virtuel", "vr_open": "Explorer le parcours virtuel"}); Object.assign(TEXT.es, {"l3_t": "Tiempo", "l3_d": "Recorrido", "l3_r": "Restante", "vr_name": "Recorrido virtual", "vr_open": "Explorar el recorrido virtual"});
@@ -4781,7 +4815,7 @@ function sessionRecord(){
     distM: up ? 0 : Math.round(S.sessionM), upM: up ? Math.round(S.sessionM) : 0, gainM: up || S.free || S.gps ? undefined : (segGain(S.startTotal + (S.startTotal < 0 ? L : 0), S.startTotal + (S.startTotal < 0 ? L : 0) + S.sessionM) || undefined),   // 12/4 보스 '자전거인데 오른 높이 0m': 길 코스는 지나온 구간의 오르막 합(진행·칼로리엔 안 씀)
     credit: S.free ? freeCredit() : up ? { course: 'climb', target: DB.climb.sel, m: S.sessionM } : { course: 'walk', target: COURSE.id, m: S.sessionM },
     free: S.free ? { goal: S.freeGoal, unit: up ? 'floor' : 'km' } : undefined,
-    passed: S.passed.slice(), site: S.free ? undefined : (siteOK(sitePlace().key) || undefined), siteHubs: S.gps && !S.free && !up ? (S.siteHubs || []).slice() : undefined, meter: METER.res || undefined, siteFin: S.siteFin || undefined };
+    passed: S.passed.slice(), site: S.free ? undefined : (siteOK(sitePlace().key) || undefined), siteHubs: S.gps && !S.free && !up ? (S.siteHubs || []).slice() : undefined, meter: METER.res || undefined, siteFin: S.siteFin || undefined, siteFree: S.siteFree || undefined };
 }
 function autosave(final){ try { ghSave(final); } catch(e){}
   if (final && !(S.didFin || S.telTop || S.freeHit) && (S.elapsed < 60 || S.sessionM < (isClimb() ? 5 : 100))){   // 12/30: 완주·정상·목표 달성이면 짧아도 남김(결승 60m 앞에서 이어 걸어 완주했는데 '짧아서 안 남음'이던 것)
@@ -6879,8 +6913,8 @@ function nearFamLine(){
   const note = HERE ? '' : '<div class="muted" style="font-size:12.5px;line-height:1.5;margin:-2px 2px 2px">' + (HERE_ERR ? T.o_nearBase.replace('{s}', regionName(nearBaseCity()) || '함양') : T.nearWait) + '</div>';
   const selM = M.filter(x => DB.free && DB.free.route === x.m.id), restM = M.filter(x => !selM.includes(x));
   const card = (b, i) => b.m
-    ? '<button class="nfc" data-nf="' + i + '"><span><b>' + MTN_IC + ' ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(trPlace(b.m.area)) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small></span><i>›</i></button>'
-    : '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (g === 'bike' ? '🚲 ' : '') + km(b.c.lengthM || 0) + from(b.d) + '</small>' + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>';
+    ? '<button class="nfc" data-nf="' + i + '"><span><b>' + MTN_IC + ' ' + esc(tr(b.m.name)) + (DB.finStamps && DB.finStamps[b.m.id] ? ' 🏅' : '') + '</b><small>' + (b.m.area ? esc(trPlace(b.m.area)) + ' · ' : '') + (+b.m.summit ? Math.round(b.m.summit).toLocaleString() + 'm · ' : '') + '↑' + Math.round(b.m.gain || 0) + 'm' + from(b.d) + '</small>' + brLine('c:' + b.m.id) + '</span><i>›</i></button>'
+    : '<button class="nfc" data-nf="' + i + '"><span><b>' + esc(tr(b.c.short || b.c.name)) + (DB.finStamps && DB.finStamps[b.c.id] ? ' 🏅' : '') + '</b><small>' + (g === 'bike' ? '🚲 ' : '') + km(b.c.lengthM || 0) + from(b.d) + '</small>' + brLine('r:' + b.c.id) + pioLine(b.c) + '</span><i>' + (evMark(b.c) ? '<em class="nfev">🎉</em>' : '') + '›</i></button>';
   el.innerHTML = '<h3>' + T.o_nearTitle + '</h3>' + note + selM.map(x => nearMineRow(x, M.indexOf(x))).join('') + shown.map(card).join('') + (shown.length < L3.length ? '<button class="morebtn" id="nfMore">' + T.j_moreNear.replace('{n}', L3.length - shown.length) + '</button>' : '') + (restM.length ? '<div class="nfgrp">⭐ ' + T.j_mine + '</div>' + restM.map(x => nearMineRow(x, M.indexOf(x))).join('') : '');   // 12/1 보스: 행사는 카드 아래 따로 줄 대신 오른쪽 › 옆 🎉 하나만 (자세한 건 카드 누르면 안에서)
   if ($('nfMore')) $('nfMore').onclick = () => { nfMore = true; nearFamLine(); };
   el.querySelectorAll('[data-nm]').forEach(btn => btn.onclick = () => { const m = M[+btn.dataset.nm].m; if (DB.free && DB.free.route === m.id) return; mineRunOut(m.id); });
@@ -7060,7 +7094,7 @@ $('bStart').onclick = () => {
   S.hikeGps = hikeGps; if (hikeGps) S.act = 'walk';   // 달리는 동안은 거리 운동으로 기록, 끝나면 등산으로 바꿈(fillHike)
   S.gps = DB.zone === 'out'; GPS.track = []; GPS.tt = []; GPS.t0 = 0;
   try { PIN.bbN = 0; PIN.bbKey.clear(); PIN.shown.clear(); } catch(e){}   // 12/17: 운동마다 홍보 횟수 새로
-  S.running = true; S.paused = false; S.sessionM = 0; S.elapsed = 0; S.passed = []; S.siteHubs = []; CLIMB_SLOW = false; NAV.px = NAV.py = 0; NAV.drag = false; S.door = null; S.doorAt = null; try { if (DB.zone !== 'out') doorPre(); } catch(e){}
+  S.running = true; S.paused = false; S.sessionM = 0; S.elapsed = 0; S.passed = []; S.siteHubs = []; S.siteFree = null; S.brGot = ''; BRF.at = null; BRF.list = []; CLIMB_SLOW = false; NAV.px = NAV.py = 0; NAV.drag = false; S.door = null; S.doorAt = null; try { if (DB.zone !== 'out') doorPre(); } catch(e){}
   $('bYt').classList.toggle('hidden', !!S.gps);   // 11/22: ▶ 유튜브 버튼은 시작하자마자 (지도 다시 그릴 때까지 안 보이던 것)
   $('bVid').classList.toggle('hidden', !!S.gps);   // 11/23 🎬 영상 버튼은 시작하자마자
   S.sessionId = Date.now(); S.lastT = Date.now(); S.lastSave = Date.now();
@@ -7412,18 +7446,20 @@ function doEnd(){
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
   try { wakeLock && wakeLock.release(); } catch(e){}
   showRun(false); clearPopups(); mtnClear(); $('fixMsg').textContent = ''; $('fixIn').value = ''; $('endConq').classList.add('hidden');
-  fillEnd(); endResLine(); try { medalEnd(); } catch(e){ $('endMedal').classList.add('hidden'); } try { visitCard(); } catch(e){ $('visitCard').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
+  fillEnd(); endResLine(); try { medalEnd(); } catch(e){ $('endMedal').classList.add('hidden'); } try { visitCard(); } catch(e){ console.warn('visitCard', e); $('visitCard').classList.add('hidden'); } try { brEnd(); } catch(e){ console.warn('brEnd', e); $('brEnd').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
 }
 /* 11/25 보스 승인 ③ '앱 안 홍보 자리': 방구석(실내)에서 국내 테마 길을 걸은 뒤 끝 화면에 '진짜 그곳' 카드 한 장
    · 사진(거점 사진) · 완주 횟수 · 현장 도장(GPS로 거점 80m 안에 실제로 간 곳) · 방문 혜택(PROMO perk, 있을 때만) · 누르면 지도에서 출발점 */
 function visitCard(){
   const el = $('visitCard'); el.classList.add('hidden');
+  if (BR_ON && !S.free && !S.gps && !S.hikeGps && isClimb()){ const k = 'c:' + DB.climb.sel, x = S.sessionM > 0 && S.endRes !== 'short' && brReal(k) && brX(k); if (x) brIndoor(el, k, x, null); return; }   // 12/31 산도
   if (S.free || S.gps || S.hikeGps || isClimb() || COURSE.long || CITY.id === 'mine' || !(S.sessionM > 0)) return;
   const rg = regionOf(CITY.id); if (!rg || rg.country !== 'kr') return;
   const nm = tr(COURSE.short || COURSE.name), rn = regionName(CITY.id), laps = Math.floor(walkTotal() / L);
   const siteNames = new Set(DB.records.filter(r => creditOf(r, COURSE)).flatMap(r => r.siteHubs ? r.siteHubs : (r.site && new Date(r.date) < SITE_STRICT ? (r.passed || []) : [])));
   const got = HUBS.filter(h => siteNames.has(tr(h.name))).length;
   const ph = (HUBS.find(h => typeof h.photo === 'string' && S.passed.includes(tr(h.name))) || HUBS.find(h => typeof h.photo === 'string') || {}).photo;
+  if (BR_ON){ const k = 'r:' + COURSE.id, x = brReal(k) && brX(k); if (x && S.endRes !== 'short') brIndoor(el, k, x, ph); return; }   // 12/31 바깥 지도로 나가던 카드 → 집 도장·빈 금색 자리·앱 안에서 바깥 코스 열기
   const pt = COURSE.nearPt || (COURSE.path && COURSE.path[0]) || (COURSE.nearPts && COURSE.nearPts[0]);
   const pk = perkNow(CITY.id)[0];
   el.innerHTML = (ph ? '<div class="vph">' + photoHtml(ph, 0) + '<span class="vov">' + fmtT('vc_real', { c: esc(nm), r: esc(rn) }) + '</span></div>' : '') +
@@ -7489,7 +7525,7 @@ $('cfYes').onclick = () => { $('confirmBox').classList.add('hidden'); doEnd(); }
    · 웹: 닫을 것이 있을 때만 방문 기록 한 칸을 쌓아 두고, '뒤로'가 오면 backStep()
    · 설치 앱: MainActivity가 '뒤로' 때 window.bgrBack()을 부름. 닫을 것이 없으면 앱을 끄지 않고 뒤로 보냄 (APK v0.1.9부터) */
 const shown = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
-const BACK_BOX = { l3Box: 'l3X', paBox: 'paX', passScreen: 'paBack', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
+const BACK_BOX = { l3Box: 'l3X', brCert: 'brCX', paBox: 'paX', passScreen: 'paBack', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
 function backStep(){   // 닫은 것이 있으면 true
   if (shown('gallery')){ $('gallery').classList.add('hidden'); return true; }
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
@@ -9612,6 +9648,7 @@ function passSite(k){   // 실제로 간 자료: { 거점 이름: 처음 간 날
   if (k[0] === 'c'){ DB.records.forEach(r => { if (r.siteTop && r.credit && r.credit.course === 'climb' && r.credit.target === id) put(r.date); }); return { hubs, d }; }
   const c = ALL_ROADS[id];
   DB.records.forEach(r => { if (!creditOf(r, c)) return; const l = r.siteHubs || (r.site && new Date(r.date) < SITE_STRICT ? r.passed || [] : []); l.forEach(n => { put(r.date); if (!hubs[n] || new Date(r.date) < new Date(hubs[n])) hubs[n] = r.date; }); });
+  if (BR_ON) DB.records.forEach(r => { ((r.siteFree || {})[id] || []).forEach(n => { put(r.date); if (!hubs[n] || new Date(r.date) < new Date(hubs[n])) hubs[n] = r.date; }); });   // 12/31 '그냥 시작'으로 걸어 찍힌 거점
   ((DB.finStamps || {})[id] || []).forEach(put); return { hubs, d };
 }
 function passOn(){ return true; }   // 12/29 보스 '검수하고 문제없는 것은 오픈': 지역 여권을 모두에게. false 면 실험실 폰만(예전 엽서첩·현장 도장 줄·여행 도장 줄·지나온 길 칸으로 돌아감)
@@ -9622,7 +9659,7 @@ function passHide(k){
   return k[0] === 'r' ? roadLab(c) && !(posTotal(c) > 0) : mtnLab(c) && !(climbTotal(c.id) > 0); }
 function passList(cid){
   return conqList(cid).filter((x, i, a) => a.findIndex(y => y.key === x.key) === i && !passHide(x.key)).map((x, i) => { const c = passC(x.key), g = passSite(x.key), got = x.done || !!(DB.conq || {})[x.key], road = x.key[0] === 'r', full = road ? c.lengthM : c.gain, cur = road ? posTotal(c) : climbTotal(c.id);
-    return { ...x, c, i, got, gold: !!g.d, hubs: g.hubs, day: (DB.conq || {})[x.key] || '', gday: g.d, r: got ? 1 : Math.min(.99, cur / (full || 1)) }; })
+    return { ...x, c, i, got, gold: !!g.d, slot: BR_ON && got && !g.d && !!brReal(x.key), hubs: g.hubs, day: (DB.conq || {})[x.key] || '', gday: g.d, r: got ? 1 : Math.min(.99, cur / (full || 1)) }; })
     .sort((a, b) => (b.gold - a.gold) || (b.got - a.got) || (b.r - a.r) || (a.i - b.i));
 }
 function passCities(){   // 함양 면 먼저, 그다음 도장이나 진행이 있는 지역
@@ -9631,6 +9668,7 @@ function passCities(){   // 함양 면 먼저, 그다음 도장이나 진행이 
   return PASS_FIRST.concat([...on].filter(c => !PASS_FIRST.includes(c))).filter(c => c !== 'mine' && WORLD.cities[c]);
 }
 const passTrips = () => ['w', 'b', 'm'].flatMap(kd => ((DB[TRIP_KEY[kd]] || {}).st || []).map(x => ({ kd, q: tripGoal(x[0]), d: x[1] }))).filter(x => x.q);
+const BR_DOT = '<g transform="translate(35 -34)"><circle r="13" fill="#f5eedc" stroke="#c9972b" stroke-width="2" stroke-dasharray="4 3"/><path d="M0 8C-5 2-6 0-6-3a6 6 0 1 1 12 0C6 0 5 2 0 8Z" fill="#c9972b"/><circle cy="-3" r="2.2" fill="#f5eedc"/></g>';   // 12/31 빈 금색 자리: 집에서 완주했고 아직 안 가 본 곳
 function passStamp(x){   // 도장 한 개: 모양 = 길 동그라미 · 자전거 길 네모 · 산 육각 · 빌딩 세로 네모 / 가운데 = 코스 길 모양
   const k = x.key, c = x.c, road = k[0] === 'r', h = [...k].reduce((a, q) => (a * 31 + q.charCodeAt(0)) >>> 0, 7), ink = PASS_ART[k] ? '#203a2e' : ['#b23a2e', '#2a5a9c', '#2c7a4b', '#74479a', '#a85a17'][h % 5], on = x.got || x.gold, col = x.gold ? '#5a3d08' : on ? ink : '#a89b7c', rot = on ? h % 17 - 8 : 0;
   const shape = (g, a) => !road && c.kind === 'tower' ? '<rect x="' + (-30 + g) + '" y="' + (-44 + g) + '" width="' + (60 - 2 * g) + '" height="' + (88 - 2 * g) + '" rx="7" ' + a + '/>' : !road ? '<path d="M0 ' + (-46 + g) + 'L' + (41 - g) + ' ' + (-23 + g / 2) + 'V' + (23 - g / 2) + 'L0 ' + (46 - g) + 'L' + (-41 + g) + ' ' + (23 - g / 2) + 'V' + (-23 + g / 2) + 'Z" stroke-linejoin="round" ' + a + '/>' : bikeOK(c) ? '<rect x="' + (-42 + g) + '" y="' + (-42 + g) + '" width="' + (84 - 2 * g) + '" height="' + (84 - 2 * g) + '" rx="14" ' + a + '/>' : '<circle r="' + (45 - g) + '" ' + a + '/>';
@@ -9638,13 +9676,13 @@ function passStamp(x){   // 도장 한 개: 모양 = 길 동그라미 · 자전�
   if (x.gold) o += '<defs><linearGradient id="paG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e08e"/><stop offset=".5" stop-color="#dcae3c"/><stop offset="1" stop-color="#f1cf6d"/></linearGradient></defs>' + shape(0, 'fill="url(#paG)"');
   o += on ? shape(1.5, 'fill="none" stroke="' + col + '" stroke-width="3"') + shape(6, 'fill="none" stroke="' + col + '" stroke-width="1"') : shape(2, 'fill="none" stroke="' + col + '" stroke-width="1.6" stroke-dasharray="4 4"');
   const art = on && PASS_ART[k];   // 그림이 있으면 테두리 안에 그림 + 아래 날짜. 그림 잉크색 = #203a2e, 바탕은 어두운 화면에서도 종이색이라 그대로 보임
-  if (art) return o + '<image href="' + art + '" x="-29" y="-33" width="58" height="47"/><text y="29" text-anchor="middle" font-size="10" font-weight="800" fill="' + col + '">' + passDay(x.gold ? x.gday : x.day) + '</text></g></svg>';
+  if (art) return o + '<image href="' + art + '" x="-29" y="-33" width="58" height="47"/><text y="29" text-anchor="middle" font-size="10" font-weight="800" fill="' + col + '">' + passDay(x.gold ? x.gday : x.day) + '</text></g>' + (x.slot ? BR_DOT : '') + '</svg>';
   let p = []; try { p = medalPts(k[0], c) || []; } catch(e){} const st = Math.max(1, Math.ceil(p.length / 70)); p = p.filter((q, i) => i % st === 0 || i === p.length - 1);
   if (p.length > 2 && (road || c.kind !== 'tower')){ const cs = Math.cos(p[0][0] * Math.PI / 180), X = p.map(q => q[1] * cs), Y = p.map(q => -q[0]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), s = Math.min(46 / ((x1 - x0) || 1e-9), 36 / ((y1 - y0) || 1e-9));
     o += '<path d="M' + p.map((q, i) => ((X[i] - (x0 + x1) / 2) * s).toFixed(1) + ' ' + ((Y[i] - (y0 + y1) / 2) * s - (road ? 5 : 9)).toFixed(1)).join('L') + '" fill="none" stroke="' + col + '" stroke-width="' + (on ? 3 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>'; }
   else o += road ? '<path d="M-20 8C-8-22 6 18 20-12" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>' : c.kind === 'tower' ? '<path d="M-10 12V-24H10V12M-4-16V-14M4-16V-14M-4-6V-4M4-6V-4M-4 4V6M4 4V6" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>' : '<path d="M-25 10L-8-20L1-5L9-15L25 10Z" fill="none" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>';
   const tx = on ? passDay(x.gold ? x.gday : x.day) : x.r >= .01 ? Math.floor(x.r * 100) + '%' : road ? (c.lengthM / 1000).toFixed(c.lengthM < 99950 ? 1 : 0) + 'km' : c.kind === 'tower' ? estM(c) + Math.round(c.gain) + 'm' : c.summit.toLocaleString() + 'm';
-  return o + '<text y="' + (road ? 29 : 25) + '" text-anchor="middle" font-size="' + (road ? 10 : c.kind === 'tower' ? 8.6 : 9.5) + '" font-weight="800" fill="' + (on ? col : '#7d745f') + '">' + tx + '</text></g></svg>';
+  return o + '<text y="' + (road ? 29 : 25) + '" text-anchor="middle" font-size="' + (road ? 10 : c.kind === 'tower' ? 8.6 : 9.5) + '" font-weight="800" fill="' + (on ? col : '#7d745f') + '">' + tx + '</text></g>' + (x.slot ? BR_DOT : '') + '</svg>';
 }
 function passCard(){   // 내 기록의 한 줄 (엽서첩 자리)
   const l = passCities().map(passList), n = l.filter(a => a.some(x => x.got || x.gold)).length, f = l.flat();
@@ -9662,7 +9700,7 @@ function passFill(){
     $('paPage').innerHTML = '<div class="hd"><b>' + esc(T.pa_trip) + '</b><span>' + tp.length + '</span></div><div class="gr">' + tp.slice().reverse().map(t => { const up = t.kd === 'm', c = { kind: up ? 'mountain' : t.kd === 'b' ? '자전거' : '', lengthM: 1, summit: 0 };
       return '<div class="paS">' + passStamp({ key: (up ? 'c:' : 'r:') + t.q.nm, c, got: true, day: t.d }) + '<em>' + esc(t.q.nm) + '</em></div>'; }).join('') + '</div>'; return; }
   const l = passList(on), got = l.filter(x => x.got || x.gold), cut = PASS.all || l.length <= 12 ? l.length : Math.max(9, Math.ceil(got.length / 3) * 3 + 3), pk = perkNow(on)[0];
-  $('paPage').innerHTML = '<div class="hd"><b>' + esc(nm(on)) + '</b><span>' + esc(fillT('pa_pg', { a: got.length, b: l.length })) + '</span></div><div class="rl">' + esc(T.pa_rule) + '</div><div class="gr">' +
+  $('paPage').innerHTML = '<div class="hd"><b>' + esc(nm(on)) + '</b><span>' + esc(fillT('pa_pg', { a: got.length, b: l.length })) + '</span></div><div class="rl">' + esc(T.pa_rule) + '</div>' + (n => n ? '<div class="rl brS">📍 ' + esc(fillT('br_sum', { n })) + '</div>' : '')(l.filter(x => x.slot).length) + '<div class="gr">' +
     l.slice(0, cut).map((x, i) => '<button class="paS' + (x.got || x.gold ? '' : ' no') + '" data-pk="' + i + '">' + passStamp(x) + '<em>' + esc(tr(x.c.short || x.c.name)) + (x.c.trailName ? ' · ' + esc(tr(x.c.trailName)) : '') + '</em></button>').join('') + '</div>' +
     (cut < l.length ? '<button class="mo">' + esc(fillT('pa_more', { n: l.length - cut })) + '</button>' : '') +
     (pk ? '<div class="pk">' + (pk.ex ? '<small>' + esc(T.pa_ex) + '</small>' : '🎁 ') + esc(pk.title) + (pk.by && !pk.ex ? ' · ' + esc(pk.by) : '') + '</div>' : '');
@@ -9674,6 +9712,7 @@ function passOne(x){
   $('paBody').innerHTML = passStamp(x) + '<h3>' + esc(x.name) + '</h3><div class="dt">' + ([x.got ? T.pa_home + ' ' + passDay(x.day) : '', x.gold ? T.pa_site + ' ' + passDay(x.gday) : ''].filter(Boolean).map(esc).join('<br>') || esc(T.pa_yet)) + '</div>' +
     (hs.length ? '<div class="hb">' + hs.map(h => { const d = x.hubs[tr(h.name)] || x.hubs[h.name && h.name.ko], on = d || tot >= h.at; return '<div' + (on ? '' : ' class="no"') + '>🚩 ' + esc(tr(h.name)) + (d ? '<span class="gold">📍 ' + passDay(d) + '</span>' : on ? '<span>✓</span>' : '') + (hubDesc(h) ? '<small>' + esc(hubDesc(h)) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '');
   if (road && (l3Cfg(c.id) || {}).fun){ $('paBody').querySelector('.dt').insertAdjacentHTML('afterend', '<div id="paFun"></div>'); funBook(x); }
+  try { brOne(x); } catch(e){ console.warn('brOne', e); }
   $('paGo').onclick = () => { ['paBox', 'passScreen', 'recScreen', 'endScreen', 'homeScreen'].forEach(id => $(id).classList.add('hidden')); $('startScreen').classList.remove('hidden');
     try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} if (!DB.zone) DB.zone = 'in';   // 화면을 새로 불러와도 바로 시작 화면으로
     if (DB.free) DB.free.on = false; if (!road){ jumpTrail(c.id); return; }
@@ -9681,6 +9720,128 @@ function passOne(x){
   $('paBox').classList.remove('hidden');
 }
 $('paX').onclick = () => $('paBox').classList.add('hidden');
+/* ===== 12/31 보스 '자연스레 바깥으로 유도될 수 있는 브릿지': 집에서 달린 길 → 실제로 가 보기 =====
+   · 새로 저장·전송하는 것 없음: 이미 폰에 있는 기록(집 완주·현장 도장·마지막 위치)으로만 셈
+   · 다섯 자리: ① 실내 운동 끝 카드(visitCard) ② 지역 여권의 빈 금색 자리 ③ 첫 화면 인사말(날씨가 좋고 10km 안일 때만) ④ 그 자리에 도착 ⑤ 바깥 운동 끝 카드·방문 확인 화면
+   · 경품·할인을 약속하는 말은 넣지 않음. 실제 혜택이 정해지면 예전처럼 PROMO 의 perk 로만 보임
+   · 끄기: BR_ON 을 false 로 (예전 도장·기록 흐름은 그대로) */
+const BR_ON = true;
+const brIn = r => !!r.credit && r.src !== 'gps' && r.src !== 'manual' && r.src !== 'steps' && !r.real && !r.siteTop;   // 집에서 한 운동
+const brKey = q => q.course === 'climb' ? 'c:' + q.target : 'r:' + (q.course === 'sangnim' ? 'sangnim-3k' : q.target);
+function brKeys(){ const o = {}; DB.records.forEach(r => { if (brIn(r)){ const k = brKey(r.credit); o[k] = (o[k] || 0) + (r.credit.m || 0); } }); return o; }
+function brReal(k){   // 실제로 갈 수 있는 국내 길·산인가 (내 코스·긴 여행·빌딩·실험실 제외)
+  const id = k.slice(2), c = k[0] === 'r' ? ALL_ROADS[id] : TARGETS.find(t => t.id === id); if (!c || c.cityId === 'mine') return null;
+  if (k[0] === 'r' ? c.long || c.mode !== 'distance' || (!LAB_ON() && roadLab(c)) : c.kind !== 'mountain' || (!LAB_ON() && mtnLab(c))) return null;
+  const rg = regionOf(c.cityId); return rg && rg.country === 'kr' ? c : null;
+}
+function brRun(k){   // 집에서 달린 것: 거리(m), 완주 횟수, 첫 완주일, 한 번에 완주한 가장 빠른 시간(초)
+  const up = k[0] === 'c', c = passC(k), need = up ? c.gain : c.lengthM, o = { m: 0, n: 0, day: '', sec: 0 };
+  DB.records.filter(r => brIn(r) && brKey(r.credit) === k).sort((a, b) => new Date(a.date) - new Date(b.date)).forEach(r => {
+    const m = r.credit.m || 0; o.m += m; if (!o.day && need > 0 && o.m >= need - 1e-6) o.day = localYmd(new Date(r.date));
+    if (!up && need > 0 && r.sec > 60 && m >= need * .85){ const s = Math.round(r.sec * need / m); if (!o.sec || s < o.sec) o.sec = s; } });
+  o.n = need > 0 ? Math.floor(o.m / need + 1e-6) : 0; return o;
+}
+const brRan = (k, m) => m >= (k[0] === 'c' ? 30 : 300);
+const brPts = c => c.nearPts || (c.path && c.path.length ? c.path.filter(p => p && p.length > 1) : c.nearPt ? [c.nearPt] : []);
+const brKm = d => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + 'm' : d.toFixed(d < 10 ? 1 : 0) + 'km';
+function brFar(k, c){   // 폰에 남은 마지막 위치에서 어림 거리(km). 없으면 null. 위치를 새로 묻지 않음
+  if (!HERE) return null; const P = k[0] === 'r' ? brPts(c) : (Array.isArray(c.peak) && c.peak.length === 2 ? [c.peak] : MTN_PT[c.id] || []);
+  return P.length ? Math.min(...P.map(p => kmBetween(HERE, p))) : null;
+}
+const brTag = (n) => n > 0 ? fillT('br_tag', { n }) : T.br_ran;
+function brNear(){   // 첫 화면 인사말: 집에서 달렸고 아직 안 가 본, 10km 안의 가장 가까운 길
+  if (!BR_ON || !HERE) return null; let best = null; const o = brKeys();
+  Object.keys(o).forEach(k => { if (k[0] !== 'r' || !brRan(k, o[k])) return; const c = brReal(k); if (!c) return; const d = brFar(k, c); if (d == null || d > 10 || (best && d >= best.d) || passSite(k).d) return; best = { k, c, d }; });
+  return best;
+}
+function brOut(k){   // 바깥 화면에서 이 길을 고른 채 열기 (안내판 QR 로 들어온 것과 같은 상태)
+  const id = k.slice(2), road = k[0] === 'r', c = road ? ALL_ROADS[id] : TGT(id); if (!c) return;
+  ['brCert', 'paBox', 'passScreen', 'recScreen', 'endScreen', 'homeScreen', 'setScreen'].forEach(x => $(x).classList.add('hidden')); $('startScreen').classList.remove('hidden'); $('startScreen').scrollTop = 0;
+  try { cfClear(); } catch(e){} try { sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){}
+  DB.zone = 'out'; DB.outSite = true; DB.browse = 'near'; DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; listOpen = false; NU_SKEY = '';
+  const r = regionOf(c.cityId); if (r) DB.region = r;
+  if (!road){ DB.pick = { type: 'climb', id }; DB.climb.sel = id; DB.tab = 'mountain'; DB.grp = 'mtn'; saveDB(); setAct('hike'); return; }
+  S.act = DB.act = bikeOnly(c) || (S.act === 'bike' && bikeOK(c)) ? 'bike' : 'walk'; DB.tab = 'road'; saveDB(); pickRoad(c.cityId, id);
+}
+function brSlot(sz){   // 아직 안 찍힌 금색 자리
+  return '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="43" fill="none" stroke="#c9972b" stroke-width="3" stroke-dasharray="7 6"/><path d="M0 24C-13 8-18 1-18-8a18 18 0 1 1 36 0C18 1 13 8 0 24Z" fill="none" stroke="#c9972b" stroke-width="3.5" stroke-linejoin="round"/><circle cy="-8" r="6" fill="#c9972b"/></svg>'; }
+const brX = k => { const c = passC(k); return c ? passList(c.cityId).find(x => x.key === k) || null : null; };
+function brPair(x, h, right){   // 집 도장 → 금색 도장. right = 금색 쪽 아래 글 (html)
+  const l2 = h.n > 0 ? esc(fillT('br_n', { n: h.n })) + (h.sec ? '<br>⏱ ' + secTxt(h.sec) : '') : Math.min(99, Math.floor(h.m / ((x.key[0] === 'c' ? x.c.gain : x.c.lengthM) || 1) * 100)) + '%';
+  return '<div class="brP"><div>' + passStamp({ ...x, gold: false, slot: false, got: h.n > 0, r: Math.min(.99, h.m / ((x.key[0] === 'c' ? x.c.gain : x.c.lengthM) || 1)), day: h.day || x.day }) + '<b>' + esc(T.br_home) + '</b><span>' + l2 + '</span></div>' +
+    '<i aria-hidden="true"><svg viewBox="0 0 34 14"><path d="M1 7h29M24 1.5 30.5 7 24 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' +
+    '<div>' + (x.gold ? passStamp({ ...x, slot: false }) : brSlot()) + '<b>' + esc(T.br_real) + '</b><span>' + right + '</span></div></div>';
+}
+function brIndoor(el, k, x, photo){   // ① 실내 운동 끝 카드
+  const h = brRun(k), d = brFar(k, x.c), nm = tr(x.c.short || x.c.name), rn = regionName(x.c.cityId), pk = perkNow(x.c.cityId)[0], hs = k[0] === 'r' ? passHubs(x.c) : [];
+  el.innerHTML = (photo ? '<div class="vph">' + photoHtml(photo, 0) + '<span class="vov">' + fmtT('vc_real', { c: esc(nm), r: esc(rn) }) + '</span></div>' : '') +
+    '<div class="vbd"><div class="vt1">' + (photo ? '' : '📍 ' + esc(nm) + ' · ' + esc(rn) + '<br>') + esc(x.gold ? T.br_been : T.br_wait) + '</div>' +
+    brPair(x, h, x.gold ? passDay(x.gday) + brCnt(x, hs) : d != null ? esc(fillT('br_far', { d: brKm(d) })) : esc(T.br_empty)) +
+    (pk ? '<div class="vcp">🎟 ' + esc(pk.title) + (pk.to ? '<span>~' + pk.to.slice(5).replace('-', '.') + '</span>' : '') + '</div>' : '') +
+    '<button class="brB">' + esc(x.gold ? T.br_again : T.br_open) + ' ›</button></div>';
+  el.querySelector('.brB').onclick = () => brOut(k);   // 통계(visit_card)는 안 보냄: 공개된 방침 1장은 '지도를 열 때'만 보낸다고 적혀 있음. 되살리려면 방침 1장 문장을 '바깥 코스를 열 때'로 먼저 고칠 것
+  el.classList.remove('hidden');
+}
+const brCnt = (x, hs) => { const n = hs.filter(q => brHub(x, q)).length; return n ? '<br>📍 ' + n + ' / ' + hs.length : ''; };
+const brHub = (x, h) => x.hubs[tr(h.name)] || x.hubs[h.name && h.name.ko];
+function brArrive(k, nm, first){   // ④ 도착: 집에서 달린 길에 처음으로 실제로 왔을 때만 다른 말로 반김
+  if (!BR_ON || !first || S.brGot || !brRan(k, brRun(k).m) || passSite(k).d) return false;
+  S.brGot = k; toastMsg('📍 ' + fillT('br_arr', { s: nm }), 7000); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch(e){}
+  say(fillT('v_brArr', { s: sayName(nm) })); return true;
+}
+/* ④ '그냥 시작'으로 걸어도, 집에서 달린 길의 거점에 가면 도장: 전에는 바깥에서 그 코스를 따로 골라야만 찍혔음
+   · 처음 위치 3km 안의 '집에서 달린 길'만 · 길 파일은 코스를 열 때 받던 것과 같은 파일 · 찍힌 것은 그 기록(r.siteFree)에만 */
+const BRF = { at: null, list: [] };
+function brAlong(g, m, len){   // 길 위 m 지점의 위도·경도
+  const D = [0]; for (let i = 1; i < g.length; i++) D.push(D[i - 1] + dM(g[i - 1], g[i])); const T0 = D[D.length - 1], w = Math.min(T0, m * (len > 0 ? T0 / len : 1));
+  let i = 1; while (i < D.length - 1 && D[i] < w) i++; const t = (w - D[i - 1]) / ((D[i] - D[i - 1]) || 1); return [g[i - 1][0] + (g[i][0] - g[i - 1][0]) * t, g[i - 1][1] + (g[i][1] - g[i - 1][1]) * t]; }
+function brFree(lat, lon){
+  if (!BR_ON || !S.gps || !S.free || isClimb()) return; const p = { lat, lon };
+  if (!BRF.at || gpsDist(BRF.at, p) > 1500){
+    BRF.at = p; const sid = S.sessionId, o = brKeys(); BRF.list = [];
+    Object.keys(o).filter(k => k[0] === 'r' && brRan(k, o[k])).map(k => [k, brReal(k)]).filter(q => q[1] && brPts(q[1]).some(a => kmBetween([lat, lon], a) < 3)).slice(0, 6).forEach(([k, c]) => courseGeo(c).then(g => {
+      g = (g || []).filter(a => a && a.length > 1); if (g.length < 2 || sid !== S.sessionId || BRF.list.some(z => z.k === k)) return; BRF.list.push({ k, c, h: passHubs(c).map(h => ({ h, ll: h.ll || brAlong(g, h.at, c.lengthM) })) }); }).catch(() => {}));
+    return;
+  }
+  BRF.list.forEach(z => z.h.forEach(q => { const ko = (q.h.name && q.h.name.ko) || tr(q.h.name), got = (S.siteFree || {})[z.c.id] || []; if (got.includes(ko) || gpsDist(p, { lat: q.ll[0], lon: q.ll[1] }) > SITE_R) return;
+    const nm = tr(q.h.name); if (!brArrive(z.k, nm, !got.length)){ toastMsg('📍 ' + nm + ' ' + T.siteHub, 5000); say(fillT('v_siteHub', { s: sayName(nm) })); }
+    S.siteFree = S.siteFree || {}; S.siteFree[z.c.id] = got.concat(ko); autosave(false); }));
+}
+function brEnd(cid){   // ⑤ 바깥 운동 끝: 집 기록과 나란히 + 방문 확인
+  const el = $('brEnd'); if (!cid) el.classList.add('hidden'); if (!BR_ON || !S.gps || S.endRes === 'short') return;
+  const k = S.thike ? (S.thikeTop ? 'c:' + S.thike : '') : cid ? 'r:' + cid : !S.free && !isClimb() && (S.siteHubs || []).length ? 'r:' + COURSE.id : (q => q ? 'r:' + q : '')(Object.keys(S.siteFree || {})[0]);
+  if (!k || !brReal(k)) return; const x = brX(k); if (!x || !x.gold) return;
+  const h = brRun(k), ran = brRan(k, h.m), road = k[0] === 'r', hs = road ? passHubs(x.c) : [], sec = road ? rankSec(x.c) : 0, line = passDay(localYmd()) + brCnt(x, hs) + (sec ? '<br>⏱ ' + secTxt(sec) : '');
+  el.innerHTML = '<div class="vbd"><div class="vt1">' + esc(ran ? T.br_done : T.br_gold) + '</div><div class="vr">' + esc(tr(x.c.short || x.c.name)) + ' · ' + esc(regionName(x.c.cityId)) + '</div>' +
+    (ran ? brPair(x, h, line) : '<div class="brP one"><div>' + passStamp({ ...x, slot: false }) + '<span>' + line + '</span></div></div>') + '<button class="brB">' + esc(T.br_cert) + ' ›</button></div>';
+  el.querySelector('.brB').onclick = () => brCertOpen(k); el.classList.remove('hidden');
+}
+function brDays(k){   // 실제로 간 날들
+  const s = new Set(), id = k.slice(2), put = d => s.add(localYmd(new Date(d)));
+  if (k[0] === 'c') DB.records.forEach(r => { if (r.siteTop && r.credit && r.credit.course === 'climb' && r.credit.target === id) put(r.date); });
+  else { const c = ALL_ROADS[id]; DB.records.forEach(r => { if ((creditOf(r, c) && (r.siteHubs || []).length) || ((r.siteFree || {})[id] || []).length) put(r.date); }); ((DB.finStamps || {})[id] || []).forEach(put); }
+  return [...s].sort();
+}
+let BR_CLK = 0;
+function brCertOpen(k){   // 안내소나 행사장에서 보여 줄 수 있는 화면. 초가 움직여서 찍어 둔 그림과 가릴 수 있음
+  const x = brX(k); if (!x || !x.gold) return; const D = brDays(k), h = brRun(k), hs = k[0] === 'r' ? passHubs(x.c) : [], last = D[D.length - 1] || localYmd(new Date(x.gday));
+  $('brCB').innerHTML = '<small>' + esc(T.appName) + ' · ' + esc(T.br_cert0) + '</small>' + passStamp({ ...x, slot: false, gday: last }) + '<h3>' + esc(tr(x.c.short || x.c.name)) + '</h3><em>' + esc(regionName(x.c.cityId)) + '</em>' +
+    '<div class="dy">' + esc(fillT('br_day', { d: passDay(last) })) + '</div>' + (D.length > 1 ? '<span>' + esc(fillT('br_days', { n: D.length })) + '</span>' : '') +
+    (hs.length ? '<div class="hh">' + hs.map(q => '<span' + (brHub(x, q) ? ' class="on">✓ ' : '>') + esc(tr(q.name)) + '</span>').join('') + '</div>' : '') + (h.n ? '<span>🏠 ' + esc(fillT('br_tag', { n: h.n })) + '</span>' : '') +
+    '<div class="ck" id="brCk"></div><p>' + esc(T.br_note) + '</p>';
+  const og = $('brCO'); og.classList.toggle('hidden', !(k[0] === 'c' && ORUGO.includes(k.slice(2)))); og.textContent = $('hsOrugo').textContent; og.href = $('hsOrugo').href || 'https://play.google.com/store/search?q=' + encodeURIComponent('오르GO 함양') + '&c=apps';
+  const tick = () => { if ($('brCert').classList.contains('hidden')){ clearInterval(BR_CLK); BR_CLK = 0; return; } const n = new Date(); $('brCk').textContent = passDay(localYmd(n)) + ' ' + [n.getHours(), n.getMinutes(), n.getSeconds()].map(v => String(v).padStart(2, '0')).join(':'); };
+  $('brCert').classList.remove('hidden'); clearInterval(BR_CLK); tick(); BR_CLK = setInterval(tick, 1000);
+}
+$('brCX').onclick = () => $('brCert').classList.add('hidden');
+function brOne(x){   // ② 여권의 코스 한 장: 집 → 실제
+  const k = x.key; if (!BR_ON || !(x.got || x.gold) || !brReal(k)) return; const h = brRun(k), d = brFar(k, x.c), el = document.createElement('div'); el.className = 'brOne';
+  const og = k[0] === 'c' && !x.gold && ORUGO.includes(k.slice(2)) ? '<a class="brL" target="_blank" rel="noopener" href="https://play.google.com/store/search?q=' + encodeURIComponent('오르GO 함양') + '&c=apps">' + esc($('hsOrugo').textContent) + '</a>' : '';
+  el.innerHTML = (x.gold ? '' : '<p>' + esc(T.br_wait) + (d != null ? '<br><small>' + esc(fillT('br_far', { d: brKm(d) })) + '</small>' : '') + '</p>') + (h.n ? '<small>🏠 ' + esc(fillT('br_tag', { n: h.n })) + '</small>' : '') + '<button class="brB">' + esc(x.gold ? T.br_cert : T.br_open) + ' ›</button>' + og;
+  el.querySelector('.brB').onclick = () => x.gold ? brCertOpen(k) : brOut(k); $('paBody').querySelector('.dt').after(el);
+}
+function brLine(k){   // 바깥 목록·표지의 한 줄: 집에서 n번 완주
+  if (!BR_ON) return ''; try { const h = brRun(k); if (!brRan(k, h.m) || !brReal(k)) return ''; return '<span class="brT">🏠 ' + esc(brTag(h.n)) + '</span>'; } catch(e){ return ''; } }
 $('paBack').onclick = () => $('passScreen').classList.add('hidden');
 function showHome(){
   const today = new Date().toDateString(), tr0 = DB.records.filter(r => new Date(r.date).toDateString() === today);
@@ -9719,7 +9880,7 @@ function nuHome(){
   el.innerHTML = bg + '<div class="nuSh"></div>' + (is3D(c) ? '<span class="b3h">3D</span>' : '') + '<div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
     '<div class="nuZb"><button class="m" data-nz="in">' + nuI('home') + esc(T.zIn || '') + '</button><button class="s" data-nz="out">' + nuI('tree') + esc(T.zOut || '') + '</button></div>';
   el.onclick = e => { const b = e.target.closest('[data-nz]'); if (b && b.dataset.nz === 'out'){ const z = document.querySelector('.zones [data-zone=out]'); if (z) z.click(); return; } nuGo(); };   // 표지·방구석 = 추천 코스로 바로 출발 화면
-  $('nuSay').parentNode.onclick = nuGo;
+  $('nuSay').parentNode.onclick = () => BR_SAY ? brOut(BR_SAY) : nuGo();
   nuFit(el.querySelector('.nuT b'));
 }
 /* 12/11 추천 코스: 앱을 열 때마다 하나 뽑음(같은 앱 안 새로 고침에선 그대로) · 열린 국내 길 코스 중 좌표 있는 것 · 바로 앞 추천은 피함 */
@@ -9790,13 +9951,16 @@ function nuWx(cb){
 }
 function nuWxCat(s){ s = String(s || '').replace(/_(day|night|polartwilight)$/, '');
   return /snow|sleet/.test(s) ? 'snow' : /rain|shower|thunder/.test(s) ? 'rain' : s === 'fog' ? 'fog' : s === 'cloudy' ? 'cloud' : s === 'partlycloudy' ? 'pcloud' : (s === 'clearsky' || s === 'fair') ? 'clear' : ''; }
+let BR_SAY = '';   // 12/31 인사말이 집에서 달린 가까운 길을 말하는 중이면 그 길
 function nuSayFill(cName){
-  const box = $('nuSay'); if (!box) return;
+  const box = $('nuSay'); if (!box) return; BR_SAY = '';
   nuWx(() => { if (!$('homeScreen').classList.contains('hidden')) nuSayFill(cName); });
   const w = NU_WX, cat = w && nuWxCat(w.s);
   if (!cat){ box.textContent = fillT('nu_say', { c: cName }); return; }
   const h = new Date().getHours(), night = h >= 19 || h < 6 || /_night$/.test(w.s);
   const go = /rain|snow|fog/.test(cat) ? cat : w.t >= 28 ? 'hot' : w.t <= 2 ? 'cold' : night ? 'night' : cat === 'clear' ? 'clear' : 'cloud';
+  let br = null; if (go === 'clear' || go === 'cloud') try { br = brNear(); } catch(e){}   // 12/31 비·눈·안개·더위·추위·밤에는 권하지 않음
+  if (br){ BR_SAY = br.k; box.innerHTML = '<b>' + esc(fillT('nu_wx', { w: T['nu_w_' + cat] || '', t: w.t })) + '</b><span>' + esc(fillT('br_say', { c: tr(br.c.short || br.c.name), d: brKm(br.d) })) + '</span>'; return; }
   box.innerHTML = '<b>' + esc(fillT('nu_wx', { w: T['nu_w_' + cat] || '', t: w.t })) + '</b><span>' + esc(fillT('nu_go_' + go, { c: cName })) + '</span>';
 }
 function nuDongInit(){
@@ -9853,7 +10017,7 @@ function nuStartHero(){
   const cv = nuCover(el, up, m, W, H, H - 66, H - 110, () => { NU_SKEY = ''; if (!$('startScreen').classList.contains('hidden')) nuStartHero(); });
   el.className = 'nuHero nuSHero nuOnly' + cv.cls;
   const nm = up ? tr(m.name) + (m.trailName ? ' · ' + tr(m.trailName) : '') : tr(COURSE.name);
-  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt' + (pt ? ' s3h' : '') + '">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + (!up && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE) ? '<button class="nu3s s3h">' + esc(T.s3_btn) + ' ▸</button>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
+  el.innerHTML = cv.bg + '<div class="nuSh"></div>' + (DB.zone !== 'out' && is3D(up ? m : COURSE) ? '<span class="b3h">3D</span>' : '') + '<button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(nuMeta(up, m)) + '</span>' + (DB.zone === 'out' ? brLine(up ? 'c:' + m.id : 'r:' + COURSE.id) : '') + ((x, pt) => x && (x.vrNote || pt) && is3D(x) && DB.zone !== 'out' ? '<span class="nuNt' + (pt ? ' s3h' : '') + '">' + esc(pt || tr(x.vrNote)) + '</span>' : '')(up ? m : COURSE, up ? '' : l3PartTx(COURSE)) + (!up && DB.zone !== 'out' && is3D(COURSE) && l3Late(COURSE) ? '<button class="nu3s s3h">' + esc(T.s3_btn) + ' ▸</button>' : '') + '</div>';   // vrNote = 3D 풍경에서 어림한 곳 알림(12/29 문경새재)
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { if (up){ if (m.kind === 'mountain') openMtnRoute(m.id); } else if (REAL_PATH && !COURSE.long && P.length > 1) openRoute(); } catch(e2){} };   // 표지를 누르면 전체 경로 창 (예전 카드 속 작은 길 그림 역할)
   { const b = el.querySelector('.nu3s'); if (b) b.onclick = e => { e.stopPropagation(); s3Go(); }; }
   el.querySelector('.nuChg').onclick = () => { const t = $('themeBox'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
@@ -9870,7 +10034,7 @@ function nuOutRec(){
   const L2 = L.filter(x => x.d <= 10); if (L2.length) L.splice(0, L.length, ...L2); else L.splice(3);   // 10km 안이 있으면 그 안에서만, 없으면 가까운 3곳
   const idOf = x => x.m ? 'm' + x.m.id : 'r' + x.c.id;
   if (NU_OREC && NU_OREC.g === g){ const k = L.find(x => idOf(x) === NU_OREC.id); if (k) return k; }
-  const x = L[Math.floor(Math.random() * L.length)]; NU_OREC = { g, id: idOf(x) }; return x;
+  const hm = BR_ON ? (o => L.filter(z => z.c && brRan('r:' + z.c.id, o['r:' + z.c.id] || 0) && !passSite('r:' + z.c.id).d))(brKeys()) : [], x = hm[0] || L[Math.floor(Math.random() * L.length)]; NU_OREC = { g, id: idOf(x) }; return x;
 }
 function nuOutHero(el){
   const x = nuOutRec(); if (!x) return false;
@@ -9883,7 +10047,7 @@ function nuOutHero(el){
   const nm = up ? tr(x.m.name) + (x.m.trailName ? ' · ' + tr(x.m.trailName) : '') : tr(x.c.name);
   const far = HERE ? fillT('o_nearFrom', { d: x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km' }) : '';
   const meta = up ? [nuMeta(true, x.m), far] : [regionName(x.c.cityId), (x.c.lengthM / 1000).toFixed(1) + 'km', far];
-  el.innerHTML = cv.bg + '<div class="nuSh"></div><span class="nuTag">' + esc(T.nu_nearRec || '') + '</span><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta.filter(Boolean).join(' · ')) + '</span></div>';
+  el.innerHTML = cv.bg + '<div class="nuSh"></div><span class="nuTag">' + esc(T.nu_nearRec || '') + '</span><button class="nuChg">' + esc(T.nu_chg || '') + ' ›</button><div class="nuT"><b>' + esc(nm) + '</b><span>' + esc(meta.filter(Boolean).join(' · ')) + '</span>' + brLine((up ? 'c:' : 'r:') + (up ? x.m.id : x.c.id)) + '</div>';
   el.onclick = e => { if (e.target.closest('.nuChg')) return; try { nfPick(x); } catch(e2){} };
   el.querySelector('.nuChg').onclick = () => { const t = $('bNearFam'); if (t) $('startScreen').scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); };
   nuFit(el.querySelector('.nuT b'));
@@ -10473,11 +10637,12 @@ try { if (ttsNative() && ACTIVE.lang !== 'ko') CAP.Plugins.Tts.available({ lang:
 var BG = CAP && CAP.Plugins && CAP.Plugins.BackgroundGeolocation;
 function hubLL(h){ return h.ll || geoOf(pointAt(Math.min(L - 1, h.at))); }   // 길에서 떨어진 명소는 그 명소의 실제 위치(ll)
 function siteCheck(lat, lon){   // 밖에서 운동: 거점 80m 안에 실제로 들어오면 현장 도장
+  if (S.free) try { brFree(lat, lon); } catch(e){}
   if (!S.gps || S.free || isClimb() || !REAL_PATH) return;
   S.siteHubs = S.siteHubs || [];
   HUBS.forEach(h => { const nm = tr(h.name); if (S.siteHubs.includes(nm)) return;
     const g = hubLL(h); if (gpsDist({ lat, lon }, { lat: g[0], lon: g[1] }) > SITE_R) return;
-    S.siteHubs.push(nm); toastMsg('📍 ' + nm + ' ' + T.siteHub, 5000); say(fillT('v_siteHub', { s: sayName(nm) })); autosave(false); });
+    const br = brArrive('r:' + COURSE.id, nm, !S.siteHubs.length); S.siteHubs.push(nm); if (!br){ toastMsg('📍 ' + nm + ' ' + T.siteHub, 5000); say(fillT('v_siteHub', { s: sayName(nm) })); } autosave(false); });
 }
 /* ===== 12/19 보스 '바깥에서 코스 길 안내(간단 내비)' =====
    · 바깥 현장 코스·↻ 내 코스 다시 뛰기·테마 산(실시간 오르기)에서 GPS 위치를 코스 선에 맞춰 봄
@@ -11317,7 +11482,7 @@ function evOpen(e){
 async function endFinCard(){
   const old = document.querySelector('#endScreen .endFin'); if (old) old.remove();
   const sid = S.sessionId, b = await siteFinCheck(); if (!b || sid !== S.sessionId || $('endScreen').classList.contains('hidden')) return;
-  try { medalEnd(b.c.id); } catch(e){}
+  try { medalEnd(b.c.id); } catch(e){} try { brEnd(b.c.id); } catch(e){}
   const el = document.createElement('div'); el.className = 'endFin';
   const pk = perkNow(b.c.cityId)[0];
   const rk = rankable(b.c), sec = rk ? rankSec(b.c) : 0, ask = DB.finSend == null || (rk && DB.finSend === true && DB.finV !== 2);
