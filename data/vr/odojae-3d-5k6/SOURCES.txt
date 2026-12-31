@@ -1,0 +1,10 @@
+지리산 풍경길 (지안재 → 오도재 → 지리산조망공원) 가상 코스 재료 출처 / Sources
+어림한 곳: 나무 자리, 전망대·망루·주막·카페·장승·마고할미상·표지석의 모양과 자리, 문 위 누각과 현판 글씨체, 안내판 글, 길가 난간과 표지의 자리.
+
+길·갈래 길·건물 바닥·주차장·송전탑 자리: Overture Maps Foundation (https://overturemaps.org), © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright)
+땅 높이와 먼 산줄기: Terrain Tiles (Mapzen, AWS Open Data). 14%보다 가파르게 나온 곳은 앞뒤로 고르게 나눔
+소개 글(시설과 치수): 국토교통부 관광도로 발표(2025-11-13) 보도, 경남신문(지리산제일문 준공일·길이 38.7m·높이 8m·너비 7.7m, 오도재 이야기, 조망공원), 여행스케치(지안재·한국의 아름다운 길 100선), 한국관광공사 자료를 옮긴 여행 안내
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, data/vr/mungyeong-saejae-3d-3k4/SOURCES.txt 에 전문)
+문·망루·장승·마고할미상·집·난간·표지·안내판 모양과 그림, 나무 그림: 직접 만듦 (로드뷰와 남의 사진·영상은 쓰지 않음. 함양군 로고와 공식 그림도 쓰지 않음)
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
