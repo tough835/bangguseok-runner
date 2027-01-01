@@ -4,3 +4,4 @@ app/android/build/
 app/android/.gradle/
 app/android/local.properties
 *.apk
+data/trail_std/mtn/

@@ -3,6 +3,7 @@
 출발·정상이 산림청 길에서 150m 넘게 떨어지면 실패(지어내지 않음). 높이는 Open-Meteo(안 되면 0 → Actions에서 채움)
 사용: python3 tools/trail_std_route.py            (아래 JOBS 전부)  · 결과 data/mtn/<id>-std.json + data/trail_std/route_log.json"""
 import json, math, glob, heapq, sys, os, urllib.request
+import trail_std_store; trail_std_store.unpack()   # 1/1 눌러 담은 mtn_<시도>.tar.xz 를 mtn/ 에 풂 (mtn_std_build·lab_std9 도 이 줄을 거침)
 
 def hav(a, b):
     p = math.pi / 180; x = (b[1] - a[1]) * p * math.cos((a[0] + b[0]) / 2 * p); y = (b[0] - a[0]) * p

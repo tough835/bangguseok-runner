@@ -180,3 +180,4 @@ json.dump({'src': '산림청 등산로(전국등산로표준데이터 15029184 �
           open(OUT + '/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(log, open(OUT + '/probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('mountains', len(index), 'kept', log['kept'])
+import trail_std_store; print('새로 묶은 시도', trail_std_store.pack())   # 1/1 mtn/*.json → mtn_<시도>.tar.xz (저장소에는 묶음만 올라감)
