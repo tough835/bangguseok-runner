@@ -432,6 +432,51 @@
   .wlGo{margin-top:18px;width:100%;height:58px;border:0;border-radius:16px;background:var(--vt);color:#1b1c1f;font-size:19px;font-weight:900}
   .wlFine{margin-top:12px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6;word-break:keep-all}
   .wlFine a{color:var(--mut);text-decoration:underline}
+  /* 1/1 처음 온 사람에게 보이는 소개 카드(옆으로 넘김). 그림 위의 숫자·문·도장·표지는 앱이 쓰는 모양 그대로 */
+  #introBox{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;background:var(--ch);color:var(--tx);overflow:hidden}#introBox.hidden{display:none}
+  #inTr{flex:1 1 0;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}#inTr::-webkit-scrollbar{display:none}
+  .inC{flex:0 0 100%;width:100%;min-width:0;height:100%;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+  .inP{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--ch2)}.inP>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .inP:before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}.inP.pl:before{display:none}
+  .inCr{position:absolute;z-index:2;left:12px;right:12px;bottom:6px;font-size:9px;line-height:1.3;color:#fff;opacity:.8;text-shadow:0 0 3px #000,0 0 3px #000}
+  .inX{flex:none;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;min-height:150px;max-height:46%;overflow-y:auto;padding:20px 22px 6px}
+  .inX h2{margin:0;padding:0;font-size:25px;line-height:1.28;font-weight:900;letter-spacing:-.4px;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.inX p{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--tx2);word-break:keep-all;overflow-wrap:anywhere}
+  #inTop{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 8px 0 18px;pointer-events:none}
+  #inDots{display:flex;gap:6px;padding:7px 10px;margin-left:-6px;border-radius:12px;background:rgba(0,0,0,.42)}#inDots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.5);transition:width .2s}#inDots i.on{width:20px;background:#d7f548}
+  #inSkip{pointer-events:auto;min-width:64px;height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(0,0,0,.42);color:#fff;font-size:15px;font-weight:700}
+  #inBot{flex:none;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}#inGo{display:block;width:100%;min-height:56px;padding:8px 12px;border:0;border-radius:18px;background:var(--vt);color:#1b1c1f;font-size:19px;line-height:1.2;font-weight:900}
+  #inGo:active,#inSkip:active{transform:scale(.97)}#inGo:focus-visible,#inSkip:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+  /* 1 길: 세 곳이 번갈아 */
+  .in1>img{opacity:0}.in1>img:first-child{opacity:1}.inNm{position:absolute;z-index:2;left:14px;bottom:24px;max-width:calc(100% - 28px);padding:7px 13px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}.in1 .inNm~.inNm{opacity:0}
+  .inC.on .in1>img,.inC.on .in1 .inNm{animation:inSw 12s infinite both}.inC.on .in1>img:first-child,.inC.on .in1 .n1{animation-delay:-.7s}.inC.on .in1>img:nth-child(2),.inC.on .in1 .n2{animation-delay:3.3s}.inC.on .in1>img:nth-child(3),.inC.on .in1 .n3{animation-delay:7.3s}
+  @keyframes inSw{0%{opacity:0;transform:scale(1)}5%,33%{opacity:1}38%,100%{opacity:0;transform:scale(1.16)}}.inC.on .in1 .inNm{animation-name:inSn}@keyframes inSn{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}}
+  /* 2 속도: 운동 화면의 － 숫자 ＋ */
+  .inSp{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:54px 14px 30px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6) 60%);color:#fff}
+  .inSp i{position:relative;flex:none;width:64px;height:64px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font:400 34px/1 sans-serif;background:rgba(20,22,25,.58);border:1.5px solid rgba(255,255,255,.55)}
+  .inSp b{display:inline-block;min-width:112px;text-align:center;font-size:62px;line-height:64px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums;text-shadow:0 2px 5px #000b}.inSp small{font-size:16px;font-weight:700;margin-left:-8px;align-self:flex-end;padding-bottom:12px}
+  .inTap:after{content:'';position:absolute;inset:-5px;border-radius:inherit;border:3px solid #d7f548;opacity:1}.inC.on .inTap:after{animation:inTp 1.5s ease-out infinite}@keyframes inTp{0%{transform:scale(.9);opacity:0}25%{opacity:1}100%{transform:scale(1.22);opacity:0}}
+  /* 3 지난번의 나: 표시는 그림과 같은 비율로 잘려 늘 머리 위에 있음 */
+  .in7>img{object-position:50% 0}.inGm{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%}.inC.on .inGm{animation:inGb .8s ease-in-out infinite alternate}@keyframes inGb{0%{transform:none}100%{transform:translateY(-5px)}}.inGh b{color:#d7f548}
+  /* 4 응원: 운동 화면의 문과 캐릭터 */
+  .inDr{position:absolute;z-index:2;left:max(18px,calc(50% - 168px));bottom:26px;width:96px;height:132px;transform:scale(1.28);transform-origin:left bottom}.inDr .fr{position:absolute;inset:0;border:5px solid #5b4a3a;border-bottom:none;border-radius:8px 8px 0 0;background:#fff3c4;box-shadow:0 0 18px rgba(255,220,120,.5)}
+  .inDr .lf{position:absolute;top:5px;bottom:0;left:5px;width:86px;background:linear-gradient(90deg,#8a6a4a,#a47e58);border-radius:3px;transform-origin:left center;transform:perspective(400px) rotateY(-84deg)}.inDr img{position:absolute;left:-10px;bottom:-4px;width:139px;height:191px;max-width:none;transform-origin:50% 100%}
+  .inBb{position:absolute;z-index:2;left:calc(max(18px,calc(50% - 168px)) + 166px);bottom:150px;right:12px;width:fit-content;max-width:190px;box-sizing:border-box;padding:9px 13px;border:2.5px solid #111;border-radius:16px;background:#fff;color:#111;font-size:18px;line-height:1.3;font-weight:900;word-break:keep-all;overflow-wrap:anywhere}
+  .inC.on .inDr img{animation:inHop .7s ease-in-out infinite alternate}@keyframes inHop{0%{transform:scaleY(.97)}100%{transform:translateY(-7px)}}.inC.on .inBb{animation:dfBub .3s .25s both}
+  /* 5 계단 */
+  .in4>img{object-position:50% 12%}.inHt{position:absolute;z-index:2;left:14px;bottom:24px;padding:8px 14px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;font-size:15px;font-weight:700;max-width:calc(100% - 28px);box-sizing:border-box}.inHt b{display:block;font-size:30px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+  /* 6 바깥: 첫 화면의 코스 표지 · 7 도장: 지역 여권의 도장 */
+  .inP.pl{display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top)) 16px 14px;box-sizing:border-box;background:var(--ch2)}
+  .inHm{width:100%;max-width:420px;height:min(100%,330px);display:flex;flex-direction:column}.inHm .nuHi{display:flex;flex:none;margin:0 0 6px;cursor:default}#introBox .inHm .nuBub{background:var(--ch3)}#introBox .nuHero{width:100%;height:auto;flex:1 1 0;min-height:0;margin:0;cursor:default;box-shadow:0 10px 30px rgba(0,0,0,.35)}#introBox .nuZb span{position:relative;flex:1 1 0;min-width:0;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;box-sizing:border-box;font-size:17px;font-weight:800;white-space:nowrap}#introBox .nuZb .s{background:rgba(255,255,255,.18);color:#fff}#introBox .nuZb span em{min-width:0;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+  .inPs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;max-height:100%;box-sizing:border-box;padding:20px 16px 22px;border-radius:14px;background:#f5eedc;color:#2c2a25;box-shadow:inset 0 0 0 1px #d8ccae,inset 0 0 0 5px #f5eedc,inset 0 0 0 6px #e2d7bb,0 10px 30px rgba(0,0,0,.35)}.inPs .hd{flex:0 0 100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;box-sizing:border-box;margin-bottom:10px;padding:0 2px 10px;border-bottom:1.5px solid #cbbd98}.inPs .hd b{font-size:24px;line-height:1.15;font-weight:900}.inPs .hd small{font-size:13px;font-weight:800;text-align:right}.inPs span{flex:1 1 0;min-width:0;max-width:138px;text-align:center;font-size:15px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}.inPs svg{display:block;width:100%;height:auto;margin:0 auto 8px}.inPs>i{flex:none;font-style:normal;font-size:26px;color:#8d8163;padding-bottom:28px}
+  .inC.on .inPs .g svg{animation:inSt .5s .55s cubic-bezier(.3,1.5,.5,1) both}@keyframes inSt{0%{transform:scale(1.7);opacity:0}100%{transform:none;opacity:1}}
+  @media (max-width:340px){.inDr{transform:scale(1)}.inBb{left:calc(max(18px,calc(50% - 168px)) + 134px);bottom:112px;font-size:16px}.inX h2{font-size:22px}.inX p{font-size:15px}.inSp i{width:54px;height:54px}.inSp{gap:8px}.inSp b{font-size:52px;min-width:94px}}
+  @media (max-height:600px) and (orientation:portrait){.inX{min-height:0;padding-top:14px}.inX h2{font-size:21px}.inX p{font-size:15px;margin-top:5px}.inDr{transform:scale(1)}.inBb{left:calc(max(18px,calc(50% - 168px)) + 134px);bottom:112px}}
+  @media (orientation:landscape) and (max-height:560px){   /* 눕힌 화면: 왼쪽 그림, 오른쪽 글과 단추 */
+    .inC{flex-direction:row}.inP{flex:0 0 52%}.inX{flex:1 1 0;max-width:none;max-height:none;margin:0;padding:60px calc(20px + env(safe-area-inset-right)) 88px 22px;display:flex;flex-direction:column}.inX h2{font-size:22px;margin-top:auto}.inX p{font-size:15px;margin-bottom:auto}
+    #inBot{position:absolute;right:0;bottom:0;width:48%;max-width:none;padding:8px calc(18px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) 20px}#inGo{min-height:50px;font-size:17px}#inTop{padding-right:calc(12px + env(safe-area-inset-right));padding-left:calc(18px + env(safe-area-inset-left))}
+    #inSkip{background:rgba(var(--ink),.1);color:var(--tx)}.inDr{transform:scale(1)}.inBb{left:calc(max(18px,calc(50% - 168px)) + 134px);bottom:112px}.in4>img{object-position:50% 10%}.in7>img,.inGm{top:-15%;height:115%}.inSp{gap:8px}.inPs{padding:12px 14px 12px}.inPs .hd{margin-bottom:0;padding-bottom:6px}.inPs .hd b{font-size:19px}.inPs span{max-width:112px;font-size:14px}.inPs svg{margin-bottom:4px}
+  }
+  @media (prefers-reduced-motion:reduce){#introBox *,#introBox *:after{animation:none!important;transition:none!important}}
   #wlTip{position:fixed;z-index:34;left:16px;right:16px;margin:0 auto;max-width:328px;background:var(--vt);color:#1b1c1f;font-weight:800;font-size:15px;padding:10px 14px;border-radius:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
   #wlTip:after{content:'';position:absolute;left:var(--ax,25%);margin-left:-8px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--vt)}
   #wlTip.up:after{top:auto;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--vt)}
@@ -1865,6 +1910,7 @@ var bootStep = (function(){
   <button id="bBody" class="toggle" style="margin-top:10px"></button>
   <button id="bBackup" class="toggle" data-t="bkBtn" style="margin-top:10px"></button>
   <button id="bSaver" class="toggle" style="margin-top:10px"></button>
+  <button id="bIntro" class="toggle" data-t="in_again" style="margin-top:10px"></button>   <!-- 1/1 소개 카드 다시 보기 -->
   <details class="kbasis"><summary data-t="h_mtnHowTitle">⛰ 산 코스 숫자 읽는 법</summary>
     <div>
       <p data-t="h_mtnHow1"><b>기계는 '높이'만 알아요</b> 천국의 계단은 위로만 가요. 그래서 앱은 <b>기계로 오른 높이</b>만큼 실제 산길 위의 내 위치를 옮겨요.</p>
@@ -2039,6 +2085,7 @@ var bootStep = (function(){
     <div class="wlFine" data-t="wl_fine">시작하면 <a href="terms.html" target="_blank">이용약관</a>·<a href="privacy.html" target="_blank">개인정보처리방침</a>에 동의해요<br>가입·이름·연락처는 받지 않아요</div>
   </div>
 </div>
+<div id="introBox" class="hidden" role="dialog" aria-modal="true"><div id="inTr" tabindex="0"></div><div id="inTop"><div id="inDots" aria-hidden="true"></div><button id="inSkip" type="button"></button></div><div id="inBot"><button id="inGo" type="button"></button></div></div>   <!-- 1/1 처음 온 사람에게 한 번: 옆으로 넘기는 소개 카드. 안은 introOpen() 이 채움 · 다시 보기 = 설정 -->
 <div id="wlTip" class="hidden" data-t="wl_tip">👆 방구석 → '출발', 두 번이면 시작해요</div>   <!-- 12/3 A안: 처음 한 번만, 아무 데나 누르면 사라짐 -->
 <div id="locBox" class="modal hidden">   <!-- 12/3 보스 승인 A안 · 구글 정책: 위치 폰 창보다 먼저 '왜 쓰는지' (처음 한 번, 바깥 운동·내 주변 코스) -->
   <div class="sb">
@@ -2122,7 +2169,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202701011400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202701011430';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -3508,6 +3555,26 @@ Object.assign(TEXT.es, {"nu_chg": "Cambiar ruta", "nu_calT": "Sellos de {m}", "n
 "tg_sim": ["가짜 위치 앱이 켜진 채 찍은 태그라 혜택에는 쓸 수 없어요.","This tag was made with a mock location app and cannot be used for benefits.","此标记是在模拟定位开启时生成的，不能用于兑换。","擬似位置アプリがオンのタグなので特典には使えません。","Thẻ này tạo khi bật vị trí giả nên không dùng để nhận ưu đãi.","Validé avec une position simulée : inutilisable pour un avantage.","Se marcó con ubicación simulada y no vale para beneficios."],
 "v_tg": ["보물을 찾았어요. {s}","You found a treasure. {s}","找到宝物了。{s}","宝物を見つけました。{s}","Bạn đã tìm thấy kho báu. {s}","Vous avez trouvé un trésor. {s}","Has encontrado un tesoro. {s}"],
 "v_tgNear": ["가까이에 보물이 있어요. 멈춰 서서 태그해 주세요.","A treasure is near. Please stop and tag it.","附近有宝物，请停下来标记。","近くに宝物があります。立ち止まってタグしてください。","Có kho báu gần đây. Hãy dừng lại và gắn thẻ.","Un trésor est tout près. Arrêtez-vous pour valider.","Hay un tesoro cerca. Detente y márcalo."]
+}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
+/* 1/1 처음 온 사람의 소개 카드 */ Object.entries({
+"in_t1": ["방에서 걸으면 풍경이 흘러가요","Walk at home and the view moves","在家走，风景就向前流动","部屋で歩くと、景色が流れます","Đi bộ trong nhà, cảnh vật trôi theo","Marchez chez vous, le paysage défile","Camina en casa y el paisaje avanza"],
+"in_s1": ["함양 상림부터 금문교까지, 실제 길을 본뜬 3D 길이 {n}곳 있어요.","From Sangnim Forest in Hamyang to the Golden Gate Bridge: {n} courses in 3D, modelled on real paths.","从咸阳郡Sangnim森林到金门大桥，仿照真实道路制作的3D路线共{n}条。","咸陽郡のSangnimからゴールデンゲートブリッジまで、実際の道をもとにした3Dコースが{n}か所。","Từ rừng Sangnim ở Hamyang đến cầu Cổng Vàng: {n} cung đường 3D dựng theo đường thật.","De la forêt de Sangnim, à Hamyang, au Golden Gate : {n} parcours en 3D inspirés de vrais chemins.","Del bosque Sangnim, en Hamyang, al Golden Gate: {n} rutas en 3D basadas en caminos reales."],
+"in_t2": ["러닝머신 속도에 맞춰요","Match your treadmill speed","调到与跑步机相同的速度","ランニングマシンの速度に合わせます","Chỉnh theo tốc độ máy chạy bộ","Réglez la vitesse de votre tapis","Ajusta la velocidad de tu cinta"],
+"in_s2": ["기계 속도를 바꾸면 ＋ −를 눌러 주세요. 기계가 없으면 출발 전에 ‘{a}’을 켜고 폰을 지닌 채 걸어요.","Press ＋ or − when the machine changes speed. No machine? Turn on “{a}” before you start and carry your phone as you walk.","机器变速时，请按＋或−。没有机器？出发前打开“{a}”，带着手机走就行。","マシンの速度を変えたら＋−を押してください。マシンがなければ、出発前に「{a}」をオンにして、スマホを持って歩きます。","Khi máy đổi tốc độ, hãy bấm ＋ hoặc −. Không có máy? Bật “{a}” trước khi xuất phát rồi mang điện thoại theo khi đi.","Appuyez sur ＋ ou − quand la machine change de vitesse. Pas de machine ? Activez « {a} » avant de partir et gardez le téléphone sur vous.","Pulsa ＋ o − cuando cambie la velocidad. ¿Sin máquina? Activa «{a}» antes de salir y lleva el móvil contigo."],
+"in_tg": ["지난번의 나와 경주해요","Race against your last run","和上次的自己比赛","前回の自分と競走します","Chạy đua với chính mình lần trước","Faites la course avec vous-même","Compite con tu última vez"],
+"in_sg": ["집에서 같은 길을 두 번째 달릴 때부터, 지난번의 내가 연두색으로 함께 출발해요.","At home, from your second time on the same course, your last run starts alongside you in lime green.","在家第二次跑同一条路线起，上次的自己会以浅绿色和你一起出发。","家で同じコースを走る2回目から、前回の自分が黄緑色で一緒にスタートします。","Ở nhà, từ lần thứ hai trên cùng cung đường, bạn của lần trước sẽ xuất phát cùng bạn, màu xanh chanh.","Chez vous, dès la deuxième fois sur un parcours, votre dernière séance part avec vous, en vert citron.","En casa, desde la segunda vez en la misma ruta, tu última vez sale contigo en verde lima."],
+"in_t3": ["운동 중에 응원하러 나와요","Someone pops out to cheer you on","运动途中，有人出来加油","運動中に応援しに出てきます","Có người ra cổ vũ khi bạn tập","On vient vous encourager en route","Alguien sale a animarte"],
+"in_s3": ["출발할 때, 절반 왔을 때, 도착했을 때. 말이 그때그때 달라요.","At the start, at halfway, at the finish. The words change each time.","出发时、过半时、到达时，每次说的话都不一样。","出発、半分、到着。そのたびに言葉が変わります。","Lúc xuất phát, nửa đường, về đích. Mỗi lần một câu khác.","Au départ, à mi-chemin, à l’arrivée. Les mots changent à chaque fois.","Al salir, a mitad de camino y al llegar. Cada vez dice algo distinto."],
+"in_b3": ["초반 좋아!<br>화이링~","Great start!<br>Go go go~","开局不错！<br>加油加油~","いいスタート！<br>ファイト~","Khởi đầu tốt!<br>Cố lên~","Super départ !<br>Allez allez~","¡Gran comienzo!<br>Vamos~"],
+"in_t4": ["계단을 밟아 에펠탑에 올라요","Climb the Eiffel Tower by stairs","踩着台阶登上埃菲尔铁塔","階段を踏んでエッフェル塔へ","Bước cầu thang, lên tháp Eiffel","Montez la tour Eiffel, marche à marche","Sube la Torre Eiffel por las escaleras"],
+"in_s4": ["계단 기계로 오른 만큼 높아져요. 3D 탑과 건물이 {n}곳 있어요.","You rise as you climb the stair machine. {n} towers and buildings in 3D.","在台阶机上爬多少就升多高。3D高塔和建筑共{n}处。","階段マシンで上った分だけ高くなります。3Dの塔と建物が{n}か所あります。","Leo máy cầu thang bao nhiêu, lên cao bấy nhiêu. Có {n} tháp và tòa nhà 3D.","Vous montez au rythme du simulateur d’escalier. {n} tours et bâtiments en 3D.","Subes lo que avanzas en la máquina de escaleras. {n} torres y edificios en 3D."],
+"in_t5": ["밖에서는 ‘{o}’을 눌러요","Going out? Tap “{o}”","出门时请点“{o}”","外では「{o}」を押します","Ra ngoài thì chạm “{o}”","Dehors, touchez « {o} »","Al salir, toca «{o}»"],
+"in_s5": ["위치로 거리를 재고 걸은 길을 그려요. 길은 폰에 저장돼요.","It measures distance by location and draws your path. The path is saved on your phone.","用定位测距离，并画出走过的路。路线保存在手机里。","位置で距離を測り、歩いた道を描きます。道はスマホに保存されます。","Đo quãng đường bằng vị trí và vẽ lại đường đã đi. Đường đi được lưu trên điện thoại.","La distance est mesurée par la position et votre trajet est tracé. Il est enregistré sur le téléphone.","Mide la distancia con la ubicación y dibuja tu camino. Se guarda en el móvil."],
+"in_t6": ["완주하면 도장, 직접 가면 금색","Finish for a stamp, visit for gold","完成得印章，亲自到访变金色","完走でスタンプ、現地に行けば金色","Hoàn thành được dấu, đến nơi được dấu vàng","Un tampon à l’arrivée, doré sur place","Sello al terminar, dorado si vas"],
+"in_s6": ["집에서 달린 길을 실제로 걸으면 여권의 도장이 금색으로 바뀌어요.","Walk the real path you ran at home and the stamp in your passport turns gold.","把在家跑过的路实地走一遍，护照上的印章就会变成金色。","家で走った道を実際に歩くと、パスポートのスタンプが金色に変わります。","Đi thật trên cung đường đã chạy ở nhà, con dấu trong hộ chiếu sẽ chuyển sang màu vàng.","Parcourez pour de vrai le chemin fait à la maison et le tampon du passeport devient doré.","Recorre de verdad el camino que hiciste en casa y el sello del pasaporte se vuelve dorado."],
+"in_skip": ["건너뛰기","Skip","跳过","スキップ","Bỏ qua","Passer","Omitir"],
+"in_go": ["첫 운동 시작하기","Start my first workout","开始第一次运动","最初の運動を始める","Bắt đầu buổi tập đầu tiên","Ma première séance","Mi primer ejercicio"],
+"in_again": ["앱 소개 다시 보기","See the app intro again","再看一次应用介绍","アプリの紹介をもう一度見る","Xem lại phần giới thiệu ứng dụng","Revoir la présentation de l’appli","Ver otra vez la presentación"]
 }).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/27 지역 여권 */ Object.entries({"pa_t": ["지역 여권", "Local passport", "地区护照", "地域パスポート", "Hộ chiếu địa phương", "Passeport local", "Pasaporte local"], "pa_sum": ["지역 {a}곳 · 도장 {b}개 · 금색 {c}개", "Regions {a} · Stamps {b} · Gold {c}", "地区{a} · 印章{b} · 金色{c}", "地域 {a} · スタンプ {b} · 金色 {c}", "Khu vực {a} · Dấu {b} · Dấu vàng {c}", "Régions {a} · Tampons {b} · Or {c}", "Regiones {a} · Sellos {b} · Oro {c}"], "pa_pg": ["도장 {a} / {b}", "Stamps {a} / {b}", "印章 {a} / {b}", "スタンプ {a} / {b}", "Dấu {a} / {b}", "Tampons {a} / {b}", "Sellos {a} / {b}"], "pa_rule": ["방에서 완주하면 색 도장, 실제로 가면 금색이에요", "Finish at home for a colour stamp. Go there in person for a gold one", "在家完成得彩色印章，亲自到访得金色印章", "家で完走するとカラー、実際に訪れると金色のスタンプです", "Hoàn thành ở nhà được dấu màu, đến tận nơi được dấu vàng", "Terminé à la maison : tampon couleur. Sur place : tampon or", "En casa, sello de color. Si vas en persona, sello dorado"], "pa_home": ["완주", "Finished", "完成", "完走", "Hoàn thành", "Terminé", "Completado"], "pa_site": ["실제로 다녀옴", "Visited in person", "亲自到访", "実際に訪問", "Đã đến tận nơi", "Visité sur place", "Visitado en persona"], "pa_yet": ["아직 도장이 없어요", "No stamp yet", "还没有印章", "まだスタンプがありません", "Chưa có dấu", "Pas encore de tampon", "Aún sin sello"], "pa_more": ["빈 칸 {n}개 더 보기", "Show {n} more", "再显示{n}个", "あと{n}個を見る", "Xem thêm {n} ô", "Voir {n} de plus", "Ver {n} más"], "pa_go": ["이 코스로 가기", "Go to this course", "前往此路线", "このコースへ", "Đến cung đường này", "Aller à ce parcours", "Ir a esta ruta"], "pa_trip": ["완주한 여행", "Finished journeys", "完成的旅程", "完走した旅", "Hành trình đã xong", "Voyages terminés", "Viajes completados"], "pa_ex": ["혜택 자리 (시연용 예시)", "Perk slot (demo example)", "优惠位（演示示例）", "特典の枠（デモ用の例）", "Chỗ ưu đãi (ví dụ minh họa)", "Espace avantage (exemple de démo)", "Espacio de ventajas (ejemplo)"], "pa_open": ["여권 보기", "Open passport", "查看护照", "パスポートを見る", "Xem hộ chiếu", "Voir le passeport", "Ver pasaporte"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
 /* 12/27 어제의 나와 달리기 */ Object.entries({"gh_ahead": ["지난번보다 앞", "Ahead of last", "领先上次", "前回より前", "Đang dẫn trước", "En avance", "Por delante"], "gh_behind": ["지난번보다 뒤", "Behind last", "落后上次", "前回より後ろ", "Đang tụt sau", "En retard", "Por detrás"], "gh_even": ["지난번과 나란히", "Level with last", "与上次持平", "前回と並走", "Ngang nhau", "À égalité", "Igualado"], "gh_start": ["지난번의 나와 함께 출발해요 (연두색)", "Starting with your last run (lime)", "与上次的自己一起出发（浅绿色）", "前回の自分と一緒にスタートします（黄緑）", "Xuất phát cùng bạn của lần trước (xanh chanh)", "Départ avec vous-même de la dernière fois (vert citron)", "Sales junto a tu última vez (verde lima)"], "gh_pass": ["지난번의 나를 앞질렀어요", "You passed your last run", "超过了上次的自己", "前回の自分を追い抜きました", "Bạn đã vượt chính mình lần trước", "Vous avez dépassé votre dernière fois", "Has adelantado a tu última vez"], "gh_lost": ["지난번의 내가 앞질러 갔어요", "Your last run passed you", "上次的自己超过了你", "前回の自分に追い抜かれました", "Bạn của lần trước đã vượt lên", "Votre dernière fois vous a dépassé", "Tu última vez te ha adelantado"], "gh_end": ["지난번의 나는 여기까지 달렸어요", "Your last run ended here", "上次的自己到这里结束", "前回の自分はここまででした", "Lần trước bạn dừng ở đây", "La dernière fois s’arrêtait ici", "Tu última vez terminó aquí"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((g, i) => { TEXT[g][k] = v[i]; }));
@@ -7599,7 +7666,7 @@ $('cfYes').onclick = () => { $('confirmBox').classList.add('hidden'); doEnd(); }
    · 웹: 닫을 것이 있을 때만 방문 기록 한 칸을 쌓아 두고, '뒤로'가 오면 backStep()
    · 설치 앱: MainActivity가 '뒤로' 때 window.bgrBack()을 부름. 닫을 것이 없으면 앱을 끄지 않고 뒤로 보냄 (APK v0.1.9부터) */
 const shown = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
-const BACK_BOX = { l3Box: 'l3X', brCert: 'brCX', tgWin: 'tgOk', tgBox: 'tgX', tgScreen: 'tgBack', paBox: 'paX', passScreen: 'paBack', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
+const BACK_BOX = { introBox: 'inSkip', l3Box: 'l3X', brCert: 'brCX', tgWin: 'tgOk', tgBox: 'tgX', tgScreen: 'tgBack', paBox: 'paX', passScreen: 'paBack', medalBox: 'mdClose', routeBox: 'rtClose', lapBox: 'lapMore', confirmBox: 'cfNo', restBox: 'restGo', resumeBox: 'rsCancel', conqBox: 'cqOk', loopBox: 'lpClose', promoBox: 'prClose', bodyBox: 'bdClose', stepBox: 'stClose', bkBox: 'bkClose', addBox: 'addClose', editBox: 'edClose', spotCard: 'scClose', syncBox: 'bSyncX' };
 function backStep(){   // 닫은 것이 있으면 true
   if (shown('gallery')){ $('gallery').classList.add('hidden'); return true; }
   for (const k in BACK_BOX) if (shown(k)){ $(BACK_BOX[k]).click(); return true; }
@@ -7628,7 +7695,7 @@ if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.
     else if (!need && armed){ armed = false; skipPop = true; setTimeout(() => { skipPop = false; }, 600); history.back(); } } catch(e){} };
   window.addEventListener('popstate', () => { if (skipPop){ skipPop = false; return; } armed = false; backStep(); syncBack(); });
   const mo = new MutationObserver(syncBack);
-  document.querySelectorAll('.screen,.modal,#gallery,#spotCard,#syncBox,#hudBottom').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] }));
+  document.querySelectorAll('.screen,.modal,#gallery,#spotCard,#syncBox,#hudBottom,#introBox').forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] }));
   setTimeout(syncBack, 800);
 })();
 $('bAgain').onclick = () => { $('endScreen').classList.add('hidden'); $('bStart').click(); };
@@ -11210,7 +11277,7 @@ function geoReload(){   /* 길 모양을 받으면 화면을 한 번 새로 고�
   if (S.running) return;
   const quiet = !!COURSE.official;   /* 11/21 검수 A6: 우리 노선 파일(바로 옴)은 알림 없이 바로 — 첫 실행 때 '길 모양을 받았어요' 알림·늦은 새로 고침 없앰 */
   if (!quiet) toastMsg(T.geoGot);
-  setTimeout(() => { if (S.running || document.querySelector('.modal:not(.hidden), #gallery:not(.hidden), #stepBox:not(.hidden)')) return;
+  setTimeout(() => { if (S.running || document.querySelector('.modal:not(.hidden), #gallery:not(.hidden), #stepBox:not(.hidden), #introBox:not(.hidden)')) return;
     try { if ($('homeScreen').classList.contains('hidden')) sessionStorage.setItem('bgsj_inapp', '1'); } catch(e){} appReload(); }, quiet ? 0 : 1800);
 }
 function geoRetry(){ if (GEO_NOW) return; delete RGEO[GEO_ID]; saveGeo(); snapRoads(); }
@@ -13852,6 +13919,63 @@ if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 �
   try { sessionStorage.setItem('bgsj_telqr', JSON.stringify({ zone: QR_IN.z, course: QR_IN.cid + '/' + QR_IN.id })); } catch(e){}   // 12/30: 보내기는 telQr() (새로 불러오거나 동의 전이어도 안 사라지게)
 }
 applyPick(); try { remRoad(curGrp()); } catch(e){}
+/* 1/1 처음 온 사람의 소개 카드(옆으로 넘기며 자랑할 기능과 사용법을 보여 줌)
+   · 뜨는 때 = 환영 한 장에서 '시작하기'를 누른 바로 뒤 한 번, 운동 기록이 하나도 없고 QR·보물 주소로 오지 않은 폰만. 저장 기록(DB)에는 아무것도 안 적음 → 쓰던 사람에게는 뜰 길이 없음
+   · 그림(img/intro 여섯 장, 약 200KB)은 카드를 열 때만, 지금 장과 다음 장만 받음. 보내는 정보 없음
+   · 다시 보기 = 설정 '앱 소개 다시 보기' · 끄기 = INTRO_ON 을 false 로 (환영 한 장 뒤 예전 말풍선으로 돌아가고 설정의 단추도 사라짐) */
+const INTRO_ON = true, IN = { i: 0, again: false, lock: 0 };
+try { if (QR_IN || TG_IN) sessionStorage.setItem('bgsj_noin', '1'); } catch(e){}   // 주소의 ?c= 는 곧 지워지므로 적어 둠
+const introFit = () => { try { return INTRO_ON && !DB.records.length && !S.running && !sessionStorage.getItem('bgsj_noin'); } catch(e){ return false; } };
+function introCards(){
+  const road = id => { const c = ALL_ROADS[id]; return c ? tr(c.short || c.name) : ''; }, im = (n, k) => '<img alt="" draggable="false" data-i="' + n + '" data-src="img/intro/' + k + '.webp?v=1">', OSM = '© OpenStreetMap · Overture Maps · Mapzen';
+  const n3 = Object.values(ALL_ROADS).filter(c => is3D(c) && !roadLab(c) && !merged3D(c)).length, nT = TARGETS.filter(t => t.kind === 'tower' && is3D(t) && !mtnLab(t)).length;
+  const sg = ALL_ROADS['sangnim-3k'], et = TARGETS.find(t => t.id === 'eiffeltop') || {}, day = new Date().toLocaleDateString('sv-SE'), st = o => { try { return passStamp({ key: 'r:sangnim-3k', c: sg, r: 1, day, gday: day, ...o }); } catch(e){ return ''; } };
+  return [
+    ['<div class="inP in1">' + im(0, 'road1') + im(0, 'road2') + im(0, 'road3') + '<div class="inNm n1">' + esc(road('seonbi-6k')) + '</div><div class="inNm n2">' + esc(road('goldengate-3k')) + '</div><div class="inNm n3">' + esc(road('pw-gyeongpo')) + '</div><div class="inCr">' + OSM + '</div></div>', T.in_t1, fillT('in_s1', { n: n3 })],
+    ['<div class="inP">' + im(1, 'run') + '<div class="inSp"><i>−</i><b id="inSpd">6.0</b><small>km/h</small><i class="inTap">+</i></div><div class="inCr">' + OSM + '</div></div>', T.in_t2, fillT('in_s2', { a: T.autoBtn })],
+    ['<div class="inP in7">' + im(2, 'ghost') + '<svg class="inGm" viewBox="0 0 560 755" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect x="305" y="128" width="84" height="44" rx="20" fill="#000" fill-opacity=".73"/><text x="347" y="160" text-anchor="middle" font-size="31" font-weight="700" fill="#d7f548">8 m</text><path d="M325 178H369L347 212Z" fill="#d7f548"/></svg><div class="inHt inGh">' + esc(T.gh_behind) + '<b>8 m</b></div><div class="inCr">' + OSM + '</div></div>', T.in_tg, T.in_sg],   // 지난번의 나: 연두 옷 · 머리 위 표시 · 운동 화면의 '지난번보다 뒤' 칸
+    ['<div class="inP">' + im(3, 'run') + '<div class="inDr"><div class="fr"></div><div class="lf"></div><img alt="" draggable="false" data-i="3" data-src="' + ari2Src('hype') + '"></div><div class="inBb">' + T.in_b3 + '</div><div class="inCr">' + OSM + '</div></div>', T.in_t3, T.in_s3],
+    ['<div class="inP in4">' + im(4, 'tower') + '<div class="inHt">' + esc(tr(et.name)) + '<b><span id="inHtN">' + Math.round(et.gain || 276) + '</span> m</b></div><div class="inCr">© OpenStreetMap · Overture Maps · Copernicus Sentinel 2025–2026 · Mapzen</div></div>', T.in_t4, fillT('in_s4', { n: nT })],
+    ['<div class="inP pl"><div class="inHm"><div class="nuHi"><img alt="" draggable="false" data-i="5" data-src="' + ariSrc('hello') + '"><div class="nuBub">' + esc(fillT('nu_say', { c: tr(sg.short || sg.name) })) + '</div></div><div class="nuHero" style="background-image:url(img/hub/hamhwaru.webp)"><div class="nuSh"></div><span class="b3h">3D</span><div class="nuT"><b>' + esc(tr(sg.name)) + '</b><span>' + esc([regionName(sg.cityId), (sg.lengthM / 1000).toFixed(1) + 'km'].filter(Boolean).join(' · ')) + '</span></div><div class="nuZb"><span class="m">' + nuI('home') + '<em>' + esc(T.zIn) + '</em></span><span class="s inTap">' + nuI('tree') + '<em>' + esc(T.zOut) + '</em></span></div></div></div></div>', fillT('in_t5', { o: T.zOut }), T.in_s5],
+    ['<div class="inP pl"><div class="inPs"><div class="hd"><b>' + esc(regionName(sg.cityId)) + '</b><small>' + esc(T.pa_t) + '</small></div><span>' + st({ got: true }) + esc(T.br_home) + '</span><i>→</i><span class="g">' + st({ got: true, gold: true }) + esc(T.br_real) + '</span></div></div>', T.in_t6, T.in_s6] ];
+}
+function introOpen(again){   // again = 설정에서 다시 보기(끝나면 그 자리로 돌아감)
+  const b = $('introBox'), t = $('inTr'); let L; try { L = introCards(); } catch(e){ console.warn('intro', e); if (!again) introDone(true); return; }
+  IN.again = !!again; IN.n = L.length; IN.i = 0; try { if (!again) IN.i = Math.min(L.length - 1, +sessionStorage.getItem('bgsj_in') || 0); } catch(e){}
+  t.innerHTML = L.map((c, i) => '<section class="inC" aria-roledescription="card" aria-label="' + (i + 1) + ' / ' + L.length + '">' + c[0] + '<div class="inX"><h2>' + esc(c[1]) + '</h2><p>' + esc(c[2]) + '</p></div></section>').join('');
+  $('inDots').innerHTML = L.map(() => '<i></i>').join(''); $('inSkip').textContent = again ? T.close : T.in_skip; b.setAttribute('aria-label', T.appName);
+  b.classList.remove('hidden'); introAt(IN.i); introSnap(); try { $('inGo').focus({ preventScroll: true }); } catch(e){}
+}
+function introAt(i){   // 지금 장을 바꿈: 점 · 단추 글자 · 그림 받기(지금과 다음) · 움직임
+  IN.i = i; const S0 = [...$('inTr').children]; S0.forEach((s, k) => { s.classList.toggle('on', k === i); if (k === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+  $('inTr').querySelectorAll('img[data-src]').forEach(m => { if (+m.dataset.i <= i + 1){ m.src = m.dataset.src; m.removeAttribute('data-src'); } });
+  [...$('inDots').children].forEach((d, k) => d.classList.toggle('on', k === i)); $('inGo').textContent = i < IN.n - 1 ? T.lc_next : IN.again ? T.close : T.in_go;
+  if (!IN.again) try { sessionStorage.setItem('bgsj_in', i); } catch(e){}
+  clearInterval(IN.t); const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (calm) return;
+  if (i === 1){ let v = 5; const f = () => { v = v >= 7 ? 5 : v + .5; $('inSpd').textContent = v.toFixed(1); }; $('inSpd').textContent = '5.0'; IN.t = setInterval(f, 1500); }   // ＋ 를 누를 때마다 0.5씩(실제 단추와 같음)
+  if (i === 4){ const e = $('inHtN'), H = IN.h || (IN.h = +e.textContent), t0 = Date.now(); IN.t = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 1800); e.textContent = Math.round(H * (1 - (1 - p) ** 3)); if (p >= 1) clearInterval(IN.t); }, 40); }
+}
+const introSnap = () => { const t = $('inTr'); IN.lock = Date.now() + 350; t.style.scrollBehavior = 'auto'; t.scrollLeft = IN.i * t.clientWidth; };   // 처음 열 때와 폰을 돌렸을 때: 보던 장에 맞춤
+function introGo(i){ const t = $('inTr'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (i < 0 || i >= IN.n) return; try { t.scrollTo({ left: i * t.clientWidth, behavior: calm ? 'auto' : 'smooth' }); } catch(e){ t.scrollLeft = i * t.clientWidth; } introAt(i); IN.lock = Date.now() + 600; setTimeout(introSync, 700); }
+function introShut(go){
+  clearInterval(IN.t); $('introBox').classList.add('hidden'); $('inTr').innerHTML = ''; const again = IN.again; IN.again = false; IN.h = 0; try { sessionStorage.removeItem('bgsj_in'); } catch(e){}
+  if (again) return; if (!go || !(history.state && history.state.bgr)) return introDone(true, go);
+  let d = false; const f = () => { if (d) return; d = true; removeEventListener('popstate', f); setTimeout(() => introDone(true, true), 0); }; addEventListener('popstate', f); setTimeout(f, 600);   // 웹: 카드가 닫히며 방문 기록 한 칸을 되돌리는 중(syncBack)에 코스를 바꿔 새로 부르면 그 부름이 취소돼 첫 화면에 머묾 → 되돌림이 끝난 뒤에
+}
+function introDone(fresh, go){   // 카드가 끝난 뒤(또는 카드 없이) 첫 화면에서 이어지는 일. 걸음 권한 안내는 카드에 가리지 않게 여기서
+  if (go) try { nuGo(); } catch(e){ go = false; }   // '첫 운동 시작하기' = 첫 화면의 '방구석'을 누른 것과 같음 → 출발만 누르면 됨
+  if (!go && fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500);
+}
+const introSync = () => { if (Date.now() < IN.lock || !shown('introBox')) return; const t = $('inTr'), w = t.clientWidth, i = w ? Math.max(0, Math.min(IN.n - 1, Math.round(t.scrollLeft / w))) : IN.i; if (i !== IN.i) introAt(i); };   // 손으로 민 자리 → 지금 장
+if (INTRO_ON){
+  const t = $('inTr'); let q = 0;
+  t.addEventListener('scroll', () => { if (q) return; q = requestAnimationFrame(() => { q = 0; introSync(); }); }, { passive: true });
+  addEventListener('resize', () => { if (!shown('introBox')) return; introSnap(); setTimeout(introSnap, 250); });
+  addEventListener('keydown', e => { if (!shown('introBox')) return; if (e.key === 'ArrowRight') introGo(IN.i + 1); else if (e.key === 'ArrowLeft') introGo(IN.i - 1); else if (e.key === 'Escape') introShut(); else return; e.preventDefault(); });
+  $('inGo').onclick = () => IN.i < IN.n - 1 ? introGo(IN.i + 1) : introShut(true); $('inSkip').onclick = () => introShut();
+  $('bIntro').onclick = () => introOpen(true);
+  try { if (DB.welOk && sessionStorage.getItem('bgsj_in') !== null && introFit()) setTimeout(() => introOpen(), 0); } catch(e){}   // 카드를 보다가 화면이 새로 불리면 보던 장부터
+} else $('bIntro').remove();
 /* 12/3 보스 승인 A안: 처음 켜면 환영 한 장(무슨 앱 + 통계 + 약관·방침). '시작하기' = 동의. 언어도 여기서 고름 */
 function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말풍선, 아무 데나 누르면 사라짐
   const z = [...document.querySelectorAll('#nuHero [data-nz=in],#homeScreen .zin')].find(e => e.getBoundingClientRect().width > 0), t = $('wlTip'); if (!z || !t || $('homeScreen').classList.contains('hidden')) return;   // 12/30 새 첫 화면의 보이는 '방구석' 단추를 가리킴(숨은 옛 단추를 잡아 화면 맨 위에 뜨던 것)
@@ -13867,7 +13991,7 @@ function welTip(){   // 첫 운동 길 한 번 짚기: 방구석 칸 아래 말�
   s.onchange = () => { try { localStorage.setItem('bgsj_lang', s.value); } catch(e){} appReload(); };
   $('welBox').classList.remove('hidden');
   $('wlGo').onclick = () => { const fresh = !DB.records.length; DB.welOk = Date.now(); DB.telSeen = true; saveDB(); $('welBox').classList.add('hidden'); try { telOpen(); setTimeout(() => { try { telQr(); } catch(e){} }, 1200); } catch(e){}   // 12/30: 통계는 동의한 지금부터 (qr 은 open 이 나간 뒤에)
-    if (fresh) setTimeout(welTip, 300); setTimeout(() => { try { nativeSteps(true); } catch(e){} }, 1500); };
+    if (fresh && introFit()) introOpen(); else introDone(fresh); };   // 1/1 처음 온 사람은 소개 카드 → 그다음 말풍선·걸음 안내
 })();
 /* 12/11 새 화면 3차: 아래 탭 — 홈 · 코스(방구석 시작 화면의 코스 목록) · 기록 · 설정. 보이는 화면에 맞춰 켜고 끔 */
 function nuTabsInit(){
