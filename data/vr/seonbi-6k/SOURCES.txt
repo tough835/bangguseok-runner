@@ -1,0 +1,11 @@
+화림동 선비문화탐방로 1구간 (거연정 → 농월정) 가상 코스 재료 출처 / Sources
+어림한 곳: 영귀정·경모정·람천정·황암사의 자리, 정자의 높이와 빛깔, 너럭바위 모양과 바위 글씨의 자리와 글씨체, 나무 데크 구간, 마을 집과 논밭, 나무와 냇돌 자리, 다리의 폭과 난간, 안내판 글.
+
+길·갈래 길·물길·다리·정자 밑면·징검다리·고속도로 자리: Overture Maps Foundation (https://overturemaps.org), © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright)
+땅 높이와 먼 산줄기: Terrain Tiles (Mapzen, AWS Open Data). 길과 물길의 높이는 이어지게 고르게 나눔
+거연정·동호정·농월정 자리 확인: 카카오맵 장소 찾기
+소개 글(시설과 이야기): 대한민국 정책브리핑, 한국민족문화대백과사전, 국가유산 소개 글, 국제신문, 경남신문, 오마이뉴스, 한국관광공사 여행 글. 글과 사진은 옮기지 않고 사실만 봄
+하늘·낙엽·땅 사진: Poly Haven (CC0)
+잎·껍질·풀 사진: ez-tree (MIT, data/vr/mungyeong-saejae-3d-3k4/SOURCES.txt 에 전문)
+정자·바위·다리·이정표·안내판 모양과 그림, 바위 글씨, 나무 그림: 직접 만듦 (로드뷰와 남의 사진·영상은 쓰지 않음. 함양군 로고와 공식 그림도 쓰지 않음)
+화면 도구: three.js (MIT, lib/three-LICENSE.txt)
