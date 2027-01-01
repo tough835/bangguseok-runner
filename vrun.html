@@ -38,5 +38,5 @@ body:not(.run) #cr{display:none}
 <section id="full" hidden><pre id="ft"></pre><button id="fx"></button></section>
 <div id="load"><span id="msg"></span><i><b id="pb"></b></i></div>
 <script src="lib/three-r159.min.js"></script>
-<script>['vcourse', 'vrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
+<script>['pk', 'vcourse', 'vrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
 </body></html>

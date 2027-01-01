@@ -27,5 +27,5 @@ button[aria-pressed=true]{background:var(--on);color:var(--onx)}
 <p id="src">© OpenStreetMap contributors (ODbL) · Overture Maps · Contains modified Copernicus Sentinel data 2025–2026 · Terrain Tiles (Mapzen) · three.js (MIT)</p></section>
 <div id="load"><span id="msg"></span><i><b id="pb"></b></i></div>
 <script src="lib/three-r159.min.js"></script>
-<script>['vtower', 'vtrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
+<script>['pk', 'vtower', 'vtrun'].forEach(f => document.write('<script src="lib/' + f + '.js?v=' + (new URLSearchParams(location.search).get('v') || '') + '"><\/script>'))</script>
 </body></html>

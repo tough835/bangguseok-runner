@@ -9,7 +9,7 @@
 const TILES = 'bgr-tiles-v1', OWN = 'bgr-own-v1', MAX = 3000;
 const KEEP = [/^https:\/\/s3\.amazonaws\.com\/elevation-tiles-prod\//, /^https:\/\/tiles\.openfreemap\.org\//];
 const OSM = /^https:\/\/tile\.openstreetmap\.org\//, OSM_DAYS = 30;
-const OWNP = /\/(lib|data)\/[^?]+\.(js|css|json)$/;
+const OWNP = /\/(lib|data)\/[^?]+\.(js|css|json|pk)$/;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
