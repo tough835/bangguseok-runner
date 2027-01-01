@@ -1,0 +1,9 @@
+지리산 가는 길 (상림 → 구룡리 → 지안재 → 오도재 → 마천면 구양리) 가상 코스 재료 출처 / Sources
+어림한 곳: 건물 생김새와 높이, 다리 난간과 기둥, 위천 물높이, 둑길 나무, 가로등·전봇대·신호등·표지판의 자리와 글, 논과 밭의 나뉨과 벼 벤 정도, 다랑논 돌둑, 감나무와 코스모스 자리, 창원마을 집(지도에 집이 없음), 변강쇠 장승 터의 자리와 장승·솟대 모양.
+
+길·다리·건물·물·건널목·신호등 자리: Overture Maps Foundation (https://overturemaps.org), © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright)
+땅 높이와 먼 산줄기: Terrain Tiles (Mapzen, AWS Open Data)
+소개 글: 경남신문(구룡리~구양리 12.1km, 2003년 11월 개통, 길가 코스모스와 백일홍, 조망공원 아래 도로변 장승과 솟대 40여 점, 재 너머 다랑논과 감나무밭, 지방도 1023호 이정표), 서울신문(창원마을 곶감·닥종이·다랑논)
+지안재~조망공원 쪽 겹치는 땅·나무·물건: data/vr/odojae-3d-5k6 (그 폴더의 SOURCES.txt)
+나무·풀·하늘 그림: data/vr/odojae-3d-5k6, data/vr/common (각 폴더의 SOURCES.txt)
+집·다리·표지판·장승·솟대·감·코스모스·볏짚 말이 모양과 그림: 직접 만듦 (로드뷰와 남의 사진·영상은 쓰지 않음. 함양군 로고와 공식 그림도 쓰지 않음)
