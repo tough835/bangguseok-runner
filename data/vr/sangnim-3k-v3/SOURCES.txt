@@ -73,3 +73,8 @@ SOFTWARE.
 · 사람·소·집·둑·어린나무의 모양과 움직임: 이 앱을 위해 코드로 직접 만듦. 바깥 모형·사진·그림 없음
 · 이야기(사실만 확인하고 문장은 새로 씀): 신라 진성여왕 때 태수 최치원이 둑을 쌓고 물길을 돌린 뒤 나무를 심었다고 전함. 함양군 문화관광 https://www.hygn.go.kr/01240/01241/01272.web · 한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0062194 · 경남신문 https://knnews.co.kr/news/articleView.php?idxno=371597
 · 꾸민 것: 옷과 연장, 집과 소, 둑의 자리와 높이, 나무가 자라는 빠르기, 최치원의 말(화면에 '지어낸 한마디'라고 적음)
+
+봄·여름·가을 판(2026-12-31, sangnim-3k-p · -s · -a)
+· 나무와 풀: 초가을 판 그림의 빛깔만 바꿈(ez-tree, MIT). 꽃 그림(꽃양귀비, 네모필라, 모종, 연꽃 등): 이 앱을 위해 코드로 직접 그림. 바깥 사진·그림 없음
+· 피는 때(사실만 확인): 꽃양귀비 5월 중하순, 네모필라 5월 말 https://www.telltrip.com/domestic-travel/hamyang-sangnim-park-may-poppy-blooms/ · 버베나, 해바라기, 연꽃 7월 하순 https://www.reportera.co.kr/travel/hamyang-sangnim-summer-verbena-2/ · 단풍 10월 말~11월 중순, 갈참나무·졸참나무·개서어나무 https://news.tf.co.kr/read/ogmeta/1976940.htm
+· 어림한 것: 칸마다 심은 꽃, 나무마다 물든 빛깔, 연밭과 꽃밭의 봄·가을 모습, 판이 바뀌는 날짜
