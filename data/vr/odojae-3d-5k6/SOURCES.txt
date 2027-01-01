@@ -1,5 +1,5 @@
 지리산 풍경길 (지안재 → 오도재 → 지리산조망공원) 가상 코스 재료 출처 / Sources
-어림한 곳: 나무 자리, 전망대·망루·주막·카페·장승·마고할미상·표지석의 모양과 자리, 문 위 누각과 현판 글씨체, 안내판 글, 길가 난간과 표지의 자리.
+어림한 곳: 나무 자리, 전망대·망루·주막·카페·장승·마고할미상·표지석의 모양과 자리, 문 위 누각의 모양과 현판 글씨체, 문 안 길섶과 화분의 크기, 안내판 글, 길가 난간과 표지의 자리.
 
 길·갈래 길·건물 바닥·주차장·송전탑 자리: Overture Maps Foundation (https://overturemaps.org), © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright)
 땅 높이와 먼 산줄기: Terrain Tiles (Mapzen, AWS Open Data). 14%보다 가파르게 나온 곳은 앞뒤로 고르게 나눔
@@ -8,3 +8,5 @@
 잎·껍질·풀 사진: ez-tree (MIT, data/vr/mungyeong-saejae-3d-3k4/SOURCES.txt 에 전문)
 문·망루·장승·마고할미상·집·난간·표지·안내판 모양과 그림, 나무 그림: 직접 만듦 (로드뷰와 남의 사진·영상은 쓰지 않음. 함양군 로고와 공식 그림도 쓰지 않음)
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
+지리산제일문(2027-01-01 고침): 현판 글자(智異山第一門, 오른쪽부터 읽음)·차례·색, 아치 두 칸, 밝은 화강석 벽, 화분은 한국관광공사 VISITKOREA 안내 사진 두 장(길 양쪽에서 찍은 것으로 봄)을 눈으로 보고 새로 그림. 사진은 쓰지 않음. 왼쪽 끝 낙관은 읽을 수 없어 뺌. 달리는 길에 맞춰 문을 옆으로 1.1m 옮김
+현판 글꼴: Yuji Boku (Copyright 2021 The Yuji Project Authors, SIL OFL 1.1, https://openfontlicense.org). 그림으로 구워 넣음
