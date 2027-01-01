@@ -922,10 +922,10 @@
   @media (max-width:340px){ html body.l3fs.l3bike #l3Line{gap:1px;padding:0 2px 2px}html body.l3fs.l3bike #l3Line b{font-size:12px;letter-spacing:-.6px}html body.l3fs.l3bike #l3Line span{font-size:10px;letter-spacing:-.3px} }   /* 12/30 폭 320: 속도계 안 거리 숫자가 잘려 옆 숫자와 붙던 것 */
   html body.l3fs.l3bike #hudBottom .ctrl{margin-top:12px}
   @media (orientation: landscape) and (max-height: 560px){ #spdGr{font-size:14px;line-height:15px}#spdGr i{display:inline;font-size:12px}#spdGr i::after{content:' '} }
-  /* 1/1 바깥(GPS) 계기판: 햇빛 아래에서 읽히게 그림자 띠를 더 짙고 높게, 숫자·이름을 크게. ＋－가 없는 만큼 가운데를 넓힘 */
-  html body.l3out #hudBottom::before{height:calc(var(--hbH,230px) + 26px);background:linear-gradient(rgba(12,14,16,0),rgba(12,14,16,.72) 26%,rgba(12,14,16,.88))}
+  /* 1/1 바깥(GPS) 계기판: 보스 '바닥(지도) 위에 계기판을 얹는 것, 다른 것처럼' → 아래 띠·단추 비침은 집 안과 똑같이(위 l3fs 규칙 그대로). 햇빛에는 짙은 판 대신 큰 글자 + 글자 둘레 어두운 선. ＋－가 없는 만큼 가운데를 넓힘 */
+  html body.l3out:not(.l3bike) #l3Line b,html body.l3out:not(.l3bike) #hudBottom .spdBox span{-webkit-text-stroke:4px rgba(16,18,20,.88);paint-order:stroke fill}html body.l3out:not(.l3bike) #l3Line i,html body.l3out:not(.l3bike) #hudBottom .spdBox small{-webkit-text-stroke:3px rgba(16,18,20,.88);paint-order:stroke fill;font-weight:800}
   html body.l3out #l3Line b{font-size:25px;line-height:30px;font-weight:900}html body.l3out #l3Line span{font-size:13px;line-height:17px}
-  html body.l3out #hudBottom .ctrl button{height:52px;font-size:16px;flex-basis:150px;background:rgba(52,56,62,.92);border-color:rgba(255,255,255,.45)}html body.l3out #hudBottom .ctrl button.end{background:#d6483c}
+  html body.l3out #hudBottom .ctrl button{height:52px;font-size:16px;flex-basis:150px;font-weight:800}
   html body.l3out #hudBottom{grid-template-columns:0 minmax(0,1fr) 0;column-gap:0}html body.l3out #bDown,html body.l3out #bUp{display:none}
   html body.l3out.l3bike #l3Line b{font-size:19px;line-height:23px}html body.l3out.l3bike #l3Line{padding-bottom:5px}
   html body.l3ng #hudBottom .bar{display:none}
@@ -2122,7 +2122,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202701011230';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202701011310';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
