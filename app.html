@@ -2122,7 +2122,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202701011310';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202701011400';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -4684,7 +4684,10 @@ const creditOf = (r, c) => r.credit && ((r.credit.course === 'walk' && r.credit.
 const courseTotal = c => DB.records.reduce((a, r) => a + creditOf(r, c), 0);
 bootStep(27);
 if (!DB.base) DB.base = {};   // '처음부터'를 누른 지점 (코스별). 기록은 그대로 두고 진행 위치만 0으로
-const posTotal = c => Math.max(0, courseTotal(c) - (DB.base[c.id] || 0));
+/* 2027-01-01 길이를 다시 재어 늘어난 코스: 그 전에 옛 길이로 끝낸 바퀴는 새 길이로도 끝낸 것으로 셈(메달·정복 숫자가 도장만 남기고 빠지지 않게). 기록의 거리는 그대로 · [옛 길이 m, 바뀐 때] */
+const LEN_OLD = { 'seonbi-6k': [6000, Date.parse('2027-01-01T12:39:00+09:00')] };
+const lenKeep = (c, base) => { const o = LEN_OLD[c.id]; if (!o) return 0; const was = DB.records.reduce((a, r) => a + (new Date(r.date) < o[1] ? creditOf(r, c) : 0), 0); return Math.floor(Math.max(0, Math.min(was, courseTotal(c) - base)) / o[0]) * (c.lengthM - o[0]); };
+const posTotal = c => { const b = DB.base[c.id] || 0; return Math.max(0, courseTotal(c) - b) + lenKeep(c, b); };
 const walkTotal = () => posTotal(COURSE);
 const climbTotal = id => Math.max(0, DB.records.reduce((a, r) => a + (r.credit && r.credit.course === 'climb' && r.credit.target === id ? r.credit.m : 0), 0) - ((DB.base || {})['c:' + id] || 0));
 const realOf = id => { const r = DB.records.find(x => x.real === id); return r ? mdDate(r.date) : null; };
@@ -6508,6 +6511,7 @@ function medalInfo(k, id){
   if (!n && !site) return null;
   let d = '', sum = 0; if (n) for (const r of mine){ sum += r.credit.m || 0; if (sum >= need - 1e-6){ d = localYmd(new Date(r.date)); break; } }
   if (base && DB.conq && DB.conq[k + ':' + id]) d = DB.conq[k + ':' + id];   // '처음부터'를 누른 적이 있으면 기록 합으로는 날짜가 앞당겨짐 → 정복한 날
+  if (LEN_OLD[id]) d = (DB.conq || {})[k + ':' + id] || d;
   if (!d){ const x = fs[0] ? new Date(fs[0]) : (mine.find(r => r.siteTop) || {}).date; if (x) d = localYmd(new Date(x)); }
   return { k, id, c, n: Math.max(n, fs.length, 1), d, site };
 }
@@ -8929,7 +8933,7 @@ function conqLoses(r){ try {
   if (!key || !DB.conq[key]) return null;
   let sum, need;
   if (key[0] === 'c'){ const t = TGT(c.target); if (!t || !(t.gain > 0)) return null; need = t.gain; sum = DB.records.reduce((a, x) => a + (x.credit && x.credit.course === 'climb' && x.credit.target === c.target ? +x.credit.m || 0 : 0), 0); }
-  else { const rc = ALL_ROADS[key.slice(2)]; if (!rc || !(rc.lengthM > 0)) return null; need = rc.lengthM; sum = courseTotal(rc); }
+  else { const rc = ALL_ROADS[key.slice(2)]; if (!rc || !(rc.lengthM > 0)) return null; need = rc.lengthM; sum = courseTotal(rc) + lenKeep(rc, 0); }
   return sum >= need && sum - (+c.m || 0) < need ? key : null;
 } catch(e){ return null; } }
 function baseFit(r, newM){ try {
