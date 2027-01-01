@@ -13827,8 +13827,7 @@ setInterval(() => { if (LANG_PEND.on && !S.running && $('endScreen') && $('endSc
 bootStep(58);
 document.title = T.appName;
 if (TG_IN){   // 1/1 보물 스티커·QR(?tg=): 그 보물을 펴 줌. 태그는 늘 그 자리 위치로 확인. 주소의 ?tg= 는 지움
-  try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
-  setTimeout(() => { try { tgOpen(TG_IN); } catch(e){ console.warn('tgIn', e); } }, 400);
+  setTimeout(() => { try { tgOpen(TG_IN); } catch(e){ console.warn('tgIn', e); } try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){} }, 400);   // 주소는 연 뒤에 지움: 처음 온 폰은 길 모양을 받고 한 번 새로 고치는데(geoReload), 먼저 지우면 보물이 안 펴짐
 }
 if (QR_IN){   // 12/2 QR로 들어옴: 그 코스·방구석/바깥을 골라 두고, 주소의 ?c= 는 지움(다시 열어도 같은 곳에 묶이지 않게)
   DB.zone = QR_IN.z; DB.pick = { type: 'road', id: QR_IN.id }; DB.tab = 'road'; DB.free = DB.free || { km: 5, floors: 50 }; DB.free.on = false; DB.outSite = QR_IN.z === 'out'; if (DB.outSite) DB.browse = 'near';
