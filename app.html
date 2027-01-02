@@ -8089,16 +8089,17 @@ if (!DB.stride) DB.stride = { walk: 0.72, run: 1.0, stair: 1.0 };
 /* 11/18 보스 "방구석 일반, 폰을 몸에 지니고 뛸 때 거리·속도·칼로리가 나오게 (삼성헬스처럼)" → 다시 켬
    · 앱(APK v0.1.13~) = 폰 걸음 감지기(삼성헬스와 같은 칩) · 웹·옛 앱 = 흔들림 센서
    · 보폭: 처음엔 키로 추정(몸 정보), 끝나고 기계 숫자로 맞추면 스스로 고침 */
-const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null, hold: null, rc: 0, run: false, dHold: 0, dWalk: 0, hint: false };
+const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null, hold: null, rc: 0, sc: 0, run: false, dHold: 0, dWalk: 0, hint: false };
 /* 1/2 보스 "속도 맞추기 앱에 넣어": 자동일 때 －＋ = 러닝머신 숫자에 맞추기
    · 누르면 7초 동안 그 숫자 그대로(SENS.hold). 그사이 걸음 박자가 자리를 잡으면 기억함(tmSave)
-   · 걷기 = 맞춘 보폭(DB.tm.walk, m): 박자가 바뀌면 속도도 따라감 / 뛰기 = 맞춘 속도(DB.tm.run, km/h): 빨라져도 박자가 거의 안 늘어 그대로 유지
+   · 걷기 = 맞춘 보폭(DB.tm.walk, m)과 그때 박자(DB.tm.wc): 박자가 바뀌면 보폭·속도도 따라감 / 뛰기 = 맞춘 속도(DB.tm.run, km/h): 빨라져도 박자가 거의 안 늘어 그대로 유지
    · DB.tm.at = 이 사람의 걷기·뛰기 나누는 박자(없으면 140). 키·끝난 뒤 맞추기의 보폭(DB.stride)은 건드리지 않음 — 하루 걸음 거리에도 쓰는 값이라서 */
 if (!DB.tm || typeof DB.tm !== 'object') DB.tm = {};
 const TM_HOLD = 7000;
 function tmGait(c){ const at = DB.tm.at || 140; if (c) SENS.run = c >= (SENS.run ? at - 8 : at); return SENS.run; }   // 경계에서 왔다 갔다 하지 않게 8만큼 여유
+function tmStep(c){ const w = DB.tm.walk, k = DB.tm.wc; return !w ? DB.stride.walk : k ? w * Math.max(0.7, Math.min(1.4, (SENS.sc || c) / k)) : w; }   // 걷기 보폭(m): 사람은 빨리 걸을수록 박자와 보폭이 함께 늘어남 → 맞춘 때의 박자(wc)보다 빨라진 만큼 보폭도 늘림. 천천히 고른 박자(SENS.sc)로 셈해 같은 속도로 걸을 때 숫자가 흔들리지 않게
 function tmKmh(c){   // 지금 속도(km/h) — 화면과 나아가는 거리가 모두 이 값을 씀
-  const run = tmGait(c), v = SENS.hold ? SENS.hold.v : run ? DB.tm.run || c * DB.stride.run * 0.06 : c * (DB.tm.walk || DB.stride.walk) * 0.06;
+  const run = tmGait(c), v = SENS.hold ? SENS.hold.v : run ? DB.tm.run || c * DB.stride.run * 0.06 : c * tmStep(c) * 0.06;
   return Math.min(spdCap(), v);
 }
 function tmTap(dir){
@@ -8109,10 +8110,10 @@ function tmTap(dir){
   S.speed = SENS.hold.v; refreshSpeedBox(true); SENS.fk = ''; autoSpeedTick(); hudTick = 5;
 }
 function tmSave(c){   // 맞춘 숫자를 걷기·뛰기 가운데 하나로 기억
-  const h = SENS.hold; SENS.hold = null; c = c || SENS.rc; if (!h || !(c > 30)) return;
+  const h = SENS.hold; SENS.hold = null; c = c && SENS.sc || c || SENS.rc; if (!h || !(c > 30)) return;
   const at = DB.tm.at || 140, v = h.v, run = v >= 7.5 || (c >= at && v >= (c >= 140 ? 5.5 : 7));
   if (run){ DB.tm.run = v; if (c < at) DB.tm.at = Math.round(Math.max(110, c - 12)); }
-  else { DB.tm.walk = Math.round(Math.max(0.2, Math.min(2.5, v / 0.06 / c)) * 1000) / 1000; if (c >= at) DB.tm.at = Math.round(Math.min(190, c + 12)); }
+  else { DB.tm.walk = Math.round(Math.max(0.2, Math.min(2.5, v / 0.06 / c)) * 1000) / 1000; DB.tm.wc = Math.round(c * 10) / 10; if (c >= at) DB.tm.at = Math.round(Math.min(190, c + 12)); }
   SENS.run = run; saveDB();
 }
 const stepsNative = () => { const P = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Steps; return P && typeof P.liveStart === 'function' ? P : null; };
@@ -8141,7 +8142,7 @@ function errNote(m){
 }
 function toastMsg(m, ms){ const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add('hidden'), ms || 2600); }
 async function sensorStart(){
-  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0, hold: null, rc: 0, run: false, dHold: 0, dWalk: 0, hint: false });
+  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0, hold: null, rc: 0, sc: 0, run: false, dHold: 0, dWalk: 0, hint: false });
   if (!DB.autoSensor || !autoCapable() || S.gps){ updateAutoUI(); return; }
   strideFromBody();
   const P = stepsNative();
@@ -8188,6 +8189,7 @@ function onStep(t){
   SENS.sessSteps++;
   if (isClimb()){ const d = STEP_M * DB.stride.stair; SENS.sessDist += d; advanceClimb(d); return; }
   const c = cadence(); if (c && T0[T0.length - 1] - T0[0] >= 3000) SENS.rc = c;
+  if (c) SENS.sc = !SENS.sc || Math.abs(c / SENS.sc - 1) > 0.06 ? c : SENS.sc + (c - SENS.sc) * 0.06;   // 조금 흔들리면 천천히, 확 바뀌면 바로 따라감
   const cc = c || SENS.rc || 110, d = tmKmh(cc) / 0.06 / cc;   // 한 걸음 거리 = 화면 속도 ÷ 박자
   SENS.sessDist += d; if (SENS.hold || (SENS.run && DB.tm.run)) SENS.dHold += d; else if (!SENS.run && DB.tm.walk) SENS.dWalk += d;
   advance(d);
