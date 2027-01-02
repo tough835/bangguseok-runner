@@ -2170,7 +2170,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202701020900';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202701021000';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -2182,6 +2182,7 @@ const BUILD = '202701020900';   // 올릴 때마다 바뀜 → 폰이 예전 파
    · 이번 범위: 함양만. (천왕봉 계단 코스는 2단계에서 courses에 추가)
    · 글자는 { ko: '...' } 형태 → 나중에 en, ja 등을 옆에 추가.
    ===================================================================== */
+const ORG = { ko: '큰머리', en: 'Keunmeori' };   // 1/2 보스: 회사 이름 Re:2 → 큰머리 · 영어는 소리대로 적은 임시 이름(보스 확정 전). 바꿀 때 privacy·terms 네 쪽도 같이
 const WORLD = {
   /* 지역 고르기: 나라 → 시·도 → 시·군 (맨 아래 id = cities의 도시 id).
      새 지역을 넣으려면 여기에 한 줄 + cities에 그 도시 데이터를 넣으면 됩니다. */
@@ -2294,7 +2295,7 @@ const WORLD = {
           ]
         },
         'sangnim-out': {   // 12/1 보스 '내가 만든 상림 아웃코스를 공식 코스로': 공개 신청 #2(보스 GPS 11/30) 그대로 · 출발·도착 근처 200m는 신청 때 잘려 245m 떨어진 한 방향 길(되짚기 0)
-          id: 'sangnim-out', name: { ko: '상림 아웃코스' }, short: { ko: '상림 아웃' }, kind: '도보', official: 'data/route/sangnim-out-gps.json', by: 'Re:2', pubFrom: 2,
+          id: 'sangnim-out', name: { ko: '상림 아웃코스' }, short: { ko: '상림 아웃' }, kind: '도보', official: 'data/route/sangnim-out-gps.json', by: ORG, pubFrom: 2,
           mode: 'distance', lengthM: 3460, loop: false,
           elev: [[0,168],[3460,168]],
           note: '11/30 보스가 직접 뛴 GPS 길 (공개 신청 → 12/1 승인)', source: '보스 GPS 달리기 기록 2026-11-30',
@@ -6443,7 +6444,7 @@ function roadRow(c, o){
   const t = posTotal(c), laps = Math.floor(t / c.lengthM), pct = Math.floor((t % c.lengthM) / c.lengthM * 100), hubs = c.landmarks.filter(l => l.hub).length || c.landmarks.length;
   const mk = cMarks(c), s3 = o.sel && c.id === COURSE.id && DB.zone !== 'out' && !isFree() && is3D(c) ? l3PartKm(c) : '';   // 12/31 보스 '3d가 안됨': 3D가 일부 구간에만 있는 코스는 고른 카드에 구간과 '3D 구간부터 출발'을 보임
   return '<div class="mrow' + (o.sel ? ' sel' : '') + '" ' + o.attr + '><div><b>' + tr(c.name) + '</b>' + (s3 ? ' <span class="b3 s3k">3D ' + s3 + '</span>' : tag3D(c)) + (mk ? ' <span class="mk">' + mk + '</span>' : '') + (s3 && l3Late(c) ? '<button class="s3c" onclick="event.stopPropagation();s3Go()">' + esc(T.s3_btn) + ' ▸</button>' : '<br>') + '<span class="muted"><b class="km">' +
-    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (roadFactTxt(c) ? roadFactTxt(c) + ' · ' : '') + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : fillT('hubsN', { n: hubs })) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + c.by + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span>' + (kindIcon(c) === '🚶 ' && ACTS[S.act] && ACTS[S.act].key === 'aFoot' ? '' : '<span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>') +   /* 12/10 다듬기: 위에서 '걷기·조깅'을 고른 목록이면 줄마다 붙던 '🚶 걷기·조깅' 딱지는 뺌(같은 말 반복) */
+    (c.lengthM / 1000).toFixed(c.lengthM % 1000 ? 1 : 0) + 'km</b> · ' + (roadFactTxt(c) ? roadFactTxt(c) + ' · ' : '') + (o.place && placeLess(c, o.place) ? placeLess(c, o.place) + ' · ' : '') + (o.extra ? o.extra : fillT('hubsN', { n: hubs })) + (c.carHeavy ? ' · ' + T.carHeavy : '') + (c.by ? ' · 🌍 ' + T.tm_pioneer + ' ' + tr(c.by) + ' <a class="rpt" data-rpt="' + c.id + '" style="margin-left:4px;font-size:12px;color:var(--mut);text-decoration:underline">🚩 ' + T.tm_report + '</a>' : '') + '</span>' + (kindIcon(c) === '🚶 ' && ACTS[S.act] && ACTS[S.act].key === 'aFoot' ? '' : '<span class="tag">' + kindIcon(c) + tr({ ko: KIND_SHOW[c.kind] || c.kind }) + '</span>') +   /* 12/10 다듬기: 위에서 '걷기·조깅'을 고른 목록이면 줄마다 붙던 '🚶 걷기·조깅' 딱지는 뺌(같은 말 반복) */
     (o.sel ? rowDesc(c) + promoLine(c) : '') + '</div>' + (o.sel && c.id === COURSE.id ? routeThumb() : '') + (o.sel && c.id === COURSE.id ? (c.cityId === 'mine' ? mineSlot(c) : myRecSlot(c) + rankSlot(c)) : '') +
     '<div class="r">' + (!o.sel && evMark(c) ? '<span class="evm">🎁</span>' + (pct ? '<br>' : '') : '') + (pct ? '<span class="cont">' + T.cont + ' ' + pct + '%</span>' : '') + (laps ? '<br>✅ ' + fillT('rk_nRuns', { n: laps }) : '') + '</div></div>';
 }

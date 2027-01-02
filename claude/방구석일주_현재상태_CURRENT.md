@@ -30,7 +30,7 @@
 - 원본: GitHub `tough835/bangguseok-runner` `main` · 거의 모든 화면이 `index.html` 한 파일
 - 웹: `https://tough835.github.io/bangguseok-runner/`
 - APK: `…/releases/latest/download/bangguseok-runner.apk` · 플레이스토어용 AAB(앱 묶음 파일)도 같은 Release
-- 앱 이름표 `com.re2.bangguseokrunner` · 개발자 이름 Re:2
+- 앱 이름표 `com.re2.bangguseokrunner` · 회사 이름 큰머리(1/2 Re:2에서 바꿈)
 - 배포 순서
   1. `git pull --rebase`
   2. `index.html`의 `const BUILD = 'YYYYMMDDHHMM'`(한국시간)을 앞 판보다 큰 숫자로
