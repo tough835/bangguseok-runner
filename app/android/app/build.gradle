@@ -17,16 +17,28 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // 매 빌드 같은 열쇠로 서명해야 '덮어쓰기 설치'가 됨
-    // 11/19 독립 검수: 옛 열쇠·비밀번호가 공개 저장소에 글자 그대로 있었음 → 새 열쇠(keystore/re2-release.p12)로 교체.
-    // 열쇠 파일은 긴 비밀번호로 잠겨 있고, 비밀번호는 GitHub Secrets 'KEYSTORE_PASSWORD'에만 있음 (저장소에 적지 말 것)
+    // 서명 열쇠 2개 (12/21). 열쇠 파일·비밀번호 모두 저장소에 없음 → GitHub Secrets에서 빌드 때만 꺼냄
+    //  - fixed  = 폰에 직접 까는 APK용. 11/19 열쇠(re2) 그대로 → 지금 폰 앱 위에 덮어쓰기 설치 됨 (바꾸면 지우고 새로 깔아야 해서 기록이 날아감)
+    //    Secrets: APK_KEYSTORE_B64(열쇠 파일 base64) · KEYSTORE_PASSWORD
+    //  - upload = 플레이스토어 AAB용 '업로드 열쇠'(12/21 새로 만듦). 앱 서명 열쇠는 구글이 관리(Play App Signing)
+    //    Secrets: UPLOAD_KEYSTORE_B64 · UPLOAD_KEY_PASSWORD  (별칭은 빌드가 열쇠 파일에서 자동으로 읽음)
+    //  열쇠 파일 위치는 빌드가 임시 폴더에 풀어서 APK_KEYSTORE_FILE·UPLOAD_KEYSTORE_FILE로 알려 줌
     signingConfigs {
         fixed {
-            storeFile file('../../../keystore/re2-release.p12')
+            def f = System.getenv('APK_KEYSTORE_FILE')
+            storeFile f ? file(f) : null
             storeType 'pkcs12'
             storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
             keyAlias 're2'
             keyPassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+        }
+        upload {
+            def f = System.getenv('UPLOAD_KEYSTORE_FILE')
+            storeFile f ? file(f) : null
+            storeType 'pkcs12'
+            storePassword System.getenv('UPLOAD_KEY_PASSWORD') ?: ''
+            keyAlias System.getenv('UPLOAD_KEY_ALIAS') ?: 'upload'
+            keyPassword System.getenv('UPLOAD_KEY_PASSWORD') ?: ''
         }
     }
     kotlinOptions { jvmTarget = '21' }
@@ -35,7 +47,8 @@ android {
             signingConfig signingConfigs.fixed
         }
         release {
-            signingConfig signingConfigs.fixed
+            // 플레이스토어용 AAB는 업로드 열쇠로만. 업로드 열쇠가 없으면 AAB 빌드가 실패함(옛 열쇠로 잘못 서명되지 않게)
+            signingConfig signingConfigs.upload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
