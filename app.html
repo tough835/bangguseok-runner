@@ -2170,7 +2170,7 @@ var bootStep = (function(){
 </div>
 
 <script type="text/plain" id="appSrc">
-const BUILD = '202701021330';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
+const BUILD = '202701021500';   // 올릴 때마다 바뀜 → 폰이 예전 파일을 붙잡고 있으면 새로 받음
 
 /* =====================================================================
    세계 데이터  —  도시 → 코스 → 구간 → 명소
@@ -5512,6 +5512,34 @@ function doorScene(when){   // 한 장면 뽑기 — 바로 앞에 나온 마디
     const m = sub && sub[k] && sub[k][i]; return l[i] + (m ? '<small class="dsub">' + m + '</small>' : ''); };
   const r = [one('peek'), one('angry'), one(when), one('bye')]; r.w = when; return r;   // r.w = 응원 때(출발·4분의1·중간·4분의3·도착·안부) → 몸짓이 달라짐
 }
+/* ---- 2027-01-02 보스 "방구석에서 나와서 하는 거는 일단 숨기고 그 역할을 캐릭터들이 오고 가면서": J와 R 이 나오는 3D(지금은 실험실 폰의 상림)에서는 문 응원을 숨기고, 같은 때(출발·4분의1·절반·4분의3·도착·15분마다)에 길에서 만난 J와 R 이 말함 ----
+   · 되돌리기: CREW_CHEER 를 false 로 하면 문 응원이 그대로 나옴. 문 응원 코드는 하나도 안 지움
+   · 말 = [부르는 말, 응원, 인사]. 응원은 DOOR_DL·DLG_I18N 의 것을 그대로 쓰고, 자다 깬 사람의 말(ROAD_NO)만 뺌. 부르는 말과 인사는 아래 ROAD
+   · 말투 고르기는 doorDialect 그대로: 국내 = 그 지역 사투리, 해외 = 그 나라 말 + 작게 화면 언어 뜻
+   · 아래 외국어(en·zh·ja·vi·fr·es)와 사투리는 그 지역 사람 확인 전 */
+const CREW_CHEER = true;
+const ROAD = {
+  gs: { hey: ['어이~ 거 가는 양반!', '어~ 또 만났네!', '보소 보소~!', '누고 했더니 니네!', '마! 여 좀 봐라~!'], bye: ['내 먼저 간데이~', '단디 해래이~!', '이따 또 보재이~', '치킨은 니가 사래이~', '아이고 숨차라~ 내 간다!'] },
+  jl: { hey: ['어이~ 거기 가는 양반!', '오메~ 또 만났네잉!', '아따 여기 좀 보소~!', '워매~ 누군가 했네!'], bye: ['나 먼저 갈라네~', '싸목싸목 오소잉~', '이따 또 보드라고~', '치킨은 자네가 사소잉~'] },
+  cc: { hey: ['어이~ 거기 가는 양반~', '그려~ 또 만났네유!', '여기 좀 봐유~!', '누군가 했네유~!'], bye: ['나 먼저 가유~', '천천히 와유~ 급할 거 없슈', '이따 또 봐유~', '치킨은 그짝이 사는 거여~'] },
+  gw: { hey: ['어이~ 거기 가는 사람!', '야~ 또 만났잖소!', '여 좀 보우야~!', '누군가 했잖소~!'], bye: ['나 먼저 가우야~', '천천히 오우야~', '이따 또 보우야~', '감자는 내가 삶을 기래요~'] },
+  jj: { hey: ['어이~ 거기 가는 사람!', '어~ 또 만났수다!', '여기 봅서~!', '누겐가 했수다~!'], bye: ['나 먼저 감수다~', '놀멍 쉬멍 옵서~', '이따 또 보게마씸~', '귤은 나가 쏘쿠다~'] },
+  std: { hey: ['어이~ 거기 가는 사람!', '어~ 또 만났네!', '여기 봐 여기~!', '누군가 했더니!'], bye: ['나 먼저 간다~', '천천히 와~!', '이따 또 보자~', '치킨은 네가 사는 거다~'] },
+  en: { hey: ['Hey, you there!', 'Oh, you again!', 'Over here~!', 'Look who it is!'], bye: ["I'm off, see you~!", 'Take your time~!', 'Catch you later!', "Chicken's on you, okay?"] },
+  zh: { hey: ['嘿，那边的！', '哦，又见面了！', '看这里~！', '这不是你嘛！'], bye: ['我先走啦~！', '慢慢来~！', '待会儿见！', '炸鸡你请客哦？'] },
+  ja: { hey: ['ねえ、そこの人！', 'お、また会ったね！', 'こっちこっち~！', 'だれかと思ったら！'], bye: ['お先に~！', 'ゆっくりおいで~！', 'またあとでね！', 'からあげ、おごってね？'] },
+  vi: { hey: ['Này, bạn ơi!', 'Ồ, lại gặp nhau rồi!', 'Ở đây này~!', 'Xem ai đây nào!'], bye: ['Mình đi trước nhé~!', 'Cứ từ từ nhé~!', 'Lát nữa gặp lại!', 'Gà rán bạn mời nhé?'] },
+  fr: { hey: ['Hé, toi là-bas !', 'Tiens, encore toi !', 'Par ici~ !', 'Regardez qui voilà !'], bye: ['Je file, à plus~ !', 'Prends ton temps~ !', 'À tout à l’heure !', 'C’est toi qui paies le poulet, hein ?'] },
+  es: { hey: ['¡Eh, tú!', '¡Anda, otra vez tú!', '¡Por aquí~!', '¡Mira quién es!'], bye: ['¡Me adelanto, nos vemos~!', '¡Con calma~!', '¡Hasta luego!', 'El pollo lo pagas tú, ¿eh?'] } };
+const ROAD_KO = { hey: ['어이, 거기!', '어, 또 만났네!', '여기야 여기~!', '이게 누구야!'], bye: ['먼저 간다~!', '천천히 와~!', '이따 또 봐!', '치킨은 네가 사는 거다?'] };   // 외국어 한 벌(같은 순서)의 뜻
+const ROAD_NO = { ko: /좀 자자|좀 자세|좀 자유|좀 자우야|좀 자쿠다|잘란다/, i18n: { arr: 2 } };   // 길에서 안 맞는 말: 자다 깬 사람의 말(사투리는 글로, 외국어는 몇째 줄인지로)
+function roadScene(when){
+  const dk = doorDialect(), dl = DOOR_DL[dk] || DOOR_DL.gs, ko = !DLG_I18N[dk], loc = dk === localLang() && dk !== ACTIVE.lang, mean = loc ? (ACTIVE.lang === 'ko' ? { ...DOOR_KO, ...ROAD_KO } : { ...(DLG_I18N[ACTIVE.lang] || {}).door, ...ROAD[ACTIVE.lang] }) : {};
+  const flat = t => t.replace(/<br\s*\/?>/g, '\n').replace(/^…\s*/, ''), one = (k, l) => { const ok = l.map((t, i) => i).filter(i => ko ? !ROAD_NO.ko.test(l[i]) : ROAD_NO.i18n[k] !== i), key = 'rd_' + k; let i = ok[Math.floor(Math.random() * ok.length)]; if (ok.length > 1 && i === DOOR_LAST[key]) i = ok[(ok.indexOf(i) + 1) % ok.length]; DOOR_LAST[key] = i; const m = (mean[k] || [])[i]; return m ? [flat(l[i]), flat(m)] : [flat(l[i])]; };
+  const rd = ROAD[dk] || ROAD.gs, r = [one('hey', rd.hey), one(when, dl[when] || DOOR_DL.gs[when]), one('bye', rd.bye)]; r.loc = loc; return r;
+}
+const crewWin = () => { try { const w = CREW_CHEER && L3.fr && l3On() ? L3.fr.contentWindow : null; return w && w.crewOn ? w : null; } catch(e){ return null; } };   // J와 R 이 나오는 3D 칸(못 불러왔으면 null → 예전처럼 문 응원)
+const crewTalk = () => { const w = crewWin(); try { return !!(w && w.crew && w.crew.tk); } catch(e){ return false; } };
 const WHO_IMG = ['sleepy', 'angry', 'cheer', 'yawn'];   // (보관용 옛 그림 · 12/3부터 아리판 img/who/ari/ 12장 = ARI)  11/22 보스 얼굴 캐리커처 '방구석 빌런'(아리 제작, 머리·주먹까지 잘라 270×354) · 이전 그림은 img/who/v1-ari/ — 캐릭터를 바꿀 때는 이 4장만 갈아 끼움
 /* 12/3 보스 그림 '아리판' 12장(img/who/ari/) — 정지 그림을 빨리 갈아 끼우며 짤처럼 · 이전 SVG 캐릭터는 커밋 2bc4dad 에 있음 */
 const ARI = { sleepy: 1, shock: 1, start: 1, thumb: 1, clap: 1, run: 1, arrive: 1, hello: 1, stretch: 1, base: 1, tired: 1, hype: 1 };
@@ -5597,16 +5625,17 @@ function doorTick(){   /* 11/22 보스: 출발 직후 · 4분의 1 · 중간 · 
   }
   if (!want) return;
   if (want === 'start' && e > 90){ d.seen.start = 1; return; }   // 놓친 출발 인사는 건너뜀
-  if (want === 'start' && e < 45 && !doorReady()) return;   // 느린 통신: 그림이 올 때까지 첫 인사를 미룸(45초까지) → 빈 문이 안 열림
-  if (d.hw !== want){ d.hw = want; d.hv = e; } if (doorTri() > 115000 && e - d.hv < (want === 'arr' ? 20 : 70)) return;   // 풍경이 가장 무거운 자리에서는 70초(도착은 20초)까지 지나가기를 기다림(캐릭터까지 12만 안). 11만이 넘으면 캐릭터를 가볍게 그림(doorFx)
+  const cw = crewWin(); if (want === 'start' && e < 45 && !(cw ? cw.crew : doorReady())) return;   // 느린 통신: 그림이 올 때까지 첫 인사를 미룸(45초까지) → 빈 문이 안 열림
+  if (d.hw !== want){ d.hw = want; d.hv = e; } if (!cw && doorTri() > 115000 && e - d.hv < (want === 'arr' ? 20 : 70)) return;   // 풍경이 가장 무거운 자리에서는 70초(도착은 20초)까지 지나가기를 기다림(캐릭터까지 12만 안). 11만이 넘으면 캐릭터를 가볍게 그림(doorFx)
   const shown = id => !$(id).classList.contains('hidden');
   let busy = !doorFree() || ['popup', 'cheerFx', 'lapBox', 'confirmBox', 'restBox', 'vidBox'].some(shown);   // 영상 중엔 문 응원 쉼 (영상 위에 겹치면 유튜브 규칙 위반)
   if (!busy && shown('cheer')){ if (want === 'arr') cheerHide(); else busy = true; }   // 도착 인사는 작은 응원 글을 치우고 나옴
+  if (!busy && cw){ let ok = false; try { ok = !!(cw.crew && cw.crew.say(roadScene(want === 'early' ? 'keep' : want))); } catch(x){} if (ok){ S.doorAt = S.elapsed; MTC.last = Date.now(); } else busy = true; }   // J와 R 이 말함. 볼거리·마주 오는 응원과 겹치면 1초 뒤 다시
   if (busy){ if (want === 'arr'){ d.pend = d.pend || e; if (e - d.pend < 60) return; } else return; }   // 도착 인사는 1분까지 기다렸다가, 그래도 바쁘면 건너뜀
   d.at = e; d.hw = '';
   if (p == null){ d.seen[want === 'keep' ? 'early' : want] = 1; if (want !== 'start') d.next = e + 900; }
   else if (want !== 'keep') ['start', 'q1', 'half', 'q3', 'arr'].some(k => { d.seen[k] = 1; return k === want; });   // 지나친 앞 단계는 함께 지움
-  if (!busy) doorFx(doorScene(want === 'early' ? 'keep' : want));
+  if (!busy && !cw) doorFx(doorScene(want === 'early' ? 'keep' : want));
   if (want === 'arr'){ const keepDone = d.done, kb = d.base; S.door = { seen: { start: 1, early: 1 }, next: e + 900, lap: true, e, at: e, done: keepDone, base: isClimb() && S.goalSec > 0 ? null : kb }; }   // 다음 목표(다음 바퀴·다음 정상)로
 }
 function doorFxHide(){ DOOR.t.forEach(clearTimeout); DOOR.t = []; const on = DOOR.on; DOOR.on = false; $('doorWho').className = ''; if (on && DOOR.av) DOOR.av.stop(); $('doorFx').className = 'hidden out'; $('doorBub').className = 'hidden'; }
@@ -7416,7 +7445,7 @@ function meterBoxFill(){
 }
 (() => { let n = 0, t = 0; const h = document.querySelector('#recScreen h1'); if (!h) return;
   h.addEventListener('click', () => { const now = Date.now(); n = now - t < 1500 ? n + 1 : 1; t = now;
-    if (n >= 5){ n = 0; DB.meterShow = !DB.meterShow; saveDB(); labVideos(); meterBoxFill(); try { refreshFree(); } catch(e){} toastMsg(DB.meterShow ? '🧪 실험실 켬 — 해외·실험 코스와 측정이 이 폰에만 보여요 (통계에서 빠짐)' : '🧪 실험실 끔 — 일반 사용자 화면'); try { refreshStart(); } catch(e){} } }); })();
+    if (n >= 5){ n = 0; DB.meterShow = !DB.meterShow; saveDB(); labVideos(); try { pplLib(); window.PPL && PPL.set(); } catch(e){} meterBoxFill(); try { refreshFree(); } catch(e){} toastMsg(DB.meterShow ? '🧪 실험실 켬 — 해외·실험 코스와 측정이 이 폰에만 보여요 (통계에서 빠짐)' : '🧪 실험실 끔 — 일반 사용자 화면'); try { refreshStart(); } catch(e){} } }); })();
 /* 11/19 보스: 화면 색 고르기 (어두운 / 밝은) — 폰이 기억(bgsj_skin). 처음 그릴 때는 <head>의 한 줄이 먼저 맞춰 둠 */
 function isLight(){ return document.documentElement.dataset.skin === 'light'; }
 function skinBtn(){ document.querySelectorAll('#skinSeg button').forEach(b => b.classList.toggle('on', (b.dataset.skin === 'light') === isLight())); }
@@ -7610,7 +7639,7 @@ function doEnd(){
   zoomTag(); cancelAnimationFrame(raf); sensorStop(); gpsStop(); altStop(); wkStop(); autosave(true);
   try { wakeLock && wakeLock.release(); } catch(e){}
   showRun(false); clearPopups(); mtnClear(); $('fixMsg').textContent = ''; $('fixIn').value = ''; $('endConq').classList.add('hidden');
-  fillEnd(); endResLine(); try { medalEnd(); } catch(e){ $('endMedal').classList.add('hidden'); } try { visitCard(); } catch(e){ console.warn('visitCard', e); $('visitCard').classList.add('hidden'); } try { brEnd(); } catch(e){ console.warn('brEnd', e); $('brEnd').classList.add('hidden'); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
+  fillEnd(); endResLine(); try { medalEnd(); } catch(e){ $('endMedal').classList.add('hidden'); } try { visitCard(); } catch(e){ console.warn('visitCard', e); $('visitCard').classList.add('hidden'); } try { brEnd(); } catch(e){ console.warn('brEnd', e); $('brEnd').classList.add('hidden'); } try { window.PPL && PPL.end(); } catch(e){ console.warn('ppl', e); } try { uphHide(); } catch(e){} $('endScreen').classList.remove('hidden'); try { nearGo(); } catch(e){}   // 12/17 근처 가볼 곳
 }
 /* 11/25 보스 승인 ③ '앱 안 홍보 자리': 방구석(실내)에서 국내 테마 길을 걸은 뒤 끝 화면에 '진짜 그곳' 카드 한 장
    · 사진(거점 사진) · 완주 횟수 · 현장 도장(GPS로 거점 80m 안에 실제로 간 곳) · 방문 혜택(PROMO perk, 있을 때만) · 누르면 지도에서 출발점 */
@@ -9517,7 +9546,7 @@ $('edDel').onclick = () => {
 $('edClose').onclick = () => $('editBox').classList.add('hidden');
 document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { REC.per = b.dataset.per; REC.day = ''; refreshRec(); });
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { REC.f = b.dataset.f; refreshRec(); });
-$('bSet').onclick = () => { const open = $('setBox').classList.toggle('hidden'); $('bSet').textContent = open ? T.h_settingsOpen || '⚙️ 설정 ▾' : T.j_setClose; if (!open) setTimeout(() => $('bTel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); };
+$('bSet').onclick = () => { try { window.PPL && PPL.set(); } catch(e){} const open = $('setBox').classList.toggle('hidden'); $('bSet').textContent = open ? T.h_settingsOpen || '⚙️ 설정 ▾' : T.j_setClose; if (!open) setTimeout(() => $('bTel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); };
 function openRec(){ REC.crs = ''; REC.sv = 'day';   // 12/3 보스 승인: 내 기록을 열면 '일'(시간대 막대·걷기·운동 색 구분)이 먼저
   REC.wk = 0; REC.mo = 0; REC.dk = ''; REC.delId = null; REC.day = ''; REC.mon = null; $('startScreen').classList.add('hidden'); $('recScreen').classList.remove('hidden'); $('recScreen').scrollTop = 0; refreshRec(); meterBoxFill(); saverBtn(); }
 $('bRec').onclick = () => { REC.fromHome = false; openRec(); };
@@ -12984,11 +13013,15 @@ function l3Zone(){
 const S3 = { on: false };
 function s3Go(){ S3.on = true; const was = DB.l3d; DB.l3d = true; rsPass = true; try { $('bStart').click(); } finally { S3.on = false; rsPass = false; } if (S.running && S.skipLap) toastMsg(T.s3_go.replace('{a}', (l3Cfg(COURSE.id).part[0] / 1000).toFixed(1)), 6000); else DB.l3d = was; }
 const l3Has = () => { const c = l3Cfg(COURSE.id); return !!c && (!c.lab || LAB_ON()); }, l3Lab = () => isClimb() ? lab3D(DB.climb.sel) : !!(l3Cfg(COURSE.id) || {}).lab, l3Name = () => isClimb() ? T.w_m3Tow : '3D ' + T.vr_name;   // 12/29 밤 보스 '지도 단추를 누를 때마다 위성·그림·3D로 번갈아': 단추에 '3D' 글자가 보이게 (산 지형 모형은 🏔 3D, 실험실만)
-window.l3Info = (id, run) => { const c = l3Cfg(COURSE.id); { const p = c && c.chain && c.chain.find(p => p.src === id); if (p) return { opt: c.opt, q: c.q || 0, dir: '', len: L, part: p.see, hop: run ? null : p.part, fit: p.fit, spots: LMS.map(l => [l.at, tr(l.name)]) }; } if (!c || c.chain || id !== (c.src || COURSE.id)) return null; const o = { sea: l3Sea(c), wx: l3Wx(c), fest: c.fest, name: c.fest ? l3Name4() : '', app: T.appName, old: c.old, sky: c.sky ? { title: tr(COURSE.short || COURSE.name), tr: n => { const r = tr({ ko: n }); return ACTIVE.lang !== 'ko' && /[가-힣]/.test(r) ? trName(n) : r; } } : null, fun: c.fun, crew: LAB_ON() && c.crewLab ? 1 : 0, opt: c.opt, q: c.q || 0, dir: c.dir || LAB_ON() && c.dirLab || '' };   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */
+window.l3Info = (id, run) => { const c = l3Cfg(COURSE.id); { const p = c && c.chain && c.chain.find(p => p.src === id); if (p) return { opt: c.opt, q: c.q || 0, dir: '', len: L, part: p.see, hop: run ? null : p.part, fit: p.fit, spots: LMS.map(l => [l.at, tr(l.name)]) }; } if (!c || c.chain || id !== (c.src || COURSE.id)) return null; const o = { sea: l3Sea(c), wx: l3Wx(c), fest: c.fest, name: c.fest ? l3Name4() : '', app: T.appName, old: c.old, sky: c.sky ? { title: tr(COURSE.short || COURSE.name), tr: n => { const r = tr({ ko: n }); return ACTIVE.lang !== 'ko' && /[가-힣]/.test(r) ? trName(n) : r; } } : null, fun: c.fun, crew: LAB_ON() && c.crewLab ? 1 : 0, people: PPL_ON && LAB_ON() && c.crewLab ? 1 : 0, opt: c.opt, q: c.q || 0, dir: c.dir || LAB_ON() && c.dirLab || '' };   /* dir = 달라진 파일만 든 새 판 폴더(나머지는 코스 폴더 것) · dirLab = 실험실 폰에서만 */
   if (c.part && run) return { ...o, len: L, part: c.part, fit: c.fit, spots: LMS.map(l => [l.at, tr(l.name)]) };   // 합친 코스를 달릴 때: 앱 거리 그대로, 풍경은 그 구간만
   if (c.part){ const r = ALL_ROADS[id]; return { ...o, len: r.lengthM, fit: L3D_ON[id].fit, spots: (r.landmarks || []).map(l => [l.at, tr(l.name)]) }; }   // 둘러보기: 3D 구간 처음부터 끝까지
   return { ...o, len: L, fit: c.fit.map(([a, b], i, F) => [a / F[F.length - 1][0] * L, b]), spots: LMS.map(l => [l.at, tr(l.name)]) }; };
 const L3 = { fr: null, st: null, bad: false };
+/* 길에서 만나는 사람 (2027-01-02 보스 "섞어서"): 실험실만. PPL_ON 을 false 로 바꾸면 모두 꺼지고 예전 배경 사람만 나옴. 화면은 lib/ppl.js, 3D 는 lib/vppl.js */
+const PPL_ON = true;
+function pplLib(){ if (!PPL_ON || !LAB_ON() || window.PPL || pplLib.on) return; pplLib.on = 1; const s = document.createElement('script'); s.src = 'lib/ppl.js?v=' + BUILD; s.onerror = () => { pplLib.on = 0; s.remove(); }; document.head.appendChild(s); }
+setTimeout(pplLib, 1500);
 /* 1/2 보스 "주행중 멈추는데? · 키가 안먹힘": 3D로 달리는 동안 15초마다 표시를 남기고, 화면을 떠나거나 3D를 끄면 지움. 앱이 굳은 채 꺼졌으면 표시가 남으므로 30분 안에 다시 출발할 때 한 번 지도로 시작(3D는 지도 단추로 다시 켤 수 있음) */
 const L3K = 'bgsj_l3run', l3Mark = on => { try { on ? localStorage.setItem(L3K, Date.now()) : localStorage.removeItem(L3K); } catch(e){} };
 let l3Hung = (() => { try { const t = +localStorage.getItem(L3K) || 0; localStorage.removeItem(L3K); return t && Date.now() - t < 18e5 ? t : 0; } catch(e){ return 0; } })();
@@ -13047,13 +13080,15 @@ window.l3Now = id => document.hidden || !L3.st ? null : L3.nx && id === L3.nx.id
    · 다른 코스에 켜기: 그 코스 자료 폴더에 fun.json 을 두고 L3D_ON 에 fun: 1. fun 이 없는 코스는 아무것도 달라지지 않음
    · 모은 것 = DB.fun[코스번호][볼거리 번호] = 만난 횟수 */
 const FUN = { at: 0, D: {} }, funOn = () => performance.now() - FUN.at < 90000 && !!FUN.at, funGot = id => Object.keys((DB.fun || {})[id] || {}).length;
-const funBusy = () => DOOR.on || ['popup', 'cheer', 'cheerFx'].some(id => !$(id).classList.contains('hidden'));   // 문 응원·알림이 떠 있으면 볼거리가 기다림
+const funBusy = () => DOOR.on || crewTalk() || ['popup', 'cheer', 'cheerFx'].some(id => !$(id).classList.contains('hidden'));   // 문 응원·알림이 떠 있으면 볼거리가 기다림
 const funLoad = id => FUN.D[id] || (FUN.D[id] = fetch('data/vr/' + (l3Cfg(id).dir || l3Cfg(id).src || id) + '/fun.json?v=' + BUILD).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if (!d) delete FUN.D[id]; return d; }));
 window.l3Fun = (k, d) => {   // 3D 칸이 부름
   const id = COURSE.id, m = (DB.fun || {})[id] || {}; if (k === 'seen') return m;
   if (k === 'on') FUN.at = d ? performance.now() : 0;
+  if (k === 'road'){ let w = 'keep'; try { const p = doorProg(S.door || { seen: {} }); w = [['q1', .25], ['half', .5], ['q3', .75]].reduce((k, x) => p != null && Math.abs(p - x[1]) < .04 ? x[0] : k, 'keep'); } catch(e){} return roadScene(w); }   // J와 R 의 평소 마주 오는 응원
   if (k === 'line'){ let p = null, near = null; try { p = doorProg(S.door || { seen: {} }); const w = doorScene([['q1', .25], ['half', .5], ['q3', .75]].reduce((k, x) => p != null && Math.abs(p - x[1]) < .04 ? x[0] : k, 'keep'))[2].split('<small class="dsub">'); const c = x => x.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ''); near = w[1] ? [c(w[0]), c(w[1])] : c(w[0]); } catch(e){} return { p: p == null || p >= 1 ? .5 : p, near }; }   // 맞은편에서 오는 캐릭터(lib/vmeet.js)의 말: 문 응원과 같은 지역 말투. '딱 반이다'처럼 숫자가 든 말은 그 언저리에서만, 목표를 넘긴 뒤엔 처음·끝 말을 안 함
   if (!S.running || !L3.fr && !VT.fr) return;
+  if (k === 'met'){ if (window.PPL) PPL.met(d); return; }   // 길에서 스친 사람
   if (k === 'hit'){ try { navigator.vibrate && navigator.vibrate(35); } catch(e){} }   // 손뼉
   if (k === 'show'){ showPopup('✨ ' + tr(d.name), tr(d.line), false); say(tr(d.line)); }
   if (k === 'meet'){ const first = !m[d.id]; DB.fun = DB.fun || {}; DB.fun[id] = { ...m, [d.id]: (m[d.id] || 0) + 1 }; saveDB(); if (first) funLoad(id).then(D => { if (D) toastMsg('✨ ' + T.fn_t + ' ' + funGot(id) + '/' + D.list.length); }); }

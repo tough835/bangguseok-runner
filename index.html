@@ -2,7 +2,7 @@
 <!-- 방구석일주 여는 화면 (12/27). 앱 본문은 app.html — 화면을 고칠 때는 app.html 을 고치고 BUILD 는 두 파일을 같게 올림.
      왜 나눴나: 폰에 남은 큰 화면 파일로 다시 열면 새까맣게 멈추는 폰이 있었음(캐시를 지우면 한 번 열림) → 큰 파일은 폰에 남기지 않고 매번 새로 받음
      아래 줄은 옛 판 앱과 app.html 이 새 판을 알아보는 표시라 모양을 바꾸면 안 됨
-const BUILD = '202701021330';
+const BUILD = '202701021500';
 -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -17,7 +17,7 @@ const BUILD = '202701021330';
 <div id="m" role="status"><span id="t"></span><small id="s"></small><button id="r"></button></div>
 <script>
 (function(){
-  var V = (/const BUILD = '(\d+)'/.exec(document.documentElement.previousSibling && document.documentElement.previousSibling.nodeValue || '') || [0, '202701021330'])[1], X = {   // 12/30 점검: 판 숫자는 맨 위 주석의 BUILD 줄에서 읽음(따로 적어 어긋나던 것). 못 읽으면 뒤의 숫자
+  var V = (/const BUILD = '(\d+)'/.exec(document.documentElement.previousSibling && document.documentElement.previousSibling.nodeValue || '') || [0, '202701021500'])[1], X = {   // 12/30 점검: 판 숫자는 맨 위 주석의 BUILD 줄에서 읽음(따로 적어 어긋나던 것). 못 읽으면 뒤의 숫자
   ko: ['여는 중', '인터넷이 느리거나 끊겼어요. 계속 받아 볼게요.', '다시 열기'], en: ['Opening', 'The connection is slow or lost. Still trying.', 'Reopen'], zh: ['正在打开', '网络缓慢或已断开，正在继续尝试。', '重新打开'], ja: ['開いています', '通信が遅いか切れています。続けて読み込みます。', '開き直す'], vi: ['Đang mở', 'Mạng chậm hoặc bị ngắt. Vẫn đang thử lại.', 'Mở lại'], fr: ['Ouverture', 'Connexion lente ou coupée. Nouvel essai en cours.', 'Rouvrir'], es: ['Abriendo', 'La conexión es lenta o se cortó. Seguimos intentando.', 'Volver a abrir'] };
   var T = X[(navigator.language || '').slice(0, 2)] || X.en, $ = function(i){ return document.getElementById(i); }, got = 0, at = Date.now(), no = 0, why = '', over = false, ab = null, tm = 0;
   function show(){ if (over) return; var bad = why || Date.now() - at > 6000; $('m').className = bad ? 'w' : ''; $('t').textContent = bad ? T[1] : T[0]; $('s').textContent = V.slice(4) + ' · ' + Math.round(got / 1000) + 'KB' + (no > 1 ? ' · ' + no : '') + (why ? ' · ' + why : ''); }

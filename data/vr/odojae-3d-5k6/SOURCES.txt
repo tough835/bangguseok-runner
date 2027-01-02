@@ -10,3 +10,5 @@
 화면 도구: three.js (MIT, lib/three-LICENSE.txt)
 지리산제일문(2027-01-01 고침): 현판 글자(智異山第一門, 오른쪽부터 읽음)·차례·색, 아치 두 칸, 밝은 화강석 벽, 화분은 한국관광공사 VISITKOREA 안내 사진 두 장(길 양쪽에서 찍은 것으로 봄)을 눈으로 보고 새로 그림. 사진은 쓰지 않음. 왼쪽 끝 낙관은 읽을 수 없어 뺌. 달리는 길에 맞춰 문을 옆으로 1.1m 옮김
 현판 글꼴: Yuji Boku (Copyright 2021 The Yuji Project Authors, SIL OFL 1.1, https://openfontlicense.org). 그림으로 구워 넣음
+
+골짜기 쪽 나무(2027-01-02): 내려다보이게 낮추거나 뺌. 땅 높이는 지도 그대로이고, 나무가 트인 자리는 어림
