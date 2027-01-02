@@ -8089,7 +8089,7 @@ if (!DB.stride) DB.stride = { walk: 0.72, run: 1.0, stair: 1.0 };
 /* 11/18 보스 "방구석 일반, 폰을 몸에 지니고 뛸 때 거리·속도·칼로리가 나오게 (삼성헬스처럼)" → 다시 켬
    · 앱(APK v0.1.13~) = 폰 걸음 감지기(삼성헬스와 같은 칩) · 웹·옛 앱 = 흔들림 센서
    · 보폭: 처음엔 키로 추정(몸 정보), 끝나고 기계 숫자로 맞추면 스스로 고침 */
-const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null, hold: null, rc: 0, sc: 0, run: false, dHold: 0, dWalk: 0, hint: false };
+const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null, hold: null, rc: 0, sc: 0, lc: 0, run: false, dHold: 0, dWalk: 0, hint: false };
 /* 1/2 보스 "속도 맞추기 앱에 넣어": 자동일 때 －＋ = 러닝머신 숫자에 맞추기
    · 누르면 7초 동안 그 숫자 그대로(SENS.hold). 그사이 걸음 박자가 자리를 잡으면 기억함(tmSave)
    · 걷기 = 맞춘 보폭(DB.tm.walk, m)과 그때 박자(DB.tm.wc): 박자가 바뀌면 보폭·속도도 따라감 / 뛰기 = 맞춘 속도(DB.tm.run, km/h): 빨라져도 박자가 거의 안 늘어 그대로 유지
@@ -8142,7 +8142,7 @@ function errNote(m){
 }
 function toastMsg(m, ms){ const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add('hidden'), ms || 2600); }
 async function sensorStart(){
-  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0, hold: null, rc: 0, sc: 0, run: false, dHold: 0, dWalk: 0, hint: false });
+  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0, hold: null, rc: 0, sc: 0, lc: 0, run: false, dHold: 0, dWalk: 0, hint: false });
   if (!DB.autoSensor || !autoCapable() || S.gps){ updateAutoUI(); return; }
   strideFromBody();
   const P = stepsNative();
@@ -8184,13 +8184,15 @@ function cadence(){   // 분당 걸음 (최근 6초)
 function onStep(t){
   if (!S.running || S.paused) return;
   const T0 = SENS.times; if (T0.length){ t = Math.max(t, T0[T0.length - 1]); if (t - T0[T0.length - 1] > 3500) T0.length = 0; }   // 멈췄다 다시 걸으면 박자를 새로 잼
+  const n0 = T0.length, fresh = !n0 || t - T0[n0 - 1] > 200;
+  if (fresh){ const c = SENS.lc = isClimb() ? 0 : cadence();   // 박자는 앞 걸음까지로 셈: 몰려 온 걸음을 받는 도중에 재면 낮게 나옴
+    if (c && T0[n0 - 1] - T0[0] >= 3000) SENS.rc = c;
+    if (c) SENS.sc = !SENS.sc || Math.abs(c / SENS.sc - 1) > 0.06 ? c : SENS.sc + (c - SENS.sc) * 0.06; }   // 조금 흔들리면 천천히, 확 바뀌면 바로 따라감
   while (T0.length && t - T0[0] > 6000) T0.shift();
   if (!T0.length || T0.length * 250 <= t - T0[0] + 250) T0.push(t);   // 폰이 밀린 걸음을 한꺼번에 주면 거리엔 넣되 박자에는 안 넣음
   SENS.sessSteps++;
   if (isClimb()){ const d = STEP_M * DB.stride.stair; SENS.sessDist += d; advanceClimb(d); return; }
-  const c = cadence(); if (c && T0[T0.length - 1] - T0[0] >= 3000) SENS.rc = c;
-  if (c) SENS.sc = !SENS.sc || Math.abs(c / SENS.sc - 1) > 0.06 ? c : SENS.sc + (c - SENS.sc) * 0.06;   // 조금 흔들리면 천천히, 확 바뀌면 바로 따라감
-  const cc = c || SENS.rc || 110, d = tmKmh(cc) / 0.06 / cc;   // 한 걸음 거리 = 화면 속도 ÷ 박자
+  const cc = SENS.lc || SENS.rc || 110, d = tmKmh(cc) / 0.06 / cc;   // 한 걸음 거리 = 화면 속도 ÷ 박자
   SENS.sessDist += d; if (SENS.hold || (SENS.run && DB.tm.run)) SENS.dHold += d; else if (!SENS.run && DB.tm.walk) SENS.dWalk += d;
   advance(d);
 }
