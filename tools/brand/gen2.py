@@ -16,7 +16,7 @@ def splash(w,h,p):
     im=Image.new('RGB',(w,h),CH); m=int(min(w,h)*0.34); mk=xmark(m,bg=False,zoom=1.5)
     im.paste(mk,((w-m)//2,int(h*0.5-m*0.75)),mk); d=ImageDraw.Draw(im)
     f=font(int(min(w,h)*0.075)); t='방구석일주'; tw=d.textlength(t,font=f); d.text(((w-tw)/2,h*0.5+m*0.35),t,font=f,fill=(255,255,255))
-    f2=font(int(min(w,h)*0.032)); tw=d.textlength('Re:2',font=f2); d.text(((w-tw)/2,h*0.92),'Re:2',font=f2,fill=MUT); im.save(p)
+    f2=font(int(min(w,h)*0.032)); tw=d.textlength('큰머리',font=f2); d.text(((w-tw)/2,h*0.92),'큰머리',font=f2,fill=MUT); im.save(p)
 for root,_,fs in os.walk(R):
     for fn in fs:
         if fn=='splash.png': p=os.path.join(root,fn); splash(*Image.open(p).size,p)
