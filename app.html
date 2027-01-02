@@ -180,7 +180,7 @@
   .spdRow button{width:84px;border:0;border-radius:18px;background:rgba(255,255,255,.94);color:#1b1c1f;font-size:40px;font-weight:900}
   .spdBox{flex:1;min-width:0;overflow:hidden;background:rgba(0,0,0,.5);border-radius:18px;height:80px;display:flex;align-items:baseline;justify-content:center;gap:6px;padding-top:4px;box-sizing:border-box}
   .spdRow button{flex:none}   /* 11/21 검수 B1: 글씨가 커져도 ± 버튼이 화면 밖으로 밀리지 않게 */
-  .spdBox span{font-size:62px;font-weight:900;letter-spacing:-2px;line-height:76px}
+  .spdBox span{white-space:nowrap;font-size:62px;font-weight:900;letter-spacing:-2px;line-height:76px}
   .spdBox small{font-size:17px;opacity:.85;white-space:nowrap}
   .ctrl{display:flex;gap:8px;margin-top:8px}
   .ctrl button{flex:1;height:42px;font-size:16px;font-weight:700;border:0;border-radius:12px;background:rgba(255,255,255,.22);color:#fff}
@@ -3159,7 +3159,7 @@ bootStep(14);
 [['fs_big', ['크게', 'Full', '全屏', '全画面', 'Phóng to', 'Agrandir', 'Ampliar']], ['v_swap2', ['다른 영상', 'Other video', '换视频', '別の動画', 'Video khác', 'Autre vidéo', 'Otro vídeo']],
  ['v_map2', ['지도 보기', 'Map', '地图', '地図', 'Bản đồ', 'Carte', 'Mapa']], ['v_voice2', ['안내', 'Voice', '语音', '音声', 'Giọng', 'Voix', 'Voz']]].forEach(([k, a]) => LANGS.forEach(([l], i) => { (TEXT[l] = TEXT[l] || {})[k] = a[i]; }));
 /* 12/2 전체 검수 2차: 한국어로 박혀 있던 알림 글자 → 7개 언어 */
-Object.entries({"tm_3dNoSat": ["3D: 브이월드 위성 조각을 못 받아 평면으로", "3D: couldn't load satellite tiles, switched to flat map", "3D：无法加载卫星图块，已切换为平面地图", "3D：衛星タイルを読み込めず平面地図にしました", "3D: không tải được ảnh vệ tinh, chuyển sang bản đồ phẳng", "3D : tuiles satellite indisponibles, carte plate", "3D: no se cargaron las teselas de satélite, mapa plano"], "tm_pioneerName": ["개척자 이름을 적어 주세요", "Please enter a pioneer name", "请输入开拓者名字", "開拓者名を入力してください", "Vui lòng nhập tên người mở đường", "Saisissez un nom de pionnier", "Escribe un nombre de pionero"], "tm_needText": ["내용을 적어 주세요", "Please write your message", "请填写内容", "内容を入力してください", "Vui lòng nhập nội dung", "Veuillez écrire votre message", "Escribe tu mensaje"], "tm_sendFail": ["보내지 못했어요 · 인터넷을 확인해 주세요", "Couldn't send · Check your internet", "发送失败 · 请检查网络", "送信できませんでした · ネット接続を確認してください", "Không gửi được · Hãy kiểm tra Internet", "Échec de l'envoi · Vérifiez Internet", "No se pudo enviar · Revisa tu conexión"], "tm_actPerm": ["신체 활동 권한이 필요해요 — 설정 → 앱 → 방구석일주 → 권한", "Physical activity permission needed — Settings → Apps → Bangguseok Ilju → Permissions", "需要身体活动权限 — 设置 → 应用 → Bangguseok Ilju → 权限", "身体活動の権限が必要です — 設定 → アプリ → Bangguseok Ilju → 権限", "Cần quyền hoạt động thể chất — Cài đặt → Ứng dụng → Bangguseok Ilju → Quyền", "Autorisation d'activité physique requise — Réglages → Applis → Bangguseok Ilju → Autorisations", "Se necesita permiso de actividad física — Ajustes → Apps → Bangguseok Ilju → Permisos"], "tm_hcLater": ["연결 안 됨 · 걸음 창에서 언제든 다시 연결할 수 있어요", "Not connected · You can connect anytime from the steps screen", "未连接 · 可随时在步数页面重新连接", "未接続 · 歩数画面からいつでも接続できます", "Chưa kết nối · Có thể kết nối lại bất cứ lúc nào ở màn hình bước chân", "Non connecté · Reconnectez à tout moment depuis l'écran des pas", "Sin conectar · Puedes conectar cuando quieras desde la pantalla de pasos"], "tm_vidGap": ["안 찍힌 길 · {m}m 뒤 영상이 이어져요", "Unfilmed stretch · video resumes in {m} m", "未拍摄路段 · {m}米后继续播放", "未撮影の区間 · {m}m先で動画が再開します", "Đoạn chưa quay · video tiếp tục sau {m} m", "Tronçon non filmé · la vidéo reprend dans {m} m", "Tramo sin grabar · el video sigue en {m} m"], "tm_vidSlow": ["천천히 걷는 중 · 영상이 기다려요", "Walking slowly · video is waiting", "慢走中 · 视频在等你", "ゆっくり歩行中 · 動画が待っています", "Đang đi chậm · video đang chờ", "Marche lente · la vidéo vous attend", "Caminando despacio · el video te espera"], "tm_vidMax": ["영상은 최대 2배", "video max 2×", "视频最多2倍速", "動画は最大2倍", "video tối đa 2×", "vidéo 2× max", "video máx. 2×"], "tm_vidFail": ["영상을 못 불러왔어요 (인터넷 확인)", "Couldn't load the video (check internet)", "无法加载视频（请检查网络）", "動画を読み込めませんでした（ネット接続を確認）", "Không tải được video (kiểm tra Internet)", "Vidéo indisponible (vérifiez Internet)", "No se pudo cargar el video (revisa la conexión)"], "tm_ytBad": ["유튜브 링크를 확인해 주세요", "Please check the YouTube link", "请检查YouTube链接", "YouTubeリンクを確認してください", "Vui lòng kiểm tra liên kết YouTube", "Vérifiez le lien YouTube", "Revisa el enlace de YouTube"], "tm_hcNo": ["이 폰에서는 헬스 커넥트를 쓸 수 없어요", "Health Connect isn't available on this phone", "此手机无法使用 Health Connect", "このスマホではヘルスコネクトを使えません", "Điện thoại này không dùng được Health Connect", "Health Connect n'est pas disponible sur ce téléphone", "Health Connect no está disponible en este teléfono"], "tm_mailBad": ["이메일을 확인해 주세요", "Please check your email address", "请检查电子邮箱", "メールアドレスを確認してください", "Vui lòng kiểm tra email", "Vérifiez votre adresse e-mail", "Revisa tu correo electrónico"], "tm_termsNeed": ["이용약관에 동의해 주세요", "Please agree to the Terms of Use", "请同意使用条款", "利用規約に同意してください", "Vui lòng đồng ý Điều khoản sử dụng", "Veuillez accepter les conditions d'utilisation", "Acepta los Términos de uso"], "tm_hcInstall": ["헬스 커넥트를 설치한 뒤 다시 눌러 주세요", "Install Health Connect, then tap again", "请安装 Health Connect 后再点一次", "ヘルスコネクトをインストールしてからもう一度押してください", "Hãy cài Health Connect rồi nhấn lại", "Installez Health Connect puis touchez à nouveau", "Instala Health Connect y vuelve a tocar"], "tm_pubDone": ["🌍 신청했어요 · 확인되면 \"개척: {n}\"으로 올라가요", "🌍 Submitted · Once approved it appears as \"Pioneer: {n}\"", "🌍 已申请 · 审核通过后显示为“开拓：{n}”", "🌍 申請しました · 確認後「開拓：{n}」で公開されます", "🌍 Đã gửi · Khi được duyệt sẽ hiện \"Mở đường: {n}\"", "🌍 Envoyé · Une fois validé : « Pionnier : {n} »", "🌍 Enviado · Al aprobarse aparecerá como \"Pionero: {n}\""], "tm_slow3d": ["🌡 화면이 느려서 평면 지도로 바꿨어요 · 왼쪽 위 지도 버튼으로 다시 3D", "🌡 Screen was slow, switched to flat map · Use the map button to go back to 3D", "🌡 画面较慢，已切换为平面地图 · 可用地图按钮切回3D", "🌡 画面が重いため平面地図にしました · 地図ボタンで3Dに戻せます", "🌡 Màn hình chậm, đã chuyển sang bản đồ phẳng · Dùng nút bản đồ để quay lại 3D", "🌡 Écran lent, carte plate activée · Bouton carte pour revenir en 3D", "🌡 Pantalla lenta, cambié a mapa plano · Usa el botón de mapa para volver a 3D"], "tm_oldRec": ["📦 예전 기록 {n}개를 되살렸어요", "📦 Restored {n} old records", "📦 已恢复 {n} 条旧记录", "📦 以前の記録を{n}件復元しました", "📦 Đã khôi phục {n} bản ghi cũ", "📦 {n} anciens enregistrements restaurés", "📦 Se restauraron {n} registros anteriores"], "tm_phoneSteps": ["📱 폰 걸음으로 거리를 재요 — 폰을 몸에 지니고 운동하세요", "📱 Measuring distance by phone steps — keep the phone on you", "📱 用手机步数计算距离 — 请随身携带手机运动", "📱 スマホの歩数で距離を測ります — スマホを身につけて運動してください", "📱 Đo quãng đường bằng bước chân — hãy mang điện thoại theo người", "📱 Distance mesurée par les pas du téléphone — gardez-le sur vous", "📱 Medimos la distancia con los pasos del teléfono — llévalo contigo"], "tm_lowBat": ["🔋 배터리 20% 아래 — 3D를 끄고 화면을 덜 자주 그려요", "🔋 Battery below 20% — 3D off, screen refreshes less often", "🔋 电量低于20% — 关闭3D并降低画面刷新", "🔋 バッテリー20%未満 — 3Dを切り、画面更新を減らします", "🔋 Pin dưới 20% — tắt 3D và giảm làm mới màn hình", "🔋 Batterie sous 20 % — 3D coupée, écran rafraîchi moins souvent", "🔋 Batería por debajo del 20 % — 3D apagado y menos refrescos de pantalla"], "tm_linked": ["🔗 연결됐어요", "🔗 Connected", "🔗 已连接", "🔗 接続しました", "🔗 Đã kết nối", "🔗 Connecté", "🔗 Conectado"], "tm_reported": ["🚩 신고했어요 · 7일 안에 확인할게요", "🚩 Reported · We'll review it within 7 days", "🚩 已举报 · 7天内处理", "🚩 報告しました · 7日以内に確認します", "🚩 Đã báo cáo · Chúng tôi sẽ xem xét trong 7 ngày", "🚩 Signalé · Vérification sous 7 jours", "🚩 Reportado · Lo revisaremos en 7 días"], "tm_thanks": ["💬 고마워요 · 잘 받았어요", "💬 Thank you · Received", "💬 谢谢 · 已收到", "💬 ありがとうございます · 受け取りました", "💬 Cảm ơn · Đã nhận", "💬 Merci · Bien reçu", "💬 Gracias · Recibido"], "tm_pioneer": ["개척", "Pioneer", "开拓", "開拓", "Mở đường", "Pionnier", "Pionero"], "tm_conq": ["정복!", "Conquered!", "征服！", "制覇！", "Chinh phục!", "Conquis !", "¡Conquistado!"], "tm_conqW": ["정복", "conquered", "征服", "制覇", "chinh phục", "conquis", "conquistado"], "tm_conqAll": ["{c} 모든 코스 정복!", "All {c} courses conquered!", "{c}全部路线已征服！", "{c}の全コース制覇！", "Đã chinh phục mọi cung đường ở {c}!", "Tous les parcours de {c} conquis !", "¡Todas las rutas de {c} conquistadas!"], "tm_conqMore": ["그 밖에 {n}곳", "{n} more", "另外{n}处", "ほか{n}か所", "thêm {n} nơi", "{n} de plus", "{n} más"], "tm_ytListFail": ["목록을 못 불러왔어요 (인터넷 확인)", "Couldn't load the list (check internet)", "无法加载列表（请检查网络）", "リストを読み込めませんでした（ネット接続を確認）", "Không tải được danh sách (kiểm tra Internet)", "Liste indisponible (vérifiez Internet)", "No se pudo cargar la lista (revisa la conexión)"], "tm_ytNoKey": ["영상 목록 준비 중이에요 — 아래 \"링크로 띄우기\"를 써 주세요", "Video lists are coming soon — use \"Open from a link\" below", "视频列表准备中 — 请使用下方“通过链接打开”", "動画リストは準備中です — 下の「リンクで開く」を使ってください", "Danh sách video đang được chuẩn bị — hãy dùng \"Mở từ liên kết\" bên dưới", "Listes vidéo bientôt disponibles — utilisez « Ouvrir depuis un lien » ci-dessous", "Listas de video próximamente — usa \"Abrir desde un enlace\" abajo"], "tm_avg": ["평균", "avg", "平均", "平均", "TB", "moy.", "prom."], "tm_custom": ["✏️ 직접", "✏️", "✏️ 自定", "✏️ 入力", "✏️", "✏️", "✏️"], "tm_customL": ["직접 넣기", "Custom", "自定义", "手入力", "Tự nhập", "Autre", "Otro"], "tm_report": ["신고", "Report", "举报", "報告", "Báo cáo", "Signaler", "Reportar"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((L, i) => { if (TEXT[L]) TEXT[L][k] = v[i]; }));
+Object.entries({"tm_match": ["러닝머신 숫자와 다르면 －＋로 맞추세요", "Doesn't match the treadmill? Adjust with － ＋", "与跑步机数字不同时，请用 －＋ 调整", "ランニングマシンの数字と違うときは －＋ で合わせてください", "Nếu khác số trên máy chạy bộ, hãy chỉnh bằng －＋", "Différent du tapis ? Ajustez avec － ＋", "¿No coincide con la cinta? Ajusta con － ＋"], "tm_3dNoSat": ["3D: 브이월드 위성 조각을 못 받아 평면으로", "3D: couldn't load satellite tiles, switched to flat map", "3D：无法加载卫星图块，已切换为平面地图", "3D：衛星タイルを読み込めず平面地図にしました", "3D: không tải được ảnh vệ tinh, chuyển sang bản đồ phẳng", "3D : tuiles satellite indisponibles, carte plate", "3D: no se cargaron las teselas de satélite, mapa plano"], "tm_pioneerName": ["개척자 이름을 적어 주세요", "Please enter a pioneer name", "请输入开拓者名字", "開拓者名を入力してください", "Vui lòng nhập tên người mở đường", "Saisissez un nom de pionnier", "Escribe un nombre de pionero"], "tm_needText": ["내용을 적어 주세요", "Please write your message", "请填写内容", "内容を入力してください", "Vui lòng nhập nội dung", "Veuillez écrire votre message", "Escribe tu mensaje"], "tm_sendFail": ["보내지 못했어요 · 인터넷을 확인해 주세요", "Couldn't send · Check your internet", "发送失败 · 请检查网络", "送信できませんでした · ネット接続を確認してください", "Không gửi được · Hãy kiểm tra Internet", "Échec de l'envoi · Vérifiez Internet", "No se pudo enviar · Revisa tu conexión"], "tm_actPerm": ["신체 활동 권한이 필요해요 — 설정 → 앱 → 방구석일주 → 권한", "Physical activity permission needed — Settings → Apps → Bangguseok Ilju → Permissions", "需要身体活动权限 — 设置 → 应用 → Bangguseok Ilju → 权限", "身体活動の権限が必要です — 設定 → アプリ → Bangguseok Ilju → 権限", "Cần quyền hoạt động thể chất — Cài đặt → Ứng dụng → Bangguseok Ilju → Quyền", "Autorisation d'activité physique requise — Réglages → Applis → Bangguseok Ilju → Autorisations", "Se necesita permiso de actividad física — Ajustes → Apps → Bangguseok Ilju → Permisos"], "tm_hcLater": ["연결 안 됨 · 걸음 창에서 언제든 다시 연결할 수 있어요", "Not connected · You can connect anytime from the steps screen", "未连接 · 可随时在步数页面重新连接", "未接続 · 歩数画面からいつでも接続できます", "Chưa kết nối · Có thể kết nối lại bất cứ lúc nào ở màn hình bước chân", "Non connecté · Reconnectez à tout moment depuis l'écran des pas", "Sin conectar · Puedes conectar cuando quieras desde la pantalla de pasos"], "tm_vidGap": ["안 찍힌 길 · {m}m 뒤 영상이 이어져요", "Unfilmed stretch · video resumes in {m} m", "未拍摄路段 · {m}米后继续播放", "未撮影の区間 · {m}m先で動画が再開します", "Đoạn chưa quay · video tiếp tục sau {m} m", "Tronçon non filmé · la vidéo reprend dans {m} m", "Tramo sin grabar · el video sigue en {m} m"], "tm_vidSlow": ["천천히 걷는 중 · 영상이 기다려요", "Walking slowly · video is waiting", "慢走中 · 视频在等你", "ゆっくり歩行中 · 動画が待っています", "Đang đi chậm · video đang chờ", "Marche lente · la vidéo vous attend", "Caminando despacio · el video te espera"], "tm_vidMax": ["영상은 최대 2배", "video max 2×", "视频最多2倍速", "動画は最大2倍", "video tối đa 2×", "vidéo 2× max", "video máx. 2×"], "tm_vidFail": ["영상을 못 불러왔어요 (인터넷 확인)", "Couldn't load the video (check internet)", "无法加载视频（请检查网络）", "動画を読み込めませんでした（ネット接続を確認）", "Không tải được video (kiểm tra Internet)", "Vidéo indisponible (vérifiez Internet)", "No se pudo cargar el video (revisa la conexión)"], "tm_ytBad": ["유튜브 링크를 확인해 주세요", "Please check the YouTube link", "请检查YouTube链接", "YouTubeリンクを確認してください", "Vui lòng kiểm tra liên kết YouTube", "Vérifiez le lien YouTube", "Revisa el enlace de YouTube"], "tm_hcNo": ["이 폰에서는 헬스 커넥트를 쓸 수 없어요", "Health Connect isn't available on this phone", "此手机无法使用 Health Connect", "このスマホではヘルスコネクトを使えません", "Điện thoại này không dùng được Health Connect", "Health Connect n'est pas disponible sur ce téléphone", "Health Connect no está disponible en este teléfono"], "tm_mailBad": ["이메일을 확인해 주세요", "Please check your email address", "请检查电子邮箱", "メールアドレスを確認してください", "Vui lòng kiểm tra email", "Vérifiez votre adresse e-mail", "Revisa tu correo electrónico"], "tm_termsNeed": ["이용약관에 동의해 주세요", "Please agree to the Terms of Use", "请同意使用条款", "利用規約に同意してください", "Vui lòng đồng ý Điều khoản sử dụng", "Veuillez accepter les conditions d'utilisation", "Acepta los Términos de uso"], "tm_hcInstall": ["헬스 커넥트를 설치한 뒤 다시 눌러 주세요", "Install Health Connect, then tap again", "请安装 Health Connect 后再点一次", "ヘルスコネクトをインストールしてからもう一度押してください", "Hãy cài Health Connect rồi nhấn lại", "Installez Health Connect puis touchez à nouveau", "Instala Health Connect y vuelve a tocar"], "tm_pubDone": ["🌍 신청했어요 · 확인되면 \"개척: {n}\"으로 올라가요", "🌍 Submitted · Once approved it appears as \"Pioneer: {n}\"", "🌍 已申请 · 审核通过后显示为“开拓：{n}”", "🌍 申請しました · 確認後「開拓：{n}」で公開されます", "🌍 Đã gửi · Khi được duyệt sẽ hiện \"Mở đường: {n}\"", "🌍 Envoyé · Une fois validé : « Pionnier : {n} »", "🌍 Enviado · Al aprobarse aparecerá como \"Pionero: {n}\""], "tm_slow3d": ["🌡 화면이 느려서 평면 지도로 바꿨어요 · 왼쪽 위 지도 버튼으로 다시 3D", "🌡 Screen was slow, switched to flat map · Use the map button to go back to 3D", "🌡 画面较慢，已切换为平面地图 · 可用地图按钮切回3D", "🌡 画面が重いため平面地図にしました · 地図ボタンで3Dに戻せます", "🌡 Màn hình chậm, đã chuyển sang bản đồ phẳng · Dùng nút bản đồ để quay lại 3D", "🌡 Écran lent, carte plate activée · Bouton carte pour revenir en 3D", "🌡 Pantalla lenta, cambié a mapa plano · Usa el botón de mapa para volver a 3D"], "tm_oldRec": ["📦 예전 기록 {n}개를 되살렸어요", "📦 Restored {n} old records", "📦 已恢复 {n} 条旧记录", "📦 以前の記録を{n}件復元しました", "📦 Đã khôi phục {n} bản ghi cũ", "📦 {n} anciens enregistrements restaurés", "📦 Se restauraron {n} registros anteriores"], "tm_phoneSteps": ["📱 폰 걸음으로 거리를 재요 — 폰을 몸에 지니고 운동하세요", "📱 Measuring distance by phone steps — keep the phone on you", "📱 用手机步数计算距离 — 请随身携带手机运动", "📱 スマホの歩数で距離を測ります — スマホを身につけて運動してください", "📱 Đo quãng đường bằng bước chân — hãy mang điện thoại theo người", "📱 Distance mesurée par les pas du téléphone — gardez-le sur vous", "📱 Medimos la distancia con los pasos del teléfono — llévalo contigo"], "tm_lowBat": ["🔋 배터리 20% 아래 — 3D를 끄고 화면을 덜 자주 그려요", "🔋 Battery below 20% — 3D off, screen refreshes less often", "🔋 电量低于20% — 关闭3D并降低画面刷新", "🔋 バッテリー20%未満 — 3Dを切り、画面更新を減らします", "🔋 Pin dưới 20% — tắt 3D và giảm làm mới màn hình", "🔋 Batterie sous 20 % — 3D coupée, écran rafraîchi moins souvent", "🔋 Batería por debajo del 20 % — 3D apagado y menos refrescos de pantalla"], "tm_linked": ["🔗 연결됐어요", "🔗 Connected", "🔗 已连接", "🔗 接続しました", "🔗 Đã kết nối", "🔗 Connecté", "🔗 Conectado"], "tm_reported": ["🚩 신고했어요 · 7일 안에 확인할게요", "🚩 Reported · We'll review it within 7 days", "🚩 已举报 · 7天内处理", "🚩 報告しました · 7日以内に確認します", "🚩 Đã báo cáo · Chúng tôi sẽ xem xét trong 7 ngày", "🚩 Signalé · Vérification sous 7 jours", "🚩 Reportado · Lo revisaremos en 7 días"], "tm_thanks": ["💬 고마워요 · 잘 받았어요", "💬 Thank you · Received", "💬 谢谢 · 已收到", "💬 ありがとうございます · 受け取りました", "💬 Cảm ơn · Đã nhận", "💬 Merci · Bien reçu", "💬 Gracias · Recibido"], "tm_pioneer": ["개척", "Pioneer", "开拓", "開拓", "Mở đường", "Pionnier", "Pionero"], "tm_conq": ["정복!", "Conquered!", "征服！", "制覇！", "Chinh phục!", "Conquis !", "¡Conquistado!"], "tm_conqW": ["정복", "conquered", "征服", "制覇", "chinh phục", "conquis", "conquistado"], "tm_conqAll": ["{c} 모든 코스 정복!", "All {c} courses conquered!", "{c}全部路线已征服！", "{c}の全コース制覇！", "Đã chinh phục mọi cung đường ở {c}!", "Tous les parcours de {c} conquis !", "¡Todas las rutas de {c} conquistadas!"], "tm_conqMore": ["그 밖에 {n}곳", "{n} more", "另外{n}处", "ほか{n}か所", "thêm {n} nơi", "{n} de plus", "{n} más"], "tm_ytListFail": ["목록을 못 불러왔어요 (인터넷 확인)", "Couldn't load the list (check internet)", "无法加载列表（请检查网络）", "リストを読み込めませんでした（ネット接続を確認）", "Không tải được danh sách (kiểm tra Internet)", "Liste indisponible (vérifiez Internet)", "No se pudo cargar la lista (revisa la conexión)"], "tm_ytNoKey": ["영상 목록 준비 중이에요 — 아래 \"링크로 띄우기\"를 써 주세요", "Video lists are coming soon — use \"Open from a link\" below", "视频列表准备中 — 请使用下方“通过链接打开”", "動画リストは準備中です — 下の「リンクで開く」を使ってください", "Danh sách video đang được chuẩn bị — hãy dùng \"Mở từ liên kết\" bên dưới", "Listes vidéo bientôt disponibles — utilisez « Ouvrir depuis un lien » ci-dessous", "Listas de video próximamente — usa \"Abrir desde un enlace\" abajo"], "tm_avg": ["평균", "avg", "平均", "平均", "TB", "moy.", "prom."], "tm_custom": ["✏️ 직접", "✏️", "✏️ 自定", "✏️ 入力", "✏️", "✏️", "✏️"], "tm_customL": ["직접 넣기", "Custom", "自定义", "手入力", "Tự nhập", "Autre", "Otro"], "tm_report": ["신고", "Report", "举报", "報告", "Báo cáo", "Signaler", "Reportar"]}).forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((L, i) => { if (TEXT[L]) TEXT[L][k] = v[i]; }));
 Object.entries({ pauseBtn: ['일시정지', 'Pause', '暂停', '一時停止', 'Tạm dừng', 'Pause', 'Pausa'], thGps: ['정상 60m 안에 들어가면 🏔 정상 인증 도장', 'Get within 60 m of the summit for a 🏔 summit stamp', '进入山顶60米以内即可获得🏔登顶印章', '山頂から60m以内に入ると🏔登頂スタンプ', 'Vào trong 60 m quanh đỉnh để nhận dấu 🏔 lên đỉnh', 'Approchez-vous à moins de 60 m du sommet pour le tampon 🏔', 'Acércate a menos de 60 m de la cima para el sello 🏔'] })
   .forEach(([k, v]) => ['ko', 'en', 'zh', 'ja', 'vi', 'fr', 'es'].forEach((L, i) => { if (TEXT[L]) TEXT[L][k] = v[i]; }));
 /* 장소 이름 (한국어 → 영문 등). 정부 로마자 표기법 + 문화재 영문 표기 방식(이름 로마자 + Pavilion 등). 코리아둘레길 이름은 두루누비(한국관광공사) 영문 표기 그대로
@@ -7190,8 +7190,8 @@ function setAct(a, sw){   // sw = 다른 갈래에서 막 넘어옴
 }
 $('sMinus').onclick = () => setSpeed(curSpeed() - stepSize());
 $('sPlus').onclick = () => setSpeed(curSpeed() + stepSize());
-$('bDown').onclick = () => { if (!autoActive()) setSpeed(curSpeed() - stepSize(), true); };
-$('bUp').onclick = () => { if (!autoActive()) setSpeed(curSpeed() + stepSize(), true); };
+$('bDown').onclick = () => { if (!autoActive()) setSpeed(curSpeed() - stepSize(), true); else tmTap(-1); };
+$('bUp').onclick = () => { if (!autoActive()) setSpeed(curSpeed() + stepSize(), true); else tmTap(1); };
 $('bPause').onclick = () => { S.paused = !S.paused; $('bPause').textContent = S.paused ? '▶ ' + T.resume : '⏸ ' + T.pauseBtn; $('pauseBadge').classList.toggle('hidden', !S.paused); };
 
 /* 빠진 기록 넣기 (앱 없이 한 운동, 밖에서 한 운동) — 내 기록 화면에서만. '✍ 직접 입력'으로 표시됨 */
@@ -7698,8 +7698,12 @@ $('bFix').onclick = () => {   // 기계에 찍힌 숫자로 맞추기
   let cal = false;
   if (usedSensor && oldM > 50 && S.sessionM > 0){   // 센서로 잰 거리 vs 기계 숫자 → 보폭 자동 보정 (반만 반영해서 천천히 맞춤)
     const r = Math.max(0.5, Math.min(2, S.sessionM / oldM)), k = 1 + (r - 1) * 0.5;
-    if (isClimb()) DB.stride.stair *= k; else { DB.stride.walk *= k; DB.stride.run *= k; DB.strideCal = true; }   // 맞춘 뒤로는 키 추정을 덮어쓰지 않음
-    saveDB(); cal = true; SENS.sessDist = 0;
+    cal = true;
+    if (isClimb()) DB.stride.stair *= k;
+    else if (SENS.dHold * 2 > SENS.sessDist) cal = false;   // 1/2 거의 다 러닝머신 숫자로 달린 날: 차이는 보폭 탓이 아니므로 보폭은 그대로
+    else if (SENS.dWalk * 2 > SENS.sessDist) DB.tm.walk *= k;   // 1/2 맞춘 걷기 보폭으로 잰 날: 그 보폭만 고침
+    else { DB.stride.walk *= k; DB.stride.run *= k; DB.strideCal = true; }   // 맞춘 뒤로는 키 추정을 덮어쓰지 않음
+    saveDB(); SENS.sessDist = 0;
   }
   autosave(true); fillEnd(); endResLine(); $('fixMsg').textContent = '✅ ' + (cal ? T.calibrated : T.fixOk) + (isClimb() && !S.free && (() => { const m = TGT(DB.climb.sel); return m.kind === 'tower' && !m.eq; })() ? ' · ' + Math.round(S.sessionM) + 'm = 🏢 ' + upFloors(TGT(DB.climb.sel), S.sessionM) + T.floorUnit : '');   // 12/18: 기계 층수 → 이 빌딩 층수로 바뀌었음을 한 줄로
 };
@@ -8085,7 +8089,32 @@ if (!DB.stride) DB.stride = { walk: 0.72, run: 1.0, stair: 1.0 };
 /* 11/18 보스 "방구석 일반, 폰을 몸에 지니고 뛸 때 거리·속도·칼로리가 나오게 (삼성헬스처럼)" → 다시 켬
    · 앱(APK v0.1.13~) = 폰 걸음 감지기(삼성헬스와 같은 칩) · 웹·옛 앱 = 흔들림 센서
    · 보폭: 처음엔 키로 추정(몸 정보), 끝나고 기계 숫자로 맞추면 스스로 고침 */
-const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null };
+const SENS = { on: false, ok: false, times: [], lastPeak: 0, avg: 9.8, f: 0, rising: false, sessSteps: 0, sessDist: 0, nat: null, natL: null, hold: null, rc: 0, run: false, dHold: 0, dWalk: 0, hint: false };
+/* 1/2 보스 "속도 맞추기 앱에 넣어": 자동일 때 －＋ = 러닝머신 숫자에 맞추기
+   · 누르면 7초 동안 그 숫자 그대로(SENS.hold). 그사이 걸음 박자가 자리를 잡으면 기억함(tmSave)
+   · 걷기 = 맞춘 보폭(DB.tm.walk, m): 박자가 바뀌면 속도도 따라감 / 뛰기 = 맞춘 속도(DB.tm.run, km/h): 빨라져도 박자가 거의 안 늘어 그대로 유지
+   · DB.tm.at = 이 사람의 걷기·뛰기 나누는 박자(없으면 140). 키·끝난 뒤 맞추기의 보폭(DB.stride)은 건드리지 않음 — 하루 걸음 거리에도 쓰는 값이라서 */
+if (!DB.tm || typeof DB.tm !== 'object') DB.tm = {};
+const TM_HOLD = 7000;
+function tmGait(c){ const at = DB.tm.at || 140; if (c) SENS.run = c >= (SENS.run ? at - 8 : at); return SENS.run; }   // 경계에서 왔다 갔다 하지 않게 8만큼 여유
+function tmKmh(c){   // 지금 속도(km/h) — 화면과 나아가는 거리가 모두 이 값을 씀
+  const run = tmGait(c), v = SENS.hold ? SENS.hold.v : run ? DB.tm.run || c * DB.stride.run * 0.06 : c * (DB.tm.walk || DB.stride.walk) * 0.06;
+  return Math.min(spdCap(), v);
+}
+function tmTap(dir){
+  if (isClimb() || !S.running || S.paused) return;
+  const c = cadence(); if (!c) return;   // 멈춰 있을 때는 맞출 박자가 없음(단추도 흐림)
+  const v = SENS.hold ? SENS.hold.v : S.speed || tmKmh(c), g = dir > 0 ? Math.floor(v * 2 + 0.001) / 2 + 0.5 : Math.ceil(v * 2 - 0.001) / 2 - 0.5;   // 0.5 눈금에 맞춰 움직임
+  SENS.hold = { v: Math.max(1, Math.min(spdCap(), g)), t: performance.now() };
+  S.speed = SENS.hold.v; refreshSpeedBox(true); SENS.fk = ''; autoSpeedTick(); hudTick = 5;
+}
+function tmSave(c){   // 맞춘 숫자를 걷기·뛰기 가운데 하나로 기억
+  const h = SENS.hold; SENS.hold = null; c = c || SENS.rc; if (!h || !(c > 30)) return;
+  const at = DB.tm.at || 140, v = h.v, run = v >= 7.5 || (c >= at && v >= (c >= 140 ? 5.5 : 7));
+  if (run){ DB.tm.run = v; if (c < at) DB.tm.at = Math.round(Math.max(110, c - 12)); }
+  else { DB.tm.walk = Math.round(Math.max(0.2, Math.min(2.5, v / 0.06 / c)) * 1000) / 1000; if (c >= at) DB.tm.at = Math.round(Math.min(190, c + 12)); }
+  SENS.run = run; saveDB();
+}
 const stepsNative = () => { const P = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Steps; return P && typeof P.liveStart === 'function' ? P : null; };
 function strideFromBody(){ const cm = DB.body && DB.body.cm; if (!DB.strideCal && cm > 120 && cm < 220){ DB.stride.walk = Math.round(cm * 0.415) / 100; DB.stride.run = Math.round(cm * 0.65) / 100; } }   // 키 × 0.415 (걷기) / 0.65 (뛰기)
 const autoCapable = () => S.act === 'tread' || S.act === 'stair';
@@ -8112,7 +8141,7 @@ function errNote(m){
 }
 function toastMsg(m, ms){ const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add('hidden'), ms || 2600); }
 async function sensorStart(){
-  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0 });
+  Object.assign(SENS, { on: false, ok: false, times: [], sessSteps: 0, sessDist: 0, rising: false, f: 0, hold: null, rc: 0, run: false, dHold: 0, dWalk: 0, hint: false });
   if (!DB.autoSensor || !autoCapable() || S.gps){ updateAutoUI(); return; }
   strideFromBody();
   const P = stepsNative();
@@ -8135,7 +8164,7 @@ async function sensorStart(){
   setTimeout(() => { if (S.running && SENS.on && !SENS.ok){ sensorStop(); toastMsg(T.sensorNo); updateAutoUI(); refreshSpeedBox(false); } }, 3000);
   updateAutoUI();
 }
-function sensorStop(){ window.removeEventListener('devicemotion', onMotion); try { if (SENS.nat){ SENS.nat.liveStop(); SENS.natL && SENS.natL.remove(); } } catch(e){} SENS.nat = null; SENS.natL = null; SENS.on = false; updateAutoUI(); }
+function sensorStop(){ if (SENS.hold) tmSave(0); window.removeEventListener('devicemotion', onMotion); try { if (SENS.nat){ SENS.nat.liveStop(); SENS.natL && SENS.natL.remove(); } } catch(e){} SENS.nat = null; SENS.natL = null; SENS.on = false; updateAutoUI(); }
 function onMotion(e){
   const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
   if (!SENS.ok){ SENS.ok = true; updateAutoUI(); refreshSpeedBox(false); }
@@ -8146,21 +8175,31 @@ function onMotion(e){
   else if (SENS.rising && SENS.f < 0) SENS.rising = false;
 }
 function cadence(){   // 분당 걸음 (최근 6초)
-  const n = SENS.times.length, now = performance.now();
-  if (n < 3 || now - SENS.times[n-1] > 3500) return 0;
-  return (n - 1) / ((SENS.times[n-1] - SENS.times[0]) / 60000);
+  const A = SENS.times, n = A.length; if (n < 3 || performance.now() - A[n-1] > 3500) return 0;
+  const span = A[n-1] - A[0], k = A.filter(t => t > A[0]).length; if (k < 2) return 0;   // 1/2 첫 걸음과 같은 때에 몰려 온 걸음은 빼고 셈(박자가 부풀지 않게)
+  const c = k * 60000 / Math.max(span, k * 250);   // 걸음이 몰려 와도 분당 240 넘지 않게
+  return span < 3000 && SENS.rc ? Math.min(c, SENS.rc) : c;   // 막 다시 걷기 시작해 잰 시간이 짧으면 앞서 잰 박자를 넘지 않게
 }
 function onStep(t){
   if (!S.running || S.paused) return;
-  SENS.times.push(t); while (SENS.times.length && t - SENS.times[0] > 6000) SENS.times.shift();
+  const T0 = SENS.times; if (T0.length){ t = Math.max(t, T0[T0.length - 1]); if (t - T0[T0.length - 1] > 3500) T0.length = 0; }   // 멈췄다 다시 걸으면 박자를 새로 잼
+  while (T0.length && t - T0[0] > 6000) T0.shift();
+  if (!T0.length || T0.length * 250 <= t - T0[0] + 250) T0.push(t);   // 폰이 밀린 걸음을 한꺼번에 주면 거리엔 넣되 박자에는 안 넣음
   SENS.sessSteps++;
-  if (isClimb()){ const d = STEP_M * DB.stride.stair; SENS.sessDist += d; advanceClimb(d); }
-  else { const d = cadence() >= 140 ? DB.stride.run : DB.stride.walk; SENS.sessDist += d; advance(d); }
+  if (isClimb()){ const d = STEP_M * DB.stride.stair; SENS.sessDist += d; advanceClimb(d); return; }
+  const c = cadence(); if (c && T0[T0.length - 1] - T0[0] >= 3000) SENS.rc = c;
+  const cc = c || SENS.rc || 110, d = tmKmh(cc) / 0.06 / cc;   // 한 걸음 거리 = 화면 속도 ÷ 박자
+  SENS.sessDist += d; if (SENS.hold || (SENS.run && DB.tm.run)) SENS.dHold += d; else if (!SENS.run && DB.tm.walk) SENS.dWalk += d;
+  advance(d);
 }
 function autoSpeedTick(){
   const c = cadence();
-  if (isClimb()){ $('spdVal').textContent = Math.round(c); $('spdUnit').innerHTML = T.spmUnit2 + ' <em>' + T.autoTag + '</em>'; }
-  else { S.speed = Math.round(c * (c >= 140 ? DB.stride.run : DB.stride.walk) * 60 / 100) / 10; $('spdVal').textContent = S.speed.toFixed(1); $('spdUnit').innerHTML = 'km/h <em>' + T.autoTag + '</em>'; }
+  if (isClimb()){ $('spdVal').textContent = Math.round(c); $('spdUnit').innerHTML = T.spmUnit2 + ' <em>' + T.autoTag + '</em>'; return; }
+  if (SENS.hold && (!c || performance.now() - SENS.hold.t > TM_HOLD)) tmSave(c);
+  S.speed = c ? Math.round(tmKmh(c) * 10) / 10 : 0; $('spdVal').textContent = S.speed.toFixed(1); $('spdUnit').innerHTML = 'km/h <em>' + T.autoTag + '</em>';
+  const fk = S.speed.toFixed(1).length + '|' + $('spdVal').parentElement.clientWidth; if (SENS.fk !== fk){ SENS.fk = fk; delete FIT.spdVal; fitBig(); }   // 1/2 자동일 때 '11.5'의 끝자리가 아랫줄로 넘어가 안 보이던 것
+  ['bDown', 'bUp'].forEach(id => $(id).classList.toggle('dim', !c));
+  if (c && !SENS.hint && S.elapsed > 12 && $('toast').classList.contains('hidden')){ SENS.hint = true; if (!DB.tm.walk && !DB.tm.run && (DB.tm.n || 0) < 3){ DB.tm.n = (DB.tm.n || 0) + 1; saveDB(); toastMsg(T.tm_match, 6000); } }   // 한 번도 안 맞춘 사람에게만, 세 번까지
 }
 function updateAutoUI(){
   $('bAuto').classList.toggle('hidden', !autoCapable() || S.gps || DB.zone === 'out');
@@ -10740,7 +10779,7 @@ function importBackup(){
   } catch(e){}
   let reload = false;
   if (fresh){
-    ['region', 'pick', 'climb', 'tab', 'act', 'roadAct', 'zone', 'stride', 'spd', 'level'].forEach(k => { if (src[k] !== undefined) DB[k] = src[k]; });
+    ['region', 'pick', 'climb', 'tab', 'act', 'roadAct', 'zone', 'stride', 'tm', 'spd', 'level'].forEach(k => { if (src[k] !== undefined) DB[k] = src[k]; });
     if (pack.course){ try { if (localStorage.getItem('bgsj_course') !== pack.course){ localStorage.setItem('bgsj_course', pack.course); reload = true; } } catch(e){} }
   }
   saveDB();
